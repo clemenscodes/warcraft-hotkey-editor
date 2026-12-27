@@ -1,10 +1,9 @@
 use super::InfoDialogBody;
-use super::model::InfoDialogBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct InfoDialogBodyView {
@@ -18,8 +17,7 @@ impl Layer for InfoDialogBodyView {
 
 impl View for InfoDialogBodyView {}
 
-impl Render for InfoDialogBodyView {
-    type Model = InfoDialogBodyModel;
+impl Region for InfoDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let intro = self.intro;
@@ -32,9 +30,3 @@ impl Render for InfoDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for InfoDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for InfoDialogBodyView {}

@@ -1,14 +1,15 @@
 use super::view::SuccessToastCardView;
-use crate::components::app::components::shell::components::toasts::ToastRecord;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use toast_application::toast::Toast;
+use toast_application::toast::identifier::Identifier;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SuccessToastCardModel {
-    pub record: ToastRecord,
-    pub on_remove: Callback<usize>,
+    pub record: Toast,
+    pub on_remove: Callback<Identifier>,
 }
 
 impl From<&SuccessToastCardView> for SuccessToastCardModel {

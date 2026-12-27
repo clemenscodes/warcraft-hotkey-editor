@@ -1,11 +1,10 @@
 use super::KeyPickerBody;
-use super::model::KeyPickerBodyModel;
 use crate::components::app::components::shell::components::shared::key_picker_board::KeyColumn;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Clone, PartialEq, Default)]
@@ -21,8 +20,7 @@ impl Layer for KeyPickerBodyView {
 
 impl View for KeyPickerBodyView {}
 
-impl Render for KeyPickerBodyView {
-    type Model = KeyPickerBodyModel;
+impl Region for KeyPickerBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let columns = self.columns.clone();
@@ -37,9 +35,3 @@ impl Render for KeyPickerBodyView {
         }
     }
 }
-
-impl ddd::Layered for KeyPickerBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for KeyPickerBodyView {}

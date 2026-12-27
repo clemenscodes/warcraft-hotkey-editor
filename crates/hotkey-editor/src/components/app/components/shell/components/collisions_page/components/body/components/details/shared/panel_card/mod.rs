@@ -5,16 +5,16 @@ mod view;
 
 pub use view::PanelCardView;
 
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Card;
 use frame::PanelCardFrame;
+use frame_infrastructure_container_dioxus::card::Card;
 use model::PanelCardModel;
 use style::CLASS;
 use tw_macro::assert_component;
 
 #[component]
-pub fn PanelCard<Body: Render<Output = Element>>(props: PanelCardModel<Body>) -> Element {
+pub fn PanelCard<Body: Region<Output = Element>>(props: PanelCardModel<Body>) -> Element {
     let body = props.body;
     let frame = PanelCardFrame { body };
     rsx! {

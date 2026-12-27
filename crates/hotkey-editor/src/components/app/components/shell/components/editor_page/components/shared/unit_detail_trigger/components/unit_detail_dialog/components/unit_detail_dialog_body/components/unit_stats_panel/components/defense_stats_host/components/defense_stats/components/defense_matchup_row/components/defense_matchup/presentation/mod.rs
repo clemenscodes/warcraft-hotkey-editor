@@ -2,9 +2,9 @@ use super::model::DefenseMatchupModel;
 use crate::components::app::components::shell::components::editor_page::components::shared::unit_detail_trigger::components::unit_detail_dialog::components::unit_detail_dialog_body::components::unit_stats_panel::components::shared::matchup::{MatchupStrength, MatchupSubject};
 use warcraft_api::Matchup;
 use warcraft_api::MatchupPairing;
-use stack_domain_driven_design_core::presentation::Presentation;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 pub(super) struct DefenseMatchupPresentation {
     pub(super) subject: MatchupSubject,

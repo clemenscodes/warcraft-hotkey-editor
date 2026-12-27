@@ -5,16 +5,16 @@ mod view;
 
 pub use view::DetailCardView;
 
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Card;
 use frame::DetailCardFrame;
+use frame_infrastructure_container_dioxus::card::Card;
 use model::DetailCardModel;
 use style::CLASS;
 use tw_macro::assert_component;
 
 #[component]
-pub fn DetailCard<Body: Render<Output = Element>>(props: DetailCardModel<Body>) -> Element {
+pub fn DetailCard<Body: Region<Output = Element>>(props: DetailCardModel<Body>) -> Element {
     let body = props.body;
     let frame = DetailCardFrame { body };
     rsx! {

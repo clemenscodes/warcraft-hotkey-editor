@@ -3,21 +3,32 @@ mod presentation;
 mod style;
 
 use crate::components::app::route::Route;
+use crate::services::announcer::context::use_announcer_provider;
 use components::footer::Footer;
 use components::head::Head;
 use components::header::Header;
-use components::toasts::{ToastOverlay, use_toast_provider};
+use components::toasts::ToastOverlay;
 use dioxus::prelude::*;
+use domain_driven_design_core::command::SynchronousCommandHandler;
+use domain_driven_design_core::query::SynchronousQueryHandler;
 use presentation::{ShellModel, use_shell};
 use style::CLASS;
+use toast_application::dismissal::Dismissal;
+use toast_application::toast::Toast;
+use toast_application::toast::identifier::Identifier;
+use toast_application::toast::query::ToastQuery;
 use tw_macro::assert_component;
 
 #[component]
 pub fn Shell() -> Element {
     let ShellModel { handle_keydown } = use_shell();
-    let toast_model = use_toast_provider();
-    let toasts = toast_model.records();
-    let on_remove = toast_model.on_remove();
+    let announcer = use_announcer_provider();
+    let toast_list = announcer.resolve_query(ToastQuery);
+    let toasts: Vec<Toast> = toast_list.into_iter().collect();
+    let on_remove = use_callback(move |identifier: Identifier| {
+        let dismissal = Dismissal::from(identifier);
+        announcer.dispatch_command(dismissal);
+    });
     rsx! {
         Head {}
         div {

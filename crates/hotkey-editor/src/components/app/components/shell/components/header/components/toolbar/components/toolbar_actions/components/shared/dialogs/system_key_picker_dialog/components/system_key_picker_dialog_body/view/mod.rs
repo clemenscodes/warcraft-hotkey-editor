@@ -1,11 +1,10 @@
 use super::SystemKeyPickerDialogBody;
-use super::model::SystemKeyPickerDialogBodyModel;
 use crate::components::app::components::shell::components::shared::key_picker_board::KeyColumn;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Clone, PartialEq, Default)]
@@ -21,8 +20,7 @@ impl Layer for SystemKeyPickerDialogBodyView {
 
 impl View for SystemKeyPickerDialogBodyView {}
 
-impl Render for SystemKeyPickerDialogBodyView {
-    type Model = SystemKeyPickerDialogBodyModel;
+impl Region for SystemKeyPickerDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let columns = self.columns.clone();
@@ -37,9 +35,3 @@ impl Render for SystemKeyPickerDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for SystemKeyPickerDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for SystemKeyPickerDialogBodyView {}

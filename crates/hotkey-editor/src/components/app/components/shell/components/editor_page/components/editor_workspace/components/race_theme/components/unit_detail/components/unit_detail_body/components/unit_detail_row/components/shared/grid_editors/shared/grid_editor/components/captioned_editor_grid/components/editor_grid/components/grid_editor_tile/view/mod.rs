@@ -2,9 +2,9 @@ use crate::components::app::components::shell::components::editor_page::componen
 use crate::components::app::components::shell::components::shared::grid_tile::GridTileState;
 use dioxus::prelude::*;
 use warcraft_keybinds::{GridCoordinate, HotkeyToken};
-use stack_domain_driven_design_core::view::View;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct GridEditorTileView {

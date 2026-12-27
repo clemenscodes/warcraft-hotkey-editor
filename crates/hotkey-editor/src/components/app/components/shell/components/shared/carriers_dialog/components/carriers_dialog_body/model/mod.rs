@@ -1,9 +1,9 @@
 use super::view::CarriersDialogBodyView;
 use crate::services::carriers::CarrierUnitView;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CarriersDialogBodyModel {
@@ -22,13 +22,5 @@ impl Layer for CarriersDialogBodyModel {
 }
 
 impl Model for CarriersDialogBodyModel {
-    type View = CarriersDialogBodyView;
-}
-
-impl ddd::Layered for CarriersDialogBodyModel {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::Model for CarriersDialogBodyModel {
     type View = CarriersDialogBodyView;
 }

@@ -9,7 +9,7 @@ pub use view::HotkeyUpgradePositionPickerDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::hotkey_upgrade_position_picker_body::HotkeyUpgradePositionPickerBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::HotkeyUpgradePositionPickerDialogModel;
 use presentation::OpenHotkeyUpgradePositionPickerDialog;
 use presentation::use_hotkey_upgrade_position_picker_dialog;
@@ -35,7 +35,7 @@ pub fn HotkeyUpgradePositionPickerDialog(props: HotkeyUpgradePositionPickerDialo
     rsx! {
         div {
             class: CLASS,
-            WarcraftDialog::<HotkeyUpgradePositionPickerBodyView,Empty> {
+            WarcraftDialog::<HotkeyUpgradePositionPickerBodyView,EmptyRegion> {
                 title,
                 body,
                 open: true,

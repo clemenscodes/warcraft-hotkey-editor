@@ -8,7 +8,7 @@ pub use view::UnitDetailDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::unit_detail_dialog_body::UnitDetailDialogBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::UnitDetailDialogModel;
 use presentation::{ResolvedDialogUnit, UnitDetailDialogPresentation, use_unit_detail_dialog};
 use tw_macro::assert_component;
@@ -39,7 +39,7 @@ pub fn UnitDetailDialog(props: UnitDetailDialogModel) -> Element {
         evasion,
     };
     rsx! {
-        WarcraftDialog::<UnitDetailDialogBodyView, Empty> {
+        WarcraftDialog::<UnitDetailDialogBodyView, EmptyRegion> {
             title: unit_name,
             body,
             open,

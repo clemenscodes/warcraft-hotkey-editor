@@ -1,7 +1,7 @@
 use super::model::ResolvePageModel;
 use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
 use crate::components::app::components::shell::components::shared::icons::ResolvedIcon;
-use crate::components::app::components::shell::components::toasts::{ToastOptions, use_toast};
+use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::{use_custom_keys_service, use_loaded_keys};
 use crate::services::navigation::app_view::AppView;
 use crate::services::navigation::context::use_view_navigation;
@@ -9,8 +9,12 @@ use crate::services::navigation::view_navigation::ViewNavigationContext;
 use crate::services::resolve_selection::ResolveSelection;
 use crate::services::resolve_selection::context::use_resolve_selection;
 use dioxus::prelude::*;
+use domain_driven_design_core::command::SynchronousCommandHandler;
 use gloo_timers::future::TimeoutFuture;
 use std::collections::{HashMap, HashSet};
+use toast_application::announcement::Announcement;
+use toast_application::announcement::lifetime::Lifetime;
+use toast_application::announcement::status::Status;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::{CascadePlan, GridCoordinate, GridSlotId, MoveReason};
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -562,7 +566,7 @@ fn use_route_reconcile(
 fn use_apply_plan() -> ApplyPlan {
     let loaded_keys = use_loaded_keys();
     let custom_keys_service = use_custom_keys_service();
-    let toast_api = use_toast();
+    let announcer = use_announcer();
     let mut is_running = use_signal(|| false);
     let running = *is_running.read();
     let on_apply = EventHandler::new(move |_event: MouseEvent| {
@@ -589,8 +593,9 @@ fn use_apply_plan() -> ApplyPlan {
                 )
             };
             let title = String::from("Cascade applied");
-            let toast_options = ToastOptions::new().description(summary);
-            toast_api.success(title, toast_options);
+            let announcement =
+                Announcement::from((Status::Success, title, Some(summary), Lifetime::default()));
+            announcer.dispatch_command(announcement);
         });
     });
     ApplyPlan { running, on_apply }

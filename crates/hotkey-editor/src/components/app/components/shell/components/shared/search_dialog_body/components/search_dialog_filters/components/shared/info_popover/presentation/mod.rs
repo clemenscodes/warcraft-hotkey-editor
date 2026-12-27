@@ -1,9 +1,9 @@
 use super::model::InfoPopoverModel;
 use crate::components::app::components::shell::components::shared::exit_presence::use_exit_presence;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct InfoPopoverPresentation {
     pub(super) text: &'static str,

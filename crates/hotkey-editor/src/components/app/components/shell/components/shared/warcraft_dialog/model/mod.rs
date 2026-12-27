@@ -1,12 +1,12 @@
 use super::view::WarcraftDialogView;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
-pub struct WarcraftDialogModel<Body: Render<Output = Element>, Footer: Render<Output = Element>> {
+pub struct WarcraftDialogModel<Body: Region<Output = Element>, Footer: Region<Output = Element>> {
     pub body: Body,
     #[props(default)]
     pub footer: Footer,
@@ -16,7 +16,7 @@ pub struct WarcraftDialogModel<Body: Render<Output = Element>, Footer: Render<Ou
     pub on_open_change: Callback<bool>,
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>>
+impl<Body: Region<Output = Element>, Footer: Region<Output = Element>>
     From<&WarcraftDialogView<Body, Footer>> for WarcraftDialogModel<Body, Footer>
 {
     fn from(view: &WarcraftDialogView<Body, Footer>) -> Self {
@@ -37,13 +37,13 @@ impl<Body: Render<Output = Element>, Footer: Render<Output = Element>>
     }
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Layer
+impl<Body: Region<Output = Element>, Footer: Region<Output = Element>> Layer
     for WarcraftDialogModel<Body, Footer>
 {
     type Layer = PresentationLayer;
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Model
+impl<Body: Region<Output = Element>, Footer: Region<Output = Element>> Model
     for WarcraftDialogModel<Body, Footer>
 {
     type View = WarcraftDialogView<Body, Footer>;

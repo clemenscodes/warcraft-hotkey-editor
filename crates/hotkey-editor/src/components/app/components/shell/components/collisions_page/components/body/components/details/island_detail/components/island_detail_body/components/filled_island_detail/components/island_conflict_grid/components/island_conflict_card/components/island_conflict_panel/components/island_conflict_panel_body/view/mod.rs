@@ -1,11 +1,10 @@
 use super::super::super::super::super::presentation::{IslandAbilityData, IslandUnitData};
 use super::IslandConflictPanelBody;
-use super::model::IslandConflictPanelBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IslandConflictCardData {
@@ -25,8 +24,7 @@ impl Layer for IslandConflictPanelBodyView {
 
 impl View for IslandConflictPanelBodyView {}
 
-impl Render for IslandConflictPanelBodyView {
-    type Model = IslandConflictPanelBodyModel;
+impl Region for IslandConflictPanelBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let cards = self.cards.clone();
@@ -37,9 +35,3 @@ impl Render for IslandConflictPanelBodyView {
         }
     }
 }
-
-impl ddd::Layered for IslandConflictPanelBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for IslandConflictPanelBodyView {}

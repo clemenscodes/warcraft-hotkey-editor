@@ -1,8 +1,8 @@
 use super::super::super::GridTileState;
 use super::model::EmptyTileModel;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub(super) struct EmptyTilePresentation {

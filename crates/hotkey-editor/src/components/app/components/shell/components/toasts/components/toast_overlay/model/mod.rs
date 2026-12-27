@@ -1,14 +1,15 @@
 use super::view::ToastOverlayView;
-use crate::components::app::components::shell::components::toasts::ToastRecord;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use toast_application::toast::Toast;
+use toast_application::toast::identifier::Identifier;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToastOverlayModel {
-    pub toasts: Vec<ToastRecord>,
-    pub on_remove: Callback<usize>,
+    pub toasts: Vec<Toast>,
+    pub on_remove: Callback<Identifier>,
 }
 
 impl From<&ToastOverlayView> for ToastOverlayModel {

@@ -7,9 +7,9 @@ use dioxus::prelude::*;
 use dioxus::web::WebEventExt;
 use std::cell::RefCell;
 use std::rc::Rc;
-use stack_domain_driven_design_core::presentation::Presentation;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 // The template card hosts, the cards the pager snaps onto.
 const CARD_SELECTOR: &str = ".template-pager-card-host";

@@ -1,8 +1,8 @@
 use super::view::HotkeyUpgradePositionPickerBodyView;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -31,13 +31,5 @@ impl Layer for HotkeyUpgradePositionPickerBodyModel {
 }
 
 impl Model for HotkeyUpgradePositionPickerBodyModel {
-    type View = HotkeyUpgradePositionPickerBodyView;
-}
-
-impl ddd::Layered for HotkeyUpgradePositionPickerBodyModel {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::Model for HotkeyUpgradePositionPickerBodyModel {
     type View = HotkeyUpgradePositionPickerBodyView;
 }

@@ -1,11 +1,10 @@
 use super::UnitPositionDetailBody;
-use super::model::UnitPositionDetailBodyModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionUnitView;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct UnitPositionDetailBodyView {
@@ -18,8 +17,7 @@ impl Layer for UnitPositionDetailBodyView {
 
 impl View for UnitPositionDetailBodyView {}
 
-impl Render for UnitPositionDetailBodyView {
-    type Model = UnitPositionDetailBodyModel;
+impl Region for UnitPositionDetailBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let units = self.units.clone();
@@ -30,9 +28,3 @@ impl Render for UnitPositionDetailBodyView {
         }
     }
 }
-
-impl ddd::Layered for UnitPositionDetailBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for UnitPositionDetailBodyView {}

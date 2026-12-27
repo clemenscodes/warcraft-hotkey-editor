@@ -1,7 +1,10 @@
-use browser_kit::storage::LocalStorage;
+use crate::persistence::browser_entry::BrowserEntry;
+use crate::persistence::browser_entry::EntryNotation;
 
-const ONBOARDING_SEEN_STORAGE: LocalStorage =
-    LocalStorage::new("warcraft-hotkey-editor.onboarding-seen");
+const ONBOARDING_SEEN_STORAGE: BrowserEntry = BrowserEntry::new(
+    "warcraft-hotkey-editor.onboarding-seen",
+    EntryNotation::Plain,
+);
 
 const ONBOARDING_SEEN_VALUE: &str = "true";
 
@@ -11,12 +14,12 @@ pub(crate) struct OnboardingPersistence;
 
 impl OnboardingPersistence {
     pub(crate) fn has_been_seen() -> bool {
-        let stored = ONBOARDING_SEEN_STORAGE.get();
+        let stored = ONBOARDING_SEEN_STORAGE.load();
         Self::seen_from_stored(stored)
     }
 
     pub(crate) fn mark_seen() {
-        ONBOARDING_SEEN_STORAGE.set(ONBOARDING_SEEN_VALUE);
+        ONBOARDING_SEEN_STORAGE.save(ONBOARDING_SEEN_VALUE);
     }
 
     fn seen_from_stored(stored: Option<String>) -> bool {

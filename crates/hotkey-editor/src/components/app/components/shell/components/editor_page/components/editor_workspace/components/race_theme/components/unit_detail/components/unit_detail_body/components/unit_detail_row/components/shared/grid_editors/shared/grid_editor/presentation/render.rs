@@ -1,4 +1,4 @@
-use crate::components::app::components::shell::components::toasts::consume_toast;
+use crate::services::announcer::context::consume_announcer;
 use crate::services::customkeys::service::CustomKeysService;
 use dioxus::prelude::*;
 use std::ops::Range;
@@ -29,7 +29,7 @@ impl EditorTile {
     ) -> [Self; COMMAND_GRID_TILE_COUNT] {
         let behavior = props.behavior.clone();
         let config = &props.config;
-        let toast = consume_toast();
+        let announcer = consume_announcer();
         let grid_id = config.heading;
         let loaded_keys = config.loaded_keys;
         let grid_layout = config.grid_layout;
@@ -79,7 +79,7 @@ impl EditorTile {
             update_hotkeys_on_move,
             prevent_swap_on_drop,
             slot_ids: slot_ids.clone(),
-            toast,
+            announcer,
         };
         let on_move = move_handler(move_args);
         let drop_blocked = drop_blocked_callback(behavior.clone(), loaded_keys, slot_ids.clone());

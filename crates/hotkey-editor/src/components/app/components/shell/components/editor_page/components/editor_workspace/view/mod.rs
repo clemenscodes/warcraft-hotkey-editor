@@ -1,10 +1,9 @@
 use super::EditorWorkspace;
-use super::model::EditorWorkspaceModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorWorkspaceView;
@@ -15,8 +14,7 @@ impl Layer for EditorWorkspaceView {
 
 impl View for EditorWorkspaceView {}
 
-impl Render for EditorWorkspaceView {
-    type Model = EditorWorkspaceModel;
+impl Region for EditorWorkspaceView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         rsx! {
@@ -24,9 +22,3 @@ impl Render for EditorWorkspaceView {
         }
     }
 }
-
-impl ddd::Layered for EditorWorkspaceView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for EditorWorkspaceView {}

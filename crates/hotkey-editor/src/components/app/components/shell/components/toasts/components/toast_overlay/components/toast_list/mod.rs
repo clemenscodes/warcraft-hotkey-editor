@@ -20,7 +20,7 @@ pub fn ToastList(props: ToastListModel) -> Element {
             class: CLASS,
             for record in toasts {
                 ToastListItem {
-                    key: "{record.id()}",
+                    key: "{record.identifier()}",
                     record,
                     on_remove,
                 }

@@ -9,7 +9,7 @@ pub use view::SystemHotkeysDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::system_hotkeys_dialog_body::SystemHotkeysDialogBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::SystemHotkeysDialogModel;
 use presentation::SystemHotkeysDialogShell;
 use presentation::use_system_hotkeys_dialog;
@@ -25,7 +25,7 @@ pub fn SystemHotkeysDialog(props: SystemHotkeysDialogModel) -> Element {
     } = SystemHotkeysDialogShell::from(&model);
     let body = SystemHotkeysDialogBodyView;
     rsx! {
-        WarcraftDialog::<SystemHotkeysDialogBodyView,Empty> {
+        WarcraftDialog::<SystemHotkeysDialogBodyView,EmptyRegion> {
             title,
             body,
             open,

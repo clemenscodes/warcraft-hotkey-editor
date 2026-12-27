@@ -1,10 +1,9 @@
 use super::EditorTabsBar;
-use super::model::EditorTabsBarModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorTabsBarView;
@@ -15,8 +14,7 @@ impl Layer for EditorTabsBarView {
 
 impl View for EditorTabsBarView {}
 
-impl Render for EditorTabsBarView {
-    type Model = EditorTabsBarModel;
+impl Region for EditorTabsBarView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         rsx! {
@@ -24,9 +22,3 @@ impl Render for EditorTabsBarView {
         }
     }
 }
-
-impl ddd::Layered for EditorTabsBarView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for EditorTabsBarView {}

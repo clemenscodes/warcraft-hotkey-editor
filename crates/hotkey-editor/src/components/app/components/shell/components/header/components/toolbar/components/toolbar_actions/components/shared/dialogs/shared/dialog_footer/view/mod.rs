@@ -1,10 +1,9 @@
 use super::DialogFooter;
-use super::model::DialogFooterModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct DialogFooterView {
@@ -18,8 +17,7 @@ impl Layer for DialogFooterView {
 
 impl View for DialogFooterView {}
 
-impl Render for DialogFooterView {
-    type Model = DialogFooterModel;
+impl Region for DialogFooterView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let label = self.label;
@@ -32,9 +30,3 @@ impl Render for DialogFooterView {
         }
     }
 }
-
-impl ddd::Layered for DialogFooterView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for DialogFooterView {}

@@ -1,17 +1,17 @@
-use browser_kit::frame::{Frame, Render};
+use browser_application::frame::{Frame, Region};
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 
 #[derive(Clone, PartialEq, Default)]
-pub struct PanelCardFrame<Body: Render<Output = Element>> {
+pub struct PanelCardFrame<Body: Region<Output = Element>> {
     pub(super) body: Body,
 }
 
-impl<Body: Render<Output = Element>> Frame for PanelCardFrame<Body> {
+impl<Body: Region<Output = Element>> Frame for PanelCardFrame<Body> {
     type Output = Element;
-    type Header = Empty;
+    type Header = EmptyRegion;
     type Body = Body;
-    type Footer = Empty;
+    type Footer = EmptyRegion;
 
     fn body(&self) -> Self::Body {
         self.body.clone()

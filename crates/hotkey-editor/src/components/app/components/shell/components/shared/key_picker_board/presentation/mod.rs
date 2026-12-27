@@ -2,9 +2,9 @@ use super::cell::KeyColumn;
 use super::key_event::BrowserKeyEvent;
 use super::model::KeyPickerBoardModel;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 use warcraft_keybinds::KeyCode;
 
 pub(super) struct KeyPickerBoardPresentation {

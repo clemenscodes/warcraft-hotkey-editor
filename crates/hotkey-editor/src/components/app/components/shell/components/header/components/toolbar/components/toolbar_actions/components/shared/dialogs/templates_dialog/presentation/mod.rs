@@ -1,13 +1,16 @@
 use super::components::templates_dialog_body::components::shared::template_card::TemplateCardView;
 use super::model::TemplatesDialogModel;
-use crate::components::app::components::shell::components::toasts::ToastOptions;
-use crate::components::app::components::shell::components::toasts::use_toast;
+use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::{use_custom_keys_service, use_upload_status};
 use crate::services::customkeys::upload_status::UploadStatus;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::command::SynchronousCommandHandler;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
+use toast_application::announcement::Announcement;
+use toast_application::announcement::lifetime::Lifetime;
+use toast_application::announcement::status::Status;
 use warcraft_keybinds::ResolvedTemplate;
 
 pub(super) struct TemplatesDialogPresentation {
@@ -29,7 +32,7 @@ pub(super) fn use_templates_dialog(props: &TemplatesDialogModel) -> TemplatesDia
     let mut upload_status = use_upload_status();
     let open = props.open;
     let on_open_change = props.on_open_change;
-    let toast_api = use_toast();
+    let announcer = use_announcer();
     let resolved_templates = use_hook(ResolvedTemplate::resolve_all);
     let cards: Vec<TemplateCardView> = resolved_templates
         .iter()
@@ -52,9 +55,14 @@ pub(super) fn use_templates_dialog(props: &TemplatesDialogModel) -> TemplatesDia
                 let summary = format!(
                     "{binding_count} ability bindings, {command_count} command bindings loaded",
                 );
-                let options = ToastOptions::new().description(summary);
                 let title = format!("{toast_name} applied");
-                toast_api.success(title, options);
+                let announcement = Announcement::from((
+                    Status::Success,
+                    title,
+                    Some(summary),
+                    Lifetime::default(),
+                ));
+                announcer.dispatch_command(announcement);
                 on_close.call(false);
             });
             TemplateCardView {

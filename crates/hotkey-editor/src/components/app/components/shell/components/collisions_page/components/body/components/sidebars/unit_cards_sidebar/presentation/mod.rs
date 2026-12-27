@@ -8,9 +8,9 @@ use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::*;
 use std::marker::PhantomData;
-use stack_domain_driven_design_core::presentation::Presentation;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 pub(super) trait SelectedCollisionUnit {
     fn selected_unit(collision_selection: CollisionSelection) -> Signal<Option<String>>;

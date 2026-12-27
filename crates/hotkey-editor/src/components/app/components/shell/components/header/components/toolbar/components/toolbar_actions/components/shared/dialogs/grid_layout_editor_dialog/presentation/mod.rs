@@ -165,15 +165,18 @@ impl LayoutPickerBoard {
     }
 }
 use super::model::GridLayoutEditorDialogModel;
-use crate::components::app::components::shell::components::toasts::ToastOptions;
-use crate::components::app::components::shell::components::toasts::use_toast;
+use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::use_custom_keys_service;
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::grid_layout::context::use_grid_layout_service;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::command::SynchronousCommandHandler;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
+use toast_application::announcement::Announcement;
+use toast_application::announcement::lifetime::Lifetime;
+use toast_application::announcement::status::Status;
 
 pub(super) struct GridLayoutEditorDialogPresentation {
     pub(super) is_open: bool,
@@ -218,7 +221,7 @@ fn use_layout_actions(
     let mut update_hotkeys_on_move = update_hotkeys_on_move;
     let custom_keys_service = use_custom_keys_service();
     let grid_layout_service = use_grid_layout_service();
-    let toast_api = use_toast();
+    let announcer = use_announcer();
     let on_apply = EventHandler::new(move |_event: MouseEvent| {
         let snapshot = *grid_layout.read();
         let changed_count = custom_keys_service.apply_grid_layout(snapshot);
@@ -229,9 +232,10 @@ fn use_layout_actions(
                 "HOTKEYS"
             };
             let message = format!("{changed_count} {hotkey_word} UPDATED");
-            let options = ToastOptions::new().description(message);
-            let title = "GRID APPLIED".to_string();
-            toast_api.success(title, options);
+            let title = String::from("GRID APPLIED");
+            let announcement =
+                Announcement::from((Status::Success, title, Some(message), Lifetime::default()));
+            announcer.dispatch_command(announcement);
         }
         on_open_change.call(false);
     });

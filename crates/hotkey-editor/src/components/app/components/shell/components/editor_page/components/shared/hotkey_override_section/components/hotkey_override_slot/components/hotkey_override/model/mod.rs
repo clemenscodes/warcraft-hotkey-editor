@@ -9,9 +9,9 @@ use warcraft_keybinds::InspectorDetail;
 use super::presentation::{AltContent, FieldVisibility, HotkeyFieldView, PickerTarget, TierResolution, TierStepping};
 use super::state::OverrideEditTarget;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::key_picker_dialog::KeyPickerCell;
-use stack_domain_driven_design_core::model::Model;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyOverrideModel {

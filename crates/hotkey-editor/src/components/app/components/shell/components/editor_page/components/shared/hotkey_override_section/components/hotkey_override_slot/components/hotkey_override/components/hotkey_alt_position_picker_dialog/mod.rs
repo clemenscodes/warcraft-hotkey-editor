@@ -9,7 +9,7 @@ pub use view::HotkeyAltPositionPickerDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::hotkey_alt_position_picker_dialog_body::HotkeyAltPositionPickerDialogBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::HotkeyAltPositionPickerDialogModel;
 use presentation::OpenHotkeyAltPositionPickerDialog;
 use presentation::use_hotkey_alt_position_picker_dialog;
@@ -35,7 +35,7 @@ pub fn HotkeyAltPositionPickerDialog(props: HotkeyAltPositionPickerDialogModel) 
     rsx! {
         div {
             class: CLASS,
-            WarcraftDialog::<HotkeyAltPositionPickerDialogBodyView,Empty> {
+            WarcraftDialog::<HotkeyAltPositionPickerDialogBodyView,EmptyRegion> {
                 title,
                 body,
                 open: true,

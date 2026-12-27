@@ -1,8 +1,8 @@
 use super::components::editor_tabs_bar::EditorTabsBarView;
 use super::components::editor_workspace::EditorWorkspaceView;
-use browser_kit::frame::Frame;
+use browser_application::frame::Frame;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorPageFrame {
@@ -14,13 +14,13 @@ impl Frame for EditorPageFrame {
     type Output = Element;
     type Header = EditorTabsBarView;
     type Body = EditorWorkspaceView;
-    type Footer = Empty;
+    type Footer = EmptyRegion;
 
     fn body(&self) -> Self::Body {
         self.body.clone()
     }
 
-    fn header(&self) -> Option<Self::Header> {
+    fn maybe_header(&self) -> Option<Self::Header> {
         let header = self.header.clone();
         Some(header)
     }

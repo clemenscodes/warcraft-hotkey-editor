@@ -9,7 +9,7 @@ pub use view::CarriersDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::carriers_dialog_body::CarriersDialogBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::CarriersDialogModel;
 use presentation::OpenCarriersDialog;
 use presentation::use_carriers_dialog;
@@ -31,7 +31,7 @@ pub fn CarriersDialog(props: CarriersDialogModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            WarcraftDialog::<CarriersDialogBodyView,Empty> {
+            WarcraftDialog::<CarriersDialogBodyView,EmptyRegion> {
                 title,
                 body,
                 open: true,

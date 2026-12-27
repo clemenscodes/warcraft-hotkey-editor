@@ -1,10 +1,9 @@
 use super::SystemHotkeysDialogBody;
-use super::model::SystemHotkeysDialogBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct SystemHotkeysDialogBodyView;
@@ -15,8 +14,7 @@ impl Layer for SystemHotkeysDialogBodyView {
 
 impl View for SystemHotkeysDialogBodyView {}
 
-impl Render for SystemHotkeysDialogBodyView {
-    type Model = SystemHotkeysDialogBodyModel;
+impl Region for SystemHotkeysDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         rsx! {
@@ -24,9 +22,3 @@ impl Render for SystemHotkeysDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for SystemHotkeysDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for SystemHotkeysDialogBodyView {}

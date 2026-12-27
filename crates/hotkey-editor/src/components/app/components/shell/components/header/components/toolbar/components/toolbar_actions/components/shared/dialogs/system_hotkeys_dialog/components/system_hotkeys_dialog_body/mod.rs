@@ -1,5 +1,4 @@
 pub mod components;
-mod model;
 mod presentation;
 mod style;
 mod view;

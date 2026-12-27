@@ -1,11 +1,10 @@
 use super::ConflictPanelBody;
-use super::model::ConflictPanelBodyModel;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_card_model::ConflictCardModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::view::View;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct ConflictPanelBodyView {
@@ -18,8 +17,7 @@ impl Layer for ConflictPanelBodyView {
 
 impl View for ConflictPanelBodyView {}
 
-impl Render for ConflictPanelBodyView {
-    type Model = ConflictPanelBodyModel;
+impl Region for ConflictPanelBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let models = self.models.clone();
@@ -30,9 +28,3 @@ impl Render for ConflictPanelBodyView {
         }
     }
 }
-
-impl ddd::Layered for ConflictPanelBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for ConflictPanelBodyView {}

@@ -1,11 +1,10 @@
 use super::GridLayoutEditorDialogBody;
 use super::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileView;
-use super::model::GridLayoutEditorDialogBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::view::View;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct GridLayoutEditorDialogBodyView {
@@ -20,8 +19,7 @@ impl Layer for GridLayoutEditorDialogBodyView {
 
 impl View for GridLayoutEditorDialogBodyView {}
 
-impl Render for GridLayoutEditorDialogBodyView {
-    type Model = GridLayoutEditorDialogBodyModel;
+impl Region for GridLayoutEditorDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let cells = self.cells.clone();
@@ -36,9 +34,3 @@ impl Render for GridLayoutEditorDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for GridLayoutEditorDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for GridLayoutEditorDialogBodyView {}

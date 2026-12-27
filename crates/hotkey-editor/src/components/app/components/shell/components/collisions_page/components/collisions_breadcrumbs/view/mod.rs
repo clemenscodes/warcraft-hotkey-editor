@@ -1,11 +1,10 @@
 use super::CollisionsBreadcrumbs;
-use super::model::CollisionsBreadcrumbsModel;
 use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct CollisionsBreadcrumbsView {
@@ -18,8 +17,7 @@ impl Layer for CollisionsBreadcrumbsView {
 
 impl View for CollisionsBreadcrumbsView {}
 
-impl Render for CollisionsBreadcrumbsView {
-    type Model = CollisionsBreadcrumbsModel;
+impl Region for CollisionsBreadcrumbsView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let breadcrumbs = self.breadcrumbs.clone();
@@ -30,9 +28,3 @@ impl Render for CollisionsBreadcrumbsView {
         }
     }
 }
-
-impl ddd::Layered for CollisionsBreadcrumbsView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for CollisionsBreadcrumbsView {}

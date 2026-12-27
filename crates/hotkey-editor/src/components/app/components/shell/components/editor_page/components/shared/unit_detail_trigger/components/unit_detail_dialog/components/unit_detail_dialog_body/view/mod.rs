@@ -1,10 +1,9 @@
 use super::UnitDetailDialogBody;
-use super::model::UnitDetailDialogBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 use warcraft_api::{Evasion, HeroAttributes, UnitCombat};
 
 #[derive(Clone, PartialEq, Default)]
@@ -22,8 +21,7 @@ impl Layer for UnitDetailDialogBodyView {
 
 impl View for UnitDetailDialogBodyView {}
 
-impl Render for UnitDetailDialogBodyView {
-    type Model = UnitDetailDialogBodyModel;
+impl Region for UnitDetailDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let portrait_url = self.portrait_url.clone();
@@ -42,9 +40,3 @@ impl Render for UnitDetailDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for UnitDetailDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for UnitDetailDialogBodyView {}

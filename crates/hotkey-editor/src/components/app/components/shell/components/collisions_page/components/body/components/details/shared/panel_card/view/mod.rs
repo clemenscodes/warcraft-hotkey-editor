@@ -1,16 +1,16 @@
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
-pub struct PanelCardView<Body: Render<Output = Element>> {
+pub struct PanelCardView<Body: Region<Output = Element>> {
     pub body: Body,
 }
 
-impl<Body: Render<Output = Element>> Layer for PanelCardView<Body> {
+impl<Body: Region<Output = Element>> Layer for PanelCardView<Body> {
     type Layer = PresentationLayer;
 }
 
-impl<Body: Render<Output = Element>> View for PanelCardView<Body> {}
+impl<Body: Region<Output = Element>> View for PanelCardView<Body> {}

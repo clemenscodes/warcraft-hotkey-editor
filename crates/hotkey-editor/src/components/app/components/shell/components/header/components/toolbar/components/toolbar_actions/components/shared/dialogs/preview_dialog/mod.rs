@@ -8,7 +8,7 @@ pub use view::PreviewDialogView;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::preview_textarea_host::PreviewTextareaHostView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::PreviewDialogModel;
 use tw_macro::assert_component;
 
@@ -18,7 +18,7 @@ pub fn PreviewDialog(props: PreviewDialogModel) -> Element {
     let on_open_change = props.on_open_change;
     let body = PreviewTextareaHostView;
     rsx! {
-        WarcraftDialog::<PreviewTextareaHostView,Empty> {
+        WarcraftDialog::<PreviewTextareaHostView,EmptyRegion> {
             title: data::TITLE,
             body,
             open,

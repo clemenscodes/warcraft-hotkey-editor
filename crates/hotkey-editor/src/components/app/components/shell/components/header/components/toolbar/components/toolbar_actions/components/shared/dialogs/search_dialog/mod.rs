@@ -8,7 +8,7 @@ use crate::components::app::components::shell::components::shared::search_dialog
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use crate::services::search_dialog::context::use_search_dialog_dismiss_provider;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::SearchDialogModel;
 use tw_macro::assert_component;
 
@@ -19,7 +19,7 @@ pub fn SearchDialog(props: SearchDialogModel) -> Element {
     use_search_dialog_dismiss_provider(on_open_change);
     let body = SearchDialogBodyView::default();
     rsx! {
-        WarcraftDialog::<SearchDialogBodyView, Empty> {
+        WarcraftDialog::<SearchDialogBodyView, EmptyRegion> {
             title: data::TITLE,
             body,
             open,

@@ -1,16 +1,17 @@
 use super::view::ToastCardView;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::model::Model;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use toast_application::toast::identifier::Identifier;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToastCardModel {
     pub icon: &'static str,
     pub title: String,
     pub description: Option<String>,
-    pub id: usize,
-    pub on_remove: Callback<usize>,
+    pub id: Identifier,
+    pub on_remove: Callback<Identifier>,
 }
 
 impl From<&ToastCardView> for ToastCardModel {

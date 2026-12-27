@@ -1,15 +1,15 @@
 use super::components::warcraft_dialog_header::WarcraftDialogHeaderView;
-use browser_kit::frame::{Frame, Render};
+use browser_application::frame::{Frame, Region};
 use dioxus::prelude::*;
 
 #[derive(Clone, PartialEq, Default)]
-pub struct WarcraftDialogFrame<Body: Render<Output = Element>, Footer: Render<Output = Element>> {
+pub struct WarcraftDialogFrame<Body: Region<Output = Element>, Footer: Region<Output = Element>> {
     pub(super) header: WarcraftDialogHeaderView,
     pub(super) body: Body,
     pub(super) footer: Footer,
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Frame
+impl<Body: Region<Output = Element>, Footer: Region<Output = Element>> Frame
     for WarcraftDialogFrame<Body, Footer>
 {
     type Output = Element;
@@ -21,12 +21,12 @@ impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Frame
         self.body.clone()
     }
 
-    fn header(&self) -> Option<Self::Header> {
+    fn maybe_header(&self) -> Option<Self::Header> {
         let header = self.header.clone();
         Some(header)
     }
 
-    fn footer(&self) -> Option<Self::Footer> {
+    fn maybe_footer(&self) -> Option<Self::Footer> {
         let footer = self.footer.clone();
         Some(footer)
     }

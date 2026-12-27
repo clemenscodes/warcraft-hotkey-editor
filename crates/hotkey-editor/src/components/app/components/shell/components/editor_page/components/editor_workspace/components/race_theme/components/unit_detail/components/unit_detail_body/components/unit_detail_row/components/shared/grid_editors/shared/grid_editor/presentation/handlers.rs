@@ -1,7 +1,12 @@
-use crate::components::app::components::shell::components::toasts::{ToastOptions, Toasts};
 use dioxus::prelude::*;
+use domain_driven_design_core::command::SynchronousCommandHandler;
 use std::ops::Range;
 use std::rc::Rc;
+use toast_application::announcement::Announcement;
+use toast_application::announcement::lifetime::Lifetime;
+use toast_application::announcement::status::Status;
+use toast_application::announcer::Announcer;
+use toast_infrastructure_queue_store_dioxus::QueueStore;
 
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::{CustomKeys, GridBehavior, GridCoordinate, GridLayout, GridSlotId};
@@ -103,7 +108,7 @@ pub(super) struct MoveHandlerArgs<B: GridBehavior> {
     pub(super) update_hotkeys_on_move: Signal<bool>,
     pub(super) prevent_swap_on_drop: bool,
     pub(super) slot_ids: Rc<[GridSlotId]>,
-    pub(super) toast: Toasts,
+    pub(super) announcer: Announcer<QueueStore>,
 }
 
 pub(super) fn move_handler<B: GridBehavior>(
@@ -120,7 +125,7 @@ pub(super) fn move_handler<B: GridBehavior>(
         update_hotkeys_on_move,
         prevent_swap_on_drop,
         slot_ids,
-        toast,
+        announcer,
     } = args;
     EventHandler::new(move |grid_move: Range<GridCoordinate>| {
         let from = grid_move.start;
@@ -137,9 +142,14 @@ pub(super) fn move_handler<B: GridBehavior>(
         };
         if let Some(blocker_name) = blocker_name {
             let message = format!("Slot reserved for {blocker_name}'s off-state");
-            let options =
-                ToastOptions::new().description("Reassign it via the hotkey override first.");
-            toast.warning(message, options);
+            let description = String::from("Reassign it via the hotkey override first.");
+            let announcement = Announcement::from((
+                Status::Warning,
+                message,
+                Some(description),
+                Lifetime::default(),
+            ));
+            announcer.dispatch_command(announcement);
             selected_slot.set(Some(moving_slot));
             selected_unit.set(Some(host_unit_id));
             return;

@@ -69,6 +69,7 @@ tasks:
     inputs:
       - "/crates/**/*.rs"
       - "tailwind.css"
+      - "/flake.lock"
 
   # Auto-fix every deterministic class issue: rewrites non-canonical classes to
   # canonical form and drops exact duplicates, in place, then reformats (tw-lint

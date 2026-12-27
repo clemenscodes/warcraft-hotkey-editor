@@ -6,9 +6,9 @@ use crate::components::app::components::shell::components::shared::snap_pager::{
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::*;
 use dioxus::web::WebEventExt;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::rc::Rc;

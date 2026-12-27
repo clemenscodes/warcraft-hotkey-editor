@@ -1,7 +1,10 @@
-use browser_kit::storage::CompressedText;
-use browser_kit::storage::LocalStorage;
+use crate::persistence::browser_entry::BrowserEntry;
+use crate::persistence::browser_entry::EntryNotation;
 
-const UNDO_STORAGE: LocalStorage = LocalStorage::new("warcraft-hotkey-editor.undo-history");
+const UNDO_STORAGE: BrowserEntry = BrowserEntry::new(
+    "warcraft-hotkey-editor.undo-history",
+    EntryNotation::Compressed,
+);
 
 /// The undo history, stored compressed under its own key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -9,13 +12,11 @@ pub(crate) struct EditorHistoryPersistence;
 
 impl EditorHistoryPersistence {
     pub(crate) fn load() -> Option<String> {
-        let raw = UNDO_STORAGE.get()?;
-        CompressedText::decode(&raw)
+        UNDO_STORAGE.load()
     }
 
     pub(crate) fn save(text: &str) {
-        let compressed = CompressedText::encode(text);
-        UNDO_STORAGE.set(&compressed);
+        UNDO_STORAGE.save(text);
     }
 
     pub(crate) fn remove() {

@@ -112,9 +112,9 @@ impl From<&SystemKeyPickerDialogPresentation> for SystemKeyPickerDialogShell {
 use super::data::KEYBOARD_ROWS;
 use super::data::NUMPAD_ROWS;
 use super::model::SystemKeyPickerDialogModel;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct SystemKeyPickerDialogPresentation {
     pub(super) open: Signal<bool>,

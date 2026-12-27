@@ -10,7 +10,7 @@ mod state;
 use crate::components::app::components::shell::components::shared::warcraft_dialog::WarcraftDialog;
 use components::system_key_picker_dialog_body::SystemKeyPickerDialogBodyView;
 use dioxus::prelude::*;
-use dioxus_kit::frame::Empty;
+use frame_infrastructure_region_dioxus::EmptyRegion;
 use model::SystemKeyPickerDialogModel;
 use presentation::SystemKeyPickerDialogShell;
 use presentation::use_system_key_picker;
@@ -33,7 +33,7 @@ pub fn SystemKeyPickerDialog(props: SystemKeyPickerDialogModel) -> Element {
         on_close: board_on_close,
     };
     rsx! {
-        WarcraftDialog::<SystemKeyPickerDialogBodyView,Empty> {
+        WarcraftDialog::<SystemKeyPickerDialogBodyView,EmptyRegion> {
             title,
             body,
             open,

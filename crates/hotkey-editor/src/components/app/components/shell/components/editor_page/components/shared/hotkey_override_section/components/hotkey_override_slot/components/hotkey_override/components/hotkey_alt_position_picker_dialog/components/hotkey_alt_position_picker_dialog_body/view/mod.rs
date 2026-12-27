@@ -1,10 +1,9 @@
 use super::HotkeyAltPositionPickerDialogBody;
-use super::model::HotkeyAltPositionPickerDialogBodyModel;
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -21,8 +20,7 @@ impl Layer for HotkeyAltPositionPickerDialogBodyView {
 
 impl View for HotkeyAltPositionPickerDialogBodyView {}
 
-impl Render for HotkeyAltPositionPickerDialogBodyView {
-    type Model = HotkeyAltPositionPickerDialogBodyModel;
+impl Region for HotkeyAltPositionPickerDialogBodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let object_id = self.object_id;
@@ -35,9 +33,3 @@ impl Render for HotkeyAltPositionPickerDialogBodyView {
         }
     }
 }
-
-impl ddd::Layered for HotkeyAltPositionPickerDialogBodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for HotkeyAltPositionPickerDialogBodyView {}

@@ -1,13 +1,12 @@
 use super::Body;
-use super::model::BodyModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::{
     HotkeyUnitView, IslandView, UnitPositionUnitView,
 };
-use browser_kit::frame::Render;
+use browser_application::frame::Region;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct BodyView {
@@ -20,8 +19,7 @@ impl Layer for BodyView {
 
 impl View for BodyView {}
 
-impl Render for BodyView {
-    type Model = BodyModel;
+impl Region for BodyView {
     type Output = Element;
     fn render(&self) -> Self::Output {
         let content = self.content.clone();
@@ -87,9 +85,3 @@ pub enum ContentModel {
     Hotkeys(Box<HotkeysPane>),
     UnitPositions(Box<UnitPositionsPane>),
 }
-
-impl ddd::Layered for BodyView {
-    type Layer = ddd::PresentationLayer;
-}
-
-impl ddd::View for BodyView {}

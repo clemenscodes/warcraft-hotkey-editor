@@ -1,19 +1,25 @@
 use super::data::ARIA_LABEL;
 use crate::components::app::components::shell::components::shared::icons::ICON_UPLOAD;
-use crate::components::app::components::shell::components::toasts::{ToastOptions, use_toast};
+use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::{use_custom_keys_service, use_upload_status};
 use crate::services::customkeys::upload_status::UploadStatus;
 use dioxus::prelude::*;
+use domain_driven_design_core::command::SynchronousCommandHandler;
+use toast_application::announcement::Announcement;
+use toast_application::announcement::lifetime::Lifetime;
+use toast_application::announcement::status::Status;
 
 pub(super) fn use_upload_file_import() -> EventHandler<FormEvent> {
     let custom_keys_service = use_custom_keys_service();
     let mut upload_status = use_upload_status();
-    let toast_api = use_toast();
+    let announcer = use_announcer();
     EventHandler::new(move |event: FormEvent| {
         let files = event.files();
         let Some(first_file) = files.into_iter().next() else {
             upload_status.set(UploadStatus::Error("No file selected".into()));
-            toast_api.error("No file selected".to_string(), ToastOptions::new());
+            let title = String::from("No file selected");
+            let announcement = Announcement::from((Status::Error, title));
+            announcer.dispatch_command(announcement);
             return;
         };
         upload_status.set(UploadStatus::Loading);
@@ -28,17 +34,29 @@ pub(super) fn use_upload_file_import() -> EventHandler<FormEvent> {
                         command_count,
                     };
                     upload_status.set(loaded_status);
-                    let summary = format!(
+                    let description = format!(
                         "{binding_count} ability bindings, {command_count} command bindings imported",
                     );
-                    let options = ToastOptions::new().description(summary);
-                    toast_api.success("CustomKeys.txt imported".to_string(), options);
+                    let title = String::from("CustomKeys.txt imported");
+                    let announcement = Announcement::from((
+                        Status::Success,
+                        title,
+                        Some(description),
+                        Lifetime::default(),
+                    ));
+                    announcer.dispatch_command(announcement);
                 }
                 Err(error) => {
                     let message = format!("{error}");
                     upload_status.set(UploadStatus::Error(message.clone()));
-                    let options = ToastOptions::new().description(message);
-                    toast_api.error("Import failed".to_string(), options);
+                    let title = String::from("Import failed");
+                    let announcement = Announcement::from((
+                        Status::Error,
+                        title,
+                        Some(message),
+                        Lifetime::default(),
+                    ));
+                    announcer.dispatch_command(announcement);
                 }
             }
         });

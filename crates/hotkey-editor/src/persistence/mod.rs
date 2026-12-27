@@ -1,3 +1,4 @@
+mod browser_entry;
 pub(crate) mod custom_keys_persistence;
 pub(crate) mod editor_history_persistence;
 pub(crate) mod editor_preferences_persistence;

@@ -1,9 +1,9 @@
 use super::model::UnitDetailTriggerModel;
 use crate::components::app::components::shell::components::shared::dialog_toggle::use_dialog_toggle;
 use dioxus::prelude::*;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::layer::PresentationLayer;
-use stack_domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct UnitDetailTriggerPresentation {
