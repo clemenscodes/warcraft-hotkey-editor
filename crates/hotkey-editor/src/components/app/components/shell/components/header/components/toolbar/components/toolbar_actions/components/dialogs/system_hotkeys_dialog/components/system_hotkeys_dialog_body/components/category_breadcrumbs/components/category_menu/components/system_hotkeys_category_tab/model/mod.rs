@@ -3,11 +3,11 @@ use dioxus::prelude::{Props, Signal};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::SystemHotkeysCategory;
+use warcraft_core_hotkey::SystemHotkeyCategory;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemHotkeysCategoryTabModel {
-    pub category: SystemHotkeysCategory,
+    pub category: SystemHotkeyCategory,
     pub is_active: bool,
     pub has_separator: bool,
     #[props(default = false)]

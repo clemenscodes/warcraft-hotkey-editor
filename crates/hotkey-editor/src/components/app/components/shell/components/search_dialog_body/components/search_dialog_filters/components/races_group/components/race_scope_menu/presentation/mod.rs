@@ -1,7 +1,8 @@
 use crate::components::app::components::shell::components::exit_presence::use_exit_presence;
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt};
-use warcraft_api::{AllRaces, RaceSelection};
+use warcraft_application::unit::filter::RaceSelection;
+use warcraft_core_race::Race;
 
 pub(super) struct RaceScopeMenuPresentation {
     pub(super) summary: String,
@@ -16,11 +17,11 @@ pub(super) fn use_race_scope_menu() -> RaceScopeMenuPresentation {
     let scope_signal = use_editor_state().search_race_scope();
     let scope = scope_signal.read().clone();
     let summary = match &scope {
-        RaceSelection::All => "All races".to_owned(),
-        RaceSelection::Only { .. } => {
-            let names: Vec<String> = AllRaces::ALL
+        RaceSelection::EveryRace => "All races".to_owned(),
+        RaceSelection::Races { .. } => {
+            let names: Vec<String> = Race::RACES
                 .iter()
-                .filter(|race| scope.admits(Some(*race)))
+                .filter(|race| scope.has_race(Some(**race)))
                 .map(|race| format!("{race}"))
                 .collect();
             if names.is_empty() {

@@ -4,7 +4,7 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::HotkeyToken;
+use keybind_core_hotkey::HotkeyToken;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct KeyPickerDialogModel {

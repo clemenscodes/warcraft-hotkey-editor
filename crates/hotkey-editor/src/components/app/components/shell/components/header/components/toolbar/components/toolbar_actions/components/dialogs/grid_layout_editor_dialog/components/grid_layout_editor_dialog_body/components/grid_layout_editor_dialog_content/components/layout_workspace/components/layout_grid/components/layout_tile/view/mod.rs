@@ -3,13 +3,13 @@ use dioxus::prelude::{DragData, Event, EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::GridCoordinate;
+use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, PartialEq)]
 pub struct LayoutTileView {
     pub state: LayoutTileState,
     pub label: String,
-    pub coordinate: GridCoordinate,
+    pub coordinate: Coordinate,
     pub ondragstart: EventHandler<Event<DragData>>,
     pub ondragend: EventHandler<Event<DragData>>,
     pub ondragover: EventHandler<Event<DragData>>,

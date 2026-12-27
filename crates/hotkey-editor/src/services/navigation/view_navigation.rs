@@ -1,5 +1,3 @@
-use super::default_unit::DefaultUnit;
-use super::default_unit::DefaultUnitRequest;
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::editor_navigation::DecodedEditorNavigation;
@@ -8,17 +6,20 @@ use crate::services::navigation::navigation_snapshot::NavigationSnapshot;
 use crate::services::navigation::search_session::SearchSession;
 use crate::services::resolve_selection::ResolveSelection;
 use dioxus::prelude::{Callback, ReadableExt, Signal, WritableExt, spawn};
-use warcraft_api::UnitModeSelection;
-use warcraft_api::{Race, WarcraftObjectId, WarcraftObjectMeta};
-use warcraft_api::{UnitMode, WarcraftApi};
-use warcraft_keybinds::GridSlotId;
+use hotkey_editor_application::game_reference::GameReference;
+use keybind_core_slot::SlotIdentity;
+use warcraft_application::unit::default_unit::{DefaultUnit, DefaultUnitQuery};
+use warcraft_application::unit::filter::mode_selection::ModeSelection;
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_race::Race;
+use warcraft_core_unit::UnitMode;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct EditorNavigationSignals {
     current_view: Signal<AppView>,
     active_race: Signal<Race>,
-    unit_modes: Signal<UnitModeSelection>,
-    selected_unit_id: Signal<Option<WarcraftObjectId>>,
+    unit_modes: Signal<ModeSelection>,
+    selected_unit_id: Signal<Option<ObjectIdentity>>,
     search_query: Signal<String>,
 }
 
@@ -26,8 +27,8 @@ impl
     From<(
         Signal<AppView>,
         Signal<Race>,
-        Signal<UnitModeSelection>,
-        Signal<Option<WarcraftObjectId>>,
+        Signal<ModeSelection>,
+        Signal<Option<ObjectIdentity>>,
         Signal<String>,
     )> for EditorNavigationSignals
 {
@@ -35,8 +36,8 @@ impl
         (current_view, active_race, unit_modes, selected_unit_id, search_query): (
             Signal<AppView>,
             Signal<Race>,
-            Signal<UnitModeSelection>,
-            Signal<Option<WarcraftObjectId>>,
+            Signal<ModeSelection>,
+            Signal<Option<ObjectIdentity>>,
             Signal<String>,
         ),
     ) -> Self {
@@ -54,13 +55,14 @@ impl
 pub struct ViewNavigationContext {
     current_view: Signal<AppView>,
     active_race: Signal<Race>,
-    unit_modes: Signal<UnitModeSelection>,
-    selected_unit_id: Signal<Option<WarcraftObjectId>>,
+    unit_modes: Signal<ModeSelection>,
+    selected_unit_id: Signal<Option<ObjectIdentity>>,
     search_query: Signal<String>,
     collision_selection: CollisionSelection,
     resolve_selection: ResolveSelection,
     search_session: SearchSession,
     dispatch: Callback<NavigationCommand>,
+    game_reference: Signal<GameReference>,
 }
 
 impl
@@ -70,15 +72,17 @@ impl
         ResolveSelection,
         SearchSession,
         Callback<NavigationCommand>,
+        Signal<GameReference>,
     )> for ViewNavigationContext
 {
     fn from(
-        (editor, collision_selection, resolve_selection, search_session, dispatch): (
+        (editor, collision_selection, resolve_selection, search_session, dispatch, game_reference): (
             EditorNavigationSignals,
             CollisionSelection,
             ResolveSelection,
             SearchSession,
             Callback<NavigationCommand>,
+            Signal<GameReference>,
         ),
     ) -> Self {
         let EditorNavigationSignals {
@@ -98,6 +102,7 @@ impl
             resolve_selection,
             search_session,
             dispatch,
+            game_reference,
         }
     }
 }
@@ -111,11 +116,11 @@ impl ViewNavigationContext {
         self.active_race
     }
 
-    pub fn unit_modes(&self) -> Signal<UnitModeSelection> {
+    pub fn unit_modes(&self) -> Signal<ModeSelection> {
         self.unit_modes
     }
 
-    pub fn selected_unit_id(&self) -> Signal<Option<WarcraftObjectId>> {
+    pub fn selected_unit_id(&self) -> Signal<Option<ObjectIdentity>> {
         self.selected_unit_id
     }
 
@@ -185,29 +190,32 @@ impl ViewNavigationContext {
         self.push(snapshot);
     }
 
-    pub fn select_race(self, race: Race, mut selected_slot: Signal<Option<GridSlotId>>) {
+    fn maybe_default_unit(&self, race: Race, unit_modes: ModeSelection) -> Option<ObjectIdentity> {
+        let game_reference = self.game_reference.peek();
+        let default_query = DefaultUnitQuery::from((race, unit_modes));
+        let default_unit = DefaultUnit::from((game_reference.catalog(), default_query));
+        default_unit.maybe_entry().map(|entry| entry.identity())
+    }
+
+    pub fn select_race(self, race: Race, mut selected_slot: Signal<Option<SlotIdentity>>) {
         selected_slot.set(None);
         let unit_modes = *self.unit_modes.peek();
-        let default_unit_request = DefaultUnitRequest::from((race, unit_modes));
-        let default_unit = DefaultUnit::from(&default_unit_request);
-        let next_unit = default_unit.unit_id();
+        let next_unit = self.maybe_default_unit(race, unit_modes);
         let search_query = self.search_query.peek().clone();
         let navigation = DecodedEditorNavigation::from((race, unit_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
 
-    pub fn toggle_mode(self, mode: UnitMode, mut selected_slot: Signal<Option<GridSlotId>>) {
+    pub fn toggle_mode(self, mode: UnitMode, mut selected_slot: Signal<Option<SlotIdentity>>) {
         selected_slot.set(None);
         let race = *self.active_race.peek();
         let current_modes = *self.unit_modes.peek();
-        let next_modes = current_modes.toggled(mode);
+        let next_modes = current_modes.toggle_mode(mode);
         if next_modes == current_modes {
             return;
         }
-        let default_unit_request = DefaultUnitRequest::from((race, next_modes));
-        let default_unit = DefaultUnit::from(&default_unit_request);
-        let next_unit = default_unit.unit_id();
+        let next_unit = self.maybe_default_unit(race, next_modes);
         let search_query = self.search_query.peek().clone();
         let navigation = DecodedEditorNavigation::from((race, next_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
@@ -216,8 +224,8 @@ impl ViewNavigationContext {
 
     pub fn set_unit_modes(
         self,
-        next_modes: UnitModeSelection,
-        mut selected_slot: Signal<Option<GridSlotId>>,
+        next_modes: ModeSelection,
+        mut selected_slot: Signal<Option<SlotIdentity>>,
     ) {
         selected_slot.set(None);
         let current_modes = *self.unit_modes.peek();
@@ -225,35 +233,27 @@ impl ViewNavigationContext {
             return;
         }
         let race = *self.active_race.peek();
-        let default_unit_request = DefaultUnitRequest::from((race, next_modes));
-        let default_unit = DefaultUnit::from(&default_unit_request);
-        let next_unit = default_unit.unit_id();
+        let next_unit = self.maybe_default_unit(race, next_modes);
         let search_query = self.search_query.peek().clone();
         let navigation = DecodedEditorNavigation::from((race, next_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
 
-    pub fn open_unit(self, unit_id: WarcraftObjectId) {
-        let api = WarcraftApi::default();
-        let object_option = api.object(unit_id);
-        let mut race = *self.active_race.peek();
-        let mut unit_modes = *self.unit_modes.peek();
-        if let Some(object) = object_option {
-            if let Some(object_race) = object.race() {
-                race = object_race;
-            }
-            if let WarcraftObjectMeta::Unit(unit_meta) = object.meta() {
-                let unit_mode = if unit_meta.is_campaign() {
-                    UnitMode::Campaign
-                } else {
-                    UnitMode::Melee
-                };
-                if !unit_modes.includes(unit_mode) {
-                    unit_modes = unit_modes.toggled(unit_mode);
-                }
-            }
-        }
+    pub fn open_unit(self, unit_id: ObjectIdentity) {
+        let game_reference = self.game_reference.peek().clone();
+        let object = game_reference.catalog().maybe_object(unit_id);
+        let object_race = object.and_then(|object| object.maybe_race());
+        let race = object_race.unwrap_or(*self.active_race.peek());
+        let present_modes = *self.unit_modes.peek();
+        let definition = object.and_then(|object| object.definition().maybe_unit());
+        let missing_mode = definition
+            .map(|definition| definition.mode())
+            .filter(|unit_mode| !present_modes.has_mode(*unit_mode));
+        let unit_modes = match missing_mode {
+            Some(unit_mode) => present_modes.toggle_mode(unit_mode),
+            None => present_modes,
+        };
         let search_query = self.search_query.peek().clone();
         let selected_unit = Some(unit_id);
         let navigation =
@@ -262,7 +262,7 @@ impl ViewNavigationContext {
         self.push(snapshot);
     }
 
-    pub fn select_unit(self, unit_id: WarcraftObjectId) {
+    pub fn select_unit(self, unit_id: ObjectIdentity) {
         let race = *self.active_race.peek();
         let unit_modes = *self.unit_modes.peek();
         let search_query = self.search_query.peek().clone();

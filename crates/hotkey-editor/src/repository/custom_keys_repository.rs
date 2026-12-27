@@ -1,28 +1,33 @@
 use dioxus::prelude::{ReadableExt, Signal, WritableExt};
-use stack_domain_driven_design_core::adapter::Adapter;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::dispatch::Dispatch;
-use stack_domain_driven_design_core::layer::InfrastructureLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::repository::Addition;
-use stack_domain_driven_design_core::repository::Aggregates;
-use stack_domain_driven_design_core::repository::Error as RepositoryError;
-use stack_domain_driven_design_core::repository::Identities;
-use stack_domain_driven_design_core::repository::SynchronousRepository;
+use domain_driven_design_core::adapter::Adapter;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::dispatch::Dispatch;
+use domain_driven_design_core::layer::InfrastructureLayer;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::repository::Addition;
+use domain_driven_design_core::repository::Aggregates;
+use domain_driven_design_core::repository::Identities;
+use domain_driven_design_core::repository::RepositoryError;
+use domain_driven_design_core::repository::SynchronousRepository;
+use hotkey_editor_application::game_reference::GameReference;
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_custom_keys::CustomKeysIdentity;
 use std::convert::Infallible;
-use warcraft_keybinds::CustomKeys;
-use warcraft_keybinds::CustomKeysIdentity;
 
 use crate::persistence::custom_keys_persistence::CustomKeysPersistence;
 
 #[derive(Clone, Copy)]
 pub struct CustomKeysRepository {
     keys: Signal<Option<CustomKeys>>,
+    game_reference: Signal<GameReference>,
 }
 
-impl From<Signal<Option<CustomKeys>>> for CustomKeysRepository {
-    fn from(keys: Signal<Option<CustomKeys>>) -> Self {
-        Self { keys }
+impl From<(Signal<Option<CustomKeys>>, Signal<GameReference>)> for CustomKeysRepository {
+    fn from((keys, game_reference): (Signal<Option<CustomKeys>>, Signal<GameReference>)) -> Self {
+        Self {
+            keys,
+            game_reference,
+        }
     }
 }
 
@@ -33,7 +38,7 @@ impl Layer for CustomKeysRepository {
 impl Adapter for CustomKeysRepository {}
 
 impl SynchronousRepository<CustomKeys> for CustomKeysRepository {
-    type Error = Infallible;
+    type RepositoryError = Infallible;
 
     fn try_read_aggregate(
         &self,
@@ -48,7 +53,7 @@ impl SynchronousRepository<CustomKeys> for CustomKeysRepository {
             let absence = RepositoryError::Absence { identity };
             return Err(absence);
         };
-        let parsed_keys = CustomKeys::from_text(stored_text.as_str());
+        let parsed_keys = self.game_reference.peek().parse_keys(stored_text.as_str());
         Ok(parsed_keys)
     }
 

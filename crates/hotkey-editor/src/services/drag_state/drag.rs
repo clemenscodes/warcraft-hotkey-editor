@@ -1,13 +1,14 @@
-use warcraft_keybinds::{GridCoordinate, HotkeyToken};
+use keybind_core_hotkey::HotkeyToken;
+use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DraggingSlot {
     grid_id: &'static str,
-    coordinate: GridCoordinate,
+    coordinate: Coordinate,
 }
 
-impl From<(&'static str, GridCoordinate)> for DraggingSlot {
-    fn from((grid_id, coordinate): (&'static str, GridCoordinate)) -> Self {
+impl From<(&'static str, Coordinate)> for DraggingSlot {
+    fn from((grid_id, coordinate): (&'static str, Coordinate)) -> Self {
         Self {
             grid_id,
             coordinate,
@@ -20,7 +21,7 @@ impl DraggingSlot {
         self.grid_id
     }
 
-    pub fn coordinate(&self) -> GridCoordinate {
+    pub fn coordinate(&self) -> Coordinate {
         self.coordinate
     }
 }
@@ -28,11 +29,11 @@ impl DraggingSlot {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct DropTargetTile {
     grid_id: &'static str,
-    coordinate: GridCoordinate,
+    coordinate: Coordinate,
 }
 
-impl From<(&'static str, GridCoordinate)> for DropTargetTile {
-    fn from((grid_id, coordinate): (&'static str, GridCoordinate)) -> Self {
+impl From<(&'static str, Coordinate)> for DropTargetTile {
+    fn from((grid_id, coordinate): (&'static str, Coordinate)) -> Self {
         Self {
             grid_id,
             coordinate,
@@ -45,7 +46,7 @@ impl DropTargetTile {
         self.grid_id
     }
 
-    pub fn coordinate(&self) -> GridCoordinate {
+    pub fn coordinate(&self) -> Coordinate {
         self.coordinate
     }
 }

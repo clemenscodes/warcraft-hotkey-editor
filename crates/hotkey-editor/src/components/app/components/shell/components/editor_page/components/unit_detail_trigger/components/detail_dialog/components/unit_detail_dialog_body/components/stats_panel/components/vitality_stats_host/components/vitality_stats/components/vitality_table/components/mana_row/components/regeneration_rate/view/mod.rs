@@ -1,11 +1,11 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_api::ManaRegen;
+use warcraft_core_statistics::ManaRegeneration;
 
 #[derive(Clone, PartialEq)]
 pub struct RegenerationRateView {
-    pub value: ManaRegen,
+    pub value: ManaRegeneration,
 }
 
 impl Layer for RegenerationRateView {

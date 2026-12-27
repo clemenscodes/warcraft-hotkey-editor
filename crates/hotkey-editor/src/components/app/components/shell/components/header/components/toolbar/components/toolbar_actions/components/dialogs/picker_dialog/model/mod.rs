@@ -3,15 +3,15 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use std::collections::HashMap;
-use warcraft_keybinds::KeyCode;
+use keybind_application::system_hotkey::KeyConflicts;
+use warcraft_core_key::KeyCode;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PickerDialogModel {
     #[props(into)]
     pub title: String,
     pub current_code: KeyCode,
-    pub conflicts: HashMap<KeyCode, Vec<String>>,
+    pub conflicts: KeyConflicts,
     pub open: bool,
     pub on_pick: EventHandler<KeyCode>,
     pub on_close: EventHandler<()>,

@@ -13,7 +13,7 @@ pub fn SourceObjectId(props: SourceObjectIdModel) -> Element {
     rsx! {
         code {
             class: CLASS,
-            {unit_id.value()}
+            {unit_id.text()}
         }
     }
 }

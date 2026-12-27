@@ -1,10 +1,10 @@
-use stack_domain_driven_design_core::change::Change;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use warcraft_keybinds::EditorHistory;
-use warcraft_keybinds::EditorSnapshot;
+use domain_driven_design_core::change::Change;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use keybind_core_editor_history::EditorHistory;
+use keybind_core_editor_history::snapshot::EditorSnapshot;
 
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Redo;
 
 impl Layer for Redo {
@@ -14,8 +14,9 @@ impl Layer for Redo {
 impl Command<EditorHistory> for Redo {
     type Outcome = Option<EditorSnapshot>;
 
-    fn change_aggregate(self, mut history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
-        let snapshot = history.redo();
+    fn change_aggregate(self, history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
+        let snapshot = history.maybe_redo_snapshot().cloned();
+        let history = history.redo_change();
         Change::from((history, snapshot))
     }
 }

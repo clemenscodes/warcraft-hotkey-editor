@@ -12,7 +12,7 @@ use components::undead_race_tab::UndeadRaceTab;
 use dioxus::prelude::{Element, component, rsx};
 use model::RaceTabBannerModel;
 use tw_macro::assert_component;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 #[component]
 pub fn RaceTabBanner(props: RaceTabBannerModel) -> Element {
@@ -40,7 +40,7 @@ pub fn RaceTabBanner(props: RaceTabBannerModel) -> Element {
                 onkeydown,
             }
         },
-        Race::Nightelf => rsx! {
+        Race::NightElf => rsx! {
             NightelfRaceTab {
                 is_active,
                 label,

@@ -2,12 +2,12 @@ use super::components::editor_grid::components::grid_editor_tile::EditorTile;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::COMMAND_GRID_TILE_COUNT;
+use keybind_core_layout::GridLayout;
 
 #[derive(Clone, PartialEq)]
 pub struct CaptionedEditorGridView {
     pub heading: &'static str,
-    pub(crate) tiles: [EditorTile; COMMAND_GRID_TILE_COUNT],
+    pub(crate) tiles: [EditorTile; GridLayout::CELL_COUNT],
 }
 
 impl Layer for CaptionedEditorGridView {

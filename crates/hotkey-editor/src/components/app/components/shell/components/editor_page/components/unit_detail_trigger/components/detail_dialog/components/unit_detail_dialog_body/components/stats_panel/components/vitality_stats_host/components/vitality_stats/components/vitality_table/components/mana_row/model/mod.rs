@@ -3,12 +3,13 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::{Mana, ManaRegen};
+use warcraft_core_statistics::Mana;
+use warcraft_core_statistics::ManaRegeneration;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ManaRowModel {
     pub value: Mana,
-    pub regen: ManaRegen,
+    pub regen: ManaRegeneration,
 }
 
 impl From<&ManaRowView> for ManaRowModel {

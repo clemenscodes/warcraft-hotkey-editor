@@ -7,14 +7,14 @@ use crate::components::app::components::shell::components::key_picker_board::Key
 use crate::components::app::components::shell::components::tooltip::TooltipAnchor;
 use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use dioxus::prelude::{Callback, EventHandler, Signal, WritableExt, use_effect, use_signal};
-use std::collections::HashMap;
-use warcraft_keybinds::KeyCode;
+use keybind_application::system_hotkey::KeyConflicts;
+use warcraft_core_key::KeyCode;
 
 pub(super) struct ColumnInputs<'a> {
     pub(super) section: BoardSection,
     pub(super) rows: &'static [&'static [BoardKey]],
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: &'a HashMap<KeyCode, Vec<String>>,
+    pub(super) conflicts: &'a KeyConflicts,
 }
 
 impl From<&ColumnInputs<'_>> for KeyColumn {
@@ -31,9 +31,11 @@ impl From<&ColumnInputs<'_>> for KeyColumn {
             let last_index = row.len().saturating_sub(1);
             let mut cells: Vec<KeyCell> = Vec::new();
             for (key_index, entry) in row.iter().enumerate() {
-                let code = entry.code;
+                let Ok(code) = KeyCode::try_from(entry.key_number) else {
+                    continue;
+                };
                 let label = entry.label.to_string();
-                let conflict_names = inputs.conflicts.get(&code);
+                let conflict_names = inputs.conflicts.comments(code);
                 let width = match inputs.section {
                     BoardSection::Keyboard => {
                         let is_wide =
@@ -60,8 +62,8 @@ impl From<&ColumnInputs<'_>> for KeyColumn {
                 };
                 let state = if code == inputs.current_code {
                     KeyCellState::Current
-                } else if let Some(names) = conflict_names {
-                    let name_list = names.join(", ");
+                } else if !conflict_names.is_empty() {
+                    let name_list = conflict_names.join(", ");
                     let tooltip = format!("Already used by {name_list}");
                     KeyCellState::Conflict {
                         tooltip,

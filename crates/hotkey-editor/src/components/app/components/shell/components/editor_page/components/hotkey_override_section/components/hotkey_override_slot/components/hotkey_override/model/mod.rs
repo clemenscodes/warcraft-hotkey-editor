@@ -1,10 +1,10 @@
 use super::view::HotkeyOverrideView;
 use dioxus::prelude::{Callback, EventHandler, Props, ReadableExt, Signal, WritableExt};
+use keybind_application::slot::detail::SlotDetail;
+use keybind_core_hotkey::HotkeyToken;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_api::WarcraftObjectId;
-use warcraft_keybinds::GridSlotId;
-use warcraft_keybinds::HotkeyToken;
-use warcraft_keybinds::InspectorDetail;
+use warcraft_core_identity::ObjectIdentity;
 
 use super::presentation::{AltContent, FieldVisibility, HotkeyFieldView, PickerTarget, TierResolution, TierStepping};
 use super::state::OverrideEditTarget;
@@ -15,13 +15,13 @@ use domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyOverrideModel {
-    pub detail: InspectorDetail,
-    pub active_container_slots: Rc<[GridSlotId]>,
+    pub detail: SlotDetail,
+    pub active_container_slots: Rc<[SlotIdentity]>,
 }
 
 pub(super) struct HotkeyOverridePresentation {
     pub(super) name_text: String,
-    pub(super) object_id: WarcraftObjectId,
+    pub(super) object_id: ObjectIdentity,
     pub(super) show_hotkey_field: bool,
     pub(super) hotkey_label: String,
     pub(super) hotkey_edit_state: bool,
@@ -56,12 +56,12 @@ pub(super) struct HotkeyOverridePresentation {
     pub(super) on_pick: EventHandler<HotkeyToken>,
     pub(super) on_close: EventHandler<()>,
     pub(super) alt_display_name: String,
-    pub(super) alt_picker_slots: Rc<[GridSlotId]>,
+    pub(super) alt_picker_slots: Rc<[SlotIdentity]>,
     pub(super) alt_open: bool,
     pub(super) on_alt_open_change: Callback<bool>,
-    pub(super) upgrade_unit_id: Option<WarcraftObjectId>,
+    pub(super) upgrade_unit_id: Option<ObjectIdentity>,
     pub(super) upgrade_display_name: String,
-    pub(super) upgrade_picker_slots: Rc<[GridSlotId]>,
+    pub(super) upgrade_picker_slots: Rc<[SlotIdentity]>,
     pub(super) upgrade_open: bool,
     pub(super) on_upgrade_open_change: Callback<bool>,
 }
@@ -85,8 +85,8 @@ pub(super) struct PositionPickers {
 }
 
 pub(super) struct HotkeyOverrideInputs {
-    pub(super) object_id: WarcraftObjectId,
-    pub(super) upgrade_unit_id: Option<WarcraftObjectId>,
+    pub(super) object_id: ObjectIdentity,
+    pub(super) upgrade_unit_id: Option<ObjectIdentity>,
     pub(super) visibility: FieldVisibility,
     pub(super) tiers: TierResolution,
     pub(super) tier_navigation: TierStepping,
@@ -100,8 +100,8 @@ pub(super) struct HotkeyOverrideInputs {
     pub(super) picker_rows: Vec<Vec<KeyPickerCell>>,
     pub(super) alt_display_name: String,
     pub(super) upgrade_display_name: String,
-    pub(super) alt_picker_slots: Rc<[GridSlotId]>,
-    pub(super) upgrade_picker_slots: Rc<[GridSlotId]>,
+    pub(super) alt_picker_slots: Rc<[SlotIdentity]>,
+    pub(super) upgrade_picker_slots: Rc<[SlotIdentity]>,
 }
 
 impl From<HotkeyOverrideInputs> for HotkeyOverridePresentation {

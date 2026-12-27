@@ -19,11 +19,11 @@ pub(crate) struct DragMovePoint {
 }
 
 use crate::services::drag_state::DragFollowerVisual;
-use warcraft_keybinds::GridCoordinate;
+use warcraft_core_grid::Coordinate;
 
 pub(crate) struct PendingDragData {
     pub(crate) grid_id: &'static str,
-    pub(crate) coordinate: GridCoordinate,
+    pub(crate) coordinate: Coordinate,
     pub(crate) visual: DragFollowerVisual,
     pub(crate) click_offset_horizontal: f64,
     pub(crate) click_offset_vertical: f64,

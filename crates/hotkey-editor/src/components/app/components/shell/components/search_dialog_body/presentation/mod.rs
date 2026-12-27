@@ -3,9 +3,9 @@ use dioxus::prelude::{
     WritableExt, spawn, use_effect, use_signal,
 };
 use std::time::Duration;
-use warcraft_api::RaceSelection;
-use warcraft_api::UnitCatalogGroup;
-use warcraft_api::UnitModeSelection;
+use warcraft_application::unit::filter::RaceSelection;
+use warcraft_application::unit::filter::mode_selection::ModeSelection;
+use warcraft_application::unit::listing::UnitGroup;
 
 use crate::components::app::components::shell::components::exit_presence::use_exit_presence;
 use crate::services::editor_state::context::use_editor_state;
@@ -19,7 +19,7 @@ pub(super) struct SearchDialogBodyPresentation {
     pub(super) on_input: EventHandler<FormEvent>,
     pub(super) on_keydown: EventHandler<KeyboardEvent>,
     pub(super) on_clear: EventHandler<MouseEvent>,
-    pub(super) groups: Vec<UnitCatalogGroup>,
+    pub(super) groups: Vec<UnitGroup>,
     pub(super) panel_open: bool,
     pub(super) panel_mount_state: bool,
     pub(super) panel_departure_state: bool,
@@ -65,8 +65,8 @@ pub(super) fn use_search_dialog_body() -> SearchDialogBodyPresentation {
     let mut selected_slot = editor.selected_slot();
     let mut active_category = editor.active_category();
     let listing = catalog.listing();
-    let first_result = listing.first_result().cloned();
-    let groups = listing.into_groups();
+    let first_result = listing.maybe_first_entry();
+    let groups = listing.groups().to_vec();
     let dismiss = use_search_dialog_dismiss();
     let on_keydown = EventHandler::new(move |event: KeyboardEvent| {
         let key_string = event.key().to_string();
@@ -76,9 +76,9 @@ pub(super) fn use_search_dialog_body() -> SearchDialogBodyPresentation {
             }
             "Enter" => {
                 if let Some(entry) = first_result.as_ref() {
-                    navigation.open_unit(entry.unit_id());
+                    navigation.open_unit(entry.identity());
                     selected_slot.set(None);
-                    active_category.set(entry.unit_kind());
+                    active_category.set(entry.kind());
                     if let Some(dismiss) = dismiss {
                         dismiss.dismiss();
                     }
@@ -93,8 +93,8 @@ pub(super) fn use_search_dialog_body() -> SearchDialogBodyPresentation {
     let expand_variants_signal = editor.expand_variants();
     let scope = scope_signal.read().clone();
     let current_modes = *unit_modes_signal.read();
-    let race_restriction = scope != RaceSelection::All;
-    let mode_change = current_modes != UnitModeSelection::default();
+    let race_restriction = scope != RaceSelection::EveryRace;
+    let mode_change = current_modes != ModeSelection::default();
     let show_plain_active = *show_abilityless_signal.read();
     let all_tiers_active = *expand_variants_signal.read();
     let active_flags = [

@@ -1,3 +1,4 @@
+use dioxus::prelude::ReadableExt;
 pub mod components;
 mod model;
 mod view;
@@ -5,6 +6,7 @@ mod view;
 pub use view::ListViewView;
 mod style;
 
+use crate::services::game_reference::use_game_reference;
 use components::system_hotkeys_list_entry::SystemHotkeysListEntry;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ListViewModel;
@@ -14,14 +16,16 @@ use tw_macro::assert_component;
 #[component]
 pub fn ListView(props: ListViewModel) -> Element {
     let category = props.category;
-    let entries = category.entries();
+    let game_reference = use_game_reference();
+    let reference_guard = game_reference.read();
+    let entries = category.select_hotkeys(reference_guard.catalog().system_hotkeys());
     rsx! {
         ul {
             class: CLASS,
             for entry in entries {
                 SystemHotkeysListEntry {
-                    key: "{entry.section_id()}",
-                    section_id: entry.section_id(),
+                    key: "{entry.section()}",
+                    section_id: entry.section(),
                     comment: entry.comment().to_string(),
                 }
             }

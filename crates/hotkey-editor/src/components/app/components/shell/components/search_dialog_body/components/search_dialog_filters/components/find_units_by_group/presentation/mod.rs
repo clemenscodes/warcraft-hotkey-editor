@@ -2,7 +2,7 @@ use super::data;
 use crate::components::app::components::shell::components::search_dialog_body::components::search_dialog_filters::components::segmented_control::SegmentChoice;
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt};
-use warcraft_api::SearchField;
+use warcraft_application::unit::filter::search::SearchField;
 
 pub(super) fn use_find_units_by_group() -> Vec<SegmentChoice> {
     let mut search_field = use_editor_state().search_field();

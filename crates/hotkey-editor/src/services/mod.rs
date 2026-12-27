@@ -5,6 +5,7 @@ pub mod customkeys;
 pub mod drag_state;
 pub mod editor_state;
 pub mod files;
+pub mod game_reference;
 pub mod grid_layout;
 pub mod navigation;
 pub mod resolve_selection;

@@ -21,8 +21,8 @@ impl From<&SystemHotkeysDialogPresentation> for SystemHotkeysDialogShell {
 use super::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::InventoryDragFollower;
 use super::model::SystemHotkeysDialogModel;
 use super::state::SystemHotkeysDialogState;
-use warcraft_api::SystemHotkeysCategory;
-use warcraft_keybinds::WarcraftObjectId;
+use warcraft_core_hotkey::SystemHotkeyCategory;
+use warcraft_core_identity::ObjectIdentity;
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
@@ -45,8 +45,8 @@ pub(super) fn use_system_hotkeys_dialog(
 ) -> SystemHotkeysDialogPresentation {
     let open = props.open;
     let on_open_change = props.on_open_change;
-    let active_category = use_signal(|| SystemHotkeysCategory::Inventory);
-    let editing_section = use_signal::<Option<WarcraftObjectId>>(|| None);
+    let active_category = use_signal(|| SystemHotkeyCategory::Inventory);
+    let editing_section = use_signal::<Option<ObjectIdentity>>(|| None);
     let drag_follower = use_signal::<Option<InventoryDragFollower>>(|| None);
     let state = SystemHotkeysDialogState::from((active_category, editing_section, drag_follower));
     use_context_provider(|| state);

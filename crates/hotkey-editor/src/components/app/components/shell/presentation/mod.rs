@@ -10,6 +10,7 @@ use crate::services::customkeys::upload_status::UploadStatus;
 use crate::services::drag_state::DragState;
 use crate::services::drag_state::context::use_drag_state_provider;
 use crate::services::editor_state::context::use_editor_state_provider;
+use crate::services::game_reference::use_game_reference_provider;
 use crate::services::grid_layout::service::GridLayoutService;
 use crate::services::navigation::app_view::AppView;
 use crate::services::navigation::app_view::CollisionKind;
@@ -24,9 +25,10 @@ use dioxus::prelude::{
     Callback, Event, EventHandler, KeyboardData, KeyboardEvent, ReadableExt, Signal, WritableExt,
     router, use_callback, use_context_provider, use_effect, use_hook, use_navigator, use_signal,
 };
-use warcraft_keybinds::CustomKeys;
-use warcraft_keybinds::EditorSnapshot;
-use warcraft_keybinds::GridLayout;
+use hotkey_editor_application::game_reference::GameReference;
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_editor_history::snapshot::EditorSnapshot;
+use keybind_core_layout::GridLayout;
 
 #[derive(Clone)]
 pub(super) struct RouteBootstrap {
@@ -40,9 +42,9 @@ pub(super) struct RouteBootstrap {
     pub(super) selected_move_category: Option<String>,
 }
 
-impl From<&Route> for RouteBootstrap {
-    fn from(initial_route: &Route) -> Self {
-        let snapshot = NavigationSnapshot::from(initial_route);
+impl From<(&GameReference, &Route)> for RouteBootstrap {
+    fn from((game_reference, initial_route): (&GameReference, &Route)) -> Self {
+        let snapshot = NavigationSnapshot::from((game_reference, initial_route));
         let canonical_route = Route::from(&snapshot);
         let needs_canonicalize = *initial_route != canonical_route;
         let view = match &snapshot {
@@ -52,7 +54,7 @@ impl From<&Route> for RouteBootstrap {
         };
         let navigation = match &snapshot {
             NavigationSnapshot::Editor(navigation) => navigation.clone(),
-            _ => DecodedEditorNavigation::decode(None, None, None, None),
+            _ => DecodedEditorNavigation::decode(game_reference, None, None, None, None),
         };
         let selected_island = match &snapshot {
             NavigationSnapshot::Collisions {
@@ -96,13 +98,11 @@ pub(super) struct ShellModel {
     pub(super) handle_keydown: EventHandler<KeyboardEvent>,
 }
 
-fn use_custom_keys_document() -> Signal<Option<CustomKeys>> {
+fn use_custom_keys_document(game_reference: Signal<GameReference>) -> Signal<Option<CustomKeys>> {
     let loaded_keys = use_signal::<Option<CustomKeys>>(|| {
         let stored_text = CustomKeysPersistence::load();
-        let initial_file = match stored_text {
-            Some(entry) => CustomKeys::from_text(entry.as_str()),
-            None => CustomKeys::from_text(""),
-        };
+        let stored_text = stored_text.unwrap_or_default();
+        let initial_file = game_reference.peek().parse_keys(&stored_text);
         let canonical_text = initial_file.to_string();
         CustomKeysPersistence::save(&canonical_text);
         Some(initial_file)
@@ -115,16 +115,15 @@ fn use_custom_keys_document() -> Signal<Option<CustomKeys>> {
         let canonical_text = file.to_string();
         CustomKeysPersistence::save(&canonical_text);
     });
-    let custom_keys_service = CustomKeysService::from(loaded_keys);
+    let custom_keys_service = CustomKeysService::from((loaded_keys, game_reference));
     use_context_provider(|| custom_keys_service);
     use_context_provider(|| loaded_keys);
     loaded_keys
 }
 
 fn use_grid_layout_document() -> Signal<GridLayout> {
-    let grid_layout = use_signal::<GridLayout>(|| {
-        GridLayoutPersistence::load().unwrap_or_else(GridLayout::qwerty_grid)
-    });
+    let grid_layout =
+        use_signal::<GridLayout>(|| GridLayoutPersistence::load().unwrap_or_default());
     use_effect(move || {
         let snapshot = *grid_layout.read();
         GridLayoutPersistence::save(snapshot);
@@ -144,8 +143,12 @@ fn use_editor_preferences() -> Signal<bool> {
     update_hotkeys_on_move
 }
 
-fn use_editor_history(loaded_keys: Signal<Option<CustomKeys>>, grid_layout: Signal<GridLayout>) {
-    let undo_history = UndoHistory::use_history(loaded_keys, grid_layout);
+fn use_editor_history(
+    loaded_keys: Signal<Option<CustomKeys>>,
+    game_reference: Signal<GameReference>,
+    grid_layout: Signal<GridLayout>,
+) {
+    let undo_history = UndoHistory::use_history(loaded_keys, game_reference, grid_layout);
     use_context_provider(|| undo_history);
     use_effect(move || {
         let keys_text = loaded_keys
@@ -153,17 +156,17 @@ fn use_editor_history(loaded_keys: Signal<Option<CustomKeys>>, grid_layout: Sign
             .as_ref()
             .map(|file| file.to_string())
             .unwrap_or_default();
-        let grid_layout_text = grid_layout.read().to_storage_string();
-        let snapshot = EditorSnapshot::new(keys_text, grid_layout_text);
+        let grid_layout_text = grid_layout.read().to_string();
+        let snapshot = EditorSnapshot::from((keys_text, grid_layout_text));
         undo_history.record(snapshot);
     });
     use_hook(move || undo_history.install_keyboard_shortcuts());
     use_effect(move || undo_history.edit_history_by_key());
 }
 
-fn use_route_bootstrap() -> RouteBootstrap {
+fn use_route_bootstrap(game_reference: Signal<GameReference>) -> RouteBootstrap {
     let initial_route = router().current::<Route>();
-    let bootstrap = RouteBootstrap::from(&initial_route);
+    let bootstrap = RouteBootstrap::from((&*game_reference.peek(), &initial_route));
     let navigator = use_navigator();
     let needs_canonicalize = bootstrap.needs_canonicalize;
     let canonical_route = bootstrap.canonical_route.clone();
@@ -212,11 +215,12 @@ fn use_app_keydown(drag_state: DragState) -> EventHandler<KeyboardEvent> {
 }
 
 pub(super) fn use_shell() -> ShellModel {
-    let loaded_keys = use_custom_keys_document();
+    let game_reference = use_game_reference_provider();
+    let loaded_keys = use_custom_keys_document(game_reference);
     let grid_layout = use_grid_layout_document();
     let update_hotkeys_on_move = use_editor_preferences();
-    use_editor_history(loaded_keys, grid_layout);
-    let bootstrap = use_route_bootstrap();
+    use_editor_history(loaded_keys, game_reference, grid_layout);
+    let bootstrap = use_route_bootstrap(game_reference);
     let RouteBootstrap {
         view,
         navigation,
@@ -239,6 +243,7 @@ pub(super) fn use_shell() -> ShellModel {
         collision_selection,
         resolve_selection,
         navigation_dispatch,
+        game_reference,
     );
     use_editor_state_provider(update_hotkeys_on_move);
     use_unit_catalog_provider();

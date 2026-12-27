@@ -1,5 +1,5 @@
 use dioxus::prelude::{EventHandler};
-use warcraft_keybinds::HotkeyToken;
+use keybind_core_hotkey::HotkeyToken;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::key_picker_dialog::KeyPickerCell;
 use domain_driven_design_core::view::View;
 use domain_driven_design_core::layer::PresentationLayer;

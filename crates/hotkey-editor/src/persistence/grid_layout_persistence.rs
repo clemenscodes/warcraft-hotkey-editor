@@ -1,6 +1,6 @@
 use crate::persistence::browser_entry::BrowserEntry;
 use crate::persistence::browser_entry::EntryNotation;
-use warcraft_keybinds::GridLayout;
+use keybind_core_layout::GridLayout;
 
 const GRID_LAYOUT_STORAGE: BrowserEntry =
     BrowserEntry::new("warcraft-hotkey-editor.grid-layout", EntryNotation::Plain);
@@ -11,11 +11,11 @@ pub(crate) struct GridLayoutPersistence;
 impl GridLayoutPersistence {
     pub(crate) fn load() -> Option<GridLayout> {
         let raw_value = GRID_LAYOUT_STORAGE.load()?;
-        GridLayout::try_from(raw_value.as_str()).ok()
+        raw_value.parse::<GridLayout>().ok()
     }
 
     pub(crate) fn save(layout: GridLayout) {
-        let contents = layout.to_storage_string();
+        let contents = layout.to_string();
         GRID_LAYOUT_STORAGE.save(&contents);
     }
 

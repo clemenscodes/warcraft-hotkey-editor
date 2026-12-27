@@ -1,24 +1,24 @@
-use super::default_unit::DefaultUnit;
-use super::default_unit::DefaultUnitRequest;
+use hotkey_editor_application::game_reference::GameReference;
 use std::str::FromStr;
-use warcraft_api::UnitModeSelection;
-use warcraft_api::WarcraftApi;
-use warcraft_api::{Race, WarcraftObjectId};
+use warcraft_application::unit::default_unit::{DefaultUnit, DefaultUnitQuery};
+use warcraft_application::unit::filter::mode_selection::ModeSelection;
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_race::Race;
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct DecodedEditorNavigation {
     race: Race,
-    unit_modes: UnitModeSelection,
-    selected_unit_id: Option<WarcraftObjectId>,
+    unit_modes: ModeSelection,
+    selected_unit_id: Option<ObjectIdentity>,
     search_query: String,
 }
 
-impl From<(Race, UnitModeSelection, Option<WarcraftObjectId>, String)> for DecodedEditorNavigation {
+impl From<(Race, ModeSelection, Option<ObjectIdentity>, String)> for DecodedEditorNavigation {
     fn from(
         (race, unit_modes, selected_unit_id, search_query): (
             Race,
-            UnitModeSelection,
-            Option<WarcraftObjectId>,
+            ModeSelection,
+            Option<ObjectIdentity>,
             String,
         ),
     ) -> Self {
@@ -36,11 +36,11 @@ impl DecodedEditorNavigation {
         self.race
     }
 
-    pub fn unit_modes(&self) -> UnitModeSelection {
+    pub fn unit_modes(&self) -> ModeSelection {
         self.unit_modes
     }
 
-    pub fn selected_unit_id(&self) -> Option<WarcraftObjectId> {
+    pub fn selected_unit_id(&self) -> Option<ObjectIdentity> {
         self.selected_unit_id
     }
 
@@ -49,23 +49,24 @@ impl DecodedEditorNavigation {
     }
 
     pub fn decode(
+        game_reference: &GameReference,
         race: Option<&str>,
         mode: Option<&str>,
         unit: Option<&str>,
         query: Option<&str>,
     ) -> Self {
-        let api = WarcraftApi::default();
+        let catalog = game_reference.catalog();
         let race_param = race.unwrap_or_default();
         let race = Race::try_from(race_param).unwrap_or(Race::Human);
         let mode_param = mode.unwrap_or_default();
-        let unit_modes = UnitModeSelection::from_str(mode_param).unwrap_or_default();
+        let unit_modes = ModeSelection::from_str(mode_param).unwrap_or_default();
         let unit_param = unit.unwrap_or_default();
         let selected_unit_id = if unit_param.is_empty() {
-            let default_unit_request = DefaultUnitRequest::from((race, unit_modes));
-            let default_unit = DefaultUnit::from(&default_unit_request);
-            default_unit.unit_id()
+            let default_query = DefaultUnitQuery::from((race, unit_modes));
+            let default_unit = DefaultUnit::from((catalog, default_query));
+            default_unit.maybe_entry().map(|entry| entry.identity())
         } else {
-            api.resolve(unit_param)
+            catalog.maybe_identity(unit_param)
         };
         let search_query = query.unwrap_or_default().to_string();
         Self {

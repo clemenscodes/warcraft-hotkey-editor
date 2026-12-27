@@ -1,22 +1,25 @@
-use dioxus::prelude::Signal;
-use std::collections::{HashMap, HashSet};
-use warcraft_api::RaceSelection;
-use warcraft_api::SearchField;
-use warcraft_api::UnitKind;
-use warcraft_api::WarcraftObjectId;
-use warcraft_keybinds::GridSlotId;
+use dioxus::prelude::{ReadableExt, Signal};
+use keybind_application::grid::TierSelection;
+use keybind_core_command_card::{GridRole, UnitGrids};
+use keybind_core_slot::SlotIdentity;
+use std::collections::HashSet;
+use std::rc::Rc;
+use warcraft_application::unit::filter::RaceSelection;
+use warcraft_application::unit::filter::search::SearchField;
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_unit::UnitKind;
 
 pub mod context;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct EditorState {
-    selected_slot: Signal<Option<GridSlotId>>,
-    selected_unit: Signal<Option<WarcraftObjectId>>,
+    selected_slot: Signal<Option<SlotIdentity>>,
+    selected_unit: Signal<Option<ObjectIdentity>>,
     selected_hero_level: Signal<u32>,
     selected_from_research: Signal<bool>,
     uproot_selection: Signal<bool>,
     hotkey_assign_request: Signal<bool>,
-    tier_overrides: Signal<HashMap<WarcraftObjectId, usize>>,
+    tier_overrides: Signal<TierSelection>,
     search_field: Signal<SearchField>,
     collapsed_categories: Signal<HashSet<UnitKind>>,
     active_category: Signal<UnitKind>,
@@ -29,11 +32,11 @@ pub struct EditorState {
 }
 
 impl EditorState {
-    pub fn selected_slot(&self) -> Signal<Option<GridSlotId>> {
+    pub fn selected_slot(&self) -> Signal<Option<SlotIdentity>> {
         self.selected_slot
     }
 
-    pub fn selected_unit(&self) -> Signal<Option<WarcraftObjectId>> {
+    pub fn selected_unit(&self) -> Signal<Option<ObjectIdentity>> {
         self.selected_unit
     }
 
@@ -45,6 +48,16 @@ impl EditorState {
         self.selected_from_research
     }
 
+    pub fn selected_grid_role(&self) -> GridRole {
+        if *self.uproot_selection.read() {
+            GridRole::UprootedForm
+        } else if *self.selected_from_research.read() {
+            GridRole::HeroSkillTree
+        } else {
+            GridRole::MainCommand
+        }
+    }
+
     pub fn uproot_selection(&self) -> Signal<bool> {
         self.uproot_selection
     }
@@ -53,7 +66,7 @@ impl EditorState {
         self.hotkey_assign_request
     }
 
-    pub fn tier_overrides(&self) -> Signal<HashMap<WarcraftObjectId, usize>> {
+    pub fn tier_overrides(&self) -> Signal<TierSelection> {
         self.tier_overrides
     }
 
@@ -92,4 +105,12 @@ impl EditorState {
     pub fn search_dialog_open(&self) -> Signal<bool> {
         self.search_dialog_open
     }
+}
+
+pub(crate) fn collect_slots(
+    unit_grids: &UnitGrids,
+    grid_role: GridRole,
+) -> Option<Rc<[SlotIdentity]>> {
+    let command_card = unit_grids.maybe_command_card(grid_role)?;
+    Some(command_card.slot_identities().collect())
 }

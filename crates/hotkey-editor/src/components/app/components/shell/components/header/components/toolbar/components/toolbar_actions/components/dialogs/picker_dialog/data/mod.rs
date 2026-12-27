@@ -1,320 +1,318 @@
-use warcraft_keybinds::{Digit, FunctionKey, KeyCode, Letter, MouseButton, NumpadKey, Punctuation};
-
 pub(super) struct BoardKey {
-    pub(super) code: KeyCode,
+    pub(super) key_number: u32,
     pub(super) label: &'static str,
 }
 
 pub(super) static KEYBOARD_ROWS: &[&[BoardKey]] = &[
     &[
         BoardKey {
-            code: KeyCode::Escape,
+            key_number: 27,
             label: "Esc",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F1),
+            key_number: 112,
             label: "F1",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F2),
+            key_number: 113,
             label: "F2",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F3),
+            key_number: 114,
             label: "F3",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F4),
+            key_number: 115,
             label: "F4",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F5),
+            key_number: 116,
             label: "F5",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F6),
+            key_number: 117,
             label: "F6",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F7),
+            key_number: 118,
             label: "F7",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F8),
+            key_number: 119,
             label: "F8",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F9),
+            key_number: 120,
             label: "F9",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F10),
+            key_number: 121,
             label: "F10",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F11),
+            key_number: 122,
             label: "F11",
         },
         BoardKey {
-            code: KeyCode::Function(FunctionKey::F12),
+            key_number: 123,
             label: "F12",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Backtick),
+            key_number: 192,
             label: "`",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::One),
+            key_number: 49,
             label: "1",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Two),
+            key_number: 50,
             label: "2",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Three),
+            key_number: 51,
             label: "3",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Four),
+            key_number: 52,
             label: "4",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Five),
+            key_number: 53,
             label: "5",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Six),
+            key_number: 54,
             label: "6",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Seven),
+            key_number: 55,
             label: "7",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Eight),
+            key_number: 56,
             label: "8",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Nine),
+            key_number: 57,
             label: "9",
         },
         BoardKey {
-            code: KeyCode::Digit(Digit::Zero),
+            key_number: 48,
             label: "0",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Minus),
+            key_number: 189,
             label: "-",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Equals),
+            key_number: 187,
             label: "=",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Letter(Letter::Q),
+            key_number: 81,
             label: "Q",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::W),
+            key_number: 87,
             label: "W",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::E),
+            key_number: 69,
             label: "E",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::R),
+            key_number: 82,
             label: "R",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::T),
+            key_number: 84,
             label: "T",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::Y),
+            key_number: 89,
             label: "Y",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::U),
+            key_number: 85,
             label: "U",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::I),
+            key_number: 73,
             label: "I",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::O),
+            key_number: 79,
             label: "O",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::P),
+            key_number: 80,
             label: "P",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::LeftBracket),
+            key_number: 219,
             label: "[",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::RightBracket),
+            key_number: 221,
             label: "]",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Backslash),
+            key_number: 220,
             label: "\\",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Letter(Letter::A),
+            key_number: 65,
             label: "A",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::S),
+            key_number: 83,
             label: "S",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::D),
+            key_number: 68,
             label: "D",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::F),
+            key_number: 70,
             label: "F",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::G),
+            key_number: 71,
             label: "G",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::H),
+            key_number: 72,
             label: "H",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::J),
+            key_number: 74,
             label: "J",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::K),
+            key_number: 75,
             label: "K",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::L),
+            key_number: 76,
             label: "L",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Semicolon),
+            key_number: 186,
             label: ";",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Quote),
+            key_number: 222,
             label: "'",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Letter(Letter::Z),
+            key_number: 90,
             label: "Z",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::X),
+            key_number: 88,
             label: "X",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::C),
+            key_number: 67,
             label: "C",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::V),
+            key_number: 86,
             label: "V",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::B),
+            key_number: 66,
             label: "B",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::N),
+            key_number: 78,
             label: "N",
         },
         BoardKey {
-            code: KeyCode::Letter(Letter::M),
+            key_number: 77,
             label: "M",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Comma),
+            key_number: 188,
             label: ",",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Period),
+            key_number: 190,
             label: ".",
         },
         BoardKey {
-            code: KeyCode::Punctuation(Punctuation::Slash),
+            key_number: 191,
             label: "/",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Space,
+            key_number: 32,
             label: "Space",
         },
         BoardKey {
-            code: KeyCode::Backspace,
+            key_number: 8,
             label: "Backspace",
         },
         BoardKey {
-            code: KeyCode::Insert,
+            key_number: 45,
             label: "Ins",
         },
         BoardKey {
-            code: KeyCode::Delete,
+            key_number: 46,
             label: "Del",
         },
         BoardKey {
-            code: KeyCode::Home,
+            key_number: 36,
             label: "Home",
         },
         BoardKey {
-            code: KeyCode::End,
+            key_number: 35,
             label: "End",
         },
         BoardKey {
-            code: KeyCode::PageUp,
+            key_number: 33,
             label: "PgUp",
         },
         BoardKey {
-            code: KeyCode::PageDown,
+            key_number: 34,
             label: "PgDn",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Up,
+            key_number: 38,
             label: "↑",
         },
         BoardKey {
-            code: KeyCode::Left,
+            key_number: 37,
             label: "←",
         },
         BoardKey {
-            code: KeyCode::Down,
+            key_number: 40,
             label: "↓",
         },
         BoardKey {
-            code: KeyCode::Right,
+            key_number: 39,
             label: "→",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Mouse(MouseButton::Back),
+            key_number: 5,
             label: "Mouse4",
         },
         BoardKey {
-            code: KeyCode::Mouse(MouseButton::Forward),
+            key_number: 6,
             label: "Mouse5",
         },
     ],
@@ -323,69 +321,69 @@ pub(super) static KEYBOARD_ROWS: &[&[BoardKey]] = &[
 pub(super) static NUMPAD_ROWS: &[&[BoardKey]] = &[
     &[
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num7),
+            key_number: 103,
             label: "Num7",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num8),
+            key_number: 104,
             label: "Num8",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num9),
+            key_number: 105,
             label: "Num9",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Divide),
+            key_number: 111,
             label: "Num/",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num4),
+            key_number: 100,
             label: "Num4",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num5),
+            key_number: 101,
             label: "Num5",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num6),
+            key_number: 102,
             label: "Num6",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Multiply),
+            key_number: 106,
             label: "Num*",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num1),
+            key_number: 97,
             label: "Num1",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num2),
+            key_number: 98,
             label: "Num2",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num3),
+            key_number: 99,
             label: "Num3",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Subtract),
+            key_number: 109,
             label: "Num-",
         },
     ],
     &[
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Num0),
+            key_number: 96,
             label: "Num0",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Decimal),
+            key_number: 110,
             label: "Num.",
         },
         BoardKey {
-            code: KeyCode::Numpad(NumpadKey::Add),
+            key_number: 107,
             label: "Num+",
         },
     ],

@@ -1,5 +1,7 @@
 use dioxus::prelude::{Asset, asset, manganis};
-use warcraft_api::{AttackType, DefenseType, PrimaryAttribute};
+use warcraft_core_combat::AttackType;
+use warcraft_core_combat::DefenseType;
+use warcraft_core_unit::PrimaryAttribute;
 
 const ICON_STRENGTH: Asset = asset!("/assets/webui/infocard/infocard-heroattributes-str.png");
 const ICON_AGILITY: Asset = asset!("/assets/webui/infocard/infocard-heroattributes-agi.png");
@@ -45,13 +47,13 @@ impl StatIcon {
 impl From<AttackType> for StatIcon {
     fn from(attack_type: AttackType) -> Self {
         let icon = match attack_type {
-            AttackType::Normal => ICON_ATTACK_MELEE,
-            AttackType::Pierce => ICON_PIERCE_ATTACK,
-            AttackType::Siege => ICON_ATTACK_SIEGE,
-            AttackType::Magic | AttackType::Spells => ICON_ATTACK_MAGIC,
-            AttackType::Chaos => ICON_ATTACK_CHAOS,
-            AttackType::Hero => ICON_ATTACK_HERO,
-            AttackType::Unknown => ICON_ATTACK_MELEE,
+            AttackType::NormalAttack => ICON_ATTACK_MELEE,
+            AttackType::PierceAttack => ICON_PIERCE_ATTACK,
+            AttackType::SiegeAttack => ICON_ATTACK_SIEGE,
+            AttackType::MagicAttack | AttackType::SpellAttack => ICON_ATTACK_MAGIC,
+            AttackType::ChaosAttack => ICON_ATTACK_CHAOS,
+            AttackType::HeroAttack => ICON_ATTACK_HERO,
+            AttackType::UnknownType => ICON_ATTACK_MELEE,
         };
         Self::from(icon)
     }
@@ -60,12 +62,12 @@ impl From<AttackType> for StatIcon {
 impl From<DefenseType> for StatIcon {
     fn from(defense_type: DefenseType) -> Self {
         let icon = match defense_type {
-            DefenseType::Light => ICON_ARMOR_SMALL,
-            DefenseType::Medium | DefenseType::Normal => ICON_ARMOR_MEDIUM,
-            DefenseType::Heavy => ICON_ARMOR_LARGE,
-            DefenseType::Fortified => ICON_FORTRESS_ARMOR,
-            DefenseType::Hero | DefenseType::Divine => ICON_ARMOR_HERO,
-            DefenseType::Unarmored => ICON_BARE_ARMOR,
+            DefenseType::LightArmor => ICON_ARMOR_SMALL,
+            DefenseType::MediumArmor | DefenseType::NormalArmor => ICON_ARMOR_MEDIUM,
+            DefenseType::HeavyArmor => ICON_ARMOR_LARGE,
+            DefenseType::Fortification => ICON_FORTRESS_ARMOR,
+            DefenseType::HeroArmor | DefenseType::DivineArmor => ICON_ARMOR_HERO,
+            DefenseType::Absence => ICON_BARE_ARMOR,
         };
         Self::from(icon)
     }

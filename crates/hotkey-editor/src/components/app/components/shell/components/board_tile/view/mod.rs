@@ -3,12 +3,14 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::{ColumnIndex, GridCoordinate, RowIndex};
+use warcraft_core_grid::Column;
+use warcraft_core_grid::Coordinate;
+use warcraft_core_grid::Row;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BoardTileView {
-    #[props(default = GridCoordinate::new(ColumnIndex::Zero, RowIndex::Zero))]
-    pub coordinate: GridCoordinate,
+    #[props(default = Coordinate::from((Column::LeftEdge, Row::Top)))]
+    pub coordinate: Coordinate,
     #[props(default)]
     pub icon: Option<String>,
     #[props(default)]

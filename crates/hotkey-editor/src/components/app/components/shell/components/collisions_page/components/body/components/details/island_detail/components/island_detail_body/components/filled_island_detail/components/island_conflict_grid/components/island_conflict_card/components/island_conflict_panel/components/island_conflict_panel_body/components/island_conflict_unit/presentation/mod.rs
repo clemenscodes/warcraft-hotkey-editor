@@ -1,14 +1,14 @@
 use super::model::IslandConflictUnitModel;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct IslandConflictUnitPresentation {
     pub(super) icon_src: Option<String>,
     pub(super) icon_alt: String,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) name: String,
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
 }
 
 pub(super) fn use_island_conflict_unit(

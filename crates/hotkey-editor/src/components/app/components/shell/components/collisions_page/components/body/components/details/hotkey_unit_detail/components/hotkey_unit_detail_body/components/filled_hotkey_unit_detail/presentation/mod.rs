@@ -4,12 +4,12 @@ use crate::components::app::components::shell::components::collisions_page::pres
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub struct FilledHotkeyUnitDetailPresentation {
     pub(super) unit: UnitIconView,
     pub(super) count: usize,
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
     pub(super) conflicts: Vec<HotkeyConflictView>,
 }
 

@@ -4,7 +4,7 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemKeyPickerDialogBodyModel {

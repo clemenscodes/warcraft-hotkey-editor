@@ -21,8 +21,8 @@ impl From<&CollisionsButtonModel> for CollisionsButtonPresentation {
     fn from(props: &CollisionsButtonModel) -> Self {
         let summary = props.summary;
         let onclick = props.onclick;
-        let collision_count = summary.total();
-        let has_collisions = !summary.is_clean();
+        let collision_count = summary.count_collisions();
+        let has_collisions = summary.has_collision();
         let surface_state = if has_collisions {
             SurfaceState::Attention
         } else {

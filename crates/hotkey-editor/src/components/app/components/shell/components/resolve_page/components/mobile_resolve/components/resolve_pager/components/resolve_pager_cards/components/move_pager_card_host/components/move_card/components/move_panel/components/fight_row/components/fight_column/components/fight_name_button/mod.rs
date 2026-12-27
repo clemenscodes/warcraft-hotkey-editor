@@ -13,7 +13,7 @@ use tw_macro::assert_component;
 pub fn FightNameButton(props: FightNameButtonModel) -> Element {
     let name = props.name;
     let object_id = props.object_id;
-    let object_id_value = object_id.value();
+    let object_id_value = object_id.text();
     let has_unit = props.has_unit;
     let onclick = props.onclick;
     rsx! {

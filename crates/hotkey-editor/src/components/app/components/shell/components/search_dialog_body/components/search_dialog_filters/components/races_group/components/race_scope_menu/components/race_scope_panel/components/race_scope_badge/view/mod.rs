@@ -2,7 +2,7 @@ use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 #[derive(Clone, PartialEq)]
 pub struct RaceScopeBadgeView {

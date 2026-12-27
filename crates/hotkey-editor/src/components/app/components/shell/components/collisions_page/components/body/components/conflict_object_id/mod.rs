@@ -15,7 +15,7 @@ pub fn ConflictObjectId(props: ConflictObjectIdModel) -> Element {
     rsx! {
         code {
             class: CLASS,
-            {object_id.value()}
+            {object_id.text()}
         }
     }
 }

@@ -19,7 +19,7 @@ pub fn CategoryTrack(props: CategoryTrackModel) -> Element {
             class: CLASS,
             for group in props.groups {
                 UnitCategorySection {
-                    key: "{unit_kind_key(group.category_kind())}",
+                    key: "{unit_kind_key(group.kind())}",
                     group,
                 }
             }

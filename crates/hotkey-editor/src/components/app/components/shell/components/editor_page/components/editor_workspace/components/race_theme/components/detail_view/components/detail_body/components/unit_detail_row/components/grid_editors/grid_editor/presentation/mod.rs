@@ -7,20 +7,25 @@ use super::components::captioned_editor_grid::components::editor_grid::component
 use super::model::GridEditorModel;
 use crate::services::drag_state::DragFollower;
 use dioxus::prelude::{ReadableExt, Signal, use_memo, use_reactive};
+use crate::services::game_reference::use_game_reference;
+use keybind_application::grid::{Grid, SlotSelection};
+use keybind_core_slot::CardContext;
 use std::rc::Rc;
-use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, CommandGridRenderInput, GridBehavior, GridSlotId, RenderedTile};
+use keybind_core_layout::GridLayout;
+use keybind_application::grid::GridQuery;
+use keybind_core_slot::SlotIdentity;
+use keybind_application::grid::tile::Tile;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct GridEditorPresentation {
-    pub(super) tiles: [EditorTile; COMMAND_GRID_TILE_COUNT],
+    pub(super) tiles: [EditorTile; GridLayout::CELL_COUNT],
     pub(super) visible: bool,
     pub(super) heading: &'static str,
     pub(super) drag_follower: Signal<Option<DragFollower>>,
 }
 
-pub(crate) fn use_grid_editor<B: GridBehavior>(
-    props: &GridEditorModel<B>,
-) -> GridEditorPresentation {
+pub(crate) fn use_grid_editor(props: &GridEditorModel) -> GridEditorPresentation {
+    let game_reference = use_game_reference();
     let config = &props.config;
     let loaded_keys = config.loaded_keys;
     let tier_overrides = config.tier_overrides;
@@ -30,12 +35,13 @@ pub(crate) fn use_grid_editor<B: GridBehavior>(
     let host_unit_id = config.host_unit_id;
     let selected_from_research = config.selected_from_research;
     let slot_ids = config.slot_ids.clone();
-    let restrict_draggable_to: Rc<[GridSlotId]> = Rc::from(config.restrict_draggable_to.as_slice());
-    let behavior = props.behavior.clone();
+    let restrict_draggable_to: Rc<[SlotIdentity]> =
+        Rc::from(config.restrict_draggable_to.as_slice());
+    let behavior = props.behavior;
     let rendered_tiles = use_memo(use_reactive!(|slot_ids| {
         let read_guard = loaded_keys.read();
         let Some(file) = read_guard.as_ref() else {
-            return Vec::<RenderedTile>::new();
+            return Vec::<Tile>::new();
         };
         let tier_guard = tier_overrides.read();
         let layout_snapshot = *grid_layout.read();
@@ -45,15 +51,21 @@ pub(crate) fn use_grid_editor<B: GridBehavior>(
             None
         };
         let selected_research_snapshot = *selected_from_research.read();
-        let input = CommandGridRenderInput::new(
-            &slot_ids,
-            layout_snapshot,
-            selected_snapshot,
-            selected_research_snapshot,
-            &tier_guard,
-            &restrict_draggable_to,
-        );
-        file.rendered_command_grid(&behavior, &input)
+        let card_context = if selected_research_snapshot {
+            CardContext::ResearchMenu
+        } else {
+            CardContext::CommandCard
+        };
+        let selection = selected_snapshot
+            .map(|slot_identity| SlotSelection::from((slot_identity, card_context)));
+        let grid_query = GridQuery::from((file, &*slot_ids, layout_snapshot))
+            .set_grid_behavior(behavior)
+            .set_selection(selection)
+            .set_tier_selection(tier_guard.clone())
+            .set_draggable_slots(&restrict_draggable_to);
+        Grid::from((game_reference.read().catalog(), grid_query))
+            .tiles()
+            .to_vec()
     }));
     let heading = config.heading;
     let drag_follower = config.drag_follower;

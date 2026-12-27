@@ -1,12 +1,14 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_api::DefenseType;
-use warcraft_api::{ArmorFigure as Armor, EffectiveHitPoints, Evasion};
+use warcraft_core_combat::DefenseType;
+use warcraft_core_statistics::ArmorFigure;
+use warcraft_core_statistics::EffectiveHitPoints;
+use warcraft_core_statistics::Evasion;
 
 #[derive(Clone, PartialEq)]
 pub struct DefenseStatsHostView {
-    pub armor: Armor,
+    pub armor: ArmorFigure,
     pub defense_type: DefenseType,
     pub effective_hit_points: EffectiveHitPoints,
     pub evasion: Evasion,

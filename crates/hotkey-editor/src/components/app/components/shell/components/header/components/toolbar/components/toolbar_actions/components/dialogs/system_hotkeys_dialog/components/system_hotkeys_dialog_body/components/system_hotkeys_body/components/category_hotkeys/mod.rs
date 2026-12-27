@@ -11,18 +11,18 @@ use components::list_view::ListView;
 use dioxus::prelude::{Element, component, rsx};
 use model::CategoryHotkeysModel;
 use tw_macro::assert_component;
-use warcraft_api::SystemHotkeysCategory;
+use warcraft_core_hotkey::SystemHotkeyCategory;
 
 #[component]
 pub fn CategoryHotkeys(props: CategoryHotkeysModel) -> Element {
     match props.category {
-        SystemHotkeysCategory::Inventory => rsx! {
+        SystemHotkeyCategory::Inventory => rsx! {
             InventoryHotkeysView {}
         },
-        SystemHotkeysCategory::HeroSelection => rsx! {
+        SystemHotkeyCategory::HeroSelection => rsx! {
             HeroSelectionHotkeysView {}
         },
-        SystemHotkeysCategory::ControlGroups => rsx! {
+        SystemHotkeyCategory::ControlGroup => rsx! {
             ControlGroupsHotkeysView {}
         },
         category => rsx! {

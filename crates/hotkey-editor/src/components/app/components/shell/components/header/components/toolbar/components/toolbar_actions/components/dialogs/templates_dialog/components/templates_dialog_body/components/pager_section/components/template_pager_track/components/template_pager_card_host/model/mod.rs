@@ -3,13 +3,13 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::ResolvedTemplate;
+use keybind_application::template::TemplatePreview;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TemplatePagerCardHostModel {
     pub name: String,
     pub description: String,
-    pub template: ResolvedTemplate,
+    pub template: TemplatePreview,
     pub on_apply: EventHandler<()>,
 }
 

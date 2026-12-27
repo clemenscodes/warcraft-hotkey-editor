@@ -1,5 +1,6 @@
 use super::IconUrl;
-use warcraft_api::{WarcraftApi, WarcraftObjectId};
+use warcraft_core_catalog::Catalog;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct ResolvedIcon {
@@ -7,28 +8,25 @@ pub struct ResolvedIcon {
     icon_url: Option<String>,
 }
 
-impl ResolvedIcon {
-    pub fn lookup(object_id: WarcraftObjectId) -> Self {
-        let api = WarcraftApi::default();
-        let object_option = api.object(object_id);
-        let icon_url = object_option
-            .and_then(|object| object.icons().first().copied())
-            .map(IconUrl::from_database_path)
-            .map(|icon| icon.to_string());
-        let name = object_option
-            .and_then(|object| object.names().first().copied())
-            .map(str::to_owned);
+impl From<(&Catalog, ObjectIdentity)> for ResolvedIcon {
+    fn from((catalog, identity): (&Catalog, ObjectIdentity)) -> Self {
+        let object = catalog.maybe_object(identity);
+        let icon = object.and_then(|object| object.icons().first());
+        let icon_url = icon.map(|icon| IconUrl::from_database_path(icon).to_string());
+        let name = object.and_then(|object| object.names().first().cloned());
         Self { name, icon_url }
     }
+}
 
+impl ResolvedIcon {
     pub fn name(&self) -> Option<&str> {
         self.name.as_deref()
     }
 
-    pub fn name_or(&self, fallback_id: WarcraftObjectId) -> String {
+    pub fn name_or(&self, fallback_id: ObjectIdentity) -> String {
         match &self.name {
             Some(name) => name.clone(),
-            None => fallback_id.value().to_owned(),
+            None => fallback_id.text().to_owned(),
         }
     }
 

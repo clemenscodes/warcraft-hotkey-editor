@@ -1,3 +1,6 @@
+use keybind_application::system_hotkey::KeyConflicts;
+use warcraft_core_hotkey::SlotGroup;
+use warcraft_core_hotkey::SystemHotkeySlot;
 use super::model::InventoryFilledSlotModel;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::{DID_DRAG_MOVE, DRAG_MOVEMENT_THRESHOLD_PIXELS, DRAG_ORIGIN, DRAG_RAF_CLOSURE, DRAG_RAF_HANDLE, DragMovePoint, DragOrigin, DragRafClosure, InventoryDragFollower, InventoryDragSource, LATEST_DRAG_MOVE, PENDING_INVENTORY_DRAG, PendingInventoryDrag, SUPPRESS_NEXT_CLICK, cancel_drag_raf};
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::SystemSlotState;
@@ -10,9 +13,8 @@ use dioxus::html::point_interaction::PointerInteraction;
 use dioxus::prelude::{Event, EventHandler, MouseEvent, PointerData, ReadableExt, Signal, WritableExt};
 use dioxus::web::WebEventExt;
 use std::cell::Cell;
-use std::collections::HashMap;
-use warcraft_api::InventorySlots;
-use warcraft_keybinds::{KeyCode, WarcraftObjectId};
+use warcraft_core_key::KeyCode;
+use warcraft_core_identity::ObjectIdentity;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 use domain_driven_design_core::presentation::Presentation;
@@ -28,13 +30,13 @@ pub(super) struct InventoryFilledSlotView {
     pub(super) is_conflict: bool,
     pub(super) edit_state: bool,
     pub(super) current_code: KeyCode,
-    pub(super) picker_conflicts: HashMap<KeyCode, Vec<String>>,
+    pub(super) picker_conflicts: KeyConflicts,
 }
 
 pub(super) struct InventoryFilledSlotInputs<'a> {
     pub(super) props: &'a InventoryFilledSlotModel,
     pub(super) binding: &'a SlotBindingView,
-    pub(super) editing_section: Signal<Option<WarcraftObjectId>>,
+    pub(super) editing_section: Signal<Option<ObjectIdentity>>,
 }
 
 impl From<InventoryFilledSlotInputs<'_>> for InventoryFilledSlotView {
@@ -48,14 +50,14 @@ impl From<InventoryFilledSlotInputs<'_>> for InventoryFilledSlotView {
         let drop_target = props.drop_target;
         let section_id = props.section_id;
         let slot_index = props.slot_index;
-        let is_conflict = binding.is_conflict();
+        let is_conflict = binding.has_conflict();
         let conflict_title = if is_conflict {
             let joined_names = binding.colliding_names().join(", ");
             format!("Also used by {joined_names}")
         } else {
             String::new()
         };
-        let picker_conflicts = binding.picker_conflicts().clone();
+        let picker_conflicts = binding.key_conflicts().clone();
         let edit_state = *editing_section.read() == Some(section_id);
         let drag_state = dragging_source
             .read()
@@ -75,12 +77,11 @@ impl From<InventoryFilledSlotInputs<'_>> for InventoryFilledSlotView {
         } else {
             binding.effective_label().to_string()
         };
-        let slot_label = InventorySlots::ALL
-            .iter()
-            .nth(slot_index)
+        let slot_label = SystemHotkeySlot::resolve_group(SlotGroup::Inventory)
+            .get(slot_index)
             .map(|slot| slot.label().to_string())
             .unwrap_or_default();
-        let current_code = binding.current_code();
+        let current_code = binding.key_code();
         Self {
             state,
             drag_state,
@@ -106,7 +107,7 @@ pub(super) struct InventoryFilledSlotPresentation {
     pub(super) edit_state: bool,
     pub(super) title: String,
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: HashMap<KeyCode, Vec<String>>,
+    pub(super) conflicts: KeyConflicts,
     pub(super) open: bool,
     pub(super) on_pointerdown: EventHandler<Event<PointerData>>,
     pub(super) on_pointermove: EventHandler<Event<PointerData>>,
@@ -304,7 +305,7 @@ fn use_inventory_drag(props: &InventoryFilledSlotModel, label_for_drag: String) 
 
 fn use_inventory_editing(
     props: &InventoryFilledSlotModel,
-    editing_section: Signal<Option<WarcraftObjectId>>,
+    editing_section: Signal<Option<ObjectIdentity>>,
 ) -> InventoryEditing {
     let custom_keys_service = use_custom_keys_service();
     let mut editing_section = editing_section;

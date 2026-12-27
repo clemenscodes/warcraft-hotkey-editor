@@ -3,7 +3,7 @@ use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, use_memo};
-use warcraft_keybinds::CollisionSummary;
+use keybind_core_collision::CollisionSummary;
 
 pub(super) struct CollisionsButtonModel {
     pub(super) summary: CollisionSummary,

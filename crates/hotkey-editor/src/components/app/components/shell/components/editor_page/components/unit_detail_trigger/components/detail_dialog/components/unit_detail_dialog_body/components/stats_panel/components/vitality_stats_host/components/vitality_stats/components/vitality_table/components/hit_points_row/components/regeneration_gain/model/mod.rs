@@ -3,11 +3,11 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::HitPointsRegen;
+use warcraft_core_statistics::HitPointRegeneration;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RegenerationGainModel {
-    pub value: HitPointsRegen,
+    pub value: HitPointRegeneration,
 }
 
 impl From<&RegenerationGainView> for RegenerationGainModel {

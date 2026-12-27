@@ -29,7 +29,7 @@ pub(super) fn use_upload_file_import() -> EventHandler<FormEvent> {
             match first_file.read_string().await {
                 Ok(contents) => {
                     let outcome = custom_keys_service.import_overlay(contents.as_str());
-                    let binding_count = outcome.binding_count();
+                    let binding_count = outcome.ability_count();
                     let command_count = outcome.command_count();
                     let loaded_status = UploadStatus::Loaded {
                         binding_count,

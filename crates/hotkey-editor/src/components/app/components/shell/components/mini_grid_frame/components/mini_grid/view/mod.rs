@@ -2,11 +2,11 @@ use crate::components::app::components::shell::components::board_tile::BoardTile
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::COMMAND_GRID_TILE_COUNT;
+use keybind_core_layout::GridLayout;
 
 #[derive(Clone, PartialEq)]
 pub struct MiniGridView {
-    pub tiles: [BoardTileView; COMMAND_GRID_TILE_COUNT],
+    pub tiles: [BoardTileView; GridLayout::CELL_COUNT],
 }
 
 impl Layer for MiniGridView {

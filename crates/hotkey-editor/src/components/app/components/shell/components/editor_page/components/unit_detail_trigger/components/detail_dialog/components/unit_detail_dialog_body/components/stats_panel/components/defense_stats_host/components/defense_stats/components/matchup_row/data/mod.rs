@@ -1,11 +1,11 @@
-use warcraft_api::AttackType;
+use warcraft_core_combat::AttackType;
 
 pub(super) const ALL_ATTACK_TYPES: [AttackType; 7] = [
-    AttackType::Normal,
-    AttackType::Pierce,
-    AttackType::Siege,
-    AttackType::Magic,
-    AttackType::Chaos,
-    AttackType::Hero,
-    AttackType::Spells,
+    AttackType::NormalAttack,
+    AttackType::PierceAttack,
+    AttackType::SiegeAttack,
+    AttackType::MagicAttack,
+    AttackType::ChaosAttack,
+    AttackType::HeroAttack,
+    AttackType::SpellAttack,
 ];

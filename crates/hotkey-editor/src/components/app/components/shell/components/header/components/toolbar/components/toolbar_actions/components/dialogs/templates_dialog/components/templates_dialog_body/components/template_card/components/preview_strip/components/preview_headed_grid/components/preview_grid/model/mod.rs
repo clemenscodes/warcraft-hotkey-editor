@@ -3,11 +3,12 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, RenderedTile};
+use keybind_application::grid::tile::Tile;
+use keybind_core_layout::GridLayout;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PreviewGridModel {
-    pub tiles: [RenderedTile; COMMAND_GRID_TILE_COUNT],
+    pub tiles: [Tile; GridLayout::CELL_COUNT],
 }
 
 impl From<&PreviewGridView> for PreviewGridModel {

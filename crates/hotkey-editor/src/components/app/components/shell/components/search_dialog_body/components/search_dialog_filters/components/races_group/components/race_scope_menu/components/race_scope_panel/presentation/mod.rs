@@ -2,7 +2,8 @@ use std::collections::BTreeSet;
 
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, ReadableExt, WritableExt};
-use warcraft_api::{AllRaces, Race, RaceSelection};
+use warcraft_application::unit::filter::RaceSelection;
+use warcraft_core_race::Race;
 
 pub(super) struct RaceBannerChoice {
     pub(super) key: String,
@@ -17,16 +18,16 @@ pub(super) fn use_race_scope_panel() -> Vec<RaceBannerChoice> {
     let editor = use_editor_state();
     let scope_signal = editor.search_race_scope();
     let current_scope = scope_signal.read().clone();
-    AllRaces::ALL
-        .iter()
+    Race::RACES
+        .into_iter()
         .map(|race| {
-            let is_active = current_scope.admits(Some(race));
+            let is_active = current_scope.has_race(Some(race));
             let toggle = move || {
                 let mut scope_signal = scope_signal;
                 let scope = scope_signal.peek().clone();
                 let mut races: BTreeSet<Race> = match &scope {
-                    RaceSelection::All => AllRaces::ALL.iter().collect(),
-                    RaceSelection::Only { races } => races.clone(),
+                    RaceSelection::EveryRace => Race::RACES.into_iter().collect(),
+                    RaceSelection::Races { races } => races.clone(),
                 };
                 let was_present = races.contains(&race);
                 if was_present {
@@ -37,11 +38,11 @@ pub(super) fn use_race_scope_panel() -> Vec<RaceBannerChoice> {
                 if races.is_empty() {
                     return;
                 }
-                let total = AllRaces::ALL.iter().count();
+                let total = Race::RACES.len();
                 let next = if races.len() == total {
-                    RaceSelection::All
+                    RaceSelection::EveryRace
                 } else {
-                    RaceSelection::Only { races }
+                    RaceSelection::Races { races }
                 };
                 scope_signal.set(next);
             };

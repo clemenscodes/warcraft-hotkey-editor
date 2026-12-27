@@ -1,7 +1,7 @@
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, ReadableExt};
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 pub(super) struct RaceTabsHostPresentation {
     pub(super) active_race: Race,

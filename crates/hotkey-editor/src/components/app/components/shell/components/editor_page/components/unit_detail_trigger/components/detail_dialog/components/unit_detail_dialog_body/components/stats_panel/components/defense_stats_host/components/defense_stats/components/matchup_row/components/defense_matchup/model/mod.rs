@@ -3,7 +3,8 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::{AttackType, DefenseType};
+use warcraft_core_combat::AttackType;
+use warcraft_core_combat::DefenseType;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DefenseMatchupModel {

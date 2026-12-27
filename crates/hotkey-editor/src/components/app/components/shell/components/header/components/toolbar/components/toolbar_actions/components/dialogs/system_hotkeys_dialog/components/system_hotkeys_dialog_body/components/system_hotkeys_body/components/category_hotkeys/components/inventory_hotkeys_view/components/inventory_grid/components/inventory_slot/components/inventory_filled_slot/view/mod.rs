@@ -2,7 +2,7 @@ use crate::components::app::components::shell::components::header::components::t
     InventoryDragFollower, InventoryDragSource,
 };
 use dioxus::prelude::{Signal};
-use warcraft_keybinds::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 use domain_driven_design_core::view::View;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
@@ -10,9 +10,9 @@ use domain_driven_design_core::layer::Layer;
 #[derive(Clone, PartialEq)]
 pub struct InventoryFilledSlotView {
     pub slot_index: usize,
-    pub section_id: WarcraftObjectId,
+    pub section_id: ObjectIdentity,
     pub dragging_source: Signal<Option<InventoryDragSource>>,
-    pub drop_target: Signal<Option<WarcraftObjectId>>,
+    pub drop_target: Signal<Option<ObjectIdentity>>,
     pub drag_follower: Signal<Option<InventoryDragFollower>>,
 }
 

@@ -1,7 +1,8 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_api::{AttackType, DefenseType};
+use warcraft_core_combat::AttackType;
+use warcraft_core_combat::DefenseType;
 
 #[derive(Clone, PartialEq)]
 pub struct DefenseMatchupView {

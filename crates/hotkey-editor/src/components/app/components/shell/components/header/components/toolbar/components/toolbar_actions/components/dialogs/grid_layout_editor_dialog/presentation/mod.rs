@@ -1,3 +1,4 @@
+use warcraft_core_key::letter::Letter;
 use super::components::grid_layout_editor_dialog_body::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileState;
 use super::components::grid_layout_editor_dialog_body::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileView;
 use super::data::QWERTY_ROWS;
@@ -5,36 +6,27 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::key_picker_dialog::KeyPickerCellState;
 use crate::services::grid_layout::service::GridLayoutService;
 use dioxus::prelude::{Callback, DragData, Event, EventHandler, FormEvent, MouseEvent, ReadableExt, Signal, WritableExt, use_signal};
-use warcraft_keybinds::COMMAND_GRID_COLUMNS;
-use warcraft_keybinds::COMMAND_GRID_ROWS;
-use warcraft_keybinds::ColumnIndex;
-use warcraft_keybinds::GridCoordinate;
-use warcraft_keybinds::GridLayout;
-use warcraft_keybinds::HotkeyToken;
-use warcraft_keybinds::RowIndex;
+use keybind_core_layout::GridLayout;
+use warcraft_core_grid::Coordinate;
+use keybind_core_hotkey::HotkeyToken;
 
 #[derive(Clone, Copy)]
 pub(super) struct GridCellContext {
     pub(super) grid_layout: Signal<GridLayout>,
-    pub(super) editing_layout_tile: Signal<Option<GridCoordinate>>,
-    pub(super) dragging_layout_tile: Signal<Option<GridCoordinate>>,
+    pub(super) editing_layout_tile: Signal<Option<Coordinate>>,
+    pub(super) dragging_layout_tile: Signal<Option<Coordinate>>,
     pub(super) grid_layout_service: GridLayoutService,
     pub(super) layout: GridLayout,
-    pub(super) editing_snapshot: Option<GridCoordinate>,
+    pub(super) editing_snapshot: Option<Coordinate>,
 }
 
 impl GridCellContext {
-    fn cell(&self, coordinate: GridCoordinate) -> LayoutTileView {
+    fn cell(&self, coordinate: Coordinate) -> LayoutTileView {
         let mut editing_layout_tile = self.editing_layout_tile;
         let mut dragging_layout_tile = self.dragging_layout_tile;
         let grid_layout = self.grid_layout;
         let grid_layout_service = self.grid_layout_service;
-        let column_index = coordinate.column();
-        let row_index = coordinate.row();
-        let letter_option = self.layout.letter_at(column_index, row_index);
-        let current_letter = letter_option
-            .map(|letter| letter.to_string())
-            .unwrap_or_default();
+        let current_letter = self.layout.letter(coordinate).to_string();
         let edit_state = self.editing_snapshot == Some(coordinate);
         let state = if edit_state {
             LayoutTileState::Editing
@@ -61,16 +53,12 @@ impl GridCellContext {
             let Some(source_cell) = source_option else {
                 return;
             };
-            let source_column = u8::from(source_cell.column());
-            let source_row = u8::from(source_cell.row());
-            let target_column = u8::from(coordinate.column());
-            let target_row = u8::from(coordinate.row());
-            if source_column == target_column && source_row == target_row {
+            if source_cell == coordinate {
                 dragging_layout_tile.set(None);
                 return;
             }
-            let mut next_layout = *grid_layout.read();
-            next_layout.swap_cells(source_column, source_row, target_column, target_row);
+            let current_layout = *grid_layout.read();
+            let next_layout = current_layout.swap_letters(source_cell, coordinate);
             grid_layout_service.select(next_layout);
             dragging_layout_tile.set(None);
         });
@@ -96,17 +84,9 @@ pub(super) struct LayoutGridCells {
 
 impl LayoutGridCells {
     pub(super) fn build(context: &GridCellContext) -> Self {
-        let mut cells: Vec<LayoutTileView> = Vec::new();
-        for row in 0..COMMAND_GRID_ROWS {
-            for column in 0..COMMAND_GRID_COLUMNS {
-                let column_index =
-                    ColumnIndex::try_from(column).expect("column is within the command grid");
-                let row_index = RowIndex::try_from(row).expect("row is within the command grid");
-                let coordinate = GridCoordinate::new(column_index, row_index);
-                let cell = context.cell(coordinate);
-                cells.push(cell);
-            }
-        }
+        let cells = GridLayout::coordinates()
+            .map(|coordinate| context.cell(coordinate))
+            .collect();
         Self { cells }
     }
 
@@ -118,7 +98,7 @@ impl LayoutGridCells {
 #[derive(Clone, Copy)]
 pub(super) struct LayoutPickerContext {
     pub(super) layout: GridLayout,
-    pub(super) active_cell: GridCoordinate,
+    pub(super) active_cell: Coordinate,
 }
 
 pub(super) struct LayoutPickerBoard {
@@ -129,22 +109,18 @@ impl LayoutPickerBoard {
     pub(super) fn build(context: &LayoutPickerContext) -> Self {
         let layout = context.layout;
         let active_cell = context.active_cell;
-        let current_letter = layout
-            .letter_at(active_cell.column(), active_cell.row())
-            .map(|character| character.to_ascii_uppercase());
+        let current_letter = layout.letter(active_cell);
         let rows = QWERTY_ROWS
             .iter()
             .map(|row| {
                 row.iter()
                     .map(|&letter| {
-                        let token = HotkeyToken::try_from(letter)
-                            .expect("QWERTY layout letters are A to Z");
-                        let upper_letter = letter.to_ascii_uppercase();
-                        let state = if Some(upper_letter) == current_letter {
+                        let letter =
+                            Letter::try_from(letter).expect("QWERTY layout letters are A to Z");
+                        let token = HotkeyToken::from(letter);
+                        let state = if letter == current_letter {
                             KeyPickerCellState::Current
-                        } else if let Some(partner_position) =
-                            layout.position_for_letter(upper_letter)
-                        {
+                        } else if let Some(partner_position) = layout.maybe_coordinate(letter) {
                             let row = u8::from(partner_position.row());
                             let column = u8::from(partner_position.column());
                             let display_name = format!("Column {column} Row {row}");
@@ -213,7 +189,7 @@ pub(super) struct LayoutActions {
 
 fn use_layout_actions(
     grid_layout: Signal<GridLayout>,
-    editing_layout_tile: Signal<Option<GridCoordinate>>,
+    editing_layout_tile: Signal<Option<Coordinate>>,
     update_hotkeys_on_move: Signal<bool>,
     on_open_change: Callback<bool>,
 ) -> LayoutActions {
@@ -243,13 +219,11 @@ fn use_layout_actions(
         let Some(active_cell) = *editing_layout_tile.read() else {
             return;
         };
-        let Ok(letter) = char::try_from(token) else {
+        let Some(letter) = token.maybe_letter() else {
             return;
         };
-        let mut next_layout = *grid_layout.read();
-        let active_column = u8::from(active_cell.column());
-        let active_row = u8::from(active_cell.row());
-        next_layout.assign_unique(active_column, active_row, letter);
+        let current_layout = *grid_layout.read();
+        let next_layout = current_layout.assign_letter(active_cell, letter);
         grid_layout_service.select(next_layout);
         editing_layout_tile.set(None);
     });
@@ -288,8 +262,8 @@ pub(super) fn use_grid_layout_editor_dialog(
     let editor_state = use_editor_state();
     let update_hotkeys_on_move = editor_state.update_hotkeys_on_move();
     let on_open_change = props.on_open_change;
-    let editing_layout_tile = use_signal::<Option<GridCoordinate>>(|| None);
-    let dragging_layout_tile = use_signal::<Option<GridCoordinate>>(|| None);
+    let editing_layout_tile = use_signal::<Option<Coordinate>>(|| None);
+    let dragging_layout_tile = use_signal::<Option<Coordinate>>(|| None);
     let grid_layout_service = use_grid_layout_service();
     let layout_snapshot = *grid_layout.read();
     let editing_snapshot = *editing_layout_tile.read();

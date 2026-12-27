@@ -1,13 +1,13 @@
 use super::clash_marker::ClashMarker;
 use super::pair_row::AbilityPair;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct ConflictAbilityData {
     pub(crate) name: String,
-    pub(crate) ability_id: WarcraftObjectId,
+    pub(crate) ability_id: ObjectIdentity,
     pub(crate) icon_url: Option<String>,
-    pub(crate) unit_id: WarcraftObjectId,
+    pub(crate) unit_id: ObjectIdentity,
 }
 
 #[derive(Clone, PartialEq)]

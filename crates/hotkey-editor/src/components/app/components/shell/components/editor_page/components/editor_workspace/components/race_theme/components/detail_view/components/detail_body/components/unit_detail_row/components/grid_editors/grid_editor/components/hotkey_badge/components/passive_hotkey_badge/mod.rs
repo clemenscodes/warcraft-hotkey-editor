@@ -11,7 +11,7 @@ use tw_macro::assert_component;
 
 #[component]
 pub fn PassiveHotkeyBadge(props: PassiveHotkeyBadgeModel) -> Element {
-    let label = props.letter.display_label();
+    let label = props.letter.to_string();
     rsx! {
         span {
             class: CLASS,

@@ -5,7 +5,7 @@ use dioxus::prelude::{Event, EventHandler, KeyboardData};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 
 pub(super) struct KeyPickerBoardPresentation {
     pub(super) columns: Vec<KeyColumn>,

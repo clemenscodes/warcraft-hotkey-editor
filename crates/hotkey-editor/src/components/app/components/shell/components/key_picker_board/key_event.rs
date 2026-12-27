@@ -1,4 +1,4 @@
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 
 pub(crate) struct BrowserKeyEvent<'a> {
     key: &'a str,

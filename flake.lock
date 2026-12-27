@@ -348,11 +348,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1798376527,
-        "narHash": "sha256-Fj5EcY658EzlZddjoAAUh4i4Ye0oVgAfcTKb2Q7iTDU=",
+        "lastModified": 1798382016,
+        "narHash": "sha256-a+0N67WsYri9TLMKwk4MC27NQmbIpLYRCZNseJKcuOs=",
         "owner": "clemenscodes",
         "repo": "tw-lint",
-        "rev": "2d46ec2cc6c7ff06c5e70015cbec97ac5f38e294",
+        "rev": "c39046d9d3f31f7a97c90e8a4b9a62ec9293cd2f",
         "type": "github"
       },
       "original": {

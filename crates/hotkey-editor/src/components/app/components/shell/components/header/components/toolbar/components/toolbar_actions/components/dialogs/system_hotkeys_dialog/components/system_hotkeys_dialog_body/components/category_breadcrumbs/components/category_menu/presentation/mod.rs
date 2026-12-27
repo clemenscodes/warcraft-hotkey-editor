@@ -1,10 +1,10 @@
 use super::model::CategoryMenuModel;
 use dioxus::prelude::{ReadableExt, Signal};
-use warcraft_api::SystemHotkeysCategory;
+use warcraft_core_hotkey::SystemHotkeyCategory;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct SystemHotkeysCategoryTabDescriptor {
-    pub(super) category: SystemHotkeysCategory,
+    pub(super) category: SystemHotkeyCategory,
     pub(super) is_active: bool,
     pub(super) has_separator: bool,
     pub(super) menu_open: bool,
@@ -16,8 +16,8 @@ pub(super) fn use_category_menu(
 ) -> Vec<SystemHotkeysCategoryTabDescriptor> {
     let active = *props.active_category.read();
     let menu_open = props.is_open;
-    let category_count = SystemHotkeysCategory::ALL.len();
-    SystemHotkeysCategory::ALL
+    let category_count = SystemHotkeyCategory::CATEGORIES.len();
+    SystemHotkeyCategory::CATEGORIES
         .iter()
         .copied()
         .enumerate()

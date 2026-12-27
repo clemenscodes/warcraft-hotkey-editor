@@ -27,7 +27,7 @@ pub fn UnitCategorySection(props: UnitCategorySectionModel) -> Element {
         if !collapse_state {
             for entry in cards {
                 UnitCard {
-                    key: "{entry.unit_id.value()}",
+                    key: "{entry.unit_id.text()}",
                     unit_id: entry.unit_id,
                     display_name: entry.display_name.clone(),
                     icon_path: entry.icon_path.clone(),

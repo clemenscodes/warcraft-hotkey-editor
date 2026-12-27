@@ -1,4 +1,5 @@
-use warcraft_api::{Race, WarcraftObjectId};
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_race::Race;
 
 const LAPTOP_UNITS_PER_PAGE: usize = 2;
 const NARROW_UNITS_PER_PAGE: usize = 1;
@@ -56,9 +57,9 @@ impl PagerPaging {
     pub(super) fn list_page_units(
         &self,
         page_index: usize,
-        roster: &[WarcraftObjectId],
+        roster: &[ObjectIdentity],
         races: &[Race],
-    ) -> Vec<WarcraftObjectId> {
+    ) -> Vec<ObjectIdentity> {
         let starts = self.page_starts(races);
         let Some(first_unit) = starts.get(page_index).copied() else {
             return Vec::new();

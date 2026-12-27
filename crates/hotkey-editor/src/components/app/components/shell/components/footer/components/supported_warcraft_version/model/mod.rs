@@ -3,12 +3,12 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::WarcraftVersion;
+use warcraft_core_version::Version;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SupportedWarcraftVersionModel {
     pub label: &'static str,
-    pub version: WarcraftVersion,
+    pub version: Version,
 }
 
 impl From<&SupportedWarcraftVersionView> for SupportedWarcraftVersionModel {

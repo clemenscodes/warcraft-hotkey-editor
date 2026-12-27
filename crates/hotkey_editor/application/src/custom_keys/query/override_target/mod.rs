@@ -1,164 +1,121 @@
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::query::Query;
+use crate::game_reference::GameReference;
+use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_core::query::Query;
+use keybind_application::slot::detail::{SlotDetail, SlotDetailQuery};
+use keybind_core_command_card::{GridRole, ReplacementUnits, UnitGrids};
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_api::WarcraftObjectId;
-use warcraft_keybinds::CustomKeys;
-use warcraft_keybinds::GridSlotId;
-use warcraft_keybinds::InspectorDetail;
-use warcraft_keybinds::UnitSlotContainers;
+use warcraft_core_identity::ObjectIdentity;
 
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Default)]
 pub struct OverrideTargetView {
-    detail: Option<InspectorDetail>,
-    active_container_slots: Rc<[GridSlotId]>,
+    detail: Option<SlotDetail>,
+    active_slots: Rc<[SlotIdentity]>,
+}
+
+impl Layer for OverrideTargetView {
+    type Layer = ApplicationLayer;
 }
 
 impl OverrideTargetView {
-    pub fn detail(&self) -> Option<InspectorDetail> {
-        self.detail.clone()
+    pub fn maybe_detail(&self) -> Option<&SlotDetail> {
+        self.detail.as_ref()
     }
 
-    pub fn active_container_slots(&self) -> Rc<[GridSlotId]> {
-        Rc::clone(&self.active_container_slots)
-    }
-}
-
-impl Default for OverrideTargetView {
-    fn default() -> Self {
-        let empty_slots: Vec<GridSlotId> = Vec::new();
-        let active_container_slots: Rc<[GridSlotId]> = Rc::from(empty_slots);
-        Self {
-            detail: None,
-            active_container_slots,
-        }
+    pub fn active_slots(&self) -> &Rc<[SlotIdentity]> {
+        &self.active_slots
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct OverrideTargetRequest {
-    pub unit_id: WarcraftObjectId,
-    pub selected_slot: Option<GridSlotId>,
-    pub uproot_state: bool,
-    pub from_research: bool,
-}
-
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct OverrideTargetQuery {
-    request: OverrideTargetRequest,
+    unit: ObjectIdentity,
+    selected_slot: Option<SlotIdentity>,
+    grid_role: GridRole,
 }
 
-impl From<OverrideTargetRequest> for OverrideTargetQuery {
-    fn from(request: OverrideTargetRequest) -> Self {
-        Self { request }
+impl From<(ObjectIdentity, Option<SlotIdentity>, GridRole)> for OverrideTargetQuery {
+    fn from(
+        (unit, selected_slot, grid_role): (ObjectIdentity, Option<SlotIdentity>, GridRole),
+    ) -> Self {
+        Self {
+            unit,
+            selected_slot,
+            grid_role,
+        }
     }
 }
 
 impl OverrideTargetQuery {
-    pub fn answer(&self, custom_keys: &Option<CustomKeys>) -> OverrideTargetView {
-        let unit_id = self.request.unit_id;
-        let containers = UnitSlotContainers::from(unit_id);
-        let owned_slot = self.owned_slot(&containers);
-        let active_container_slots = self.active_container_slots(&containers, &owned_slot);
-        let detail = self.detail(&containers, &owned_slot, custom_keys);
+    pub fn answer(
+        &self,
+        game_reference: &GameReference,
+        custom_keys: Option<&CustomKeys>,
+    ) -> OverrideTargetView {
+        let default_keys = CustomKeys::default();
+        let custom_keys = custom_keys.unwrap_or(&default_keys);
+        let unit_grids = game_reference.resolve_unit_grids(self.unit);
+        let owned_slot = self.maybe_owned_slot(&unit_grids);
+        let grid_role = self.resolve_grid_role(&unit_grids, owned_slot);
+        let command_card = unit_grids.maybe_command_card(grid_role);
+        let slot_identities = command_card
+            .into_iter()
+            .flat_map(|command_card| command_card.slot_identities());
         OverrideTargetView {
-            detail,
-            active_container_slots,
+            detail: owned_slot.map(|slot_identity| {
+                self.resolve_detail(game_reference, custom_keys, slot_identity)
+            }),
+            active_slots: slot_identities.collect(),
         }
     }
 
-    fn owned_slot(&self, containers: &UnitSlotContainers) -> Option<GridSlotId> {
-        let selected_slot = self.request.selected_slot?;
-        let ownership = Self::contains_slot(containers, &selected_slot);
-        if ownership {
-            return Some(selected_slot);
-        }
-        None
+    fn maybe_owned_slot(&self, unit_grids: &UnitGrids) -> Option<SlotIdentity> {
+        self.selected_slot.filter(|selected_slot| {
+            let mut slot_identities = unit_grids
+                .command_grids()
+                .iter()
+                .flat_map(|command_grid| command_grid.slot_identities());
+            slot_identities.any(|slot_identity| slot_identity == *selected_slot)
+        })
     }
 
-    fn contains_slot(containers: &UnitSlotContainers, slot: &GridSlotId) -> bool {
-        let command_card_slots = containers.command_card();
-        let in_command_card = command_card_slots.contains(slot);
-        if in_command_card {
-            return true;
-        }
-        let in_build_menu = containers.build_menu_contains(slot);
-        if in_build_menu {
-            return true;
-        }
-        let uprooted_menu_slots = containers.uprooted();
-        let in_uprooted_menu = Self::optional_contains(uprooted_menu_slots, slot);
-        if in_uprooted_menu {
-            return true;
-        }
-        let research_menu_slots = containers.research();
-        Self::optional_contains(research_menu_slots, slot)
-    }
-
-    fn optional_contains(slots: Option<Rc<[GridSlotId]>>, slot: &GridSlotId) -> bool {
-        match slots {
-            Some(present_slots) => present_slots.contains(slot),
-            None => false,
-        }
-    }
-
-    fn active_container_slots(
+    fn resolve_grid_role(
         &self,
-        containers: &UnitSlotContainers,
-        owned_slot: &Option<GridSlotId>,
-    ) -> Rc<[GridSlotId]> {
-        let empty_slots: Vec<GridSlotId> = Vec::new();
-        let empty_slot_list: Rc<[GridSlotId]> = Rc::from(empty_slots);
-        if self.request.uproot_state {
-            let uprooted_menu_slots = containers.uprooted();
-            return uprooted_menu_slots.unwrap_or(empty_slot_list);
+        unit_grids: &UnitGrids,
+        owned_slot: Option<SlotIdentity>,
+    ) -> GridRole {
+        let build_menu = unit_grids.maybe_command_card(GridRole::BuildMenu);
+        let mut build_slots = build_menu
+            .into_iter()
+            .flat_map(|command_card| command_card.slot_identities());
+        let has_build_slot = build_slots.any(|slot_identity| Some(slot_identity) == owned_slot);
+        if self.grid_role == GridRole::MainCommand && has_build_slot {
+            GridRole::BuildMenu
+        } else {
+            self.grid_role
         }
-        if self.request.from_research {
-            let research_menu_slots = containers.research();
-            return research_menu_slots.unwrap_or(empty_slot_list);
-        }
-        let in_build_menu = match owned_slot {
-            Some(slot) => containers.build_menu_contains(slot),
-            None => false,
-        };
-        if in_build_menu {
-            let build_menu_slots = containers.build_menu();
-            return build_menu_slots.unwrap_or(empty_slot_list);
-        }
-        containers.command_card()
     }
 
-    fn detail(
+    fn resolve_detail(
         &self,
-        containers: &UnitSlotContainers,
-        owned_slot: &Option<GridSlotId>,
-        custom_keys: &Option<CustomKeys>,
-    ) -> Option<InspectorDetail> {
-        let slot = owned_slot.as_ref()?;
-        let upgrade_unit_id = Self::upgrade_unit_id(containers, slot);
-        let host_unit_id = self.request.unit_id;
-        let uproot_state = self.request.uproot_state;
-        let from_research = self.request.from_research;
-        let detail = InspectorDetail::build(
-            slot,
-            custom_keys,
-            host_unit_id,
-            uproot_state,
-            from_research,
-            upgrade_unit_id,
-        );
-        Some(detail)
-    }
-
-    fn upgrade_unit_id(
-        containers: &UnitSlotContainers,
-        slot: &GridSlotId,
-    ) -> Option<WarcraftObjectId> {
-        let GridSlotId::Ability(ability_id) = slot else {
-            return None;
+        game_reference: &GameReference,
+        custom_keys: &CustomKeys,
+        slot_identity: SlotIdentity,
+    ) -> SlotDetail {
+        let catalog = game_reference.catalog();
+        let replacement_units = ReplacementUnits::from((catalog, self.unit));
+        let replacement_unit = match slot_identity {
+            SlotIdentity::Ability { ability_identity } => {
+                replacement_units.maybe_replacement_unit(ability_identity.object_identity())
+            }
+            SlotIdentity::OffState { .. } | SlotIdentity::Command { .. } => None,
         };
-        let train_upgrades = containers.train_upgrades();
-        let ability_object_id = ability_id.object_id();
-        train_upgrades.get(&ability_object_id).copied()
+        let detail_query = SlotDetailQuery::from((custom_keys, slot_identity))
+            .set_grid_role(self.grid_role)
+            .set_host_unit(Some(self.unit))
+            .set_replacement_unit(replacement_unit);
+        SlotDetail::from((catalog, detail_query))
     }
 }
 
@@ -172,83 +129,65 @@ impl Query for OverrideTargetQuery {
 
 #[cfg(test)]
 mod tests {
-    use super::OverrideTargetQuery;
-    use super::OverrideTargetRequest;
-    use warcraft_api::WarcraftApi;
-    use warcraft_keybinds::UnitSlotContainers;
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
-    fn first_unit_with_command_card() -> warcraft_api::WarcraftObjectId {
-        let api = WarcraftApi::default();
-        api.unit()
-            .all()
-            .map(|unit| unit.id())
-            .find(|unit_id| {
-                let containers = UnitSlotContainers::from(*unit_id);
-                let command_card = containers.command_card();
-                !command_card.is_empty()
-            })
-            .expect("at least one unit has a command card")
+    mod fixture {
+        use super::*;
+
+        pub(super) fn game_reference_factory() -> GameReference {
+            GameReference::from((catalog_factory(), ""))
+        }
+
+        pub(super) fn unit_slot_factory(
+            game_reference: &GameReference,
+        ) -> (ObjectIdentity, SlotIdentity) {
+            let units = game_reference.catalog_grids().units().iter();
+            let mut unit_slots = units.filter_map(|unit_grids| {
+                let main_grid = unit_grids.command_grids().first()?;
+                let slot_identity = main_grid.slot_identities().next()?;
+                Some((unit_grids.unit_identity(), slot_identity))
+            });
+            unit_slots.next().expect("a unit has a command card")
+        }
     }
 
     #[test]
-    fn reports_no_detail_when_nothing_is_selected() {
-        let unit_id = first_unit_with_command_card();
-        let request = OverrideTargetRequest {
-            unit_id,
-            selected_slot: None,
-            uproot_state: false,
-            from_research: false,
-        };
-        let query = OverrideTargetQuery::from(request);
-        let view = query.answer(&None);
-        assert!(view.detail().is_none());
+    fn a_missing_selection_has_no_detail() {
+        let game_reference = fixture::game_reference_factory();
+        let (unit, _) = fixture::unit_slot_factory(&game_reference);
+        let query = OverrideTargetQuery::from((unit, None, GridRole::MainCommand));
+
+        let view = query.answer(&game_reference, None);
+
+        assert_eq!(view.maybe_detail(), None);
+        assert!(!view.active_slots().is_empty());
     }
 
     #[test]
-    fn reports_a_detail_for_a_slot_the_unit_owns() {
-        let unit_id = first_unit_with_command_card();
-        let containers = UnitSlotContainers::from(unit_id);
-        let command_card = containers.command_card();
-        let owned_slot = *command_card.first().expect("command card is not empty");
-        let request = OverrideTargetRequest {
-            unit_id,
-            selected_slot: Some(owned_slot),
-            uproot_state: false,
-            from_research: false,
-        };
-        let query = OverrideTargetQuery::from(request);
-        let view = query.answer(&None);
-        assert!(view.detail().is_some());
+    fn a_slot_of_the_unit_has_a_detail() {
+        let game_reference = fixture::game_reference_factory();
+        let (unit, slot_identity) = fixture::unit_slot_factory(&game_reference);
+        let query = OverrideTargetQuery::from((unit, Some(slot_identity), GridRole::MainCommand));
+
+        let view = query.answer(&game_reference, None);
+
+        let detail = view.maybe_detail().map(|detail| detail.slot_identity());
+        assert_eq!(detail, Some(slot_identity));
     }
 
     #[test]
-    fn reports_no_detail_for_a_slot_the_unit_does_not_own() {
-        let api = WarcraftApi::default();
-        let host_unit_id = first_unit_with_command_card();
-        let host_containers = UnitSlotContainers::from(host_unit_id);
-        let foreign_slot = api
-            .unit()
-            .all()
-            .map(|unit| unit.id())
-            .filter(|unit_id| *unit_id != host_unit_id)
-            .filter_map(|unit_id| {
-                let containers = UnitSlotContainers::from(unit_id);
-                let command_card = containers.command_card();
-                command_card.first().copied()
-            })
-            .find(|slot| !OverrideTargetQuery::contains_slot(&host_containers, slot))
-            .expect("some other unit owns a slot this host does not");
-        let request = OverrideTargetRequest {
-            unit_id: host_unit_id,
-            selected_slot: Some(foreign_slot),
-            uproot_state: false,
-            from_research: false,
+    fn a_slot_of_a_foreign_unit_has_no_detail() {
+        let game_reference = fixture::game_reference_factory();
+        let (unit, _) = fixture::unit_slot_factory(&game_reference);
+        let foreign_unit = ObjectIdentity::new("zzzz");
+        let foreign_slot = SlotIdentity::Command {
+            command_identity: foreign_unit,
         };
-        let query = OverrideTargetQuery::from(request);
-        let view = query.answer(&None);
-        assert!(
-            view.detail().is_none(),
-            "a card must not build an override for a slot its unit does not own"
-        );
+        let query = OverrideTargetQuery::from((unit, Some(foreign_slot), GridRole::MainCommand));
+
+        let view = query.answer(&game_reference, None);
+
+        assert_eq!(view.maybe_detail(), None);
     }
 }

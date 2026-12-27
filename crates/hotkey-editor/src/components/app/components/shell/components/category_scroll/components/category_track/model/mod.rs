@@ -3,11 +3,11 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::UnitCatalogGroup;
+use warcraft_application::unit::listing::UnitGroup;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CategoryTrackModel {
-    pub groups: Vec<UnitCatalogGroup>,
+    pub groups: Vec<UnitGroup>,
 }
 
 impl From<&CategoryTrackView> for CategoryTrackModel {

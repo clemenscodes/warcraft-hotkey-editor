@@ -4,13 +4,13 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandConflictAbilityModel {
     #[props(into)]
     pub ability_name: String,
-    pub ability_id: WarcraftObjectId,
+    pub ability_id: ObjectIdentity,
     pub icon_url: Option<String>,
     pub extra_count: usize,
     pub inspection: InspectedAbility,

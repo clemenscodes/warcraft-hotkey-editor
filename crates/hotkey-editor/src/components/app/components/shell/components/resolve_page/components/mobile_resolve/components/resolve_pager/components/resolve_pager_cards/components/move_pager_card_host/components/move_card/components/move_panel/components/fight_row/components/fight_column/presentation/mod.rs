@@ -5,11 +5,11 @@ use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct FightColumnPresentation {
     pub(super) name: String,
-    pub(super) object_id: WarcraftObjectId,
+    pub(super) object_id: ObjectIdentity,
     pub(super) has_unit: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) icon_url: Option<String>,

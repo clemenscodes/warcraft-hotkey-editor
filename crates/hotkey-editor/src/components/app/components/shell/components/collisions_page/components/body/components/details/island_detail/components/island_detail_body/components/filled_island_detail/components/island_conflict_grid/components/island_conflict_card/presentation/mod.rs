@@ -4,11 +4,11 @@ use crate::services::carriers::InspectedAbility;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct IslandUnitData {
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
     pub(super) icon_url: Option<String>,
     pub(super) name: String,
 }
@@ -16,7 +16,7 @@ pub(crate) struct IslandUnitData {
 #[derive(Clone, PartialEq)]
 pub(crate) struct IslandAbilityData {
     pub(super) ability_name: String,
-    pub(super) ability_id: WarcraftObjectId,
+    pub(super) ability_id: ObjectIdentity,
     pub(super) icon_url: Option<String>,
     pub(super) extra_count: usize,
     pub(super) inspection: InspectedAbility,

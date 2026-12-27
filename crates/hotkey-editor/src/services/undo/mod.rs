@@ -2,20 +2,21 @@ pub mod context;
 
 use crate::repository::editor_history_repository::EditorHistoryRepository;
 use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_signal};
+use domain_driven_design_core::application_service::ApplicationService;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::dispatch::Dispatch;
+use domain_driven_design_core::layer::ApplicationLayer;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::service::SynchronousService;
 use hotkey_editor_application::editor_history::redo::Redo;
 use hotkey_editor_application::editor_history::snapshot_record::SnapshotRecord;
 use hotkey_editor_application::editor_history::undo::Undo;
-use stack_domain_driven_design_core::application_service::ApplicationService;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::dispatch::Dispatch;
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::service::SynchronousService;
-use warcraft_keybinds::CustomKeys;
-use warcraft_keybinds::EditorHistory;
-use warcraft_keybinds::EditorHistoryIdentity;
-use warcraft_keybinds::EditorSnapshot;
-use warcraft_keybinds::GridLayout;
+use hotkey_editor_application::game_reference::GameReference;
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_editor_history::EditorHistory;
+use keybind_core_editor_history::identity::EditorHistoryIdentity;
+use keybind_core_editor_history::snapshot::EditorSnapshot;
+use keybind_core_layout::GridLayout;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum UndoDirection {
@@ -32,6 +33,7 @@ struct KeyboardUndoRequest {
 #[derive(Clone, Copy)]
 pub struct UndoHistory {
     keys: Signal<Option<CustomKeys>>,
+    game_reference: Signal<GameReference>,
     grid_layout: Signal<GridLayout>,
     history: Signal<EditorHistory>,
     repository: EditorHistoryRepository,
@@ -40,11 +42,15 @@ pub struct UndoHistory {
 }
 
 impl UndoHistory {
-    pub fn use_history(keys: Signal<Option<CustomKeys>>, grid_layout: Signal<GridLayout>) -> Self {
-        let boot_present = snapshot_from_state(&keys, &grid_layout);
+    pub fn use_history(
+        keys: Signal<Option<CustomKeys>>,
+        game_reference: Signal<GameReference>,
+        grid_layout: Signal<GridLayout>,
+    ) -> Self {
+        let boot_present = snapshot_from_state(&keys, &game_reference, &grid_layout);
         let stored_history = EditorHistoryRepository::stored_history();
-        let mut loaded_history = stored_history.unwrap_or_default();
-        loaded_history.reseat_present(boot_present);
+        let stored_history = stored_history.unwrap_or_default();
+        let loaded_history = stored_history.replace_present_snapshot(boot_present);
         let history = use_signal(|| loaded_history);
         let persist_generation = use_signal::<u32>(|| 0);
         let repository = EditorHistoryRepository::from((history, persist_generation));
@@ -52,6 +58,7 @@ impl UndoHistory {
         let handled_request_generation = use_signal::<u32>(|| 0);
         Self {
             keys,
+            game_reference,
             grid_layout,
             history,
             repository,
@@ -76,11 +83,11 @@ impl UndoHistory {
     }
 
     pub(crate) fn can_undo(&self) -> bool {
-        self.history.read().can_undo()
+        self.history.read().maybe_undo_snapshot().is_some()
     }
 
     pub(crate) fn can_redo(&self) -> bool {
-        self.history.read().can_redo()
+        self.history.read().maybe_redo_snapshot().is_some()
     }
 
     fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
@@ -118,9 +125,9 @@ impl UndoHistory {
     fn apply(&self, snapshot: &EditorSnapshot) {
         let mut keys = self.keys;
         let mut grid_layout = self.grid_layout;
-        let restored_keys = CustomKeys::from_text(snapshot.keys_text());
+        let restored_keys = self.game_reference.peek().parse_keys(snapshot.keys_text());
         keys.set(Some(restored_keys));
-        if let Ok(restored_layout) = GridLayout::try_from(snapshot.grid_layout_text()) {
+        if let Ok(restored_layout) = snapshot.layout_text().parse::<GridLayout>() {
             grid_layout.set(restored_layout);
         }
     }
@@ -142,15 +149,21 @@ impl SynchronousService<EditorHistory> for UndoHistory {
 
 fn snapshot_from_state(
     keys: &Signal<Option<CustomKeys>>,
+    game_reference: &Signal<GameReference>,
     grid_layout: &Signal<GridLayout>,
 ) -> EditorSnapshot {
     let keys_text = keys
         .peek()
         .as_ref()
-        .map(|file| file.normalize().to_string())
+        .map(|file| {
+            game_reference
+                .peek()
+                .normalize_keys(file.clone())
+                .to_string()
+        })
         .unwrap_or_default();
-    let grid_layout_text = grid_layout.peek().to_storage_string();
-    EditorSnapshot::new(keys_text, grid_layout_text)
+    let grid_layout_text = grid_layout.peek().to_string();
+    EditorSnapshot::from((keys_text, grid_layout_text))
 }
 
 impl UndoHistory {

@@ -3,12 +3,12 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyOverrideHeaderModel {
     pub name_text: String,
-    pub object_id: WarcraftObjectId,
+    pub object_id: ObjectIdentity,
     pub show_hotkey_field: bool,
     pub hotkey_label: String,
     pub hotkey_edit_state: bool,

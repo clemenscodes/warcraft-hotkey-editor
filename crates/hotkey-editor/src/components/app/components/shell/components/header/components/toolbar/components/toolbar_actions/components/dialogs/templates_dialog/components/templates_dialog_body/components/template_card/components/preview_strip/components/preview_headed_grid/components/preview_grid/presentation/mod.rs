@@ -1,12 +1,12 @@
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::tile_face::TileFaceView;
-use warcraft_keybinds::GridCoordinate;
-use warcraft_keybinds::HotkeyToken;
-use warcraft_keybinds::RenderedTile;
+use warcraft_core_grid::Coordinate;
+use keybind_core_hotkey::HotkeyToken;
+use keybind_application::grid::tile::Tile;
 
 pub(super) struct PreviewTile {
-    pub(super) coordinate: GridCoordinate,
+    pub(super) coordinate: Coordinate,
     pub(super) icon: Option<String>,
     pub(super) label: String,
     pub(super) hotkey: HotkeyToken,
@@ -14,8 +14,8 @@ pub(super) struct PreviewTile {
     pub(super) state: GridTileState,
 }
 
-impl From<&RenderedTile> for PreviewTile {
-    fn from(tile: &RenderedTile) -> Self {
+impl From<&Tile> for PreviewTile {
+    fn from(tile: &Tile) -> Self {
         let face = TileFaceView::from(tile);
         let TileFaceView {
             coordinate,

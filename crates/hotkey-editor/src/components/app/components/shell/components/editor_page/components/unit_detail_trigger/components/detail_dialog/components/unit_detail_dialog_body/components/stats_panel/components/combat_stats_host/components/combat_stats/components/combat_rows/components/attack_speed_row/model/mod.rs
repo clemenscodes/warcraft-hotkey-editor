@@ -3,7 +3,7 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::AttackSpeed;
+use warcraft_core_statistics::AttackSpeed;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AttackSpeedRowModel {

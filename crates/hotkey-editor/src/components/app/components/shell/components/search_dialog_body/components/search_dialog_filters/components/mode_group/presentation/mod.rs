@@ -3,7 +3,8 @@ use crate::components::app::components::shell::components::search_dialog_body::c
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt};
-use warcraft_api::{UnitMode, UnitModeSelection};
+use warcraft_core_unit::UnitMode;
+use warcraft_application::unit::filter::mode_selection::ModeSelection;
 
 pub(super) fn use_mode_group() -> Vec<SegmentChoice> {
     let navigation = use_view_navigation();
@@ -11,9 +12,9 @@ pub(super) fn use_mode_group() -> Vec<SegmentChoice> {
     let selected_slot = editor.selected_slot();
     let unit_modes = navigation.unit_modes();
     let current = *unit_modes.read();
-    let melee = UnitModeSelection::only(UnitMode::Melee);
-    let campaign = UnitModeSelection::only(UnitMode::Campaign);
-    let both = UnitModeSelection::both();
+    let melee = ModeSelection::from(UnitMode::Melee);
+    let campaign = ModeSelection::from(UnitMode::Campaign);
+    let both = ModeSelection::EveryMode;
     let melee_active = current == melee;
     let campaign_active = current == campaign;
     let both_active = current == both;

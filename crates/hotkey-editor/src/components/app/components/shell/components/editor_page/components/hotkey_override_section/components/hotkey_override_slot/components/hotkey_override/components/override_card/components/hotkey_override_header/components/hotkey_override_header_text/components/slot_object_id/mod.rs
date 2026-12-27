@@ -16,7 +16,7 @@ pub fn SlotObjectId(props: SlotObjectIdModel) -> Element {
     rsx! {
         code {
             class: CLASS,
-            {props.object_id.value()}
+            {props.object_id.text()}
         }
     }
 }

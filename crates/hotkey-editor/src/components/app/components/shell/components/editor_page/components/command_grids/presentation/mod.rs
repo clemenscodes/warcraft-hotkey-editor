@@ -9,7 +9,9 @@ use crate::services::editor_state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use dioxus::prelude::Signal;
 use std::rc::Rc;
-use warcraft_keybinds::{CustomKeys, GridLayout, GridSlotId};
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_layout::GridLayout;
+use keybind_core_slot::SlotIdentity;
 
 pub(super) struct CommandGridsPresentation {
     pub(super) command_card: GridEditorView,
@@ -84,7 +86,7 @@ impl CommandGridsPresentation {
         editor: EditorState,
         drag_state: DragState,
         heading: &'static str,
-        slot_ids: Rc<[GridSlotId]>,
+        slot_ids: Rc<[SlotIdentity]>,
     ) -> GridEditorView {
         let host_unit_id = props.unit_id;
         GridEditorView {

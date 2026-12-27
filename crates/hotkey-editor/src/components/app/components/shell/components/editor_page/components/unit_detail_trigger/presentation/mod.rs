@@ -4,11 +4,11 @@ use dioxus::prelude::{Callback, EventHandler, MouseEvent, PointerEvent, use_sign
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct UnitDetailTriggerPresentation {
     pub(super) icon_url: Option<String>,
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
     pub(super) open: bool,
     pub(super) onpointerdown: EventHandler<PointerEvent>,
     pub(super) onclick: EventHandler<MouseEvent>,

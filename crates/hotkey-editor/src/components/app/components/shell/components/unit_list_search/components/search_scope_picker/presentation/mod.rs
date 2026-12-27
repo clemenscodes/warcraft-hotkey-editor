@@ -5,7 +5,7 @@ use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt, use_si
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::SearchField;
+use warcraft_application::unit::filter::search::SearchField;
 
 pub(super) struct SearchScopePickerPresentation {
     pub(super) is_open: bool,

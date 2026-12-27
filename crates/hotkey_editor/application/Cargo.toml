@@ -9,6 +9,21 @@ description = "The commands and queries of the hotkey editor over the aggregates
 path = "src/lib.rs"
 
 [dependencies]
-stack_domain_driven_design_core = { workspace = true }
-warcraft-api = { workspace = true }
-warcraft-keybinds = { workspace = true }
+domain_driven_design_core = { workspace = true }
+keybind_application = { workspace = true }
+keybind_core_collision = { workspace = true }
+keybind_core_command_card = { workspace = true }
+keybind_core_conflict = { workspace = true }
+keybind_core_custom_keys = { workspace = true }
+keybind_core_editor_history = { workspace = true }
+keybind_core_hotkey = { workspace = true }
+keybind_core_layout = { workspace = true }
+keybind_core_modification = { workspace = true }
+keybind_core_slot = { workspace = true }
+warcraft_core_catalog = { workspace = true }
+warcraft_core_grid = { workspace = true }
+warcraft_core_identity = { workspace = true }
+warcraft_core_key = { workspace = true }
+
+[dev-dependencies]
+warcraft_core_catalog = { workspace = true, features = ["fixture"] }

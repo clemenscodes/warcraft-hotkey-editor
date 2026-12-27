@@ -13,7 +13,7 @@ use tw_macro::assert_component;
 pub fn FightNamePlate(props: FightNamePlateModel) -> Element {
     let name = props.name;
     let object_id = props.object_id;
-    let object_id_value = object_id.value();
+    let object_id_value = object_id.text();
     rsx! {
         div {
             class: CLASS,

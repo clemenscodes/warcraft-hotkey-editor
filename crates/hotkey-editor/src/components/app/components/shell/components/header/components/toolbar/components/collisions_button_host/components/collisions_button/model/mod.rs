@@ -3,7 +3,7 @@ use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::CollisionSummary;
+use keybind_core_collision::CollisionSummary;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CollisionsButtonModel {

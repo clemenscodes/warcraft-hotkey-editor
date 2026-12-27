@@ -3,11 +3,11 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::GridCoordinate;
+use warcraft_core_grid::Coordinate;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CoordinateModel {
-    pub coordinate: GridCoordinate,
+    pub coordinate: Coordinate,
 }
 
 impl From<&CoordinateView> for CoordinateModel {

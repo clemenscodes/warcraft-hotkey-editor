@@ -1,8 +1,18 @@
-use warcraft_api::{
-    ArmorFigure as Armor, AttackRange, AttackSpeed, AttributeStatistic, DamagePerSecond,
-    DamageRange, EffectiveHitPoints, Evasion, Gain, HitPoints, HitPointsRegen, Mana, ManaRegen,
-};
-use warcraft_api::{AttackType, DefenseType};
+use warcraft_core_combat::AttackType;
+use warcraft_core_combat::DefenseType;
+use warcraft_core_statistics::ArmorFigure;
+use warcraft_core_statistics::AttackRange;
+use warcraft_core_statistics::AttackSpeed;
+use warcraft_core_statistics::AttributeStatistic;
+use warcraft_core_statistics::DamageRange;
+use warcraft_core_statistics::DamageRate;
+use warcraft_core_statistics::EffectiveHitPoints;
+use warcraft_core_statistics::Evasion;
+use warcraft_core_statistics::Gain;
+use warcraft_core_statistics::HitPointRegeneration;
+use warcraft_core_statistics::HitPoints;
+use warcraft_core_statistics::Mana;
+use warcraft_core_statistics::ManaRegeneration;
 
 pub trait StatFigure: Copy + PartialEq + 'static {
     fn display(&self) -> String;
@@ -12,7 +22,7 @@ pub trait StatFigure: Copy + PartialEq + 'static {
 
 impl StatFigure for HitPoints {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.point_count();
         value.to_string()
     }
 
@@ -23,7 +33,7 @@ impl StatFigure for HitPoints {
 
 impl StatFigure for Mana {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.point_count();
         value.to_string()
     }
 
@@ -33,9 +43,9 @@ impl StatFigure for Mana {
     }
 }
 
-impl StatFigure for Armor {
+impl StatFigure for ArmorFigure {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("{value:.0}")
     }
 
@@ -46,7 +56,7 @@ impl StatFigure for Armor {
 
 impl StatFigure for EffectiveHitPoints {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("{value:.0}")
     }
 
@@ -68,7 +78,7 @@ impl StatFigure for Evasion {
 
 impl StatFigure for Gain {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("+{value:.1}")
     }
 
@@ -78,9 +88,9 @@ impl StatFigure for Gain {
     }
 }
 
-impl StatFigure for HitPointsRegen {
+impl StatFigure for HitPointRegeneration {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("+{value:.2}")
     }
 
@@ -90,9 +100,9 @@ impl StatFigure for HitPointsRegen {
     }
 }
 
-impl StatFigure for ManaRegen {
+impl StatFigure for ManaRegeneration {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("+{value:.2}")
     }
 
@@ -104,7 +114,7 @@ impl StatFigure for ManaRegen {
 
 impl StatFigure for AttributeStatistic {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.point_count();
         value.to_string()
     }
 
@@ -115,8 +125,8 @@ impl StatFigure for AttributeStatistic {
 
 impl StatFigure for DamageRange {
     fn display(&self) -> String {
-        let minimum = self.minimum();
-        let maximum = self.maximum();
+        let minimum = self.minimum_damage();
+        let maximum = self.maximum_damage();
         format!("{minimum}\u{2013}{maximum}")
     }
 
@@ -127,7 +137,7 @@ impl StatFigure for DamageRange {
 
 impl StatFigure for AttackRange {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.distance();
         value.to_string()
     }
 
@@ -138,7 +148,7 @@ impl StatFigure for AttackRange {
 
 impl StatFigure for AttackSpeed {
     fn display(&self) -> String {
-        let cooldown_seconds = self.cooldown_seconds();
+        let cooldown_seconds = self.cooldown();
         format!("{cooldown_seconds:.2}s")
     }
 
@@ -147,9 +157,9 @@ impl StatFigure for AttackSpeed {
     }
 }
 
-impl StatFigure for DamagePerSecond {
+impl StatFigure for DamageRate {
     fn display(&self) -> String {
-        let value = self.value();
+        let value = self.figure();
         format!("{value:.1}")
     }
 

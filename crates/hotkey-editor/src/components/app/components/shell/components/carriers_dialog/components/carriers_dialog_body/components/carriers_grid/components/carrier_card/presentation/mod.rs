@@ -1,7 +1,7 @@
 use crate::services::carriers::CarrierUnitView;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct CarrierCardInputs {
     pub(super) carrier: CarrierUnitView,
@@ -13,7 +13,7 @@ pub(super) struct CarrierCardPresentation {
     pub(super) icon_alt: String,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) name: String,
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
 }
 
 impl From<CarrierCardInputs> for CarrierCardPresentation {

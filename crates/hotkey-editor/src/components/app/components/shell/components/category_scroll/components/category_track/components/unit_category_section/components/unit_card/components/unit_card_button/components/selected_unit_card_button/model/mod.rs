@@ -4,14 +4,14 @@ use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SelectedUnitCardButtonModel {
     pub icon_path: Option<IconUrl>,
     #[props(into)]
     pub display_name: String,
-    pub unit_id: WarcraftObjectId,
+    pub unit_id: ObjectIdentity,
     pub onclick: EventHandler<MouseEvent>,
     pub onkeydown: EventHandler<KeyboardEvent>,
 }

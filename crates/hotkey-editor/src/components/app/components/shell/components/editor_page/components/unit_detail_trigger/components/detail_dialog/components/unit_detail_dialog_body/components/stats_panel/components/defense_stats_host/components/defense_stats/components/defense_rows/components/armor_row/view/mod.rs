@@ -1,7 +1,7 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_api::ArmorFigure as Armor;
+use warcraft_core_statistics::ArmorFigure as Armor;
 
 #[derive(Clone, PartialEq)]
 pub struct ArmorRowView {

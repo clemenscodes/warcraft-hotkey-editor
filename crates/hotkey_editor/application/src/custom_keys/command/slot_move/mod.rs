@@ -1,45 +1,74 @@
-use stack_domain_driven_design_core::change::Change;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use warcraft_keybinds::CustomKeys;
-use warcraft_keybinds::GridLayout;
-use warcraft_keybinds::GridSlotId;
-use warcraft_keybinds::MoveRequest;
+use crate::game_reference::GameReference;
+use domain_driven_design_core::change::Change;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use keybind_application::grid::GridBehavior;
+use keybind_core_custom_keys::CustomKeys;
+use keybind_core_layout::GridLayout;
+use keybind_core_modification::hotkey::HotkeyPolicy;
+use keybind_core_modification::movement;
+use keybind_core_modification::movement::DisplacementPolicy;
+use keybind_core_slot::SlotIdentity;
+use std::sync::Arc;
+use warcraft_core_grid::Coordinate;
 
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct SlotMove {
-    layout: GridLayout,
-    slot_ids: Vec<GridSlotId>,
-    moving_slot: GridSlotId,
-    target_column: u8,
-    target_row: u8,
-    is_research_context: bool,
-    prevent_swap: bool,
-    prevent_co_move: bool,
-    assign_hotkey_on_move: bool,
+    game_reference: GameReference,
+    grid_layout: GridLayout,
+    slot_identities: Arc<[SlotIdentity]>,
+    source_slot: SlotIdentity,
+    target: Coordinate,
+    grid_behavior: GridBehavior,
+    displacement_policy: DisplacementPolicy,
+    hotkey_policy: HotkeyPolicy,
 }
 
-impl From<&MoveRequest<'_>> for SlotMove {
-    fn from(request: &MoveRequest<'_>) -> Self {
-        let layout = request.layout();
-        let slot_ids = request.slot_ids().to_vec();
-        let moving_slot = *request.moving_slot();
-        let target_column = request.target_column();
-        let target_row = request.target_row();
-        let is_research_context = request.is_research_context();
-        let prevent_swap = request.prevent_swap();
-        let prevent_co_move = request.prevent_co_move();
-        let assign_hotkey_on_move = request.assign_hotkey_on_move();
+impl
+    From<(
+        GameReference,
+        GridLayout,
+        Arc<[SlotIdentity]>,
+        SlotIdentity,
+        Coordinate,
+        GridBehavior,
+    )> for SlotMove
+{
+    fn from(
+        (game_reference, grid_layout, slot_identities, source_slot, target, grid_behavior): (
+            GameReference,
+            GridLayout,
+            Arc<[SlotIdentity]>,
+            SlotIdentity,
+            Coordinate,
+            GridBehavior,
+        ),
+    ) -> Self {
         Self {
-            layout,
-            slot_ids,
-            moving_slot,
-            target_column,
-            target_row,
-            is_research_context,
-            prevent_swap,
-            prevent_co_move,
-            assign_hotkey_on_move,
+            game_reference,
+            grid_layout,
+            slot_identities,
+            source_slot,
+            target,
+            grid_behavior,
+            displacement_policy: DisplacementPolicy::default(),
+            hotkey_policy: HotkeyPolicy::default(),
+        }
+    }
+}
+
+impl SlotMove {
+    pub fn set_displacement_policy(self, displacement_policy: DisplacementPolicy) -> Self {
+        Self {
+            displacement_policy,
+            ..self
+        }
+    }
+
+    pub fn set_hotkey_policy(self, hotkey_policy: HotkeyPolicy) -> Self {
+        Self {
+            hotkey_policy,
+            ..self
         }
     }
 }
@@ -51,30 +80,18 @@ impl Layer for SlotMove {
 impl Command<CustomKeys> for SlotMove {
     type Outcome = ();
 
-    fn change_aggregate(self, mut keys: CustomKeys) -> Change<CustomKeys, Self::Outcome> {
-        let Self {
-            layout,
-            slot_ids,
-            moving_slot,
-            target_column,
-            target_row,
-            is_research_context,
-            prevent_swap,
-            prevent_co_move,
-            assign_hotkey_on_move,
-        } = self;
-        let request = MoveRequest::new(
-            layout,
-            &slot_ids,
-            &moving_slot,
-            target_column,
-            target_row,
-            is_research_context,
-        )
-        .with_prevent_swap(prevent_swap)
-        .with_prevent_co_move(prevent_co_move)
-        .with_assign_hotkey_on_move(assign_hotkey_on_move);
-        keys.move_slot(&request);
-        Change::from((keys, ()))
+    fn change_aggregate(self, custom_keys: CustomKeys) -> Change<CustomKeys, Self::Outcome> {
+        let slot_move = movement::SlotMove::from((
+            self.grid_layout,
+            &*self.slot_identities,
+            self.source_slot,
+            self.target,
+        ));
+        let slot_move = self.grid_behavior.configure_move(slot_move);
+        let slot_move = slot_move.set_displacement_policy(self.displacement_policy);
+        let slot_move = slot_move.set_hotkey_policy(self.hotkey_policy);
+        let catalog = self.game_reference.catalog();
+        let custom_keys = slot_move.change_keys(catalog, custom_keys);
+        Change::from((custom_keys, ()))
     }
 }

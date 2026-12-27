@@ -17,8 +17,8 @@ use tw_macro::assert_component;
 #[component]
 pub fn HotkeyOverrideSection(props: HotkeyOverrideSectionModel) -> Element {
     let override_target = props.override_target;
-    let detail = override_target.detail();
-    let active_container_slots = override_target.active_container_slots();
+    let detail = override_target.maybe_detail().cloned();
+    let active_container_slots = override_target.active_slots().clone();
     rsx! {
         aside {
             class: CLASS,

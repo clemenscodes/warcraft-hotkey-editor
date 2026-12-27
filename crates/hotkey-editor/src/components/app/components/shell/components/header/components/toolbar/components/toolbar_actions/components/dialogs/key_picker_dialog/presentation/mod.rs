@@ -10,7 +10,8 @@ use dioxus::prelude::{Callback, EventHandler};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_keybinds::{HotkeyToken, KeyCode};
+use keybind_core_hotkey::HotkeyToken;
+use warcraft_core_key::KeyCode;
 
 pub(super) struct LetterColumnInputs {
     pub(super) rows: Vec<Vec<KeyPickerCell>>,
@@ -28,10 +29,9 @@ impl From<LetterColumnInputs> for KeyColumn {
                 let token = cell.token();
                 let key_code = KeyCode::from(token);
                 let label = token.to_string();
-                let single_character = char::try_from(token);
-                let width = match single_character {
-                    Ok(_) => KeyWidth::Standard,
-                    Err(_) => KeyWidth::Wide,
+                let width = match token.maybe_letter() {
+                    Some(_) => KeyWidth::Standard,
+                    None => KeyWidth::Wide,
                 };
                 let anchor = if key_index == 0 {
                     TooltipAnchor::Left

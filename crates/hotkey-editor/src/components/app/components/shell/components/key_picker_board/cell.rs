@@ -1,7 +1,7 @@
 use crate::components::app::components::shell::components::tooltip::{
     TooltipAnchor, TooltipPosition,
 };
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub enum KeyWidth {

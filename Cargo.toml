@@ -19,22 +19,44 @@ dioxus = { version = "=0.7.10" }
 dioxus-core = { version = "=0.7.10" }
 dioxus-router = { version = "=0.7.10" }
 dioxus-signals = { version = "=0.7.10" }
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
-browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
-browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
-browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
-browser_infrastructure_file_picker_input_element = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_file_picker_input_element = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
 hotkey_editor_application = { path = "crates/hotkey_editor/application" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-frame_infrastructure_container_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
-frame_infrastructure_region_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
-toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
-toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
+frame_infrastructure_container_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
+frame_infrastructure_region_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
+toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
+toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
 tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.4.0" }
 dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "9a758255ea26e2b20c8cecf4c1c946feb9e71da7", default-features = false }
-warcraft-api = { git = "https://github.com/clemenscodes/warcraft-data", rev = "84d2127393fb3fa986be3a35df4c54688b48c8e6" }
-warcraft-keybinds = { git = "https://github.com/clemenscodes/warcraft-data", rev = "84d2127393fb3fa986be3a35df4c54688b48c8e6" }
-stack_domain_driven_design_core = { git = "https://github.com/clemenscodes/warcraft-data", rev = "84d2127393fb3fa986be3a35df4c54688b48c8e6" }
+keybind_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_collision = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_command_card = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_conflict = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_custom_keys = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_editor_history = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_hotkey = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_layout = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_modification = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_core_slot = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+keybind_infrastructure_template_catalog_memory = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_catalog = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_combat = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_grid = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_hotkey = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_identity = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_key = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_object = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_race = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_statistics = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_text = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_unit = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_core_version = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
+warcraft_infrastructure_catalog_source_json = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
 
 # The dev build stays debuggable but is not left at opt-level 0: unoptimised
 # Rust in WASM runs many times slower, and the dependencies (dioxus, wasm-bindgen

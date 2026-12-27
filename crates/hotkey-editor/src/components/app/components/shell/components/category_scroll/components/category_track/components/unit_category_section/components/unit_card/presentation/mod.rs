@@ -7,12 +7,12 @@ use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, ReadableExt, Writ
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct UnitCardPresentation {
     pub(super) icon_path: Option<IconUrl>,
     pub(super) display_name: String,
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
     pub(super) selection_state: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) onkeydown: EventHandler<KeyboardEvent>,

@@ -1,10 +1,10 @@
 use crate::components::app::components::shell::components::resolve_page::presentation::MoveView;
 use crate::services::carriers::InspectedAbility;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct AnchorColumnPresentation {
     pub(super) name: String,
-    pub(super) object_id: WarcraftObjectId,
+    pub(super) object_id: ObjectIdentity,
     pub(super) icon_url: Option<String>,
     pub(super) carrier_count: usize,
     pub(super) is_winner: bool,

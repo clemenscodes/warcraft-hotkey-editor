@@ -6,12 +6,12 @@ pub enum MatchupStrength {
     Weak,
 }
 
-impl From<warcraft_api::MatchupStrength> for MatchupStrength {
-    fn from(strength: warcraft_api::MatchupStrength) -> Self {
+impl From<warcraft_core_statistics::MatchupStrength> for MatchupStrength {
+    fn from(strength: warcraft_core_statistics::MatchupStrength) -> Self {
         match strength {
-            warcraft_api::MatchupStrength::Strong => Self::Strong,
-            warcraft_api::MatchupStrength::Neutral => Self::Neutral,
-            warcraft_api::MatchupStrength::Weak => Self::Weak,
+            warcraft_core_statistics::MatchupStrength::Strength => Self::Strong,
+            warcraft_core_statistics::MatchupStrength::Balance => Self::Neutral,
+            warcraft_core_statistics::MatchupStrength::Weakness => Self::Weak,
         }
     }
 }

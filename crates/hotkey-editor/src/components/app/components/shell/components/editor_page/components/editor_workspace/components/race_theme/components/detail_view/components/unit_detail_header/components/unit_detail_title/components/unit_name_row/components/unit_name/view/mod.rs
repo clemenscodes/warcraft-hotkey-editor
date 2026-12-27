@@ -4,7 +4,7 @@ use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitNameView {
-    pub text: &'static str,
+    pub text: String,
 }
 
 impl Layer for UnitNameView {

@@ -2,7 +2,7 @@ use super::model::PickerBoardHostModel;
 use crate::components::app::components::shell::components::key_picker_board::BrowserKeyEvent;
 use dioxus::prelude::{WritableExt, use_drop, use_effect, use_hook, use_signal};
 use std::rc::Rc;
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 

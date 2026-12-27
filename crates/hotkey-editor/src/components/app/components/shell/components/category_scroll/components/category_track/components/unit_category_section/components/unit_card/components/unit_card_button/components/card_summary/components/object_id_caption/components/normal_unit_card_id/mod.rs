@@ -14,7 +14,7 @@ pub fn NormalUnitCardId(props: NormalUnitCardIdModel) -> Element {
     rsx! {
         code {
             class: CLASS,
-            {props.unit_id.value()}
+            {props.unit_id.text()}
         }
     }
 }

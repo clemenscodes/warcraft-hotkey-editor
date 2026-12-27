@@ -1,7 +1,6 @@
 use super::model::RaceTabsModel;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent};
-use warcraft_api::AllRaces;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 pub(super) struct RaceTabsPresentation {
     pub(super) tabs: Vec<RaceTabItem>,
@@ -46,10 +45,10 @@ impl From<&RaceTabsModel> for RaceTabsPresentation {
     fn from(model: &RaceTabsModel) -> Self {
         let current_race = model.active_race;
         let on_select = model.on_select;
-        let all_races = AllRaces::ALL;
+        let all_races = Race::RACES;
         let tabs = all_races
             .iter()
-            .map(|race| RaceTabItem::from((race, current_race, on_select)))
+            .map(|race| RaceTabItem::from((*race, current_race, on_select)))
             .collect();
         Self { tabs }
     }

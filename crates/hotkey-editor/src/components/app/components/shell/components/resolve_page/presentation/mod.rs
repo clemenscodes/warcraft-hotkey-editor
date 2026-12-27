@@ -14,27 +14,33 @@ use dioxus::prelude::{
 };
 use domain_driven_design_core::command::SynchronousCommandHandler;
 use gloo_timers::future::TimeoutFuture;
+use keybind_core_command_card::SlotName;
+use keybind_core_conflict::plan::CascadePlan;
+use keybind_core_conflict::plan::MoveReason;
+use keybind_core_slot::SlotIdentity;
 use std::collections::{HashMap, HashSet};
 use toast_application::announcement::Announcement;
 use toast_application::announcement::lifetime::Lifetime;
 use toast_application::announcement::status::Status;
-use warcraft_api::WarcraftObjectId;
-use warcraft_keybinds::{CascadePlan, GridCoordinate, GridSlotId, MoveReason};
+use warcraft_core_catalog::Catalog;
+use warcraft_core_grid::Coordinate;
+use warcraft_core_identity::ObjectIdentity;
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct AbilityDisplay {
-    object_id: WarcraftObjectId,
+    object_id: ObjectIdentity,
     name: String,
     icon_url: Option<String>,
 }
 
-impl From<GridSlotId> for AbilityDisplay {
-    fn from(slot_id: GridSlotId) -> Self {
-        let object_id = slot_id.id();
-        let icon = ResolvedIcon::lookup(object_id);
+impl From<(&Catalog, SlotIdentity)> for AbilityDisplay {
+    fn from((catalog, slot_id): (&Catalog, SlotIdentity)) -> Self {
+        let object_id = slot_id.object_identity();
+        let icon = ResolvedIcon::from((catalog, object_id));
         let icon_url = icon.icon_url().map(str::to_owned);
         let name = match icon.name() {
             Some(name) => name.to_owned(),
-            None => slot_id.display_name(None, None),
+            None => String::from(SlotName::from((catalog, slot_id)).text()),
         };
         Self {
             object_id,
@@ -119,20 +125,17 @@ pub struct ReasonParts {
     label: &'static str,
     partner_ability: Option<AbilityDisplay>,
     carrier_count: Option<usize>,
-    carrier_unit_ids: Vec<WarcraftObjectId>,
+    carrier_unit_ids: Vec<ObjectIdentity>,
     is_swap: bool,
     category: MoveCategory,
 }
 
-impl From<&MoveReason> for ReasonParts {
-    fn from(reason: &MoveReason) -> Self {
+impl From<(&Catalog, &MoveReason)> for ReasonParts {
+    fn from((catalog, reason): (&Catalog, &MoveReason)) -> Self {
         match reason {
-            MoveReason::Fight {
-                anchor_slot,
-                anchor_carrier_unit_ids,
-            } => {
-                let anchor = AbilityDisplay::from(*anchor_slot);
-                let carrier_unit_ids: Vec<WarcraftObjectId> = anchor_carrier_unit_ids.to_vec();
+            MoveReason::Fight { anchor, carriers } => {
+                let anchor = AbilityDisplay::from((catalog, *anchor));
+                let carrier_unit_ids: Vec<ObjectIdentity> = carriers.identities().to_vec();
                 let anchor_carrier_count = carrier_unit_ids.len();
                 Self {
                     label: "Fight",
@@ -143,8 +146,8 @@ impl From<&MoveReason> for ReasonParts {
                     category: MoveCategory::Fight,
                 }
             }
-            MoveReason::Swap { swapped_with } => {
-                let partner = AbilityDisplay::from(*swapped_with);
+            MoveReason::Swap { counterpart } => {
+                let partner = AbilityDisplay::from((catalog, *counterpart));
                 Self {
                     label: "Swap",
                     partner_ability: Some(partner),
@@ -178,10 +181,10 @@ impl From<&MoveReason> for ReasonParts {
 pub struct MoveView {
     mover: AbilityDisplay,
     mover_carriers: usize,
-    mover_unit_id: Option<WarcraftObjectId>,
-    mover_carrier_unit_ids: Vec<WarcraftObjectId>,
-    from: GridCoordinate,
-    to: GridCoordinate,
+    mover_unit_id: Option<ObjectIdentity>,
+    mover_carrier_unit_ids: Vec<ObjectIdentity>,
+    from: Coordinate,
+    to: Coordinate,
     reason: ReasonParts,
 }
 
@@ -196,8 +199,8 @@ impl MoveView {
 pub struct UnresolvedView {
     ability: AbilityDisplay,
     carrier_count: usize,
-    carrier_unit_ids: Vec<WarcraftObjectId>,
-    position: GridCoordinate,
+    carrier_unit_ids: Vec<ObjectIdentity>,
+    position: Coordinate,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -222,36 +225,43 @@ impl PlanView {
         total
     }
 
-    pub fn build(plan: &CascadePlan) -> Self {
+    pub fn build(catalog: &Catalog, plan: &CascadePlan) -> Self {
         let plan_moves = plan.moves();
         let mut moves_by_slot = HashMap::new();
         for planned_move in plan_moves {
-            let slot_key = planned_move.slot_id().id();
+            let slot_key = planned_move
+                .node_identity()
+                .slot_identity()
+                .object_identity();
             moves_by_slot.insert(slot_key, planned_move);
         }
-        let mut consumed_swap_slots: HashSet<WarcraftObjectId> = HashSet::new();
-        let mut moves: Vec<MoveView> = Vec::with_capacity(plan.move_count());
+        let mut consumed_swap_slots: HashSet<ObjectIdentity> = HashSet::new();
+        let mut moves: Vec<MoveView> = Vec::with_capacity(plan.moves().len());
         for planned_move in plan_moves {
-            let mover_slot_key = planned_move.slot_id().id();
+            let mover_slot_key = planned_move
+                .node_identity()
+                .slot_identity()
+                .object_identity();
             if consumed_swap_slots.contains(&mover_slot_key) {
                 continue;
             }
-            let mover = AbilityDisplay::from(planned_move.slot_id());
-            let mover_carriers = planned_move.carrier_count();
-            let carrier_objects = planned_move.carrier_unit_ids();
-            let mover_carrier_unit_ids: Vec<WarcraftObjectId> = carrier_objects.to_vec();
+            let mover =
+                AbilityDisplay::from((catalog, planned_move.node_identity().slot_identity()));
+            let mover_carriers = planned_move.carriers().count();
+            let carrier_objects = planned_move.carriers().identities();
+            let mover_carrier_unit_ids: Vec<ObjectIdentity> = carrier_objects.to_vec();
             let mover_unit_id = mover_carrier_unit_ids.first().copied();
-            let from = planned_move.old_position();
-            let to = planned_move.new_position();
-            let mut reason = ReasonParts::from(planned_move.reason());
-            if let MoveReason::Swap { swapped_with } = planned_move.reason() {
-                let partner_key = swapped_with.id();
+            let from = planned_move.source();
+            let to = planned_move.target();
+            let mut reason = ReasonParts::from((catalog, planned_move.reason()));
+            if let MoveReason::Swap { counterpart } = planned_move.reason() {
+                let partner_key = counterpart.object_identity();
                 consumed_swap_slots.insert(partner_key);
                 if let Some(partner_move) = moves_by_slot.get(&partner_key) {
-                    let partner_carrier_objects = partner_move.carrier_unit_ids();
-                    let partner_carrier_unit_ids: Vec<WarcraftObjectId> =
+                    let partner_carrier_objects = partner_move.carriers().identities();
+                    let partner_carrier_unit_ids: Vec<ObjectIdentity> =
                         partner_carrier_objects.to_vec();
-                    let partner_carrier_count = partner_move.carrier_count();
+                    let partner_carrier_count = partner_move.carriers().count();
                     reason.carrier_count = Some(partner_carrier_count);
                     reason.carrier_unit_ids = partner_carrier_unit_ids;
                 }
@@ -267,13 +277,13 @@ impl PlanView {
             };
             moves.push(move_view);
         }
-        let mut obstacles: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_count());
-        for stuck in plan.unresolved() {
-            let ability = AbilityDisplay::from(stuck.slot_id());
-            let position = stuck.collision_position();
-            let carrier_count = stuck.carrier_count();
-            let carrier_objects = stuck.carrier_unit_ids();
-            let carrier_unit_ids: Vec<WarcraftObjectId> = carrier_objects.to_vec();
+        let mut obstacles: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_slots().len());
+        for stuck in plan.unresolved_slots() {
+            let ability = AbilityDisplay::from((catalog, stuck.node_identity().slot_identity()));
+            let position = stuck.coordinate();
+            let carrier_count = stuck.carriers().count();
+            let carrier_objects = stuck.carriers().identities();
+            let carrier_unit_ids: Vec<ObjectIdentity> = carrier_objects.to_vec();
             let unresolved_view = UnresolvedView {
                 ability,
                 carrier_count,
@@ -343,13 +353,13 @@ impl PlanView {
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct MiniGridPlacement {
-    coordinate: GridCoordinate,
+    coordinate: Coordinate,
     icon_url: Option<String>,
     name: String,
 }
 
-impl From<(GridCoordinate, Option<String>, String)> for MiniGridPlacement {
-    fn from((coordinate, icon_url, name): (GridCoordinate, Option<String>, String)) -> Self {
+impl From<(Coordinate, Option<String>, String)> for MiniGridPlacement {
+    fn from((coordinate, icon_url, name): (Coordinate, Option<String>, String)) -> Self {
         Self {
             coordinate,
             icon_url,
@@ -359,7 +369,7 @@ impl From<(GridCoordinate, Option<String>, String)> for MiniGridPlacement {
 }
 
 impl MiniGridPlacement {
-    pub fn coordinate(&self) -> GridCoordinate {
+    pub fn coordinate(&self) -> Coordinate {
         self.coordinate
     }
 
@@ -440,7 +450,7 @@ impl From<ActivePlanInputs<'_>> for ActivePlanView {
 }
 
 impl AbilityDisplay {
-    pub fn object_id(&self) -> WarcraftObjectId {
+    pub fn object_id(&self) -> ObjectIdentity {
         self.object_id
     }
     pub fn name(&self) -> &str {
@@ -461,7 +471,7 @@ impl ReasonParts {
     pub fn carrier_count(&self) -> Option<usize> {
         self.carrier_count
     }
-    pub fn carrier_unit_ids(&self) -> &[WarcraftObjectId] {
+    pub fn carrier_unit_ids(&self) -> &[ObjectIdentity] {
         &self.carrier_unit_ids
     }
     pub fn is_swap(&self) -> bool {
@@ -479,16 +489,16 @@ impl MoveView {
     pub fn mover_carriers(&self) -> usize {
         self.mover_carriers
     }
-    pub fn mover_unit_id(&self) -> Option<WarcraftObjectId> {
+    pub fn mover_unit_id(&self) -> Option<ObjectIdentity> {
         self.mover_unit_id
     }
-    pub fn mover_carrier_unit_ids(&self) -> &[WarcraftObjectId] {
+    pub fn mover_carrier_unit_ids(&self) -> &[ObjectIdentity] {
         &self.mover_carrier_unit_ids
     }
-    pub fn from(&self) -> GridCoordinate {
+    pub fn from(&self) -> Coordinate {
         self.from
     }
-    pub fn to(&self) -> GridCoordinate {
+    pub fn to(&self) -> Coordinate {
         self.to
     }
     pub fn reason(&self) -> &ReasonParts {
@@ -503,10 +513,10 @@ impl UnresolvedView {
     pub fn carrier_count(&self) -> usize {
         self.carrier_count
     }
-    pub fn carrier_unit_ids(&self) -> &[WarcraftObjectId] {
+    pub fn carrier_unit_ids(&self) -> &[ObjectIdentity] {
         &self.carrier_unit_ids
     }
-    pub fn position(&self) -> GridCoordinate {
+    pub fn position(&self) -> Coordinate {
         self.position
     }
 }
@@ -586,8 +596,8 @@ fn use_apply_plan() -> ApplyPlan {
         spawn(async move {
             TimeoutFuture::new(0).await;
             let plan = custom_keys_service.resolve_conflicts();
-            let move_count = plan.move_count();
-            let unresolved_count = plan.unresolved_count();
+            let move_count = plan.moves().len();
+            let unresolved_count = plan.unresolved_slots().len();
             run_signal.set(false);
             let summary = if unresolved_count == 0 {
                 format!("Moved {move_count} ability slot(s). No remaining conflicts.")
@@ -621,7 +631,7 @@ pub(super) fn use_resolve_page(props: &ResolvePageModel) -> ResolvePagePresentat
             return None;
         }
         let plan = custom_keys_service.resolve_preview();
-        let plan_view = PlanView::build(&plan);
+        let plan_view = PlanView::build(custom_keys_service.game_reference().catalog(), &plan);
         Some(plan_view)
     });
     let apply = use_apply_plan();

@@ -1,16 +1,19 @@
 use crate::components::app::components::shell::components::icons::IconUrl;
 use crate::services::customkeys::context::use_loaded_keys;
+use crate::services::editor_state::collect_slots;
 use crate::services::editor_state::context::use_editor_state;
+use crate::services::game_reference::use_game_reference;
 use dioxus::prelude::{
     EventHandler, ReadableExt, ScrollEvent, WritableExt, use_hook, use_memo, use_signal,
 };
 use dioxus::web::WebEventExt;
 use hotkey_editor_application::custom_keys::query::override_target::{
-    OverrideTargetQuery, OverrideTargetRequest, OverrideTargetView,
+    OverrideTargetQuery, OverrideTargetView,
 };
+use keybind_core_command_card::GridRole;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_api::{WarcraftApi, WarcraftObjectId};
-use warcraft_keybinds::{CustomKeys, GridSlotId, UnitSlotContainers};
+use warcraft_core_identity::ObjectIdentity;
 use wasm_bindgen::JsCast;
 
 use super::model::PagerCardModel;
@@ -24,11 +27,11 @@ struct PagerCardIdentity {
 pub(super) struct PagerCardPresentation {
     pub(super) icon_url: Option<String>,
     pub(super) name: String,
-    pub(super) unit_id: WarcraftObjectId,
-    pub(super) command_card_slots: Rc<[GridSlotId]>,
-    pub(super) build_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) research_menu_slots: Option<Rc<[GridSlotId]>>,
+    pub(super) unit_id: ObjectIdentity,
+    pub(super) command_card_slots: Rc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
     pub(super) grid_count: usize,
     pub(super) active_grid_index: usize,
     pub(super) onscroll: EventHandler<ScrollEvent>,
@@ -37,11 +40,10 @@ pub(super) struct PagerCardPresentation {
 
 pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
     let unit_id = props.unit_id;
+    let game_reference = use_game_reference();
     let editor = use_editor_state();
     let selected_slot = editor.selected_slot();
     let selected_unit = editor.selected_unit();
-    let selected_from_research = editor.selected_from_research();
-    let uproot_selection = editor.uproot_selection();
     let loaded_keys = use_loaded_keys();
     let override_target_memo = use_memo(move || {
         let inspector_slot = if *selected_unit.read() == Some(unit_id) {
@@ -49,33 +51,19 @@ pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
         } else {
             None
         };
-        let inspector_from_research = *selected_from_research.read();
-        let inspector_uproot_state = *uproot_selection.read();
+        let grid_role = editor.selected_grid_role();
         let keys_guard = loaded_keys.read();
-        let custom_keys_ref: &Option<CustomKeys> = &keys_guard;
-        let override_request = OverrideTargetRequest {
-            unit_id,
-            selected_slot: inspector_slot,
-            uproot_state: inspector_uproot_state,
-            from_research: inspector_from_research,
-        };
-        let override_query = OverrideTargetQuery::from(override_request);
-        override_query.answer(custom_keys_ref)
+        let override_query = OverrideTargetQuery::from((unit_id, inspector_slot, grid_role));
+        override_query.answer(&game_reference.read(), keys_guard.as_ref())
     });
-    let slot_data = use_memo(move || UnitSlotContainers::from(unit_id));
+    let slot_data = use_memo(move || game_reference.read().resolve_unit_grids(unit_id));
     let identity = use_memo(move || {
-        let api = WarcraftApi::default();
-        let unit_view = api.unit().get(unit_id);
-        let display_name = unit_view
-            .as_ref()
-            .and_then(|unit| unit.name())
-            .unwrap_or("(unnamed)")
-            .to_string();
-        let icon_url = unit_view
-            .as_ref()
-            .and_then(|unit| unit.icon())
-            .map(IconUrl::from_database_path)
-            .map(|icon| icon.to_string());
+        let reference_guard = game_reference.read();
+        let object = reference_guard.catalog().maybe_object(unit_id);
+        let object_name = object.and_then(|object| object.names().first().cloned());
+        let display_name = object_name.unwrap_or_else(|| String::from("(unnamed)"));
+        let object_icon = object.and_then(|object| object.icons().first());
+        let icon_url = object_icon.map(|icon| IconUrl::from_database_path(icon).to_string());
         PagerCardIdentity {
             name: display_name,
             icon_url,
@@ -110,10 +98,11 @@ pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
     });
 
     let slot_containers = slot_data.read();
-    let command_card_slots = slot_containers.command_card();
-    let build_menu_slots = slot_containers.build_menu();
-    let uprooted_menu_slots = slot_containers.uprooted();
-    let research_menu_slots = slot_containers.research();
+    let command_card_slots =
+        collect_slots(&slot_containers, GridRole::MainCommand).unwrap_or_default();
+    let build_menu_slots = collect_slots(&slot_containers, GridRole::BuildMenu);
+    let uprooted_menu_slots = collect_slots(&slot_containers, GridRole::UprootedForm);
+    let research_menu_slots = collect_slots(&slot_containers, GridRole::HeroSkillTree);
 
     let resolved_identity = identity.read();
     let name = resolved_identity.name.clone();

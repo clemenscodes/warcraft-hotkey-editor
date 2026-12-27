@@ -4,6 +4,7 @@ use crate::components::app::components::shell::components::snap_pager::{
     PagerAnchor, PagerCallbacks, PagerEdge, PagerWindow, RosterSlot, SnapPager,
 };
 use crate::services::editor_state::context::use_editor_state;
+use crate::services::game_reference::use_game_reference;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::unit_catalog::context::use_unit_catalog;
 use crate::services::viewport::use_laptop_viewport;
@@ -16,7 +17,8 @@ use pager_paging::PagerPaging;
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::rc::Rc;
-use warcraft_api::{Race, WarcraftApi, WarcraftObjectId};
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_race::Race;
 
 mod pager_paging;
 
@@ -32,24 +34,26 @@ pub(super) struct MobileEditorPresentation {
 }
 
 pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
-    let catalog = use_unit_catalog();
+    let game_reference = use_game_reference();
+    let unit_catalog = use_unit_catalog();
     let unit_ids_memo = use_memo(move || {
-        let roster = catalog.roster();
-        let ids: Rc<[WarcraftObjectId]> = roster
+        let roster = unit_catalog.roster();
+        let ids: Rc<[ObjectIdentity]> = roster
             .entries()
             .iter()
-            .map(|entry| entry.unit_id())
+            .map(|entry| entry.identity())
             .collect();
         ids
     });
     let unit_races_memo = use_memo(move || {
-        let api = WarcraftApi::default();
+        let reference_guard = game_reference.read();
+        let catalog = reference_guard.catalog();
         let races: Rc<[Race]> = unit_ids_memo()
             .iter()
             .map(|unit_id| {
-                api.unit()
-                    .get(*unit_id)
-                    .and_then(|unit| unit.race())
+                catalog
+                    .maybe_object(*unit_id)
+                    .and_then(|object| object.maybe_race())
                     .unwrap_or(Race::Neutral)
             })
             .collect();

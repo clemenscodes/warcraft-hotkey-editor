@@ -13,7 +13,7 @@ use components::undead_pager_card_theme::UndeadPagerCardTheme;
 use dioxus::prelude::{Element, component, rsx};
 use model::PagerCardRaceThemeModel;
 use presentation::use_pager_card_race_theme;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 #[component]
 pub fn PagerCardRaceTheme(props: PagerCardRaceThemeModel) -> Element {
@@ -35,7 +35,7 @@ pub fn PagerCardRaceTheme(props: PagerCardRaceThemeModel) -> Element {
                 unit_id,
             }
         },
-        Race::Nightelf => rsx! {
+        Race::NightElf => rsx! {
             NightelfPagerCardTheme {
                 unit_id,
             }

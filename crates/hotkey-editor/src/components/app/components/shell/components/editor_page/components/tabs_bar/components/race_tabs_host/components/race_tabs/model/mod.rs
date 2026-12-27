@@ -3,7 +3,7 @@ use dioxus::prelude::{EventHandler, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 #[derive(Props, Clone, Copy, PartialEq)]
 pub struct RaceTabsModel {

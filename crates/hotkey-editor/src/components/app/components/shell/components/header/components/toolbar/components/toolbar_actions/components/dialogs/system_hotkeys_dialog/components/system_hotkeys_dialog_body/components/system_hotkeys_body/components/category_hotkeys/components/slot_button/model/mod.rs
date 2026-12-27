@@ -3,12 +3,12 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_keybinds::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SlotButtonModel {
     pub slot_label: String,
-    pub section_id: WarcraftObjectId,
+    pub section_id: ObjectIdentity,
 }
 
 impl From<&SlotButtonView> for SlotButtonModel {

@@ -1,5 +1,8 @@
-use dioxus::prelude::{Callback, use_context, use_context_provider, use_signal};
-use warcraft_api::{Race, UnitModeSelection, WarcraftObjectId};
+use dioxus::prelude::{Callback, Signal, use_context, use_context_provider, use_signal};
+use hotkey_editor_application::game_reference::GameReference;
+use warcraft_application::unit::filter::mode_selection::ModeSelection;
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_race::Race;
 
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::navigation::app_view::AppView;
@@ -21,6 +24,7 @@ pub(crate) fn use_view_navigation_provider(
     collision_selection: CollisionSelection,
     resolve_selection: ResolveSelection,
     dispatch: Callback<NavigationCommand>,
+    game_reference: Signal<GameReference>,
 ) -> ViewNavigationContext {
     let initial_race = navigation.race();
     let initial_modes = navigation.unit_modes();
@@ -28,8 +32,8 @@ pub(crate) fn use_view_navigation_provider(
     let initial_search = navigation.search_query().to_owned();
     let current_view = use_signal::<AppView>(move || initial_view);
     let active_race = use_signal::<Race>(move || initial_race);
-    let unit_modes = use_signal::<UnitModeSelection>(move || initial_modes);
-    let selected_unit_id = use_signal::<Option<WarcraftObjectId>>(move || initial_unit_id);
+    let unit_modes = use_signal::<ModeSelection>(move || initial_modes);
+    let selected_unit_id = use_signal::<Option<ObjectIdentity>>(move || initial_unit_id);
     let search_query = use_signal::<String>(move || initial_search);
     let search_session_active = use_signal::<bool>(|| false);
     let search_session_generation = use_signal::<u32>(|| 0);
@@ -47,6 +51,7 @@ pub(crate) fn use_view_navigation_provider(
         resolve_selection,
         search_session,
         dispatch,
+        game_reference,
     ));
     use_context_provider(|| view_navigation);
     view_navigation

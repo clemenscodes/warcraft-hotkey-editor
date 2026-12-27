@@ -11,7 +11,7 @@ use tw_macro::assert_component;
 
 #[component]
 pub fn RegenConditionNote(props: RegenConditionNoteModel) -> Element {
-    let regen_type = props.regen.regen_type();
+    let regen_type = props.regen.regeneration_type();
     let Some(mark) = RegenMark::for_regen_type(regen_type) else {
         return rsx! {};
     };

@@ -4,11 +4,12 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::{UnitKind, WarcraftObjectId};
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_unit::UnitKind;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitCardModel {
-    pub unit_id: WarcraftObjectId,
+    pub unit_id: ObjectIdentity,
     pub display_name: String,
     pub icon_path: Option<IconUrl>,
     pub unit_kind: UnitKind,

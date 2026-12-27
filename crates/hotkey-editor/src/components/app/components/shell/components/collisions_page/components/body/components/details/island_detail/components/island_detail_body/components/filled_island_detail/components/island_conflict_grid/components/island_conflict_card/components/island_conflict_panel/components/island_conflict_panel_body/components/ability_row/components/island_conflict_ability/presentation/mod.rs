@@ -1,7 +1,7 @@
 use super::model::IslandConflictAbilityModel;
 use crate::services::carriers::InspectedAbility;
 use dioxus::prelude::{EventHandler, MouseEvent, Signal, WritableExt, use_signal};
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct IslandConflictAbilityPresentation {
     pub(super) open_state: Signal<Option<InspectedAbility>>,
@@ -9,7 +9,7 @@ pub(super) struct IslandConflictAbilityPresentation {
     pub(super) icon_alt: String,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) ability_name: String,
-    pub(super) ability_id: WarcraftObjectId,
+    pub(super) ability_id: ObjectIdentity,
     pub(super) extra_count: usize,
 }
 

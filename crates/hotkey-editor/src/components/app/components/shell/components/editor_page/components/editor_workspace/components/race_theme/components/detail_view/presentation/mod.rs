@@ -2,52 +2,53 @@ use super::model::UnitDetailInputs;
 use super::state::{DetailViewModel, DetailViewView};
 use crate::components::app::components::shell::components::icons::IconUrl;
 use crate::services::customkeys::context::use_loaded_keys;
+use crate::services::editor_state::collect_slots;
 use crate::services::editor_state::context::use_editor_state;
+use crate::services::game_reference::use_game_reference;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_effect, use_memo};
-use hotkey_editor_application::custom_keys::query::override_target::{
-    OverrideTargetQuery, OverrideTargetRequest,
-};
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetQuery;
+use keybind_core_command_card::GridRole;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_api::WarcraftApi;
-use warcraft_api::{HeroAttributes, WarcraftObjectId, WarcraftObjectMeta};
-use warcraft_keybinds::{CustomKeys, GridSlotId, UnitSlotContainers};
+use warcraft_application::unit::UnitView;
+use warcraft_core_catalog::Catalog;
+use warcraft_core_identity::ObjectIdentity;
+use warcraft_core_unit::HeroAttributes;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct UnitCommandGridSlots {
-    pub(super) unit_id: WarcraftObjectId,
-    pub(super) command_card_slots: Rc<[GridSlotId]>,
-    pub(super) build_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) research_menu_slots: Option<Rc<[GridSlotId]>>,
+    pub(super) unit_id: ObjectIdentity,
+    pub(super) command_card_slots: Rc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
 }
 
 #[derive(Clone, PartialEq)]
 pub(super) struct ResolvedUnit {
-    pub(super) unit_name: &'static str,
+    pub(super) unit_name: String,
     pub(super) portrait_url: Option<String>,
     pub(super) hero_attributes: Option<HeroAttributes>,
 }
 
-impl TryFrom<WarcraftObjectId> for ResolvedUnit {
+impl TryFrom<(&Catalog, ObjectIdentity)> for ResolvedUnit {
     type Error = &'static str;
 
-    fn try_from(unit_id: WarcraftObjectId) -> Result<Self, Self::Error> {
-        let api = WarcraftApi::default();
-        let Some(unit_object) = api.object(unit_id) else {
-            return Err("Unit not found in database.");
-        };
-        let WarcraftObjectMeta::Unit(unit_meta) = unit_object.meta() else {
-            return Err("Selected object is not a unit.");
-        };
-        let unit_name = unit_object.names().first().copied().unwrap_or("(unnamed)");
-        let portrait_url = unit_object
-            .icons()
-            .first()
-            .copied()
-            .map(IconUrl::from_database_path)
-            .map(|url| url.to_string());
-        let hero_attributes = unit_meta.hero_attributes().copied();
+    fn try_from((catalog, unit_id): (&Catalog, ObjectIdentity)) -> Result<Self, Self::Error> {
+        let unit_object = catalog
+            .maybe_object(unit_id)
+            .ok_or("Unit not found in database.")?;
+        let definition = unit_object
+            .definition()
+            .maybe_unit()
+            .ok_or("Selected object is not a unit.")?;
+        let unit_view = UnitView::from((unit_object, definition));
+        let unit_name = unit_view.maybe_name().unwrap_or("(unnamed)").to_owned();
+        let portrait_url = unit_view
+            .maybe_icon()
+            .map(|icon| IconUrl::from_database_path(icon).to_string());
+        let hero_attributes = definition.maybe_hero_attributes();
         Ok(Self {
             unit_name,
             portrait_url,
@@ -56,59 +57,51 @@ impl TryFrom<WarcraftObjectId> for ResolvedUnit {
     }
 }
 
-fn use_hero_level_reset(selected_unit_id: Signal<Option<WarcraftObjectId>>) {
+fn use_hero_level_reset(selected_unit_id: Signal<Option<ObjectIdentity>>) {
     let mut selected_hero_level = use_editor_state().selected_hero_level();
     use_effect(move || {
-        let _ = selected_unit_id.read();
+        selected_unit_id.read();
         selected_hero_level.set(1);
     });
 }
 
 pub(super) fn use_unit_detail_panel() -> DetailViewView {
+    let game_reference = use_game_reference();
     let navigation = use_view_navigation();
     let selected_unit_id = navigation.selected_unit_id();
     let editor = use_editor_state();
     let selected_slot = editor.selected_slot();
     let selected_unit = editor.selected_unit();
-    let selected_from_research = editor.selected_from_research();
-    let uproot_selection = editor.uproot_selection();
     let loaded_keys = use_loaded_keys();
     use_hero_level_reset(selected_unit_id);
     let slot_data_memo = use_memo(move || {
         let unit_id_option = *selected_unit_id.read();
         let unit_id = unit_id_option.unwrap_or_default();
-        UnitSlotContainers::from(unit_id)
+        game_reference.read().resolve_unit_grids(unit_id)
     });
     let unit_id_option = *selected_unit_id.read();
     let Some(unit_id) = unit_id_option else {
         return DetailViewView::Empty("Select a unit to view its command card.");
     };
-    let resolved_unit = match ResolvedUnit::try_from(unit_id) {
+    let resolved_unit = match ResolvedUnit::try_from((game_reference.read().catalog(), unit_id)) {
         Ok(icon) => icon,
         Err(message) => return DetailViewView::Empty(message),
     };
     let slot_containers = slot_data_memo.read();
-    let command_card_slots = slot_containers.command_card();
-    let build_menu_slots = slot_containers.build_menu();
-    let uprooted_menu_slots = slot_containers.uprooted();
-    let research_menu_slots = slot_containers.research();
+    let command_card_slots =
+        collect_slots(&slot_containers, GridRole::MainCommand).unwrap_or_default();
+    let build_menu_slots = collect_slots(&slot_containers, GridRole::BuildMenu);
+    let uprooted_menu_slots = collect_slots(&slot_containers, GridRole::UprootedForm);
+    let research_menu_slots = collect_slots(&slot_containers, GridRole::HeroSkillTree);
     let inspector_slot = if *selected_unit.read() == Some(unit_id) {
         *selected_slot.read()
     } else {
         None
     };
-    let inspector_uproot_state = *uproot_selection.read();
-    let inspector_from_research = *selected_from_research.read();
+    let grid_role = editor.selected_grid_role();
     let keys_guard = loaded_keys.read();
-    let custom_keys_ref: &Option<CustomKeys> = &keys_guard;
-    let override_request = OverrideTargetRequest {
-        unit_id,
-        selected_slot: inspector_slot,
-        uproot_state: inspector_uproot_state,
-        from_research: inspector_from_research,
-    };
-    let override_query = OverrideTargetQuery::from(override_request);
-    let override_target = override_query.answer(custom_keys_ref);
+    let override_query = OverrideTargetQuery::from((unit_id, inspector_slot, grid_role));
+    let override_target = override_query.answer(&game_reference.read(), keys_guard.as_ref());
     drop(keys_guard);
     let inputs = UnitDetailInputs {
         unit_id,

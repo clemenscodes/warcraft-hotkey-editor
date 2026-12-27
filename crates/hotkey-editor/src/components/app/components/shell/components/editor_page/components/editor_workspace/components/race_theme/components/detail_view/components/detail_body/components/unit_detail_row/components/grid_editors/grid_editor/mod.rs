@@ -14,10 +14,9 @@ use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{GridEditorPresentation, use_grid_editor};
 use style::CLASS;
 use tw_macro::assert_component;
-use warcraft_keybinds::GridBehavior;
 
 #[component]
-pub(crate) fn GridEditor<B: GridBehavior>(props: GridEditorModel<B>) -> Element {
+pub(crate) fn GridEditor(props: GridEditorModel) -> Element {
     let GridEditorPresentation {
         tiles,
         visible,

@@ -1,12 +1,13 @@
 use super::grid_editor::{GridEditor, GridEditorView};
 use dioxus::prelude::{Element, component, rsx};
+use keybind_application::grid::GridBehavior;
 use tw_macro::assert_component;
-use warcraft_keybinds::CommandBehavior;
 
 #[component]
 pub fn CommandGridEditor(props: GridEditorView) -> Element {
     rsx! {
-        GridEditor::<CommandBehavior> {
+        GridEditor {
+            behavior: GridBehavior::CommandCard,
             config: props,
         }
     }

@@ -5,7 +5,7 @@ use dioxus::prelude::{Element, EventHandler, rsx};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::KeyCode;
+use warcraft_core_key::KeyCode;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct KeyPickerBodyView {

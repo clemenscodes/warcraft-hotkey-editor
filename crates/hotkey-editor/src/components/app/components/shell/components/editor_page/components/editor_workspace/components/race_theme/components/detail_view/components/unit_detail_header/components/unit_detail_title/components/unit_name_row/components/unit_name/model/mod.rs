@@ -6,7 +6,7 @@ use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitNameModel {
-    pub text: &'static str,
+    pub text: String,
 }
 
 impl From<&UnitNameView> for UnitNameModel {

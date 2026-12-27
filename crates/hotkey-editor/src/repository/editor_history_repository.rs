@@ -1,18 +1,17 @@
 use dioxus::prelude::{ReadableExt, Signal, WritableExt, spawn};
-use stack_domain_driven_design_core::adapter::Adapter;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::dispatch::Dispatch;
-use stack_domain_driven_design_core::layer::InfrastructureLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::repository::Addition;
-use stack_domain_driven_design_core::repository::Aggregates;
-use stack_domain_driven_design_core::repository::Error as RepositoryError;
-use stack_domain_driven_design_core::repository::Identities;
-use stack_domain_driven_design_core::repository::SynchronousRepository;
+use domain_driven_design_core::adapter::Adapter;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::dispatch::Dispatch;
+use domain_driven_design_core::layer::InfrastructureLayer;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::repository::Addition;
+use domain_driven_design_core::repository::Aggregates;
+use domain_driven_design_core::repository::Identities;
+use domain_driven_design_core::repository::RepositoryError;
+use domain_driven_design_core::repository::SynchronousRepository;
+use keybind_core_editor_history::EditorHistory;
+use keybind_core_editor_history::identity::EditorHistoryIdentity;
 use std::convert::Infallible;
-use std::str::FromStr;
-use warcraft_keybinds::EditorHistory;
-use warcraft_keybinds::EditorHistoryIdentity;
 
 use crate::persistence::editor_history_persistence::EditorHistoryPersistence;
 
@@ -34,7 +33,7 @@ impl From<(Signal<EditorHistory>, Signal<u32>)> for EditorHistoryRepository {
 impl EditorHistoryRepository {
     pub fn stored_history() -> Option<EditorHistory> {
         let stored_text = EditorHistoryPersistence::load()?;
-        EditorHistory::from_str(stored_text.as_str()).ok()
+        Some(EditorHistory::from(stored_text.as_str()))
     }
 
     fn schedule_persist(&self) {
@@ -63,7 +62,7 @@ impl Layer for EditorHistoryRepository {
 impl Adapter for EditorHistoryRepository {}
 
 impl SynchronousRepository<EditorHistory> for EditorHistoryRepository {
-    type Error = Infallible;
+    type RepositoryError = Infallible;
 
     fn try_read_aggregate(
         &self,

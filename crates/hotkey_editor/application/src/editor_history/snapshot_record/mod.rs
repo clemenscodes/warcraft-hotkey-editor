@@ -1,17 +1,17 @@
-use stack_domain_driven_design_core::change::Change;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use warcraft_keybinds::EditorHistory;
-use warcraft_keybinds::EditorSnapshot;
+use domain_driven_design_core::change::Change;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use keybind_core_editor_history::EditorHistory;
+use keybind_core_editor_history::snapshot::EditorSnapshot;
 
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct SnapshotRecord {
-    current: EditorSnapshot,
+    snapshot: EditorSnapshot,
 }
 
 impl From<EditorSnapshot> for SnapshotRecord {
-    fn from(current: EditorSnapshot) -> Self {
-        Self { current }
+    fn from(snapshot: EditorSnapshot) -> Self {
+        Self { snapshot }
     }
 }
 
@@ -20,10 +20,10 @@ impl Layer for SnapshotRecord {
 }
 
 impl Command<EditorHistory> for SnapshotRecord {
-    type Outcome = bool;
+    type Outcome = ();
 
-    fn change_aggregate(self, mut history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
-        let record_outcome = history.record(self.current);
-        Change::from((history, record_outcome))
+    fn change_aggregate(self, history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
+        let history = history.record_snapshot(self.snapshot);
+        Change::from((history, ()))
     }
 }

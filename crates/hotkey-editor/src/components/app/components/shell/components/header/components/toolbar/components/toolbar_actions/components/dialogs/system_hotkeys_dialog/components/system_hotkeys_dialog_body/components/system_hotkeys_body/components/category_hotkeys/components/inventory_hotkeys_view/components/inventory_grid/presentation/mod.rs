@@ -2,8 +2,9 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::services::drag_state::{CursorPoint, HitTestPoint};
 use dioxus::prelude::{Asset, ReadableExt, Signal, WritableExt, asset, manganis, use_signal};
 use std::cell::{Cell, RefCell};
-use warcraft_api::{InventorySlots, SystemHotkeysSlot};
-use warcraft_keybinds::WarcraftObjectId;
+use warcraft_core_hotkey::SlotGroup;
+use warcraft_core_hotkey::SystemHotkeySlot;
+use warcraft_core_identity::ObjectIdentity;
 use wasm_bindgen::closure::Closure;
 
 pub(crate) const DRAG_MOVEMENT_THRESHOLD_PIXELS: f64 = 4.0;
@@ -23,9 +24,9 @@ pub(crate) struct DragMovePoint {
 impl DragMovePoint {
     pub(crate) fn flush(
         self,
-        mut drop_target: Signal<Option<WarcraftObjectId>>,
+        mut drop_target: Signal<Option<ObjectIdentity>>,
         mut drag_follower: Signal<Option<InventoryDragFollower>>,
-        section_id: WarcraftObjectId,
+        section_id: ObjectIdentity,
     ) {
         let cursor_horizontal_position = self.client_horizontal;
         let cursor_vertical_position = self.client_vertical;
@@ -58,13 +59,16 @@ impl DragMovePoint {
             slot_index_under += 1;
             previous_sibling_option = previous_sibling.previous_element_sibling();
         }
-        let Some(target_slot) = InventorySlots::ALL.iter().nth(slot_index_under) else {
+        let Some(target_slot) = SystemHotkeySlot::resolve_group(SlotGroup::Inventory)
+            .into_iter()
+            .nth(slot_index_under)
+        else {
             if drop_target.read().is_some() {
                 drop_target.set(None);
             }
             return;
         };
-        let target_id = target_slot.section_id();
+        let target_id = target_slot.section();
         if target_id == section_id {
             if drop_target.read().is_some() {
                 drop_target.set(None);
@@ -109,7 +113,7 @@ pub(crate) const SLOT_FRAME_GOLD: Asset =
 
 #[derive(Clone, PartialEq, Debug)]
 pub struct InventoryDragFollower {
-    pub(crate) section_id: WarcraftObjectId,
+    pub(crate) section_id: ObjectIdentity,
     pub(crate) label: String,
     pub(crate) click_offset_horizontal: f64,
     pub(crate) click_offset_vertical: f64,
@@ -143,15 +147,15 @@ impl InventoryDragFollower {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct InventoryDragSource {
-    pub(crate) section_id: WarcraftObjectId,
+    pub(crate) section_id: ObjectIdentity,
 }
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct InventoryFilledSlotEntry {
     pub(crate) slot_index: usize,
-    pub(crate) section_id: WarcraftObjectId,
+    pub(crate) section_id: ObjectIdentity,
     pub(crate) dragging_source: Signal<Option<InventoryDragSource>>,
-    pub(crate) drop_target: Signal<Option<WarcraftObjectId>>,
+    pub(crate) drop_target: Signal<Option<ObjectIdentity>>,
     pub(crate) drag_follower: Signal<Option<InventoryDragFollower>>,
 }
 
@@ -161,7 +165,7 @@ pub(crate) struct InventorySlotEntry {
 }
 
 pub(crate) struct PendingInventoryDrag {
-    pub(crate) section_id: WarcraftObjectId,
+    pub(crate) section_id: ObjectIdentity,
     pub(crate) label: String,
     pub(crate) click_offset_horizontal: f64,
     pub(crate) click_offset_vertical: f64,
@@ -180,17 +184,17 @@ pub(super) fn use_inventory_grid() -> InventoryGridModel {
     let dialog_state = use_system_hotkeys_dialog_state();
     let drag_follower = dialog_state.drag_follower();
     let dragging_source = use_signal::<Option<InventoryDragSource>>(|| None);
-    let drop_target = use_signal::<Option<WarcraftObjectId>>(|| None);
+    let drop_target = use_signal::<Option<ObjectIdentity>>(|| None);
     let frame_url = SLOT_FRAME_GOLD;
     let frame = format!("--wc3-slot-frame: url('{frame_url}');");
-    let inventory_slots: Vec<SystemHotkeysSlot> = InventorySlots::ALL.iter().collect();
+    let inventory_slots = SystemHotkeySlot::resolve_group(SlotGroup::Inventory);
     let mut entries: Vec<InventorySlotEntry> = Vec::new();
-    for row in 0..InventorySlots::ROWS {
-        for column in 0..InventorySlots::COLUMNS {
-            let slot_index = row * InventorySlots::COLUMNS + column;
-            let slot_option = inventory_slots.get(slot_index).copied();
+    for row in 0..SlotGroup::INVENTORY_ROW_COUNT {
+        for column in 0..SlotGroup::INVENTORY_COLUMN_COUNT {
+            let slot_index = row * SlotGroup::INVENTORY_COLUMN_COUNT + column;
+            let slot_option = inventory_slots.get(slot_index);
             let content_entry = slot_option.map(|slot| {
-                let section_id = slot.section_id();
+                let section_id = slot.section();
                 InventoryFilledSlotEntry {
                     slot_index,
                     section_id,

@@ -1,16 +1,19 @@
+use keybind_application::grid::tile::TileMark;
 use super::model::GridEditorTileModel;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::tile_face::TileFaceView;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, PointerEvent};
-use warcraft_keybinds::{GridCoordinate, HotkeyToken, RenderedTile};
+use warcraft_core_grid::Coordinate;
+use keybind_core_hotkey::HotkeyToken;
+use keybind_application::grid::tile::Tile;
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct EditorTile {
-    pub(crate) coordinate: GridCoordinate,
+    pub(crate) coordinate: Coordinate,
     pub(crate) icon: Option<String>,
     pub(crate) label: String,
     pub(crate) hotkey: HotkeyToken,
@@ -30,8 +33,8 @@ pub(crate) struct EditorTile {
     pub(crate) ondoubleclick: EventHandler<MouseEvent>,
 }
 
-impl From<&RenderedTile> for EditorTile {
-    fn from(tile: &RenderedTile) -> Self {
+impl From<&Tile> for EditorTile {
+    fn from(tile: &Tile) -> Self {
         let face = TileFaceView::from(tile);
         let TileFaceView {
             coordinate,
@@ -42,8 +45,8 @@ impl From<&RenderedTile> for EditorTile {
             state,
             ..
         } = face;
-        let is_focusable = tile.occupant().is_some();
-        let draggable = tile.draggable();
+        let is_focusable = tile.maybe_slot().is_some();
+        let draggable = tile.has_mark(TileMark::DragHandle);
         Self {
             coordinate,
             icon,

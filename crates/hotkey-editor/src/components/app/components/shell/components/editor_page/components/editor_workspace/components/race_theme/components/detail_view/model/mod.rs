@@ -1,17 +1,17 @@
 use super::presentation::{ResolvedUnit, UnitCommandGridSlots};
 use super::state::DetailViewModel;
 use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_api::WarcraftObjectId;
-use warcraft_keybinds::GridSlotId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct UnitDetailInputs {
-    pub(super) unit_id: WarcraftObjectId,
+    pub(super) unit_id: ObjectIdentity,
     pub(super) resolved_unit: ResolvedUnit,
-    pub(super) command_card_slots: Rc<[GridSlotId]>,
-    pub(super) build_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[GridSlotId]>>,
-    pub(super) research_menu_slots: Option<Rc<[GridSlotId]>>,
+    pub(super) command_card_slots: Rc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
     pub(super) override_target: OverrideTargetView,
 }
 

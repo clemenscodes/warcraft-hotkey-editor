@@ -2,8 +2,9 @@ use super::model::IntelligenceRowModel;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::PrimaryAttribute;
-use warcraft_api::{AttributeStatistic, Gain};
+use warcraft_core_statistics::AttributeStatistic;
+use warcraft_core_statistics::Gain;
+use warcraft_core_unit::PrimaryAttribute;
 
 pub(super) struct IntelligenceRowPresentation {
     pub(super) statistic: AttributeStatistic,

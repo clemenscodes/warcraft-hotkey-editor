@@ -1,7 +1,7 @@
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, ReadableExt};
-use warcraft_api::{AllRaces, Race};
+use warcraft_core_race::Race;
 
 pub(super) struct RaceNavItem {
     pub(super) key: String,
@@ -21,8 +21,8 @@ pub(super) fn use_mobile_race_nav_items() -> Vec<RaceNavItem> {
     let on_select = EventHandler::new(move |race: Race| {
         navigation.select_race(race, selected_slot);
     });
-    AllRaces::ALL
-        .iter()
+    Race::RACES
+        .into_iter()
         .map(|race| {
             let is_active = race == current_race;
             let onclick = EventHandler::new(move |_event: MouseEvent| {

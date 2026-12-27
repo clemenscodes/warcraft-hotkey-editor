@@ -1,11 +1,11 @@
 use dioxus::prelude::{ReadSignal, Signal};
-use stack_domain_driven_design_core::application_service::ApplicationService;
-use stack_domain_driven_design_core::dispatch::Dispatch;
-use stack_domain_driven_design_core::layer::ApplicationLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::service::SynchronousService;
-use warcraft_keybinds::GridLayout;
-use warcraft_keybinds::GridLayoutIdentity;
+use domain_driven_design_core::application_service::ApplicationService;
+use domain_driven_design_core::dispatch::Dispatch;
+use domain_driven_design_core::layer::ApplicationLayer;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::service::SynchronousService;
+use keybind_core_layout::GridLayout;
+use keybind_core_layout::GridLayoutIdentity;
 
 use crate::repository::grid_layout_repository::GridLayoutRepository;
 use hotkey_editor_application::grid_layout::selection::GridLayoutSelection;

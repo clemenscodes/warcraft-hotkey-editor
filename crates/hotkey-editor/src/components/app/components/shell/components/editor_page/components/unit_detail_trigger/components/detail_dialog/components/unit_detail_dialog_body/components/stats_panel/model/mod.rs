@@ -3,8 +3,9 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::Evasion;
-use warcraft_api::{HeroAttributes, UnitCombat};
+use warcraft_core_statistics::Evasion;
+use warcraft_core_unit::HeroAttributes;
+use warcraft_core_unit::UnitCombat;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct StatsPanelModel {

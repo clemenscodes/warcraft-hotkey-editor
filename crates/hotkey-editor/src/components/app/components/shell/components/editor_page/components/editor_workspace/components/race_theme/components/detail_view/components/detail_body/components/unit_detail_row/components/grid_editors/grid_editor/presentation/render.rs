@@ -3,10 +3,12 @@ use crate::services::customkeys::service::CustomKeysService;
 use dioxus::prelude::{Callback, EventHandler, ReadableExt, consume_context};
 use std::ops::Range;
 
-use warcraft_keybinds::{
-    COMMAND_GRID_TILE_COUNT, ColumnIndex, GridBehavior, GridCoordinate, HotkeyToken, RenderedTile,
-    RowIndex,
-};
+use keybind_application::grid::tile::{Tile, TileMark};
+use keybind_core_hotkey::HotkeyToken;
+use keybind_core_layout::GridLayout;
+use warcraft_core_grid::Column;
+use warcraft_core_grid::Coordinate;
+use warcraft_core_grid::Row;
 
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::captioned_editor_grid::components::editor_grid::components::grid_editor_tile::EditorTile;
@@ -23,11 +25,11 @@ use super::handlers::{
 use super::mechanics;
 
 impl EditorTile {
-    pub(crate) fn grid<B: GridBehavior>(
-        props: &GridEditorModel<B>,
-        rendered_tiles: Vec<RenderedTile>,
-    ) -> [Self; COMMAND_GRID_TILE_COUNT] {
-        let behavior = props.behavior.clone();
+    pub(crate) fn grid(
+        props: &GridEditorModel,
+        rendered_tiles: Vec<Tile>,
+    ) -> [Self; GridLayout::CELL_COUNT] {
+        let behavior = props.behavior;
         let config = &props.config;
         let announcer = consume_announcer();
         let grid_id = config.heading;
@@ -46,7 +48,7 @@ impl EditorTile {
         let drop_target_tile = config.drop_target_tile;
         let drag_follower = config.drag_follower;
         let select_args = SelectHandlerArgs {
-            behavior: behavior.clone(),
+            behavior,
             loaded_keys,
             selected_slot,
             selected_unit,
@@ -57,7 +59,7 @@ impl EditorTile {
         };
         let on_select = select_handler(select_args);
         let activate_args = ActivateHandlerArgs {
-            behavior: behavior.clone(),
+            behavior,
             loaded_keys,
             selected_slot,
             selected_unit,
@@ -69,7 +71,7 @@ impl EditorTile {
         };
         let on_activate = activate_handler(activate_args);
         let move_args = MoveHandlerArgs {
-            behavior: behavior.clone(),
+            behavior,
             loaded_keys,
             custom_keys_service: consume_context::<CustomKeysService>(),
             grid_layout,
@@ -82,8 +84,12 @@ impl EditorTile {
             announcer,
         };
         let on_move = move_handler(move_args);
-        let on_drop_obstruction =
-            drop_obstruction_callback(behavior.clone(), loaded_keys, slot_ids.clone());
+        let on_drop_obstruction = drop_obstruction_callback(
+            consume_context::<CustomKeysService>(),
+            behavior,
+            loaded_keys,
+            slot_ids.clone(),
+        );
         let dragging_value = *dragging_slot.read();
         let drop_target_value = *drop_target_tile.read();
         let dragging_source_coordinate = dragging_value
@@ -110,8 +116,8 @@ impl EditorTile {
             let visual = tile.icon.clone().map(|icon_source| {
                 let label_text = tile.label.clone();
                 let displayed_letter = tile.hotkey;
-                let is_passive = rendered_tile.is_passive();
-                let is_command = rendered_tile.is_command();
+                let is_passive = rendered_tile.has_mark(TileMark::PassiveBadge);
+                let is_command = rendered_tile.has_command();
                 DragFollowerVisual::from((
                     icon_source,
                     label_text,
@@ -161,7 +167,7 @@ impl EditorTile {
             tile.ondoubleclick = EventHandler::new(double_click);
             tile_props_list.push(tile);
         }
-        let tiles: [Self; COMMAND_GRID_TILE_COUNT] = tile_props_list
+        let tiles: [Self; GridLayout::CELL_COUNT] = tile_props_list
             .try_into()
             .unwrap_or_else(|_| std::array::from_fn(|_| placeholder_tile()));
         tiles
@@ -169,12 +175,12 @@ impl EditorTile {
 }
 
 fn placeholder_tile() -> EditorTile {
-    let coordinate = GridCoordinate::new(ColumnIndex::Zero, RowIndex::Zero);
+    let coordinate = Coordinate::from((Column::LeftEdge, Row::Top));
     EditorTile {
         coordinate,
         icon: None,
         label: String::new(),
-        hotkey: HotkeyToken::Escape,
+        hotkey: HotkeyToken::EscapeKey,
         badge_state: HotkeyBadgeState::default(),
         state: GridTileState::default(),
         is_dragging_source: false,
@@ -194,9 +200,9 @@ fn placeholder_tile() -> EditorTile {
 
 fn tile_state(
     base_state: GridTileState,
-    coordinate: GridCoordinate,
-    dragging_source_coordinate: Option<GridCoordinate>,
-    on_drop_obstruction: Callback<Range<GridCoordinate>, bool>,
+    coordinate: Coordinate,
+    dragging_source_coordinate: Option<Coordinate>,
+    on_drop_obstruction: Callback<Range<Coordinate>, bool>,
 ) -> GridTileState {
     if base_state != GridTileState::Empty {
         return base_state;

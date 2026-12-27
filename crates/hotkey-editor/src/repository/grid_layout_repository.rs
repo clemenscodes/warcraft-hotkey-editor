@@ -1,17 +1,17 @@
 use dioxus::prelude::{ReadableExt, Signal, WritableExt};
-use stack_domain_driven_design_core::adapter::Adapter;
-use stack_domain_driven_design_core::command::Command;
-use stack_domain_driven_design_core::dispatch::Dispatch;
-use stack_domain_driven_design_core::layer::InfrastructureLayer;
-use stack_domain_driven_design_core::layer::Layer;
-use stack_domain_driven_design_core::repository::Addition;
-use stack_domain_driven_design_core::repository::Aggregates;
-use stack_domain_driven_design_core::repository::Error as RepositoryError;
-use stack_domain_driven_design_core::repository::Identities;
-use stack_domain_driven_design_core::repository::SynchronousRepository;
+use domain_driven_design_core::adapter::Adapter;
+use domain_driven_design_core::command::Command;
+use domain_driven_design_core::dispatch::Dispatch;
+use domain_driven_design_core::layer::InfrastructureLayer;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::repository::Addition;
+use domain_driven_design_core::repository::Aggregates;
+use domain_driven_design_core::repository::Identities;
+use domain_driven_design_core::repository::RepositoryError;
+use domain_driven_design_core::repository::SynchronousRepository;
+use keybind_core_layout::GridLayout;
+use keybind_core_layout::GridLayoutIdentity;
 use std::convert::Infallible;
-use warcraft_keybinds::GridLayout;
-use warcraft_keybinds::GridLayoutIdentity;
 
 use crate::persistence::grid_layout_persistence::GridLayoutPersistence;
 
@@ -33,7 +33,7 @@ impl Layer for GridLayoutRepository {
 impl Adapter for GridLayoutRepository {}
 
 impl SynchronousRepository<GridLayout> for GridLayoutRepository {
-    type Error = Infallible;
+    type RepositoryError = Infallible;
 
     fn try_read_aggregate(
         &self,

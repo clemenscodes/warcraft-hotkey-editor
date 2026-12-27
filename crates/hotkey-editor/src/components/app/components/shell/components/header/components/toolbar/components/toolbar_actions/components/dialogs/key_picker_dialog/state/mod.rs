@@ -1,4 +1,4 @@
-use warcraft_keybinds::HotkeyToken;
+use keybind_core_hotkey::HotkeyToken;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum KeyPickerCellState {

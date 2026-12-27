@@ -13,14 +13,14 @@ use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CategoryScrollModel;
 use style::CLASS;
 use tw_macro::assert_component;
-use warcraft_api::UnitKind;
+use warcraft_core_unit::UnitKind;
 
 pub fn unit_kind_key(kind: UnitKind) -> &'static str {
     match kind {
         UnitKind::Hero => "hero",
         UnitKind::Soldier => "soldier",
         UnitKind::Worker => "worker",
-        UnitKind::Building => "building",
+        UnitKind::Structure => "building",
     }
 }
 

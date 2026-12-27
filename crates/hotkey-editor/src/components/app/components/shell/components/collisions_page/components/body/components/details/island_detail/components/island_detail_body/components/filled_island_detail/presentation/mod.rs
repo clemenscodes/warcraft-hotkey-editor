@@ -3,10 +3,10 @@ use crate::components::app::components::shell::components::collisions_page::pres
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_keybinds::GridCoordinate;
+use warcraft_core_grid::Coordinate;
 
 pub struct FilledIslandDetailPresentation {
-    pub(super) coordinate: GridCoordinate,
+    pub(super) coordinate: Coordinate,
     pub(super) count: usize,
     pub(super) conflicts: Vec<ConflictView>,
 }

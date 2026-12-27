@@ -4,8 +4,8 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use crate::services::customkeys::context::use_custom_keys_service;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt, use_memo};
-use std::collections::HashMap;
-use warcraft_keybinds::KeyCode;
+use keybind_application::system_hotkey::KeyConflicts;
+use warcraft_core_key::KeyCode;
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
@@ -21,7 +21,7 @@ pub(super) struct SlotButtonPresentation {
     pub(super) edit_state: bool,
     pub(super) title: String,
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: HashMap<KeyCode, Vec<String>>,
+    pub(super) conflicts: KeyConflicts,
     pub(super) open: bool,
     pub(super) on_click: EventHandler<MouseEvent>,
     pub(super) on_pick: EventHandler<KeyCode>,
@@ -37,7 +37,7 @@ pub(super) fn use_slot_button(props: &SlotButtonModel) -> SlotButtonPresentation
 
     let memoized_binding = use_memo(move || custom_keys_service.slot_binding(lookup_id));
     let binding = memoized_binding.read();
-    let is_conflict = binding.is_conflict();
+    let is_conflict = binding.has_conflict();
     let conflict_title = if is_conflict {
         let joined_names = binding.colliding_names().join(", ");
         format!("Also used by {joined_names}")
@@ -57,8 +57,8 @@ pub(super) fn use_slot_button(props: &SlotButtonModel) -> SlotButtonPresentation
     } else {
         SystemSlotState::Idle
     };
-    let current_code = binding.current_code();
-    let picker_conflicts = binding.picker_conflicts().clone();
+    let current_code = binding.key_code();
+    let picker_conflicts = binding.key_conflicts().clone();
 
     let on_click =
         EventHandler::new(move |_event: MouseEvent| editing_section.set(Some(lookup_id)));

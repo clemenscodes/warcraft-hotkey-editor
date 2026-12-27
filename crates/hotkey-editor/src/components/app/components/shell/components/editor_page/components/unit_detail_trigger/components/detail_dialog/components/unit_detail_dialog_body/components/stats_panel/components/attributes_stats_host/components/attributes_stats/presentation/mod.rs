@@ -1,7 +1,8 @@
 use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::components::detail_dialog::components::unit_detail_dialog_body::components::stats_panel::stat_icon::StatIcon;
 use dioxus::prelude::{Asset};
-use warcraft_api::PrimaryAttribute;
-use warcraft_api::{AttributeStatistic, HeroStatistics};
+use warcraft_core_unit::PrimaryAttribute;
+use warcraft_core_statistics::AttributeStatistic;
+use warcraft_core_statistics::HeroStatistics;
 
 pub(super) struct AttributeFigures {
     pub(super) icon_src: Asset,
@@ -16,7 +17,7 @@ pub(super) struct AttributeFigures {
 
 impl From<&HeroStatistics> for AttributeFigures {
     fn from(hero: &HeroStatistics) -> Self {
-        let primary = hero.primary();
+        let primary = hero.primary_attribute();
         let icon = StatIcon::from(primary);
         let icon_src = icon.asset();
         let primary_label = primary.to_string();

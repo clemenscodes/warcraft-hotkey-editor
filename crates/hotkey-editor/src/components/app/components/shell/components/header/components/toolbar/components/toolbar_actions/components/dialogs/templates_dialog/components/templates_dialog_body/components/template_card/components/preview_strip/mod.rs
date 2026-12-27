@@ -8,7 +8,7 @@ mod style;
 use components::preview_headed_grid::PreviewHeadedGrid;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PreviewStripModel;
-use model::{TemplatePreview, command_preview, research_preview};
+use model::{CardPreview, command_preview, research_preview};
 use style::CLASS;
 use tw_macro::assert_component;
 
@@ -16,11 +16,11 @@ use tw_macro::assert_component;
 pub fn PreviewStrip(props: PreviewStripModel) -> Element {
     let template = props.template;
     let onscroll = props.onscroll;
-    let TemplatePreview {
+    let CardPreview {
         heading: command_heading,
         tiles: command_tiles,
     } = command_preview(&template);
-    let TemplatePreview {
+    let CardPreview {
         heading: research_heading,
         tiles: research_tiles,
     } = research_preview(&template);

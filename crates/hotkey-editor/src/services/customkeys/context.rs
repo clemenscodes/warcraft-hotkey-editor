@@ -1,5 +1,5 @@
 use dioxus::prelude::{Signal, use_context};
-use warcraft_keybinds::CustomKeys;
+use keybind_core_custom_keys::CustomKeys;
 
 use crate::services::customkeys::service::CustomKeysService;
 use crate::services::customkeys::upload_status::UploadStatus;

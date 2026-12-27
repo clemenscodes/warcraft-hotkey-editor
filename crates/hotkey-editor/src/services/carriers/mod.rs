@@ -1,14 +1,15 @@
 use crate::components::app::components::shell::components::icons::ResolvedIcon;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_catalog::Catalog;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct InspectedAbility {
     ability_name: String,
-    carrier_unit_ids: Vec<WarcraftObjectId>,
+    carrier_unit_ids: Vec<ObjectIdentity>,
 }
 
-impl From<(String, Vec<WarcraftObjectId>)> for InspectedAbility {
-    fn from((ability_name, carrier_unit_ids): (String, Vec<WarcraftObjectId>)) -> Self {
+impl From<(String, Vec<ObjectIdentity>)> for InspectedAbility {
+    fn from((ability_name, carrier_unit_ids): (String, Vec<ObjectIdentity>)) -> Self {
         Self {
             ability_name,
             carrier_unit_ids,
@@ -21,21 +22,21 @@ impl InspectedAbility {
         &self.ability_name
     }
 
-    pub(crate) fn carrier_unit_ids(&self) -> &[WarcraftObjectId] {
+    pub(crate) fn carrier_unit_ids(&self) -> &[ObjectIdentity] {
         &self.carrier_unit_ids
     }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct CarrierUnitView {
-    unit_id: WarcraftObjectId,
+    unit_id: ObjectIdentity,
     name: String,
     icon_url: Option<String>,
 }
 
-impl From<WarcraftObjectId> for CarrierUnitView {
-    fn from(unit_id: WarcraftObjectId) -> Self {
-        let icon = ResolvedIcon::lookup(unit_id);
+impl From<(&Catalog, ObjectIdentity)> for CarrierUnitView {
+    fn from((catalog, unit_id): (&Catalog, ObjectIdentity)) -> Self {
+        let icon = ResolvedIcon::from((catalog, unit_id));
         let icon_url = icon.icon_url().map(str::to_owned);
         let name = icon.name_or(unit_id);
         Self {
@@ -47,7 +48,7 @@ impl From<WarcraftObjectId> for CarrierUnitView {
 }
 
 impl CarrierUnitView {
-    pub(crate) fn unit_id(&self) -> WarcraftObjectId {
+    pub(crate) fn unit_id(&self) -> ObjectIdentity {
         self.unit_id
     }
 
@@ -60,12 +61,12 @@ impl CarrierUnitView {
     }
 }
 
-pub(crate) fn for_unit_ids(carrier_unit_ids: &[WarcraftObjectId]) -> Vec<CarrierUnitView> {
-    let mut views: Vec<CarrierUnitView> = Vec::with_capacity(carrier_unit_ids.len());
-    for carrier_unit_id in carrier_unit_ids {
-        let carrier_unit_id = *carrier_unit_id;
-        let view = CarrierUnitView::from(carrier_unit_id);
-        views.push(view);
-    }
-    views
+pub(crate) fn for_unit_ids(
+    catalog: &Catalog,
+    carrier_unit_ids: &[ObjectIdentity],
+) -> Vec<CarrierUnitView> {
+    let units = carrier_unit_ids.iter();
+    units
+        .map(|unit| CarrierUnitView::from((catalog, *unit)))
+        .collect()
 }

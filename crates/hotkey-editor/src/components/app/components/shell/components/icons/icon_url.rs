@@ -1,5 +1,5 @@
+use keybind_application::slot::icon::IconPath;
 use std::fmt;
-use warcraft_keybinds::AbilityIconPath;
 
 const REPLACEABLE_TEXTURES_PREFIX: &str = "replaceabletextures/";
 
@@ -48,10 +48,10 @@ impl IconUrl {
         Self { url }
     }
 
-    pub fn from_icon_path(icon_path: &AbilityIconPath) -> Self {
+    pub fn from_icon_path(icon_path: &IconPath) -> Self {
         match icon_path {
-            AbilityIconPath::Database(path) => Self::from_database_path(path),
-            AbilityIconPath::Binding(path) => Self::from_binding_path(path),
+            IconPath::CatalogIcon { path } => Self::from_database_path(path),
+            IconPath::FileIcon { path } => Self::from_binding_path(path),
         }
     }
 

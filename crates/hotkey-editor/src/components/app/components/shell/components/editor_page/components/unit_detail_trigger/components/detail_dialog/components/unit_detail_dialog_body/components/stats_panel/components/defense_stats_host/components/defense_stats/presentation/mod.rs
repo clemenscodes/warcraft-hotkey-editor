@@ -1,8 +1,10 @@
+use warcraft_core_statistics::ArmorFigure;
 use super::model::DefenseStatsModel;
 use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::components::detail_dialog::components::unit_detail_dialog_body::components::stats_panel::stat_icon::StatIcon;
 use dioxus::prelude::{Asset};
-use warcraft_api::DefenseType;
-use warcraft_api::{ArmorFigure as Armor, EffectiveHitPoints, Evasion};
+use warcraft_core_combat::DefenseType;
+use warcraft_core_statistics::EffectiveHitPoints;
+use warcraft_core_statistics::Evasion;
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
@@ -10,7 +12,7 @@ use domain_driven_design_core::layer::Layer;
 pub(super) struct DefenseFigures {
     pub(super) icon_src: Asset,
     pub(super) icon_alt: String,
-    pub(super) armor: Armor,
+    pub(super) armor: ArmorFigure,
     pub(super) defense_type: DefenseType,
     pub(super) effective_hit_points: EffectiveHitPoints,
     pub(super) evasion: Evasion,

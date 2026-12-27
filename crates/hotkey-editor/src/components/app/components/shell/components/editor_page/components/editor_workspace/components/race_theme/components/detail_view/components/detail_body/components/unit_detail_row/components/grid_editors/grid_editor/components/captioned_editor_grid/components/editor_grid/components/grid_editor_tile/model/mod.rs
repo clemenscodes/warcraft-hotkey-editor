@@ -2,15 +2,18 @@ use super::view::GridEditorTileView;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, PointerEvent, Props};
-use warcraft_keybinds::{ColumnIndex, GridCoordinate, HotkeyToken, RowIndex};
+use warcraft_core_grid::Column;
+use warcraft_core_grid::Coordinate;
+use keybind_core_hotkey::HotkeyToken;
+use warcraft_core_grid::Row;
 use domain_driven_design_core::model::Model;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridEditorTileModel {
-    #[props(default = GridCoordinate::new(ColumnIndex::Zero, RowIndex::Zero))]
-    pub coordinate: GridCoordinate,
+    #[props(default = Coordinate::from((Column::LeftEdge, Row::Top)))]
+    pub coordinate: Coordinate,
     #[props(default)]
     pub icon: Option<String>,
     #[props(default)]

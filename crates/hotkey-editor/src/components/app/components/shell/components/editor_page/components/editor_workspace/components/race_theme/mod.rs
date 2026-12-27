@@ -12,7 +12,7 @@ use components::unit_list::UnitList;
 use dioxus::prelude::{Element, ReadableExt, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
-use warcraft_api::Race;
+use warcraft_core_race::Race;
 
 #[component]
 pub fn RaceTheme() -> Element {
@@ -30,7 +30,7 @@ pub fn RaceTheme() -> Element {
                 Race::Undead => rsx! {
                     UndeadRaceTheme {}
                 },
-                Race::Nightelf => rsx! {
+                Race::NightElf => rsx! {
                     NightelfRaceTheme {}
                 },
                 Race::Neutral => rsx! {

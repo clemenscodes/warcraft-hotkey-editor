@@ -3,11 +3,11 @@ use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PagerPageModel {
-    pub unit_ids: Vec<WarcraftObjectId>,
+    pub unit_ids: Vec<ObjectIdentity>,
 }
 
 impl From<&PagerPageView> for PagerPageModel {

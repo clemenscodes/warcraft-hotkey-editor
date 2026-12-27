@@ -2,11 +2,11 @@ use dioxus::prelude::{EventHandler, ScrollEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::ResolvedTemplate;
+use keybind_application::template::TemplatePreview;
 
 #[derive(Clone, PartialEq)]
 pub struct PreviewStripView {
-    pub template: ResolvedTemplate,
+    pub template: TemplatePreview,
     pub onscroll: EventHandler<ScrollEvent>,
 }
 

@@ -4,7 +4,7 @@ use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitNameRowView {
-    pub unit_name: &'static str,
+    pub unit_name: String,
     pub has_hero_attributes: bool,
 }
 

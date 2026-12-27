@@ -1,11 +1,11 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::GridCoordinate;
+use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, PartialEq)]
 pub struct IslandConflictMetaView {
-    pub coordinate: GridCoordinate,
+    pub coordinate: Coordinate,
     pub count: usize,
 }
 

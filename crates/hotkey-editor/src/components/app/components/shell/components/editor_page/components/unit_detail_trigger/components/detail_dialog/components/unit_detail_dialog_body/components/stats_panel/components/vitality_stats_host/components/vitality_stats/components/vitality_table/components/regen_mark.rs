@@ -1,5 +1,5 @@
 use crate::components::app::components::shell::components::icons::{ICON_MOON, ICON_SKULL};
-use warcraft_api::RegenType;
+use warcraft_core_unit::RegenerationType;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub(crate) struct RegenMark {
@@ -17,11 +17,11 @@ const BLIGHT_MARK: RegenMark = RegenMark {
 };
 
 impl RegenMark {
-    pub(crate) fn for_regen_type(regen_type: RegenType) -> Option<Self> {
+    pub(crate) fn for_regen_type(regen_type: RegenerationType) -> Option<Self> {
         match regen_type {
-            RegenType::Night => Some(NIGHT_MARK),
-            RegenType::Blight => Some(BLIGHT_MARK),
-            RegenType::Always | RegenType::None => None,
+            RegenerationType::Night => Some(NIGHT_MARK),
+            RegenerationType::Blight => Some(BLIGHT_MARK),
+            RegenerationType::AnyTime | RegenerationType::Absence => None,
         }
     }
 

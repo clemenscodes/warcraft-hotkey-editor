@@ -1,26 +1,26 @@
 use super::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::InventoryDragFollower;
 use dioxus::prelude::{Signal, use_context};
-use warcraft_api::SystemHotkeysCategory;
-use warcraft_keybinds::WarcraftObjectId;
+use warcraft_core_hotkey::SystemHotkeyCategory;
+use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct SystemHotkeysDialogState {
-    active_category: Signal<SystemHotkeysCategory>,
-    editing_section: Signal<Option<WarcraftObjectId>>,
+    active_category: Signal<SystemHotkeyCategory>,
+    editing_section: Signal<Option<ObjectIdentity>>,
     drag_follower: Signal<Option<InventoryDragFollower>>,
 }
 
 impl
     From<(
-        Signal<SystemHotkeysCategory>,
-        Signal<Option<WarcraftObjectId>>,
+        Signal<SystemHotkeyCategory>,
+        Signal<Option<ObjectIdentity>>,
         Signal<Option<InventoryDragFollower>>,
     )> for SystemHotkeysDialogState
 {
     fn from(
         (active_category, editing_section, drag_follower): (
-            Signal<SystemHotkeysCategory>,
-            Signal<Option<WarcraftObjectId>>,
+            Signal<SystemHotkeyCategory>,
+            Signal<Option<ObjectIdentity>>,
             Signal<Option<InventoryDragFollower>>,
         ),
     ) -> Self {
@@ -33,11 +33,11 @@ impl
 }
 
 impl SystemHotkeysDialogState {
-    pub(crate) fn active_category(&self) -> Signal<SystemHotkeysCategory> {
+    pub(crate) fn active_category(&self) -> Signal<SystemHotkeyCategory> {
         self.active_category
     }
 
-    pub(crate) fn editing_section(&self) -> Signal<Option<WarcraftObjectId>> {
+    pub(crate) fn editing_section(&self) -> Signal<Option<ObjectIdentity>> {
         self.editing_section
     }
 

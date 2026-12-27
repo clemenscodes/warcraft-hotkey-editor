@@ -1,10 +1,10 @@
 use crate::components::app::components::shell::components::resolve_page::presentation::UnresolvedView;
 use crate::services::carriers::InspectedAbility;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct FightColumnPresentation {
     pub(super) name: String,
-    pub(super) object_id: WarcraftObjectId,
+    pub(super) object_id: ObjectIdentity,
     pub(super) icon_url: Option<String>,
     pub(super) carrier_count: usize,
     pub(super) lock_state: bool,

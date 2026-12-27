@@ -6,7 +6,7 @@ use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitNameRowModel {
-    pub unit_name: &'static str,
+    pub unit_name: String,
     pub has_hero_attributes: bool,
 }
 

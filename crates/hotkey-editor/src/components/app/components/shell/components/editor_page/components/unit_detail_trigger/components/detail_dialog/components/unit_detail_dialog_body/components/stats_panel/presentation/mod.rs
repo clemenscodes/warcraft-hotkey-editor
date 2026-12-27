@@ -1,21 +1,30 @@
 use super::model::StatsPanelModel;
 use crate::services::editor_state::context::use_editor_state;
+use crate::services::game_reference::use_game_reference;
+use dioxus::prelude::ReadableExt;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::DefenseType;
-use warcraft_api::{
-    ArmorFigure as Armor, AttackStatistics, EffectiveHitPoints, Evasion, HeroStatistics, HitPoints,
-    HitPointsRegen, Mana, ManaRegen, UnitStatistics,
-};
+use warcraft_core_combat::DefenseType;
+use warcraft_core_statistics::ArmorFigure;
+use warcraft_core_statistics::AttackStatistics;
+use warcraft_core_statistics::EffectiveHitPoints;
+use warcraft_core_statistics::Evasion;
+use warcraft_core_statistics::HeroStatistics;
+use warcraft_core_statistics::HitPointRegeneration;
+use warcraft_core_statistics::HitPoints;
+use warcraft_core_statistics::Mana;
+use warcraft_core_statistics::ManaRegeneration;
+use warcraft_core_statistics::UnitStatistics;
+use warcraft_core_statistics::UnitStatisticsBlueprint;
 
 pub(super) struct StatsPanelPresentation {
     pub(super) hit_points: HitPoints,
-    pub(super) hit_points_regen: HitPointsRegen,
+    pub(super) hit_points_regen: HitPointRegeneration,
     pub(super) mana: Mana,
-    pub(super) mana_regen: ManaRegen,
+    pub(super) mana_regen: ManaRegeneration,
     pub(super) attack: Option<AttackStatistics>,
-    pub(super) armor: Armor,
+    pub(super) armor: ArmorFigure,
     pub(super) defense_type: DefenseType,
     pub(super) effective_hit_points: EffectiveHitPoints,
     pub(super) evasion: Evasion,
@@ -32,24 +41,25 @@ pub(super) fn use_stats_panel(props: &StatsPanelModel) -> StatsPanelPresentation
     } else {
         1
     };
-    let evasion_chance = evasion.chance();
-    let hero_attributes_reference = hero_attributes.as_ref();
-    let statistics = UnitStatistics::compute(
-        &unit_combat,
-        hero_attributes_reference,
-        current_level,
-        evasion_chance,
-    );
+    let game_reference = use_game_reference();
+    let gameplay_constants = *game_reference.read().catalog().gameplay_constants();
+    let statistics = UnitStatistics::from(UnitStatisticsBlueprint {
+        combat: unit_combat,
+        hero_attributes,
+        hero_level: current_level,
+        evasion,
+        gameplay_constants,
+    });
     let hit_points = statistics.hit_points();
-    let hit_points_regen = statistics.hit_points_regen();
+    let hit_points_regen = statistics.hit_point_regeneration();
     let mana = statistics.mana();
-    let mana_regen = statistics.mana_regen();
+    let mana_regen = statistics.mana_regeneration();
     let armor = statistics.armor();
     let defense_type = statistics.defense_type();
     let effective_hit_points = statistics.effective_hit_points();
     let resolved_evasion = statistics.evasion();
-    let attack = statistics.attack();
-    let hero = statistics.hero();
+    let attack = statistics.maybe_attack();
+    let hero = statistics.maybe_hero();
     StatsPanelPresentation {
         hit_points,
         hit_points_regen,

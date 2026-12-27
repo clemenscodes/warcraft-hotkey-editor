@@ -1,11 +1,12 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
-use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, RenderedTile};
+use keybind_application::grid::tile::Tile;
+use keybind_core_layout::GridLayout;
 
 #[derive(Clone, PartialEq)]
 pub struct PreviewGridView {
-    pub tiles: [RenderedTile; COMMAND_GRID_TILE_COUNT],
+    pub tiles: [Tile; GridLayout::CELL_COUNT],
 }
 
 impl Layer for PreviewGridView {

@@ -1,14 +1,14 @@
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
+use keybind_application::slot::detail::SlotDetail;
+use keybind_core_slot::SlotIdentity;
 use std::rc::Rc;
-use warcraft_keybinds::GridSlotId;
-use warcraft_keybinds::InspectorDetail;
 
 #[derive(Clone, PartialEq)]
 pub struct HotkeyOverrideView {
-    pub detail: InspectorDetail,
-    pub active_container_slots: Rc<[GridSlotId]>,
+    pub detail: SlotDetail,
+    pub active_container_slots: Rc<[SlotIdentity]>,
 }
 
 impl Layer for HotkeyOverrideView {

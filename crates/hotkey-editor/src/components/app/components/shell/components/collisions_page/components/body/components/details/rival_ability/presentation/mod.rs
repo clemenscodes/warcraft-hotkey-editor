@@ -4,14 +4,14 @@ use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
-use warcraft_api::WarcraftObjectId;
+use warcraft_core_identity::ObjectIdentity;
 
 pub(super) struct RivalAbilityPresentation {
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) icon_src: Option<String>,
     pub(super) icon_alt: String,
     pub(super) name: String,
-    pub(super) ability_id: WarcraftObjectId,
+    pub(super) ability_id: ObjectIdentity,
 }
 
 pub(super) fn use_rival_ability(props: &RivalAbilityModel) -> RivalAbilityPresentation {

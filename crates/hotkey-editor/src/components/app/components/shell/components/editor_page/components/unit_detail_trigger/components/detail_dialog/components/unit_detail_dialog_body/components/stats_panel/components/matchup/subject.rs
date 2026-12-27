@@ -1,5 +1,6 @@
 use std::fmt;
-use warcraft_api::{AttackType, DefenseType};
+use warcraft_core_combat::AttackType;
+use warcraft_core_combat::DefenseType;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MatchupSubject {

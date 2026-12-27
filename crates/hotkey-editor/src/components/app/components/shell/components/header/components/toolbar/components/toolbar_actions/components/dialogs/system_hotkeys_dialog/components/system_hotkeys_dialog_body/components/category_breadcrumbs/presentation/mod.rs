@@ -1,9 +1,9 @@
 use super::model::CategoryBreadcrumbsModel;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, Signal, WritableExt, use_signal};
-use warcraft_api::SystemHotkeysCategory;
+use warcraft_core_hotkey::SystemHotkeyCategory;
 
 pub(super) struct CategoryBreadcrumbsPresentation {
-    pub(super) active_category: Signal<SystemHotkeysCategory>,
+    pub(super) active_category: Signal<SystemHotkeyCategory>,
     pub(super) open: Signal<bool>,
     pub(super) is_open: bool,
     pub(super) trigger_label: String,

@@ -16,14 +16,17 @@ use dioxus::prelude::{
     Event, EventHandler, KeyboardData, MouseData, PointerData, ReadableExt, Signal, WritableExt,
 };
 use dioxus::web::WebEventExt;
+use keybind_core_layout::GridLayout;
 use std::ops::Range;
-use warcraft_keybinds::{COMMAND_GRID_COLUMNS, ColumnIndex, GridCoordinate, RowIndex};
+use warcraft_core_grid::Column;
+use warcraft_core_grid::Coordinate;
+use warcraft_core_grid::Row;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 
 pub(crate) fn keydown(
-    on_select: EventHandler<GridCoordinate>,
-    coordinate: GridCoordinate,
+    on_select: EventHandler<Coordinate>,
+    coordinate: Coordinate,
 ) -> impl FnMut(Event<KeyboardData>) + 'static {
     move |event: Event<KeyboardData>| {
         let key_value = event.data().key().to_string();
@@ -41,7 +44,7 @@ pub(crate) struct PointerDownArgs {
     pub(crate) drag_follower: Signal<Option<DragFollower>>,
     pub(crate) visual: Option<DragFollowerVisual>,
     pub(crate) grid_id: &'static str,
-    pub(crate) coordinate: GridCoordinate,
+    pub(crate) coordinate: Coordinate,
 }
 
 pub(crate) fn pointer_down(args: PointerDownArgs) -> impl FnMut(Event<PointerData>) + 'static {
@@ -377,13 +380,13 @@ fn flush_drag_move(
         }
         return;
     }
-    let mut tile_index: u32 = 0;
+    let mut tile_index: usize = 0;
     let mut previous_sibling_option = tile_under.previous_element_sibling();
     while let Some(previous_sibling) = previous_sibling_option {
         tile_index += 1;
         previous_sibling_option = previous_sibling.previous_element_sibling();
     }
-    let columns_per_row = u32::from(COMMAND_GRID_COLUMNS);
+    let columns_per_row = GridLayout::COLUMN_COUNT;
     let row_index = tile_index / columns_per_row;
     let column_index = tile_index % columns_per_row;
     let Ok(row_value) = u8::try_from(row_index) else {
@@ -392,13 +395,13 @@ fn flush_drag_move(
     let Ok(column_value) = u8::try_from(column_index) else {
         return;
     };
-    let Ok(under_row) = RowIndex::try_from(row_value) else {
+    let Ok(under_row) = Row::try_from(row_value) else {
         return;
     };
-    let Ok(under_column) = ColumnIndex::try_from(column_value) else {
+    let Ok(under_column) = Column::try_from(column_value) else {
         return;
     };
-    let under_coordinate = GridCoordinate::new(under_column, under_row);
+    let under_coordinate = Coordinate::from((under_column, under_row));
     let new_target = DropTargetTile::from((grid_id, under_coordinate));
     let needs_update = drop_target_tile
         .read()
@@ -414,8 +417,8 @@ pub(crate) struct PointerUpArgs {
     pub(crate) dragging_slot: Signal<Option<DraggingSlot>>,
     pub(crate) drop_target_tile: Signal<Option<DropTargetTile>>,
     pub(crate) drag_follower: Signal<Option<DragFollower>>,
-    pub(crate) on_move: EventHandler<Range<GridCoordinate>>,
-    pub(crate) on_select: EventHandler<GridCoordinate>,
+    pub(crate) on_move: EventHandler<Range<Coordinate>>,
+    pub(crate) on_select: EventHandler<Coordinate>,
     pub(crate) grid_id: &'static str,
 }
 
@@ -508,8 +511,8 @@ pub(crate) fn lost_pointer_capture(
 }
 
 pub(crate) fn click(
-    on_select: EventHandler<GridCoordinate>,
-    coordinate: GridCoordinate,
+    on_select: EventHandler<Coordinate>,
+    coordinate: Coordinate,
 ) -> impl FnMut(Event<MouseData>) + 'static {
     move |_event: Event<MouseData>| {
         let click_suppression = SUPPRESS_NEXT_CLICK.with(|suppress| suppress.replace(false));
@@ -521,8 +524,8 @@ pub(crate) fn click(
 }
 
 pub(crate) fn double_click(
-    on_activate: EventHandler<GridCoordinate>,
-    coordinate: GridCoordinate,
+    on_activate: EventHandler<Coordinate>,
+    coordinate: Coordinate,
 ) -> impl FnMut(Event<MouseData>) + 'static {
     move |_event: Event<MouseData>| {
         let click_suppression = SUPPRESS_NEXT_DOUBLE_CLICK.with(|suppress| suppress.replace(false));
