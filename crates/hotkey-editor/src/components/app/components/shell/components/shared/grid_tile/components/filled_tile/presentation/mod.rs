@@ -1,5 +1,8 @@
 use super::super::super::GridTileState;
 use super::model::FilledTileModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub(super) struct FilledTilePresentation {
@@ -38,10 +41,10 @@ impl From<FilledTileModel> for FilledTilePresentation {
     }
 }
 
-impl ddd::Layered for FilledTilePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilledTilePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for FilledTilePresentation {
+impl Presentation for FilledTilePresentation {
     type Model = FilledTileModel;
 }

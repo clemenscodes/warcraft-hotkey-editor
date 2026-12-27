@@ -1,5 +1,8 @@
 use super::view::ToolbarButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq, Default)]
 pub struct ToolbarButtonModel {
@@ -39,10 +42,10 @@ impl From<&ToolbarButtonView> for ToolbarButtonModel {
     }
 }
 
-impl ddd::Layered for ToolbarButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToolbarButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToolbarButtonModel {
+impl Model for ToolbarButtonModel {
     type View = ToolbarButtonView;
 }

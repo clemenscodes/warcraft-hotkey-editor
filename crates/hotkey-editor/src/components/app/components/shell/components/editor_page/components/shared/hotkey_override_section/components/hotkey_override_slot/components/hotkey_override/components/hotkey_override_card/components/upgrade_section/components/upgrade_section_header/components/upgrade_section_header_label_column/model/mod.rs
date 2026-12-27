@@ -1,5 +1,8 @@
 use super::view::UpgradeSectionHeaderLabelColumnView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UpgradeSectionHeaderLabelColumnModel {
@@ -13,10 +16,10 @@ impl From<&UpgradeSectionHeaderLabelColumnView> for UpgradeSectionHeaderLabelCol
     }
 }
 
-impl ddd::Layered for UpgradeSectionHeaderLabelColumnModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UpgradeSectionHeaderLabelColumnModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UpgradeSectionHeaderLabelColumnModel {
+impl Model for UpgradeSectionHeaderLabelColumnModel {
     type View = UpgradeSectionHeaderLabelColumnView;
 }

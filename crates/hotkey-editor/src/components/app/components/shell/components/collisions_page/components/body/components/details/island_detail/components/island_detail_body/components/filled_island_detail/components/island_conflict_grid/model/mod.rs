@@ -1,6 +1,9 @@
 use super::view::IslandConflictGridView;
 use crate::components::app::components::shell::components::collisions_page::presentation::ConflictView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandConflictGridModel {
@@ -14,10 +17,10 @@ impl From<&IslandConflictGridView> for IslandConflictGridModel {
     }
 }
 
-impl ddd::Layered for IslandConflictGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictGridModel {
+impl Model for IslandConflictGridModel {
     type View = IslandConflictGridView;
 }

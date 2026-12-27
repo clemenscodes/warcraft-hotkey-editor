@@ -1,5 +1,8 @@
 use super::view::MutedHitPointsRegenGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MutedHitPointsRegenGainModel {
@@ -24,10 +27,10 @@ impl From<&MutedHitPointsRegenGainView> for MutedHitPointsRegenGainModel {
     }
 }
 
-impl ddd::Layered for MutedHitPointsRegenGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MutedHitPointsRegenGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MutedHitPointsRegenGainModel {
+impl Model for MutedHitPointsRegenGainModel {
     type View = MutedHitPointsRegenGainView;
 }

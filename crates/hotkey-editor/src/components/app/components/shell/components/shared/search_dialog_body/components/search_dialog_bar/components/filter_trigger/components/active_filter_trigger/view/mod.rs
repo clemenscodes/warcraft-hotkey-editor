@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ActiveFilterTriggerView {
@@ -6,8 +9,8 @@ pub struct ActiveFilterTriggerView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ActiveFilterTriggerView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveFilterTriggerView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ActiveFilterTriggerView {}
+impl View for ActiveFilterTriggerView {}

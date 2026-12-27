@@ -1,6 +1,9 @@
 use super::model::HelpDialogModel;
 use crate::persistence::onboarding_persistence::OnboardingPersistence;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct HelpDialogPresentation {
     pub(super) open: bool,
@@ -24,10 +27,10 @@ impl From<&HelpDialogModel> for HelpDialogPresentation {
     }
 }
 
-impl ddd::Layered for HelpDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for HelpDialogPresentation {
+impl Presentation for HelpDialogPresentation {
     type Model = HelpDialogModel;
 }

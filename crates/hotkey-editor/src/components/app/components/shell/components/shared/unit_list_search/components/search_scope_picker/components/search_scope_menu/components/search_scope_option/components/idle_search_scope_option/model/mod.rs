@@ -1,5 +1,8 @@
 use super::view::IdleSearchScopeOptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleSearchScopeOptionModel {
@@ -15,10 +18,10 @@ impl From<&IdleSearchScopeOptionView> for IdleSearchScopeOptionModel {
     }
 }
 
-impl ddd::Layered for IdleSearchScopeOptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleSearchScopeOptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleSearchScopeOptionModel {
+impl Model for IdleSearchScopeOptionModel {
     type View = IdleSearchScopeOptionView;
 }

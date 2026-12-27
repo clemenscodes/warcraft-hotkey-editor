@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::collisions_page::presentation::IslandView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IslandSidebarView {
     pub islands: Vec<IslandView>,
 }
 
-impl ddd::Layered for IslandSidebarView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandSidebarView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandSidebarView {}
+impl View for IslandSidebarView {}

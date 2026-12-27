@@ -1,6 +1,9 @@
 use super::view::UnitPositionConflictGridView;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionConflictView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -16,10 +19,10 @@ impl From<&UnitPositionConflictGridView> for UnitPositionConflictGridModel {
     }
 }
 
-impl ddd::Layered for UnitPositionConflictGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitPositionConflictGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitPositionConflictGridModel {
+impl Model for UnitPositionConflictGridModel {
     type View = UnitPositionConflictGridView;
 }

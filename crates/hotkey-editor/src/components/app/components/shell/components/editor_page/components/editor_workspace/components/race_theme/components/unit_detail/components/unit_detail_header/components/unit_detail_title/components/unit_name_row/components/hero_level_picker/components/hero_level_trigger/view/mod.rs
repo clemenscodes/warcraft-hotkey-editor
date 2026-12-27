@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HeroLevelTriggerView {
@@ -7,8 +10,8 @@ pub struct HeroLevelTriggerView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for HeroLevelTriggerView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelTriggerView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HeroLevelTriggerView {}
+impl View for HeroLevelTriggerView {}

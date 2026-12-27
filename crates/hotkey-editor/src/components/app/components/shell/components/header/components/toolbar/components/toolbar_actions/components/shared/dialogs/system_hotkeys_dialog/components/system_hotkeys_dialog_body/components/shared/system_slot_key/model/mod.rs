@@ -1,5 +1,8 @@
 use super::view::SystemSlotKeyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemSlotKeyModel {
@@ -15,10 +18,10 @@ impl From<&SystemSlotKeyView> for SystemSlotKeyModel {
     }
 }
 
-impl ddd::Layered for SystemSlotKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemSlotKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemSlotKeyModel {
+impl Model for SystemSlotKeyModel {
     type View = SystemSlotKeyView;
 }

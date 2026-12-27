@@ -1,6 +1,9 @@
 use super::state::BurgerItemState;
 use super::view::BurgerMenuItemView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BurgerMenuItemModel {
@@ -45,10 +48,10 @@ impl From<&BurgerMenuItemView> for BurgerMenuItemModel {
     }
 }
 
-impl ddd::Layered for BurgerMenuItemModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerMenuItemModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BurgerMenuItemModel {
+impl Model for BurgerMenuItemModel {
     type View = BurgerMenuItemView;
 }

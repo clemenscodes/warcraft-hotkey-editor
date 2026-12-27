@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IdleMenuItemView {
@@ -13,8 +16,8 @@ pub struct IdleMenuItemView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for IdleMenuItemView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleMenuItemView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IdleMenuItemView {}
+impl View for IdleMenuItemView {}

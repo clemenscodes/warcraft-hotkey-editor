@@ -1,5 +1,8 @@
 use super::view::HelpBodyTextView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpBodyTextModel {
@@ -14,10 +17,10 @@ impl From<&HelpBodyTextView> for HelpBodyTextModel {
     }
 }
 
-impl ddd::Layered for HelpBodyTextModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpBodyTextModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpBodyTextModel {
+impl Model for HelpBodyTextModel {
     type View = HelpBodyTextView;
 }

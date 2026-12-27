@@ -5,17 +5,20 @@ use crate::components::app::components::shell::components::collisions_page::pres
 };
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct BodyView {
     pub content: ContentModel,
 }
 
-impl ddd::Layered for BodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for BodyView {}
+impl View for BodyView {}
 
 impl Render for BodyView {
     type Model = BodyModel;
@@ -84,3 +87,9 @@ pub enum ContentModel {
     Hotkeys(Box<HotkeysPane>),
     UnitPositions(Box<UnitPositionsPane>),
 }
+
+impl ddd::Layered for BodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for BodyView {}

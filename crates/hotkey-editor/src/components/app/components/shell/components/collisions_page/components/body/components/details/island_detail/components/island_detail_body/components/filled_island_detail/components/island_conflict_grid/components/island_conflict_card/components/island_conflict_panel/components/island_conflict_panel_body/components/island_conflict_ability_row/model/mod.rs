@@ -1,6 +1,9 @@
 use super::super::super::super::super::super::super::presentation::IslandAbilityData;
 use super::view::IslandConflictAbilityRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandConflictAbilityRowModel {
@@ -21,10 +24,10 @@ impl From<&IslandConflictAbilityRowView> for IslandConflictAbilityRowModel {
     }
 }
 
-impl ddd::Layered for IslandConflictAbilityRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictAbilityRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictAbilityRowModel {
+impl Model for IslandConflictAbilityRowModel {
     type View = IslandConflictAbilityRowView;
 }

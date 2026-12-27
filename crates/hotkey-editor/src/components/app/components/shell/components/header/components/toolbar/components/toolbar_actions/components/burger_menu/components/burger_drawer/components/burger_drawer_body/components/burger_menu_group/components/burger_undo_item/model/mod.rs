@@ -1,5 +1,8 @@
 use super::view::BurgerUndoItemView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BurgerUndoItemModel {
@@ -13,10 +16,10 @@ impl From<&BurgerUndoItemView> for BurgerUndoItemModel {
     }
 }
 
-impl ddd::Layered for BurgerUndoItemModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerUndoItemModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BurgerUndoItemModel {
+impl Model for BurgerUndoItemModel {
     type View = BurgerUndoItemView;
 }

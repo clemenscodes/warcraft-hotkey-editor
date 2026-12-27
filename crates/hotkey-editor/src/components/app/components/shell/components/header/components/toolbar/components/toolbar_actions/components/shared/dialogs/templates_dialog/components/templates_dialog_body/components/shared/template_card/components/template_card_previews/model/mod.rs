@@ -1,5 +1,8 @@
 use super::view::TemplateCardPreviewsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, RenderedTile, ResolvedTemplate};
 
 #[derive(Props, Clone, PartialEq)]
@@ -46,10 +49,10 @@ impl From<&TemplateCardPreviewsView> for TemplateCardPreviewsModel {
     }
 }
 
-impl ddd::Layered for TemplateCardPreviewsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplateCardPreviewsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TemplateCardPreviewsModel {
+impl Model for TemplateCardPreviewsModel {
     type View = TemplateCardPreviewsView;
 }

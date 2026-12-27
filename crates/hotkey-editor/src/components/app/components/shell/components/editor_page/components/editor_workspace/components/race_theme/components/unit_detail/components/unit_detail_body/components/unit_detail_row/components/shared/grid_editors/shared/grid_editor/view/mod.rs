@@ -1,5 +1,8 @@
 use crate::services::drag_state::{DragFollower, DraggingSlot, DropTargetTile};
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use std::collections::HashMap;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
@@ -34,8 +37,8 @@ pub struct GridEditorView {
     pub host_unit_id: WarcraftObjectId,
 }
 
-impl ddd::Layered for GridEditorView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridEditorView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for GridEditorView {}
+impl View for GridEditorView {}

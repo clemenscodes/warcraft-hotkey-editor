@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::UnitCatalogGroup;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct CategoryTrackView {
     pub groups: Vec<UnitCatalogGroup>,
 }
 
-impl ddd::Layered for CategoryTrackView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryTrackView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CategoryTrackView {}
+impl View for CategoryTrackView {}

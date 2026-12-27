@@ -1,5 +1,8 @@
 use super::view::ClearLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ClearLabelModel {
@@ -14,10 +17,10 @@ impl From<&ClearLabelView> for ClearLabelModel {
     }
 }
 
-impl ddd::Layered for ClearLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ClearLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ClearLabelModel {
+impl Model for ClearLabelModel {
     type View = ClearLabelView;
 }

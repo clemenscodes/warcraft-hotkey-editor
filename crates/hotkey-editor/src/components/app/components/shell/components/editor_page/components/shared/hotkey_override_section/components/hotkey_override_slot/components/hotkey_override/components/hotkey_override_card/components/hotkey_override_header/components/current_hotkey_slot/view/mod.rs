@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct CurrentHotkeySlotView {
@@ -15,8 +18,8 @@ pub struct CurrentHotkeySlotView {
     pub is_info_only: bool,
 }
 
-impl ddd::Layered for CurrentHotkeySlotView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CurrentHotkeySlotView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CurrentHotkeySlotView {}
+impl View for CurrentHotkeySlotView {}

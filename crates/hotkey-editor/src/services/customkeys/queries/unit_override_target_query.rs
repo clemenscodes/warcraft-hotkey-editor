@@ -1,6 +1,6 @@
-use ddd::ApplicationLayer;
-use ddd::Layered;
-use ddd::Query;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::query::Query;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::CustomKeys;
@@ -166,7 +166,7 @@ impl UnitOverrideTargetQuery {
     }
 }
 
-impl Layered for UnitOverrideTargetQuery {
+impl Layer for UnitOverrideTargetQuery {
     type Layer = ApplicationLayer;
 }
 

@@ -1,5 +1,8 @@
 use super::view::GridLayoutEditorButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridLayoutEditorButtonModel {
@@ -14,10 +17,10 @@ impl From<&GridLayoutEditorButtonView> for GridLayoutEditorButtonModel {
     }
 }
 
-impl ddd::Layered for GridLayoutEditorButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridLayoutEditorButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GridLayoutEditorButtonModel {
+impl Model for GridLayoutEditorButtonModel {
     type View = GridLayoutEditorButtonView;
 }

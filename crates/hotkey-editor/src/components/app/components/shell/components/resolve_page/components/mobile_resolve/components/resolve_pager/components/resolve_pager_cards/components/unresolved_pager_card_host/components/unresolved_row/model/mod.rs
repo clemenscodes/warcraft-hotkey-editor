@@ -1,6 +1,9 @@
 use super::view::UnresolvedRowView;
 use crate::components::app::components::shell::components::resolve_page::presentation::UnresolvedView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnresolvedRowModel {
@@ -14,10 +17,10 @@ impl From<&UnresolvedRowView> for UnresolvedRowModel {
     }
 }
 
-impl ddd::Layered for UnresolvedRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnresolvedRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnresolvedRowModel {
+impl Model for UnresolvedRowModel {
     type View = UnresolvedRowView;
 }

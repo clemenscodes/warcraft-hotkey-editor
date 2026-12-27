@@ -2,6 +2,9 @@ use super::data::ARIA_LABEL;
 use super::model::SearchButtonModel;
 use crate::components::app::components::shell::components::shared::icons::ICON_SEARCH;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct SearchButtonPresentation {
     pub(super) icon: &'static str,
@@ -26,10 +29,10 @@ impl From<&SearchButtonModel> for SearchButtonPresentation {
     }
 }
 
-impl ddd::Layered for SearchButtonPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchButtonPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SearchButtonPresentation {
+impl Presentation for SearchButtonPresentation {
     type Model = SearchButtonModel;
 }

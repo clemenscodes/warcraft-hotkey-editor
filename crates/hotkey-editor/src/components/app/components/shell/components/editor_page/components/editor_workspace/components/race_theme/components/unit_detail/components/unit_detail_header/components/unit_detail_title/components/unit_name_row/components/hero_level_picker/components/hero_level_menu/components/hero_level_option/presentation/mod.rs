@@ -1,6 +1,9 @@
 use super::model::HeroLevelOptionModel;
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct HeroLevelOptionPresentation {
     pub(super) is_active: bool,
@@ -8,11 +11,11 @@ pub(super) struct HeroLevelOptionPresentation {
     pub(super) onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for HeroLevelOptionPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelOptionPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for HeroLevelOptionPresentation {
+impl Presentation for HeroLevelOptionPresentation {
     type Model = HeroLevelOptionModel;
 }
 

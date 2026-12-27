@@ -1,6 +1,9 @@
 use super::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileView;
 use super::view::GridLayoutEditorDialogBodyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridLayoutEditorDialogBodyModel {
@@ -22,6 +25,14 @@ impl From<&GridLayoutEditorDialogBodyView> for GridLayoutEditorDialogBodyModel {
             on_toggle,
         }
     }
+}
+
+impl Layer for GridLayoutEditorDialogBodyModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for GridLayoutEditorDialogBodyModel {
+    type View = GridLayoutEditorDialogBodyView;
 }
 
 impl ddd::Layered for GridLayoutEditorDialogBodyModel {

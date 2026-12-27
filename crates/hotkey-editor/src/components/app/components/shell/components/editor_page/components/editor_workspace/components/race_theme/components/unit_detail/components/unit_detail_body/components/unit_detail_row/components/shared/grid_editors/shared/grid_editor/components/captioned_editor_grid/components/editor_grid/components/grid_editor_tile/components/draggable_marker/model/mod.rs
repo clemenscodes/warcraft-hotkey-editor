@@ -1,5 +1,8 @@
 use super::view::DraggableMarkerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DraggableMarkerModel {
@@ -13,10 +16,10 @@ impl From<&DraggableMarkerView> for DraggableMarkerModel {
     }
 }
 
-impl ddd::Layered for DraggableMarkerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DraggableMarkerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DraggableMarkerModel {
+impl Model for DraggableMarkerModel {
     type View = DraggableMarkerView;
 }

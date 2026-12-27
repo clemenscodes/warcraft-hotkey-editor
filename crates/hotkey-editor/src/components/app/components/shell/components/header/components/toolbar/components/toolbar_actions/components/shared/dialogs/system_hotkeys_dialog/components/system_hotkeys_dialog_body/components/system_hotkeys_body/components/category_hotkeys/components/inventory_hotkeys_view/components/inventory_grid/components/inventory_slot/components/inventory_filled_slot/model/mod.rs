@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::header::components::t
 };
 use dioxus::prelude::*;
 use warcraft_keybinds::WarcraftObjectId;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct InventoryFilledSlotModel {
@@ -33,10 +36,10 @@ impl From<&InventoryFilledSlotView> for InventoryFilledSlotModel {
     }
 }
 
-impl ddd::Layered for InventoryFilledSlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InventoryFilledSlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for InventoryFilledSlotModel {
+impl Model for InventoryFilledSlotModel {
     type View = InventoryFilledSlotView;
 }

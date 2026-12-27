@@ -1,5 +1,8 @@
 use super::view::DamagePerSecondRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::DamagePerSecond;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&DamagePerSecondRowView> for DamagePerSecondRowModel {
     }
 }
 
-impl ddd::Layered for DamagePerSecondRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DamagePerSecondRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DamagePerSecondRowModel {
+impl Model for DamagePerSecondRowModel {
     type View = DamagePerSecondRowView;
 }

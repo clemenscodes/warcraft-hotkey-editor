@@ -1,6 +1,9 @@
 use super::super::shared::template_card::TemplateCardView;
 use super::view::TemplateGalleryView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TemplateGalleryModel {
@@ -14,10 +17,10 @@ impl From<&TemplateGalleryView> for TemplateGalleryModel {
     }
 }
 
-impl ddd::Layered for TemplateGalleryModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplateGalleryModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TemplateGalleryModel {
+impl Model for TemplateGalleryModel {
     type View = TemplateGalleryView;
 }

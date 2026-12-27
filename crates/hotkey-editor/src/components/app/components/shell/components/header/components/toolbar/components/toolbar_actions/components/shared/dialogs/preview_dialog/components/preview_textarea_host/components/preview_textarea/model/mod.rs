@@ -1,5 +1,8 @@
 use super::view::PreviewTextareaView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PreviewTextareaModel {
@@ -13,10 +16,10 @@ impl From<&PreviewTextareaView> for PreviewTextareaModel {
     }
 }
 
-impl ddd::Layered for PreviewTextareaModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewTextareaModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PreviewTextareaModel {
+impl Model for PreviewTextareaModel {
     type View = PreviewTextareaView;
 }

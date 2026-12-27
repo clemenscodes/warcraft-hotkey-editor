@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::toasts::ToastRecord;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ToastOverlayView {
@@ -7,8 +10,8 @@ pub struct ToastOverlayView {
     pub on_remove: Callback<usize>,
 }
 
-impl ddd::Layered for ToastOverlayView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToastOverlayView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ToastOverlayView {}
+impl View for ToastOverlayView {}

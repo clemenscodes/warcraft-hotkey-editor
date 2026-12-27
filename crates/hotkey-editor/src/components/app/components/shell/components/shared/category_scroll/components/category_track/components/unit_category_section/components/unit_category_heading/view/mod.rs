@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitCategoryHeadingView {
@@ -7,8 +10,8 @@ pub struct UnitCategoryHeadingView {
     pub on_toggle: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for UnitCategoryHeadingView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCategoryHeadingView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCategoryHeadingView {}
+impl View for UnitCategoryHeadingView {}

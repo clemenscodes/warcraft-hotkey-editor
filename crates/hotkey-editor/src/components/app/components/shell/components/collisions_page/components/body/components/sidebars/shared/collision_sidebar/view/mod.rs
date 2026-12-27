@@ -1,12 +1,15 @@
 use super::components::collision_list_scroll::components::collision_list_track::components::collision_card::CollisionCardData;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct CollisionSidebarView {
     pub cards: Vec<CollisionCardData>,
 }
 
-impl ddd::Layered for CollisionSidebarView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionSidebarView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CollisionSidebarView {}
+impl View for CollisionSidebarView {}

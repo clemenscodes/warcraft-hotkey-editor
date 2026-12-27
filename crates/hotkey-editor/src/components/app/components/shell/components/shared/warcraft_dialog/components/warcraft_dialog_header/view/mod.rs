@@ -2,6 +2,9 @@ use super::WarcraftDialogHeader;
 use super::model::WarcraftDialogHeaderModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct WarcraftDialogHeaderView {
@@ -9,11 +12,11 @@ pub struct WarcraftDialogHeaderView {
     pub on_close: Callback<()>,
 }
 
-impl ddd::Layered for WarcraftDialogHeaderView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for WarcraftDialogHeaderView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for WarcraftDialogHeaderView {}
+impl View for WarcraftDialogHeaderView {}
 
 impl Render for WarcraftDialogHeaderView {
     type Model = WarcraftDialogHeaderModel;
@@ -29,3 +32,9 @@ impl Render for WarcraftDialogHeaderView {
         }
     }
 }
+
+impl ddd::Layered for WarcraftDialogHeaderView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for WarcraftDialogHeaderView {}

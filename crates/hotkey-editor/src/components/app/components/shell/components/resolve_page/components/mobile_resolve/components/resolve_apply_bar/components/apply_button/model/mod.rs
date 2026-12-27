@@ -1,5 +1,8 @@
 use super::view::ApplyButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ApplyButtonModel {
@@ -14,10 +17,10 @@ impl From<&ApplyButtonView> for ApplyButtonModel {
     }
 }
 
-impl ddd::Layered for ApplyButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ApplyButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ApplyButtonModel {
+impl Model for ApplyButtonModel {
     type View = ApplyButtonView;
 }

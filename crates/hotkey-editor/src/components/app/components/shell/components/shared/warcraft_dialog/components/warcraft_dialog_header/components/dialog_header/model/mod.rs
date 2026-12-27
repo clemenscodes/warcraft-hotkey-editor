@@ -1,5 +1,8 @@
 use super::view::DialogHeaderView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DialogHeaderModel {
@@ -15,10 +18,10 @@ impl From<&DialogHeaderView> for DialogHeaderModel {
     }
 }
 
-impl ddd::Layered for DialogHeaderModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogHeaderModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DialogHeaderModel {
+impl Model for DialogHeaderModel {
     type View = DialogHeaderView;
 }

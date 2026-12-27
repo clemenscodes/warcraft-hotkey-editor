@@ -1,5 +1,8 @@
 use super::view::AltStateSectionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AltStateSectionModel {
@@ -35,10 +38,10 @@ impl From<&AltStateSectionView> for AltStateSectionModel {
     }
 }
 
-impl ddd::Layered for AltStateSectionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AltStateSectionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AltStateSectionModel {
+impl Model for AltStateSectionModel {
     type View = AltStateSectionView;
 }

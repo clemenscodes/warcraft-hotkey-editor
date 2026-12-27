@@ -5,6 +5,9 @@ use crate::services::customkeys::context::use_custom_keys_service;
 use dioxus::prelude::*;
 use std::collections::HashMap;
 use warcraft_keybinds::KeyCode;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) struct KeyCapturePresentation {
     pub(super) conflict: bool,
@@ -66,10 +69,10 @@ pub(super) fn use_key_capture(props: &KeyCaptureModel) -> KeyCapturePresentation
     }
 }
 
-impl ddd::Layered for KeyCapturePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyCapturePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for KeyCapturePresentation {
+impl Presentation for KeyCapturePresentation {
     type Model = KeyCaptureModel;
 }

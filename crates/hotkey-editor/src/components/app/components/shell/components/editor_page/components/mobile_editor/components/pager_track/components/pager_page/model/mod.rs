@@ -1,5 +1,8 @@
 use super::view::PagerPageView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&PagerPageView> for PagerPageModel {
     }
 }
 
-impl ddd::Layered for PagerPageModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PagerPageModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PagerPageModel {
+impl Model for PagerPageModel {
     type View = PagerPageView;
 }

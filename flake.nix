@@ -298,6 +298,10 @@
           # and only the flake input keeps that pair version-locked. Sourcing the
           # browsers from nixpkgs instead lets them drift out of sync on a bump.
           PLAYWRIGHT_BROWSERS_PATH = "${playwright-driver.browsers}";
+          # WebKit loads the EGL drivers of the host, which break it as soon as the
+          # host moves to a newer Mesa. The Mesa of the nixpkgs the browsers are
+          # built from always matches them; playwright.config.ts hands it to WebKit.
+          PLAYWRIGHT_MESA = "${playwright.inputs.nixpkgs.legacyPackages.${system}.mesa}";
           MOON_TOOLCHAIN_FORCE_GLOBALS = "true";
 
           shellHook = ''

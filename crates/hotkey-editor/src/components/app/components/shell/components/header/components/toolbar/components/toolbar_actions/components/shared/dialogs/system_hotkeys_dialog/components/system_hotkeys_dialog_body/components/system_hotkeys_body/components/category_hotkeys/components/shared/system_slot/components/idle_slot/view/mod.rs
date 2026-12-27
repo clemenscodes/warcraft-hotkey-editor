@@ -1,4 +1,7 @@
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IdleSlotView {
@@ -10,8 +13,8 @@ pub struct IdleSlotView {
     pub dragging: bool,
 }
 
-impl ddd::Layered for IdleSlotView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleSlotView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IdleSlotView {}
+impl View for IdleSlotView {}

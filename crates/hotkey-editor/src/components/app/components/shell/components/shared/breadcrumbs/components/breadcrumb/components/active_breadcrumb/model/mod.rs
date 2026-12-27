@@ -1,5 +1,8 @@
 use super::view::ActiveBreadcrumbView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveBreadcrumbModel {
@@ -24,10 +27,10 @@ impl From<&ActiveBreadcrumbView> for ActiveBreadcrumbModel {
     }
 }
 
-impl ddd::Layered for ActiveBreadcrumbModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveBreadcrumbModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveBreadcrumbModel {
+impl Model for ActiveBreadcrumbModel {
     type View = ActiveBreadcrumbView;
 }

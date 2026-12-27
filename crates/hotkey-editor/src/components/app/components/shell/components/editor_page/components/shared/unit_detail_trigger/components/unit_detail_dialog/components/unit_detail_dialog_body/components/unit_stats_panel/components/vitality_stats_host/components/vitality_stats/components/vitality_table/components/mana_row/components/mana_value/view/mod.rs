@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::Mana;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct ManaValueView {
     pub value: Mana,
 }
 
-impl ddd::Layered for ManaValueView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ManaValueView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ManaValueView {}
+impl View for ManaValueView {}

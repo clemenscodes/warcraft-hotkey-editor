@@ -7,6 +7,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_keybinds::{HotkeyToken, KeyCode};
 
 pub(super) struct LetterColumnInputs {
@@ -75,11 +78,11 @@ pub(super) struct KeyPickerDialogPresentation {
     pub(super) on_open_change: Callback<bool>,
 }
 
-impl ddd::Layered for KeyPickerDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for KeyPickerDialogPresentation {
+impl Presentation for KeyPickerDialogPresentation {
     type Model = KeyPickerDialogModel;
 }
 

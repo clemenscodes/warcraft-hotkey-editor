@@ -2,6 +2,9 @@ use super::model::FightColumnModel;
 use crate::services::carriers::InspectedAbility;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct FightColumnPresentation {
@@ -48,10 +51,10 @@ pub(super) fn use_fight_column(props: &FightColumnModel) -> FightColumnPresentat
     }
 }
 
-impl ddd::Layered for FightColumnPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FightColumnPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for FightColumnPresentation {
+impl Presentation for FightColumnPresentation {
     type Model = FightColumnModel;
 }

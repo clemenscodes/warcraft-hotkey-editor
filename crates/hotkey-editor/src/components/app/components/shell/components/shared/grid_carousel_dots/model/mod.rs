@@ -1,5 +1,8 @@
 use super::view::GridCarouselDotsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridCarouselDotsModel {
@@ -20,10 +23,10 @@ impl From<&GridCarouselDotsView> for GridCarouselDotsModel {
     }
 }
 
-impl ddd::Layered for GridCarouselDotsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridCarouselDotsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GridCarouselDotsModel {
+impl Model for GridCarouselDotsModel {
     type View = GridCarouselDotsView;
 }

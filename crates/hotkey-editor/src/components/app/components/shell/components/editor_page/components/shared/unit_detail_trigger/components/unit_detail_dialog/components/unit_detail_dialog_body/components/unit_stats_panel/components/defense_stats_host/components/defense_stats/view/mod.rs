@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::DefenseType;
 use warcraft_api::{ArmorFigure as Armor, EffectiveHitPoints, Evasion};
 
@@ -9,8 +12,8 @@ pub struct DefenseStatsView {
     pub evasion: Evasion,
 }
 
-impl ddd::Layered for DefenseStatsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DefenseStatsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for DefenseStatsView {}
+impl View for DefenseStatsView {}

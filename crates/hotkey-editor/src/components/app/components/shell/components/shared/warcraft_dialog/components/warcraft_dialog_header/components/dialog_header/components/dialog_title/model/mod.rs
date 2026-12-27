@@ -1,5 +1,8 @@
 use super::view::DialogTitleView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DialogTitleModel {
@@ -14,10 +17,10 @@ impl From<&DialogTitleView> for DialogTitleModel {
     }
 }
 
-impl ddd::Layered for DialogTitleModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogTitleModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DialogTitleModel {
+impl Model for DialogTitleModel {
     type View = DialogTitleView;
 }

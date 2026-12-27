@@ -92,11 +92,16 @@ test.describe("Editor selection history (back/forward)", () => {
     const search = page.locator('input[type="search"]');
     const before = await page.evaluate(() => history.length);
 
-    // Key by key, but without an artificial delay: WebKit already spends ~60ms
-    // per keystroke, so an added 60ms delay brings a single gap under load
-    // past the 150ms search debounce. That commits "F" early and pushes the
-    // final commit out of the 500ms coalescing window.
-    await search.pressSequentially("Footman");
+    // Every keystroke is its own input event, all within one task. Typed through
+    // the browser protocol, a loaded machine stretches a gap between two keys past
+    // the 150ms search debounce, which rightly commits "F" on its own.
+    await search.evaluate((element, text) => {
+      const input = element as HTMLInputElement;
+      for (let length = 1; length <= text.length; length += 1) {
+        input.value = text.slice(0, length);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }, "Footman");
     await expect(page).toHaveURL(/search_query=Footman/);
 
     const after = await page.evaluate(() => history.length);

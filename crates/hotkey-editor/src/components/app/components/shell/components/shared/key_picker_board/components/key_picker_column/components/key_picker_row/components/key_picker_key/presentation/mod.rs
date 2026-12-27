@@ -7,6 +7,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 /// The tooltip a taken key explains its conflict with; empty on any other key.
 #[derive(Clone, Debug, PartialEq, Default)]
@@ -81,10 +84,10 @@ impl From<&KeyPickerKeyModel> for KeyPickerKeyPresentation {
     }
 }
 
-impl ddd::Layered for KeyPickerKeyPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerKeyPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for KeyPickerKeyPresentation {
+impl Presentation for KeyPickerKeyPresentation {
     type Model = KeyPickerKeyModel;
 }

@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct UnitCardNameView {
     pub text: String,
 }
 
-impl ddd::Layered for UnitCardNameView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardNameView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCardNameView {}
+impl View for UnitCardNameView {}

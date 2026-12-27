@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct IslandRowMiniGridSlotView {
     pub coordinate: GridCoordinate,
 }
 
-impl ddd::Layered for IslandRowMiniGridSlotView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandRowMiniGridSlotView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandRowMiniGridSlotView {}
+impl View for IslandRowMiniGridSlotView {}

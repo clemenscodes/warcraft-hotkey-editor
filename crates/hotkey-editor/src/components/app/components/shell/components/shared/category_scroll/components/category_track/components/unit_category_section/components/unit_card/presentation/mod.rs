@@ -4,6 +4,9 @@ use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::search_dialog::context::use_search_dialog_dismiss;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct UnitCardPresentation {
@@ -63,10 +66,10 @@ pub(super) fn use_unit_card(props: &UnitCardModel) -> UnitCardPresentation {
     }
 }
 
-impl ddd::Layered for UnitCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitCardPresentation {
+impl Presentation for UnitCardPresentation {
     type Model = UnitCardModel;
 }

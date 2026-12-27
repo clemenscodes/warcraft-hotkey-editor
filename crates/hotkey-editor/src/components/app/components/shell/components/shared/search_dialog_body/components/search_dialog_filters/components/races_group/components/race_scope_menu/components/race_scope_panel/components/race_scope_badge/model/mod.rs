@@ -1,5 +1,8 @@
 use super::view::RaceScopeBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::Race;
 
 #[derive(Props, Clone, PartialEq)]
@@ -30,10 +33,10 @@ impl From<&RaceScopeBadgeView> for RaceScopeBadgeModel {
     }
 }
 
-impl ddd::Layered for RaceScopeBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceScopeBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceScopeBadgeModel {
+impl Model for RaceScopeBadgeModel {
     type View = RaceScopeBadgeView;
 }

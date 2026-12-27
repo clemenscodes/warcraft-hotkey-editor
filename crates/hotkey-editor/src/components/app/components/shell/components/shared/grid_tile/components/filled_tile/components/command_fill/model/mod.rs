@@ -1,5 +1,8 @@
 use super::view::CommandFillView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CommandFillModel {
@@ -13,10 +16,10 @@ impl From<&CommandFillView> for CommandFillModel {
     }
 }
 
-impl ddd::Layered for CommandFillModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CommandFillModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CommandFillModel {
+impl Model for CommandFillModel {
     type View = CommandFillView;
 }

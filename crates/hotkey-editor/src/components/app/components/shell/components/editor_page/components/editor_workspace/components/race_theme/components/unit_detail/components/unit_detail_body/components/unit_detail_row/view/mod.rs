@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::unit_detail::presentation::UnitCommandGridSlots;
 use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitDetailRowView {
@@ -7,8 +10,8 @@ pub struct UnitDetailRowView {
     pub(crate) override_target: UnitOverrideTargetView,
 }
 
-impl ddd::Layered for UnitDetailRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitDetailRowView {}
+impl View for UnitDetailRowView {}

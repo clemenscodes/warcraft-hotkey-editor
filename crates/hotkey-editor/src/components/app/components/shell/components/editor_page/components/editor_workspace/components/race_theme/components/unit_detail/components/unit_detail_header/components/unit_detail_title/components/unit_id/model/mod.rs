@@ -1,5 +1,8 @@
 use super::view::UnitIdView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&UnitIdView> for UnitIdModel {
     }
 }
 
-impl ddd::Layered for UnitIdModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitIdModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitIdModel {
+impl Model for UnitIdModel {
     type View = UnitIdView;
 }

@@ -1,5 +1,8 @@
 use super::state::GridTileState;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, RowIndex};
 
 #[derive(Props, Clone, PartialEq)]
@@ -18,8 +21,8 @@ pub struct GridTileView {
     pub is_drag_over: bool,
 }
 
-impl ddd::Layered for GridTileView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridTileView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for GridTileView {}
+impl View for GridTileView {}

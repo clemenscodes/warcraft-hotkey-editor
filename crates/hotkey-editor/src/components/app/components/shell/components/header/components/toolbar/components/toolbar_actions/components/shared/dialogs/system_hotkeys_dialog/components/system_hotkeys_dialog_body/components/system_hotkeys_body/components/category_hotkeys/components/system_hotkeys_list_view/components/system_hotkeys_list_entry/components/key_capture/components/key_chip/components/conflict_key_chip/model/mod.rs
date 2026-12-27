@@ -1,6 +1,9 @@
 use super::view::ConflictKeyChipView;
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictKeyChipModel {
@@ -27,10 +30,10 @@ impl From<&ConflictKeyChipView> for ConflictKeyChipModel {
     }
 }
 
-impl ddd::Layered for ConflictKeyChipModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictKeyChipModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictKeyChipModel {
+impl Model for ConflictKeyChipModel {
     type View = ConflictKeyChipView;
 }

@@ -1,5 +1,8 @@
 use super::view::RaceTabLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RaceTabLabelModel {
@@ -13,10 +16,10 @@ impl From<&RaceTabLabelView> for RaceTabLabelModel {
     }
 }
 
-impl ddd::Layered for RaceTabLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceTabLabelModel {
+impl Model for RaceTabLabelModel {
     type View = RaceTabLabelView;
 }

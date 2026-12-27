@@ -1,5 +1,8 @@
 use super::view::CarrierObjectIdView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 #[derive(Props, Clone, PartialEq)]
 pub struct CarrierObjectIdModel {
@@ -13,10 +16,10 @@ impl From<&CarrierObjectIdView> for CarrierObjectIdModel {
     }
 }
 
-impl ddd::Layered for CarrierObjectIdModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CarrierObjectIdModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CarrierObjectIdModel {
+impl Model for CarrierObjectIdModel {
     type View = CarrierObjectIdView;
 }

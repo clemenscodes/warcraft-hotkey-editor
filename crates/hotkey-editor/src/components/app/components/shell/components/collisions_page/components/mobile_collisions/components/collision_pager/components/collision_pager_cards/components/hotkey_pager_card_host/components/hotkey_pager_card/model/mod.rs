@@ -1,6 +1,9 @@
 use super::view::HotkeyPagerCardView;
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyPagerCardModel {
@@ -14,10 +17,10 @@ impl From<&HotkeyPagerCardView> for HotkeyPagerCardModel {
     }
 }
 
-impl ddd::Layered for HotkeyPagerCardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyPagerCardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyPagerCardModel {
+impl Model for HotkeyPagerCardModel {
     type View = HotkeyPagerCardView;
 }

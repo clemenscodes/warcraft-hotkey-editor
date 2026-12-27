@@ -1,11 +1,15 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct FramedIconImageView {
     pub source: String,
     pub alt: String,
 }
 
-impl ddd::Layered for FramedIconImageView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FramedIconImageView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for FramedIconImageView {}
+impl View for FramedIconImageView {}

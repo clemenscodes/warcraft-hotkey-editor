@@ -1,5 +1,8 @@
 use super::view::ActiveHitPointsRegenGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveHitPointsRegenGainModel {
@@ -24,10 +27,10 @@ impl From<&ActiveHitPointsRegenGainView> for ActiveHitPointsRegenGainModel {
     }
 }
 
-impl ddd::Layered for ActiveHitPointsRegenGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveHitPointsRegenGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveHitPointsRegenGainModel {
+impl Model for ActiveHitPointsRegenGainModel {
     type View = ActiveHitPointsRegenGainView;
 }

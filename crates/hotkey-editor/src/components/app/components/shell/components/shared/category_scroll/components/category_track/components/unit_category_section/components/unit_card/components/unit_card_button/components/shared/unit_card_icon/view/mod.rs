@@ -1,4 +1,7 @@
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitCardIconView {
@@ -6,8 +9,8 @@ pub struct UnitCardIconView {
     pub display_name: String,
 }
 
-impl ddd::Layered for UnitCardIconView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardIconView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCardIconView {}
+impl View for UnitCardIconView {}

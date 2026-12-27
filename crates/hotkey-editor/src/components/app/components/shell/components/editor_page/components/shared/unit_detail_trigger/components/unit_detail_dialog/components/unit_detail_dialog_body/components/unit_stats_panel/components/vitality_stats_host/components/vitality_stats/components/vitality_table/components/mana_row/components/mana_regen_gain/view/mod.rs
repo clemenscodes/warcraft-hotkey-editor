@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::ManaRegen;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct ManaRegenGainView {
     pub value: ManaRegen,
 }
 
-impl ddd::Layered for ManaRegenGainView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ManaRegenGainView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ManaRegenGainView {}
+impl View for ManaRegenGainView {}

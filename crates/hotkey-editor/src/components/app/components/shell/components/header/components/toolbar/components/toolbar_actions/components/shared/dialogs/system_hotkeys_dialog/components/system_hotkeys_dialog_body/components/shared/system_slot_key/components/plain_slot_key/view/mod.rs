@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct PlainSlotKeyView {
     pub label: String,
 }
 
-impl ddd::Layered for PlainSlotKeyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PlainSlotKeyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PlainSlotKeyView {}
+impl View for PlainSlotKeyView {}

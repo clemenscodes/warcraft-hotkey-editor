@@ -1,5 +1,8 @@
 use super::view::BurgerMenuItemLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BurgerMenuItemLabelModel {
@@ -13,10 +16,10 @@ impl From<&BurgerMenuItemLabelView> for BurgerMenuItemLabelModel {
     }
 }
 
-impl ddd::Layered for BurgerMenuItemLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerMenuItemLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BurgerMenuItemLabelModel {
+impl Model for BurgerMenuItemLabelModel {
     type View = BurgerMenuItemLabelView;
 }

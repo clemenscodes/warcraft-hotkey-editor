@@ -1,4 +1,7 @@
 use super::icon_radius::IconRadius;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct FramedIconView {
@@ -9,8 +12,8 @@ pub struct FramedIconView {
     pub placeholder: bool,
 }
 
-impl ddd::Layered for FramedIconView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FramedIconView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for FramedIconView {}
+impl View for FramedIconView {}

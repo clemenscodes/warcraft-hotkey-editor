@@ -1,5 +1,8 @@
 use super::view::ConflictUnitIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictUnitIconModel {
     pub src: Option<String>,
@@ -14,10 +17,10 @@ impl From<&ConflictUnitIconView> for ConflictUnitIconModel {
     }
 }
 
-impl ddd::Layered for ConflictUnitIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictUnitIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictUnitIconModel {
+impl Model for ConflictUnitIconModel {
     type View = ConflictUnitIconView;
 }

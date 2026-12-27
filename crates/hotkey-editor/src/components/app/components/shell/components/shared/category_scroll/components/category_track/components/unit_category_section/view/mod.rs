@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::UnitCatalogGroup;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct UnitCategorySectionView {
     pub group: UnitCatalogGroup,
 }
 
-impl ddd::Layered for UnitCategorySectionView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCategorySectionView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCategorySectionView {}
+impl View for UnitCategorySectionView {}

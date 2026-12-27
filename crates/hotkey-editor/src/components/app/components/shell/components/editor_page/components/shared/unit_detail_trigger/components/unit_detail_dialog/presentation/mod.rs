@@ -1,6 +1,9 @@
 use super::model::UnitDetailDialogModel;
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftApi;
 use warcraft_api::{Evasion, HeroAttributes, UnitCombat, WarcraftObjectId, WarcraftObjectMeta};
 
@@ -53,11 +56,11 @@ pub(super) struct UnitDetailDialogPresentation {
     pub(super) resolved: Option<ResolvedDialogUnit>,
 }
 
-impl ddd::Layered for UnitDetailDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitDetailDialogPresentation {
+impl Presentation for UnitDetailDialogPresentation {
     type Model = UnitDetailDialogModel;
 }
 

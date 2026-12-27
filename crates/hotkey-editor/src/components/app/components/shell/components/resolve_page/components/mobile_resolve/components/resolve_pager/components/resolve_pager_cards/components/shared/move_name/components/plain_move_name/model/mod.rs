@@ -1,5 +1,8 @@
 use super::view::PlainMoveNameView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PlainMoveNameModel {
@@ -14,10 +17,10 @@ impl From<&PlainMoveNameView> for PlainMoveNameModel {
     }
 }
 
-impl ddd::Layered for PlainMoveNameModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PlainMoveNameModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PlainMoveNameModel {
+impl Model for PlainMoveNameModel {
     type View = PlainMoveNameView;
 }

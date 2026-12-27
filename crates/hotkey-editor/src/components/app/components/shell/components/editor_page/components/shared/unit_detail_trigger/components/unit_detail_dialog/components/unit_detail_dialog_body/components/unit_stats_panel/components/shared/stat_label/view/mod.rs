@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct StatLabelView {
     pub text: String,
 }
 
-impl ddd::Layered for StatLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StatLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for StatLabelView {}
+impl View for StatLabelView {}

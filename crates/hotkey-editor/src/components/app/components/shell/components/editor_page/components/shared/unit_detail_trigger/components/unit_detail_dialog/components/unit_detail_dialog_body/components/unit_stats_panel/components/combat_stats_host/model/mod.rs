@@ -1,5 +1,8 @@
 use super::view::CombatStatsHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttackStatistics;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&CombatStatsHostView> for CombatStatsHostModel {
     }
 }
 
-impl ddd::Layered for CombatStatsHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CombatStatsHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CombatStatsHostModel {
+impl Model for CombatStatsHostModel {
     type View = CombatStatsHostView;
 }

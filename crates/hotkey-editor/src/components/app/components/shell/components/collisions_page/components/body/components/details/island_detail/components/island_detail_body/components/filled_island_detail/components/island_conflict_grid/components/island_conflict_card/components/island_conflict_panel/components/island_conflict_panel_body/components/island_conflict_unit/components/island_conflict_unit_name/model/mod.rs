@@ -1,5 +1,8 @@
 use super::view::IslandConflictUnitNameView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandConflictUnitNameModel {
     #[props(into)]
@@ -13,10 +16,10 @@ impl From<&IslandConflictUnitNameView> for IslandConflictUnitNameModel {
     }
 }
 
-impl ddd::Layered for IslandConflictUnitNameModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictUnitNameModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictUnitNameModel {
+impl Model for IslandConflictUnitNameModel {
     type View = IslandConflictUnitNameView;
 }

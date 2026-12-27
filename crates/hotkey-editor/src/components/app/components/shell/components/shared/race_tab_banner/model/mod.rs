@@ -1,5 +1,8 @@
 use super::view::RaceTabBannerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::Race;
 
 #[derive(Props, Clone, PartialEq)]
@@ -30,10 +33,10 @@ impl From<&RaceTabBannerView> for RaceTabBannerModel {
     }
 }
 
-impl ddd::Layered for RaceTabBannerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabBannerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceTabBannerModel {
+impl Model for RaceTabBannerModel {
     type View = RaceTabBannerView;
 }

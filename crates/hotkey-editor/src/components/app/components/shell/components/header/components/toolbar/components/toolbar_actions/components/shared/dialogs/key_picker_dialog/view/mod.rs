@@ -1,5 +1,8 @@
 use super::state::KeyPickerCell;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::HotkeyToken;
 
 #[derive(Clone, PartialEq)]
@@ -12,8 +15,8 @@ pub struct KeyPickerDialogView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for KeyPickerDialogView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerDialogView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for KeyPickerDialogView {}
+impl View for KeyPickerDialogView {}

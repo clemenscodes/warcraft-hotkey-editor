@@ -1,5 +1,8 @@
 use super::model::ToastCloseModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct ToastClosePresentation {
     pub(super) onclick: EventHandler<MouseEvent>,
@@ -16,10 +19,10 @@ impl From<&ToastCloseModel> for ToastClosePresentation {
     }
 }
 
-impl ddd::Layered for ToastClosePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToastClosePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for ToastClosePresentation {
+impl Presentation for ToastClosePresentation {
     type Model = ToastCloseModel;
 }

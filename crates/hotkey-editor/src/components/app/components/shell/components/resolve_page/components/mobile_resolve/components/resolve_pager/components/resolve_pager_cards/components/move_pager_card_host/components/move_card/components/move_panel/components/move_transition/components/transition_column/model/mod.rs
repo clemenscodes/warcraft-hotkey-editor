@@ -1,6 +1,9 @@
 use super::view::TransitionColumnView;
 use crate::components::app::components::shell::components::resolve_page::presentation::MiniGridPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TransitionColumnModel {
@@ -14,10 +17,10 @@ impl From<&TransitionColumnView> for TransitionColumnModel {
     }
 }
 
-impl ddd::Layered for TransitionColumnModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TransitionColumnModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TransitionColumnModel {
+impl Model for TransitionColumnModel {
     type View = TransitionColumnView;
 }

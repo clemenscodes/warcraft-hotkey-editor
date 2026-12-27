@@ -1,5 +1,8 @@
 use super::model::ToggleButtonModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct ToggleButtonPresentation {
     pub(super) label: &'static str,
@@ -29,10 +32,10 @@ impl From<&ToggleButtonModel> for ToggleButtonPresentation {
     }
 }
 
-impl ddd::Layered for ToggleButtonPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToggleButtonPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for ToggleButtonPresentation {
+impl Presentation for ToggleButtonPresentation {
     type Model = ToggleButtonModel;
 }

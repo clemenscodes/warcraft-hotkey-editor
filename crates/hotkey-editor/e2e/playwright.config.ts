@@ -68,6 +68,20 @@ interface Browser {
 const parallelBudget = { timeout: 45_000, actionTimeout: 15_000, navigationTimeout: 30_000 };
 const webkitBudget = { timeout: 60_000, actionTimeout: 20_000, navigationTimeout: 40_000 };
 
+// The dev shell names the Mesa that matches its WebKit; elsewhere WebKit keeps
+// the drivers of the system it was installed on.
+const mesa = process.env["PLAYWRIGHT_MESA"];
+const webkitLaunchOptions = mesa
+  ? {
+      env: {
+        ...process.env,
+        __EGL_VENDOR_LIBRARY_FILENAMES: `${mesa}/share/glvnd/egl_vendor.d/50_mesa.json`,
+        LIBGL_DRIVERS_PATH: `${mesa}/lib/dri`,
+        GBM_BACKENDS_PATH: `${mesa}/lib/gbm`,
+      },
+    }
+  : {};
+
 const browsers: Browser[] = [
   {
     name: "chromium",
@@ -78,7 +92,7 @@ const browsers: Browser[] = [
     ...parallelBudget,
   },
   { name: "firefox", use: { ...devices["Desktop Firefox"] }, ...parallelBudget },
-  { name: "webkit", use: { ...devices["Desktop Safari"] }, ...webkitBudget },
+  { name: "webkit", use: { ...devices["Desktop Safari"], launchOptions: webkitLaunchOptions }, ...webkitBudget },
 ];
 
 const testsRoot = join(__dirname, "tests");

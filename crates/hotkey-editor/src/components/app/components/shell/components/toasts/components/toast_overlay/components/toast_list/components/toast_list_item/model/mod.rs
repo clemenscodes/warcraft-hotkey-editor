@@ -1,6 +1,9 @@
 use super::view::ToastListItemView;
 use crate::components::app::components::shell::components::toasts::ToastRecord;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToastListItemModel {
@@ -15,10 +18,10 @@ impl From<&ToastListItemView> for ToastListItemModel {
     }
 }
 
-impl ddd::Layered for ToastListItemModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToastListItemModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToastListItemModel {
+impl Model for ToastListItemModel {
     type View = ToastListItemView;
 }

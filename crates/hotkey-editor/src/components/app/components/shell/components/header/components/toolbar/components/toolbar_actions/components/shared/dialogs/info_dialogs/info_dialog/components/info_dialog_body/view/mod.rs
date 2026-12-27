@@ -2,6 +2,9 @@ use super::InfoDialogBody;
 use super::model::InfoDialogBodyModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct InfoDialogBodyView {
@@ -9,11 +12,11 @@ pub struct InfoDialogBodyView {
     pub warning: Option<&'static str>,
 }
 
-impl ddd::Layered for InfoDialogBodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InfoDialogBodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for InfoDialogBodyView {}
+impl View for InfoDialogBodyView {}
 
 impl Render for InfoDialogBodyView {
     type Model = InfoDialogBodyModel;
@@ -29,3 +32,9 @@ impl Render for InfoDialogBodyView {
         }
     }
 }
+
+impl ddd::Layered for InfoDialogBodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for InfoDialogBodyView {}

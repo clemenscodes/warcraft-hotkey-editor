@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -6,8 +9,8 @@ pub struct SystemHotkeysListEntryView {
     pub comment: String,
 }
 
-impl ddd::Layered for SystemHotkeysListEntryView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysListEntryView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SystemHotkeysListEntryView {}
+impl View for SystemHotkeysListEntryView {}

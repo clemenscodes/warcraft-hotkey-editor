@@ -1,6 +1,9 @@
 use super::view::PanelCardView;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PanelCardModel<Body: Render<Output = Element>> {
@@ -14,10 +17,10 @@ impl<Body: Render<Output = Element>> From<&PanelCardView<Body>> for PanelCardMod
     }
 }
 
-impl<Body: Render<Output = Element>> ddd::Layered for PanelCardModel<Body> {
-    type Layer = ddd::PresentationLayer;
+impl<Body: Render<Output = Element>> Layer for PanelCardModel<Body> {
+    type Layer = PresentationLayer;
 }
 
-impl<Body: Render<Output = Element>> ddd::Model for PanelCardModel<Body> {
+impl<Body: Render<Output = Element>> Model for PanelCardModel<Body> {
     type View = PanelCardView<Body>;
 }

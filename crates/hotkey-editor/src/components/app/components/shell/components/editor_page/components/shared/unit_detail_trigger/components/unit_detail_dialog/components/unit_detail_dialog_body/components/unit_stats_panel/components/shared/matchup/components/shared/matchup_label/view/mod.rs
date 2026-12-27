@@ -1,12 +1,15 @@
 use super::super::super::super::subject::MatchupSubject;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct MatchupLabelView {
     pub subject: MatchupSubject,
 }
 
-impl ddd::Layered for MatchupLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MatchupLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MatchupLabelView {}
+impl View for MatchupLabelView {}

@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpContent;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct HelpTopRowView {
     pub content: HelpContent,
 }
 
-impl ddd::Layered for HelpTopRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpTopRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HelpTopRowView {}
+impl View for HelpTopRowView {}

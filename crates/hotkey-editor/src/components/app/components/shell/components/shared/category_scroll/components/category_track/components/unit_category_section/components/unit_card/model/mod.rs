@@ -1,6 +1,9 @@
 use super::view::UnitCardView;
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::{UnitKind, WarcraftObjectId};
 
 #[derive(Props, Clone, PartialEq)]
@@ -28,10 +31,10 @@ impl From<&UnitCardView> for UnitCardModel {
     }
 }
 
-impl ddd::Layered for UnitCardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitCardModel {
+impl Model for UnitCardModel {
     type View = UnitCardView;
 }

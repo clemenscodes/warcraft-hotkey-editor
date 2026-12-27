@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct AltStateHeaderView {
@@ -11,8 +14,8 @@ pub struct AltStateHeaderView {
     pub on_hotkey_activate: EventHandler<()>,
 }
 
-impl ddd::Layered for AltStateHeaderView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AltStateHeaderView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AltStateHeaderView {}
+impl View for AltStateHeaderView {}

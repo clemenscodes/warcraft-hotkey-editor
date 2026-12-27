@@ -1,5 +1,8 @@
 use super::view::ResolvePageView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ResolvePageModel {
@@ -13,10 +16,10 @@ impl From<&ResolvePageView> for ResolvePageModel {
     }
 }
 
-impl ddd::Layered for ResolvePageModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolvePageModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ResolvePageModel {
+impl Model for ResolvePageModel {
     type View = ResolvePageView;
 }

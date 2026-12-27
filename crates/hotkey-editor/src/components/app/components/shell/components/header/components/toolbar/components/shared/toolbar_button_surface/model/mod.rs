@@ -1,6 +1,9 @@
 use super::state::SurfaceState;
 use super::view::ToolbarButtonSurfaceView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq, Default)]
 pub struct ToolbarButtonSurfaceModel {
@@ -44,10 +47,10 @@ impl From<&ToolbarButtonSurfaceView> for ToolbarButtonSurfaceModel {
     }
 }
 
-impl ddd::Layered for ToolbarButtonSurfaceModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToolbarButtonSurfaceModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToolbarButtonSurfaceModel {
+impl Model for ToolbarButtonSurfaceModel {
     type View = ToolbarButtonSurfaceView;
 }

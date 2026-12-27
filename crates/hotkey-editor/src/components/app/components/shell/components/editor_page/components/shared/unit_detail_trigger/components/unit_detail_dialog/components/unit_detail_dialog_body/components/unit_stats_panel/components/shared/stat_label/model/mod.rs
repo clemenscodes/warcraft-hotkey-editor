@@ -1,5 +1,8 @@
 use super::view::StatLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct StatLabelModel {
@@ -14,10 +17,10 @@ impl From<&StatLabelView> for StatLabelModel {
     }
 }
 
-impl ddd::Layered for StatLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StatLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for StatLabelModel {
+impl Model for StatLabelModel {
     type View = StatLabelView;
 }

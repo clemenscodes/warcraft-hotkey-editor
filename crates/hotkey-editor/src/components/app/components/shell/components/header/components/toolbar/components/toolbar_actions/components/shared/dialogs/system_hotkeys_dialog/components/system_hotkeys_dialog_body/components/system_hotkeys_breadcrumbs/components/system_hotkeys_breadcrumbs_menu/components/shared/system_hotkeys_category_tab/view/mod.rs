@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::SystemHotkeysCategory;
 
 #[derive(Clone, PartialEq)]
@@ -10,8 +13,8 @@ pub struct SystemHotkeysCategoryTabView {
     pub picker_open: Signal<bool>,
 }
 
-impl ddd::Layered for SystemHotkeysCategoryTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysCategoryTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SystemHotkeysCategoryTabView {}
+impl View for SystemHotkeysCategoryTabView {}

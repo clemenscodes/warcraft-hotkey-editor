@@ -1,5 +1,8 @@
 use super::view::PlanSummaryView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PlanSummaryModel {
@@ -21,10 +24,10 @@ impl From<&PlanSummaryView> for PlanSummaryModel {
     }
 }
 
-impl ddd::Layered for PlanSummaryModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PlanSummaryModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PlanSummaryModel {
+impl Model for PlanSummaryModel {
     type View = PlanSummaryView;
 }

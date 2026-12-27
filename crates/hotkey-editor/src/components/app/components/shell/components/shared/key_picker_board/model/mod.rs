@@ -1,6 +1,9 @@
 use super::cell::KeyColumn;
 use super::view::KeyPickerBoardView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Props, Clone, PartialEq)]
@@ -25,10 +28,10 @@ impl From<&KeyPickerBoardView> for KeyPickerBoardModel {
     }
 }
 
-impl ddd::Layered for KeyPickerBoardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerBoardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for KeyPickerBoardModel {
+impl Model for KeyPickerBoardModel {
     type View = KeyPickerBoardView;
 }

@@ -1,6 +1,9 @@
 use super::view::InfoToastCardView;
 use crate::components::app::components::shell::components::toasts::ToastRecord;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct InfoToastCardModel {
@@ -15,10 +18,10 @@ impl From<&InfoToastCardView> for InfoToastCardModel {
     }
 }
 
-impl ddd::Layered for InfoToastCardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InfoToastCardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for InfoToastCardModel {
+impl Model for InfoToastCardModel {
     type View = InfoToastCardView;
 }

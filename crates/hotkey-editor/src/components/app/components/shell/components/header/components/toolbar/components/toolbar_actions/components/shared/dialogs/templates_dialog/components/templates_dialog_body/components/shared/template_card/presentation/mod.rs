@@ -1,6 +1,9 @@
 use super::model::TemplateCardModel;
 use dioxus::prelude::*;
 use dioxus::web::WebEventExt;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use wasm_bindgen::JsCast;
 
 // The grids a template previews: its command card and its research menu.
@@ -12,11 +15,11 @@ pub(super) struct TemplateCardPresentation {
     pub(super) active_grid_index: usize,
 }
 
-impl ddd::Layered for TemplateCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplateCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for TemplateCardPresentation {
+impl Presentation for TemplateCardPresentation {
     type Model = TemplateCardModel;
 }
 

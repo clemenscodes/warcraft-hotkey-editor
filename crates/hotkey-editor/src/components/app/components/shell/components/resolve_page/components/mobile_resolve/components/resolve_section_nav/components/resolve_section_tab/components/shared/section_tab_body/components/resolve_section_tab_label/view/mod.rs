@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct ResolveSectionTabLabelView {
     pub text: String,
 }
 
-impl ddd::Layered for ResolveSectionTabLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveSectionTabLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ResolveSectionTabLabelView {}
+impl View for ResolveSectionTabLabelView {}

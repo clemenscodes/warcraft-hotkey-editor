@@ -20,6 +20,9 @@ use warcraft_api::InventorySlots;
 use warcraft_keybinds::{KeyCode, WarcraftObjectId};
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) struct InventoryFilledSlotView {
     pub(super) state: SystemSlotState,
@@ -372,10 +375,10 @@ pub(super) fn use_inventory_filled_slot(
     }
 }
 
-impl ddd::Layered for InventoryDrag {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InventoryDrag {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for InventoryDrag {
+impl Presentation for InventoryDrag {
     type Model = InventoryFilledSlotModel;
 }

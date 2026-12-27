@@ -1,5 +1,8 @@
 use super::view::ConflictSlotKeyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictSlotKeyModel {
@@ -14,10 +17,10 @@ impl From<&ConflictSlotKeyView> for ConflictSlotKeyModel {
     }
 }
 
-impl ddd::Layered for ConflictSlotKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictSlotKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictSlotKeyModel {
+impl Model for ConflictSlotKeyModel {
     type View = ConflictSlotKeyView;
 }

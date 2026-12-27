@@ -1,4 +1,7 @@
 use super::super::super::GridTileState;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct FilledTileView {
@@ -9,8 +12,8 @@ pub struct FilledTileView {
     pub is_drag_over: bool,
 }
 
-impl ddd::Layered for FilledTileView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilledTileView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for FilledTileView {}
+impl View for FilledTileView {}

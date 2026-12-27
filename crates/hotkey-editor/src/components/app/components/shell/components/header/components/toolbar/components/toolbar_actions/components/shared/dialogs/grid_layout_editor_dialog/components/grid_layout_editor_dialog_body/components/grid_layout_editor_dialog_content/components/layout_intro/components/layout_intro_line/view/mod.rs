@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct LayoutIntroLineView {
     pub line: String,
 }
 
-impl ddd::Layered for LayoutIntroLineView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutIntroLineView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for LayoutIntroLineView {}
+impl View for LayoutIntroLineView {}

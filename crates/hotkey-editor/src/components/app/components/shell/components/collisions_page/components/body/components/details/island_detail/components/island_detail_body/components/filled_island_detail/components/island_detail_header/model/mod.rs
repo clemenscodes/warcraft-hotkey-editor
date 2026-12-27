@@ -1,5 +1,8 @@
 use super::view::IslandDetailHeaderView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -15,10 +18,10 @@ impl From<&IslandDetailHeaderView> for IslandDetailHeaderModel {
     }
 }
 
-impl ddd::Layered for IslandDetailHeaderModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandDetailHeaderModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandDetailHeaderModel {
+impl Model for IslandDetailHeaderModel {
     type View = IslandDetailHeaderView;
 }

@@ -1,5 +1,8 @@
 use super::view::UnitCommandGridsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -35,10 +38,10 @@ impl From<&UnitCommandGridsView> for UnitCommandGridsModel {
     }
 }
 
-impl ddd::Layered for UnitCommandGridsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCommandGridsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitCommandGridsModel {
+impl Model for UnitCommandGridsModel {
     type View = UnitCommandGridsView;
 }

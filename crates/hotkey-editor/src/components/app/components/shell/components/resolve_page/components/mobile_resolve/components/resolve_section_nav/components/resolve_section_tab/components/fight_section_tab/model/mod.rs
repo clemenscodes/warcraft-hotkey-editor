@@ -1,5 +1,8 @@
 use super::view::FightSectionTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FightSectionTabModel {
@@ -27,10 +30,10 @@ impl From<&FightSectionTabView> for FightSectionTabModel {
     }
 }
 
-impl ddd::Layered for FightSectionTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FightSectionTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FightSectionTabModel {
+impl Model for FightSectionTabModel {
     type View = FightSectionTabView;
 }

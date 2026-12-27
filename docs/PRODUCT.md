@@ -195,93 +195,109 @@ adjusting their CustomKeys. No one else.
 ## 7. Feature catalog
 
 All paths are repo relative. The domain crate `warcraft-keybinds` does not live in this repo,
-it is pinned as a git dependency. This catalog describes the state on the branch
-`feature/mobile-redesign`, whose UI rework is not yet finished.
+it is pinned as a git dependency. This catalog describes the released state on `main` (v2.0.x).
+
+The app has two layouts. At 1920 px and wider it is the desktop editor: race tabs, unit list
+sidebar, unit detail with all grids. Below 1920 px a vertical snap pager replaces the editor, on
+phones, tablets and laptops alike. The column **Below 1920 px** says whether a feature works in
+that pager layout.
+
+Paths below abbreviate the shell root
+`crates/hotkey-editor/src/components/app/components/shell/components/` as `shell/`.
 
 ### 7.1 The core
 
 These features are the product. Everything else is supporting cast.
 
-| Feature | What it does for the player | Mobile |
+| Feature | What it does for the player | Below 1920 px |
 | --- | --- | --- |
 | **Command card editor with drag and drop** | Drag a button in a unit's 4x3 grid onto another cell. Click selects, double click opens the key picker, drag moves or swaps. On touch the drag starts on long press, pulling away cancels, scrolling is locked during the drag. | yes |
-| **UnitCommandGrids** | Shows all of a unit's grids side by side, command card plus build menu, uprooted menu and research menu. The same building block on desktop and mobile. | yes |
+| **UnitCommandGrids** | Shows all of a unit's grids side by side, command card plus build menu, uprooted menu and research menu. The same building block on desktop and in the pager. | yes |
 | **Grid editor variants** | Three flavors of the same editor, because the game knows three position fields. Every menu is operated the same way. | yes |
-| **Hotkey override section** | Below the grid sits the clicked button, and the player sets its key. The second half of the core work, position first, then key. | yes |
+| **Hotkey override section** | Below the grid sits the clicked button, and the player sets its key. Besides the hotkey it carries the research hotkey, the off state hotkey (`Unhotkey`) and the upgraded form hotkey, each off state and upgraded form with its own position picker dialog, plus a tier stepper for leveled abilities. The second half of the core work, position first, then key. | yes |
 | **Hotkey conflict detection on set** | Says immediately whether the key is already taken on the same command card, and by which button. | yes |
 | **Key picker dialog** | On screen keyboard instead of typing. Taken, free and conflicting keys look different. | yes |
 | **Move blocker warning** | If the target cell is reserved for another ability's off state, the move is rejected, and a toast names the blocker and the way out. | yes |
-| **update_hotkeys_on_move toggle** | Decides whether the grid key is set along on a move, or the old key stays stuck to the button. | partial |
-| **Mobile unit pager** | Below 768 px a vertical snap pager replaces the whole interface, one unit per screen, across all units of all five races. | yes |
-| **PagerCard** | Icon, name and rawcode of the unit, below it the grids and the hotkey override row, tinted per race. | yes |
-| **Grid carousel with dots** | A unit's several grids sit stacked as a horizontal carousel on mobile, dots show count and position. | yes |
+| **update_hotkeys_on_move toggle** | Decides whether the grid key is set along on a move, or the old key stays stuck to the button. Lives in the grid layout editor dialog. | yes |
+| **Unit pager** | Below 1920 px a vertical snap pager replaces the whole editor. One unit per page on phones and tablets, two on laptops, each race starting on a page of its own. It walks every unit of all five races in one chain. | yes |
+| **Pager race navigation** | The five race banners sit permanently above the pager, a tap jumps to that race's first unit. | yes |
+| **PagerCard** | Icon, name and rawcode of the unit, below it the grids and the hotkey override row, tinted per race. The icon opens the unit detail dialog. | yes |
+| **Grid carousel with dots** | Below 768 px a unit's several grids sit as a horizontal carousel, dots show count and position. Tablets and laptops show the grids in two columns instead. | yes |
 | **Drag follower overlay** | During the drag a copy of the tile hangs on the pointer, the target cell is marked with a ring, Escape cancels. | yes |
 | **Hotkey badge with states** | Every tile carries its letter. Conflict and passive ability look different, without lookup. | yes |
-| **Keyboard operation of the grid** | Space and Enter select the focused tile, the editor is usable without a mouse. | no |
+| **Keyboard operation** | Space and Enter select the focused tile, arrow keys and hjkl move the focus spatially across the page (from 1100 px). The editor is usable without a mouse. | partial |
 
 **Where the core lives.**
 
-- Drag mechanics and constants in `.../grid_editors/shared/grid_editor/presentation/drag_state.rs`
-  (`TOUCH_CANCEL_THRESHOLD_PIXELS = 12.0`, `LONG_PRESS_MS = 300`), keyboard operation in
-  `.../grid_editor/presentation/mechanics.rs`.
-- The three variants under `.../grid_editors/`, `command_grid_editor`, `research_grid_editor`,
-  `alternate_form_grid_editor`.
-- Shared building blocks `.../editor_page/components/shared/unit_command_grids/` and
-  `.../editor_page/components/shared/hotkey_override_section/`.
+- The grid editors under
+  `shell/editor_page/components/editor_workspace/components/race_theme/components/unit_detail/components/unit_detail_body/components/unit_detail_row/components/shared/grid_editors/`:
+  the shared base `shared/grid_editor/` and the three variants `command_grid_editor`,
+  `research_grid_editor`, `alternate_form_grid_editor`.
+- Drag and keyboard mechanics in `.../grid_editor/presentation/mechanics.rs`, the constants and
+  thread local drag state in `.../grid_editor/presentation/drag_state.rs`
+  (`DRAG_MOVEMENT_THRESHOLD_PIXELS = 4.0`, `TOUCH_CANCEL_THRESHOLD_PIXELS = 12.0`,
+  `LONG_PRESS_MS = 300`). The shared drag signals live in `crates/hotkey-editor/src/services/drag_state/`.
+- Shared building blocks `shell/editor_page/components/shared/unit_command_grids/` and
+  `shell/editor_page/components/shared/hotkey_override_section/`.
 - Conflict detection in `crates/hotkey-editor/src/services/customkeys/hotkey_override.rs`,
   domain `CustomKeys::find_hotkey_conflict`.
-- Mobile pager in `.../editor_page/components/mobile_editor/`, ordering Human, Orc, Nightelf,
-  Undead, Neutral, then name.
+- The pager in `shell/editor_page/components/mobile_editor/`, the race navigation in
+  `shell/editor_page/components/mobile_race_nav/`, the 1920 px switch in
+  `crates/hotkey-editor/src/services/viewport/`. The roster order is the whole melee block
+  (Human, Orc, Night Elf, Undead, Neutral) followed by the whole campaign block in the same race
+  order, within a race by category, availability, then name. Shared neutrals appear once, under
+  Neutral.
 
 ### 7.2 The supporting cast
 
 Useful, in part indispensable, but not the core.
 
-| Feature | What it does for the player | Mobile |
+| Feature | What it does for the player | Below 1920 px |
 | --- | --- | --- |
-| **Undo and redo** | Every change is reversible and survives a reload. Keyboard shortcuts on desktop. | partial |
-| **Import of your own CustomKeys.txt** | Upload an existing file, it is overlaid on the factory base and normalized. | partial |
-| **Export** | Downloads the result as a file. The info dialog names the exact target folder and warns about differing file names. | partial |
-| **Preview dialog** | Shows the finished text to read and copy, verbatim the localStorage content. | partial |
-| **Templates dialog, seven presets** | Finished layouts as a starting point with preview. Default, Clemens DotA like in QWERTY, QWERTZ, AZERTY, NEO (Back2Warcraft) in QWERTY, QWERTZ, AZERTY. | partial |
-| **Grid layout editor** | Sets which letter belongs to which of the twelve positions, and writes it onto every binding. The green baseline. | partial |
-| **Collisions view, three classes** | Cross unit position islands, position collisions within a unit, hotkey collisions within a unit. Every entry is linkable. | partial |
+| **Undo and redo** | Every change is reversible and survives a reload. Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y on desktop. | partial, burger menu only |
+| **Import of your own CustomKeys.txt** | Upload an existing file, it is overlaid on the factory base and normalized. An info dialog explains the upload. | yes |
+| **Export** | Downloads the result as a file. The info dialog names the exact target folder, warns about differing file names and notes that saved custom games keep their old positions. | yes |
+| **Preview dialog** | Shows the finished text to read and copy, verbatim the localStorage content. | yes |
+| **Templates dialog, seven presets** | Finished layouts as a starting point with preview. Default, Clemens DotA like in QWERTY, QWERTZ, AZERTY, NEO (Back2Warcraft) in QWERTY, QWERTZ, AZERTY. A gallery on desktop, a pager below 1920 px. | yes |
+| **Grid layout editor** | Sets which letter belongs to which of the twelve positions, and writes it onto every binding. The green baseline. Swapping letters uses HTML5 drag, so on touch only tap and key picker work. | partial |
+| **Collisions view, three classes** | Cross unit position islands, position collisions within a unit, hotkey collisions within a unit. Every entry is linkable. Below 1920 px kind tabs with counts and a snap pager of cards. | yes |
 | **Collision counter as a badge** | Shows at all times how many conflicts are open. | yes |
-| **Resolve page with cascade plan** | Shows every planned move individually with a reason, Fight, Spill, Swap, GapPull. Only then does the player apply. | partial |
-| **Carriers dialog** | Clarifies which units share an ability, that is, what a move pulls on across several command cards. | partial |
-| **System hotkeys dialog** | Control groups, hero selection, inventory grid and the remaining list. Inventory slots swappable by pointer gesture. | partial |
-| **Search as a jump tool** | Full text search across all units of all races, switchable between unit and ability name, with race and mode chips. Purely a navigation tool. | yes |
-| **Unit list with categories** | Left column of the desktop editor, grouped by category, with a search field. | no |
-| **Race tabs, five equal** | Human, Orc, Night Elf, Undead, Neutral, each with its own banner and accent. | no |
-| **Mode tabs, Melee and Campaign** | Narrows the unit list, both possible at once. | no |
-| **Unit stats panel and description** | Life, mana, attack, armor with matchup table, hero attributes with per level growth. | no |
-| **Burger menu** | Below the desktop width all actions move into a drawer. | yes |
-| **Deep links** | Race, mode, unit and search term as query, plus `/collisions` and `/resolve`. Sharing and bookmarking work. | yes |
+| **Resolve page with cascade plan** | Shows every planned move individually with a reason, Fight, Spill, Swap, GapPull, plus the stuck movers. Only then does the player apply. Section tabs with counts and a pager of move cards on every viewport. | yes |
+| **Carriers dialog** | Clarifies which units share an ability, that is, what a move pulls on across several command cards. | yes |
+| **System hotkeys dialog** | Control groups, hero selection, inventory grid and the remaining list, with breadcrumbs. Inventory slots swappable by pointer gesture, touch included. | yes |
+| **Search as a jump tool** | Full text search across all units of all races, by unit or ability name. A folded filter panel narrows by race, by mode (Melee, Campaign or both) and can also include units without special abilities and separate variants. Purely a navigation tool. | yes, as search dialog |
+| **Unit list with categories** | Left column of the desktop editor, grouped by category, with the same search and filter panel. | no, the pager replaces it |
+| **Race tabs, five equal** | Human, Orc, Night Elf, Undead, Neutral, each with its own banner and accent. | yes, as pager race navigation |
+| **Unit detail dialog** | Opened from the unit icon. Description, life and mana with regeneration, attack with matchup table, armor with effective life, evasion and matchup, hero attributes with per level growth. | yes |
+| **Burger menu** | Below 1920 px all actions move into a drawer: layout, undo, redo, upload, templates, system hotkeys, resolve, preview, download, help. | yes |
+| **Toasts** | Info, success and error messages for upload, templates, grid layout, resolve and rejected moves. | yes |
+| **Deep links** | `/?race&mode&unit&search_query`, `/collisions?kind&entry`, `/resolve?entry`. Sharing and bookmarking work. | yes |
 | **Persistence in localStorage** | Nothing is lost on close, without account and without server. | yes |
-| **Help dialog with first visit opening** | On the first visit the guide opens by itself, never again unprompted afterwards. Mobile too. | yes |
+| **Help dialog with first visit opening** | On the first visit the guide opens by itself, never again unprompted afterwards. | yes |
 | **Normalization and factory base at start** | On first open, the full default assignment with resolved cascades and materialized positions. | yes |
 | **Deriving a grid layout from a file** | Computes which letter grid a file contains, most frequent letter per cell, QWERTY as fallback. | yes |
-| **Mini grids as preview** | Everywhere a position is mentioned, a small 4x3 grid with the marked cell. | partial |
+| **Mini grids as preview** | Everywhere a position is mentioned, a small 4x3 grid with the marked cell. | yes |
+| **Footer** | Supported Warcraft version, license, disclaimer and links. Tucks away while scrolling the pager. | yes |
 
-### 7.3 The mobile state and the open work
+### 7.3 The pager state and the open work
 
-The mandate is **functional parity**, mobile should do everything desktop does. The mobile flow
+The mandate is **functional parity**, the pager should do everything desktop does. The pager flow
 is complete, edit, download, mail the file to yourself, retrieve it on the PC. Once the WASM is
 on the device from the CDN, the app makes no more network requests. The onboarding also appears
-on mobile and must appear exactly once on the first visit.
+in the pager and must appear exactly once on the first visit.
 
-The rework is not finished, and the following is open on the way to parity. These are tasks, not
-design decisions for a thinner mobile path.
+Stats, race navigation, collisions and resolve have reached the pager. Still open on the way to
+parity, as tasks, not design decisions for a thinner pager path:
 
-- Unit stats panel and unit description are still missing on mobile.
-- Race and mode filters are reachable on mobile only through the search dialog, not as permanent
-  navigation. The mobile editor currently lists all units of all races in a single chain.
-- The grid layout editor still uses HTML5 drag in one place and is operable on touch only via tap
-  and key picker, the swap path by finger is missing.
-- Undo and redo sit two taps deep in the burger menu on mobile, although they are used most often
-  in the core flow and there are no keyboard shortcuts on mobile.
-- E2E coverage for mobile is thin, a single spec against many on desktop, and of all things the
-  long press drag, the core on mobile, is untested.
+- The grid layout editor still uses HTML5 drag, so on touch it is operable only via tap and key
+  picker, the swap path by finger is missing.
+- Undo and redo sit two taps deep in the burger menu, although they are used most often in the
+  core flow and there are no keyboard shortcuts on touch devices.
+- Mode can be narrowed only through the search filter panel, and the pager always walks every
+  unit of all races, a race tab only jumps within that chain.
+- The long press drag, the core on touch, has no E2E test yet. The suite itself is broad (160
+  tests across desktop and mobile, each on Chromium, Firefox and WebKit), but the tablet and
+  laptop pager bands have no specs of their own.
 - A PWA manifest is missing, so that the app also starts without a network once it was loaded. A
   good addition, not a painful gap.
 
@@ -350,19 +366,22 @@ does not know. It is at the same time the reason Segment C exists.
 26. As a Mobile Planner I want to pick up and drag a button by long press.
 27. As a Mobile Planner I want to page through a unit's grids as a carousel.
 28. As a Mobile Planner I want to find all actions in the burger menu.
+29. As a Mobile Planner I want to jump to a race with one tap.
+30. As a Mobile Planner I want to see a unit's stats and description.
+31. As a Mobile Planner I want to work through collisions and the resolve plan card by card.
+32. As a Layout Builder I want to set the off state and upgraded form hotkeys and positions right
+    where I set the hotkey.
 
 ### 9.2 Roadmap, not yet implemented
 
-- Undo and redo on mobile with one tap instead of through the burger menu.
-- Being able to narrow to a race or to Melee on mobile.
-- The mobile long press drag covered by an E2E test.
+- Undo and redo on touch with one tap instead of through the burger menu.
+- Being able to narrow the pager to Melee or to a single race.
+- The long press drag covered by an E2E test.
 - Swapping the letters in the grid layout editor by finger as well.
 - Being reminded of the read only step on export.
 - Being warned before the in game options menu, which can discard positions.
 - Getting a brief explanation why shop and inventory items are not bindable via CustomKeys.
 - Being able to mark a unit as done, to keep track across around a thousand objects.
-- Collisions and resolve page fully designed for mobile.
-- Being able to view a unit's stats on mobile too. Lower priority, this is supporting cast.
 
 Sharing a layout as a link would be desirable, but it runs into the serverless architecture and
 is open in feasibility.
@@ -392,8 +411,8 @@ us. It lives deliberately in the tested domain crate, not in the renderer. Anyon
 cascade or resolver logic touches this moat, with tests.
 
 **Mobile is equal.** The mobile path is to be developed and tested on equal footing, the goal is
-full parity (section 7.3). The current state is not there yet, and anyone touching mobile checks
-in the browser.
+full parity (section 7.3). Most of the way is done, the rest is listed there, and anyone touching
+the pager checks in the browser.
 
 **Navigation is not the main function, but that is no excuse.** Search, unit list and tabs are
 jump tools. With a thousand objects, poor navigation is nonetheless a time sink that comes
@@ -411,5 +430,6 @@ accord, because it simply works for them. The measure is a user statement like t
 "This tool fixed a years long small error I had in my hotkeys. Its all done with a single button
 press", not an advertising headline.
 
-**The biggest weakness today is the unfinished UI rework.** Whoever prioritizes, prioritizes its
-completion, not new side shows.
+**The product is feature complete in its core.** The UI rework shipped with v2.0. Whoever
+prioritizes, prioritizes the remaining parity gaps in section 7.3 and the roadmap in section 9.2,
+not new side shows.

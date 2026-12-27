@@ -1,5 +1,8 @@
 use super::view::OrcPagerCardThemeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&OrcPagerCardThemeView> for OrcPagerCardThemeModel {
     }
 }
 
-impl ddd::Layered for OrcPagerCardThemeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for OrcPagerCardThemeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for OrcPagerCardThemeModel {
+impl Model for OrcPagerCardThemeModel {
     type View = OrcPagerCardThemeView;
 }

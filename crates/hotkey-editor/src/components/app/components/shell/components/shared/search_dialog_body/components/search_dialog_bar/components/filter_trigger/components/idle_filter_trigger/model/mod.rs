@@ -1,5 +1,8 @@
 use super::view::IdleFilterTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleFilterTriggerModel {
@@ -14,10 +17,10 @@ impl From<&IdleFilterTriggerView> for IdleFilterTriggerModel {
     }
 }
 
-impl ddd::Layered for IdleFilterTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleFilterTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleFilterTriggerModel {
+impl Model for IdleFilterTriggerModel {
     type View = IdleFilterTriggerView;
 }

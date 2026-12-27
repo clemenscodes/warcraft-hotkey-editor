@@ -1,5 +1,8 @@
 use super::view::BlockedDropTargetOverlayView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BlockedDropTargetOverlayModel {
@@ -13,10 +16,10 @@ impl From<&BlockedDropTargetOverlayView> for BlockedDropTargetOverlayModel {
     }
 }
 
-impl ddd::Layered for BlockedDropTargetOverlayModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BlockedDropTargetOverlayModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BlockedDropTargetOverlayModel {
+impl Model for BlockedDropTargetOverlayModel {
     type View = BlockedDropTargetOverlayView;
 }

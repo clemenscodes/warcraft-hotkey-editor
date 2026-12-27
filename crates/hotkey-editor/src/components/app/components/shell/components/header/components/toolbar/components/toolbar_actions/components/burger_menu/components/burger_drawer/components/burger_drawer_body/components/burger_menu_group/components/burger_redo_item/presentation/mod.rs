@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::components::app::components::shell::components::shared::icons::ICON_REDO;
 use crate::services::undo::context::use_undo_history;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub struct BurgerRedoItemPresentation {
     pub(super) icon: &'static str,
@@ -33,10 +36,10 @@ pub(super) fn use_burger_redo_item(props: &BurgerRedoItemModel) -> BurgerRedoIte
     }
 }
 
-impl ddd::Layered for BurgerRedoItemPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerRedoItemPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for BurgerRedoItemPresentation {
+impl Presentation for BurgerRedoItemPresentation {
     type Model = BurgerRedoItemModel;
 }

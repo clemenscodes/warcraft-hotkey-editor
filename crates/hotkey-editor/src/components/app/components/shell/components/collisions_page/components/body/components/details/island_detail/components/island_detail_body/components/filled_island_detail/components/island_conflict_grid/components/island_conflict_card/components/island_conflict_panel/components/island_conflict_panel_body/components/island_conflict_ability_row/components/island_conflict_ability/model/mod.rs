@@ -1,6 +1,9 @@
 use super::view::IslandConflictAbilityView;
 use crate::services::carriers::InspectedAbility;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -32,10 +35,10 @@ impl From<&IslandConflictAbilityView> for IslandConflictAbilityModel {
     }
 }
 
-impl ddd::Layered for IslandConflictAbilityModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictAbilityModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictAbilityModel {
+impl Model for IslandConflictAbilityModel {
     type View = IslandConflictAbilityView;
 }

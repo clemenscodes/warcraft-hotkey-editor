@@ -1,5 +1,8 @@
 use super::view::DefenseRowsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::DefenseType;
 use warcraft_api::{ArmorFigure as Armor, EffectiveHitPoints, Evasion};
 
@@ -28,10 +31,10 @@ impl From<&DefenseRowsView> for DefenseRowsModel {
     }
 }
 
-impl ddd::Layered for DefenseRowsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DefenseRowsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DefenseRowsModel {
+impl Model for DefenseRowsModel {
     type View = DefenseRowsView;
 }

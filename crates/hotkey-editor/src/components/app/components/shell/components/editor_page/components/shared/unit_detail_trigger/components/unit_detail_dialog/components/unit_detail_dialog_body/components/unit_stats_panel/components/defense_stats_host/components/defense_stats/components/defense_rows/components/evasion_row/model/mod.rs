@@ -1,5 +1,8 @@
 use super::view::EvasionRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::Evasion;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&EvasionRowView> for EvasionRowModel {
     }
 }
 
-impl ddd::Layered for EvasionRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EvasionRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for EvasionRowModel {
+impl Model for EvasionRowModel {
     type View = EvasionRowView;
 }

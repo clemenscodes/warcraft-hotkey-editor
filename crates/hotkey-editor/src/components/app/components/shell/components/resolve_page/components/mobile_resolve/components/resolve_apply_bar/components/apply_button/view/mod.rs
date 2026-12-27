@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ApplyButtonView {
@@ -6,8 +9,8 @@ pub struct ApplyButtonView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ApplyButtonView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ApplyButtonView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ApplyButtonView {}
+impl View for ApplyButtonView {}

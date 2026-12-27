@@ -1,5 +1,8 @@
 use super::view::ResolveSectionTabLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ResolveSectionTabLabelModel {
@@ -14,10 +17,10 @@ impl From<&ResolveSectionTabLabelView> for ResolveSectionTabLabelModel {
     }
 }
 
-impl ddd::Layered for ResolveSectionTabLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveSectionTabLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ResolveSectionTabLabelModel {
+impl Model for ResolveSectionTabLabelModel {
     type View = ResolveSectionTabLabelView;
 }

@@ -1,6 +1,9 @@
 use super::view::UnresolvedPagerCardHostView;
 use crate::components::app::components::shell::components::resolve_page::presentation::UnresolvedView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnresolvedPagerCardHostModel {
@@ -14,10 +17,10 @@ impl From<&UnresolvedPagerCardHostView> for UnresolvedPagerCardHostModel {
     }
 }
 
-impl ddd::Layered for UnresolvedPagerCardHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnresolvedPagerCardHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnresolvedPagerCardHostModel {
+impl Model for UnresolvedPagerCardHostModel {
     type View = UnresolvedPagerCardHostView;
 }

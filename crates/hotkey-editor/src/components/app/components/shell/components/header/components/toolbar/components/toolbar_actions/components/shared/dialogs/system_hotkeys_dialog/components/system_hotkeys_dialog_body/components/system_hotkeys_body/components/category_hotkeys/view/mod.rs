@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::SystemHotkeysCategory;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct CategoryHotkeysView {
     pub category: SystemHotkeysCategory,
 }
 
-impl ddd::Layered for CategoryHotkeysView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryHotkeysView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CategoryHotkeysView {}
+impl View for CategoryHotkeysView {}

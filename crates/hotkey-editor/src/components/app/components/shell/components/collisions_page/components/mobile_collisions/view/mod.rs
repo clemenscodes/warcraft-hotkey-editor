@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::collisions_page::components::body::ContentModel;
 use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct MobileCollisionsView {
@@ -7,8 +10,8 @@ pub struct MobileCollisionsView {
     pub content: ContentModel,
 }
 
-impl ddd::Layered for MobileCollisionsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MobileCollisionsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MobileCollisionsView {}
+impl View for MobileCollisionsView {}

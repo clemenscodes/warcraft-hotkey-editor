@@ -4,6 +4,6 @@ pub mod unit_roster_query;
 #[cfg(test)]
 pub(crate) fn assert_query<TheQuery>()
 where
-    TheQuery: ddd::Query,
+    TheQuery: stack_domain_driven_design_core::query::Query,
 {
 }

@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct SelectionRingView {
     pub selected: bool,
 }
 
-impl ddd::Layered for SelectionRingView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SelectionRingView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SelectionRingView {}
+impl View for SelectionRingView {}

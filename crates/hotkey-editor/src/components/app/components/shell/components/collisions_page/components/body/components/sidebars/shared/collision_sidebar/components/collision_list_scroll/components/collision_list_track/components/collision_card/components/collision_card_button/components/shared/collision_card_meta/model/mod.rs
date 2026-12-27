@@ -1,6 +1,9 @@
 use super::view::CollisionCardMetaView;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::shared::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::state::CollisionCardContent;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CollisionCardMetaModel {
@@ -15,10 +18,10 @@ impl From<&CollisionCardMetaView> for CollisionCardMetaModel {
     }
 }
 
-impl ddd::Layered for CollisionCardMetaModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionCardMetaModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CollisionCardMetaModel {
+impl Model for CollisionCardMetaModel {
     type View = CollisionCardMetaView;
 }

@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::editor_page::componen
 use crate::components::app::components::shell::components::shared::grid_tile::GridTileState;
 use dioxus::prelude::*;
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, HotkeyToken, RowIndex};
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TileFaceModel {
@@ -46,10 +49,10 @@ impl From<&TileFaceView> for TileFaceModel {
     }
 }
 
-impl ddd::Layered for TileFaceModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TileFaceModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TileFaceModel {
+impl Model for TileFaceModel {
     type View = TileFaceView;
 }

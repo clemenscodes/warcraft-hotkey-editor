@@ -1,5 +1,8 @@
 use super::view::TileLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TileLabelModel {
@@ -13,10 +16,10 @@ impl From<&TileLabelView> for TileLabelModel {
     }
 }
 
-impl ddd::Layered for TileLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TileLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TileLabelModel {
+impl Model for TileLabelModel {
     type View = TileLabelView;
 }

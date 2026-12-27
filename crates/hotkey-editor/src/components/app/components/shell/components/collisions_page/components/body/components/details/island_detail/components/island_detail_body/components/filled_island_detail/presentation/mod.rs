@@ -1,5 +1,8 @@
 use super::model::FilledIslandDetailModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::ConflictView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_keybinds::GridCoordinate;
 
 pub struct FilledIslandDetailPresentation {
@@ -22,10 +25,10 @@ impl From<&FilledIslandDetailModel> for FilledIslandDetailPresentation {
     }
 }
 
-impl ddd::Layered for FilledIslandDetailPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilledIslandDetailPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for FilledIslandDetailPresentation {
+impl Presentation for FilledIslandDetailPresentation {
     type Model = FilledIslandDetailModel;
 }

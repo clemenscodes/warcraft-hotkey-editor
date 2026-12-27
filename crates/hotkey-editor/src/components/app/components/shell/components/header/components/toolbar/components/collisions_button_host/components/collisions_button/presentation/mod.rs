@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::shared::icons::{
     ICON_COLLISIONS, ICON_COLLISIONS_CLEAR,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub struct CollisionsButtonPresentation {
     pub(super) surface_state: SurfaceState,
@@ -51,10 +54,10 @@ impl From<&CollisionsButtonModel> for CollisionsButtonPresentation {
     }
 }
 
-impl ddd::Layered for CollisionsButtonPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionsButtonPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CollisionsButtonPresentation {
+impl Presentation for CollisionsButtonPresentation {
     type Model = CollisionsButtonModel;
 }

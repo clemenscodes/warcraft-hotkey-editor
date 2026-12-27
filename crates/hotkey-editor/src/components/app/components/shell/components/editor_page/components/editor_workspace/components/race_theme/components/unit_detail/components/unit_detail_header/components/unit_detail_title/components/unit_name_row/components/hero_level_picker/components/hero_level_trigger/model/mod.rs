@@ -1,5 +1,8 @@
 use super::view::HeroLevelTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HeroLevelTriggerModel {
@@ -24,10 +27,10 @@ impl From<&HeroLevelTriggerView> for HeroLevelTriggerModel {
     }
 }
 
-impl ddd::Layered for HeroLevelTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HeroLevelTriggerModel {
+impl Model for HeroLevelTriggerModel {
     type View = HeroLevelTriggerView;
 }

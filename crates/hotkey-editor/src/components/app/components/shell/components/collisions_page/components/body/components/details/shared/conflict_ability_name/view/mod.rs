@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct ConflictAbilityNameView {
     pub text: String,
 }
 
-impl ddd::Layered for ConflictAbilityNameView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictAbilityNameView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictAbilityNameView {}
+impl View for ConflictAbilityNameView {}

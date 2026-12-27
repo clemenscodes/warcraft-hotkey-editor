@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::Evasion;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct EvasionRowView {
     pub value: Evasion,
 }
 
-impl ddd::Layered for EvasionRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EvasionRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for EvasionRowView {}
+impl View for EvasionRowView {}

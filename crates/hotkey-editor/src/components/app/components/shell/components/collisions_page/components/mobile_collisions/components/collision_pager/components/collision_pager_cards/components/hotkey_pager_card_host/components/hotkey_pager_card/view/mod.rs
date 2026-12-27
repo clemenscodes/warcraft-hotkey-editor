@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyUnitView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HotkeyPagerCardView {
     pub unit: HotkeyUnitView,
 }
 
-impl ddd::Layered for HotkeyPagerCardView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyPagerCardView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HotkeyPagerCardView {}
+impl View for HotkeyPagerCardView {}

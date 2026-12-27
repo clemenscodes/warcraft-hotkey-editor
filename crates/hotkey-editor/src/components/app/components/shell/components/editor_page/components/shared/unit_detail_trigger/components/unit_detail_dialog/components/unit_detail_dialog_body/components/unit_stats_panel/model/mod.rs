@@ -1,5 +1,8 @@
 use super::view::UnitStatsPanelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::Evasion;
 use warcraft_api::{HeroAttributes, UnitCombat};
 
@@ -25,10 +28,10 @@ impl From<&UnitStatsPanelView> for UnitStatsPanelModel {
     }
 }
 
-impl ddd::Layered for UnitStatsPanelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitStatsPanelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitStatsPanelModel {
+impl Model for UnitStatsPanelModel {
     type View = UnitStatsPanelView;
 }

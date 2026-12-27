@@ -8,6 +8,9 @@ use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::*;
 use std::marker::PhantomData;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) trait SelectedCollisionUnit {
     fn selected_unit(collision_selection: CollisionSelection) -> Signal<Option<String>>;
@@ -30,13 +33,11 @@ pub(super) struct UnitCardsSidebarPresentation<Conflict: Clone + PartialEq + 'st
     conflict: PhantomData<Conflict>,
 }
 
-impl<Conflict: Clone + PartialEq + 'static> ddd::Layered
-    for UnitCardsSidebarPresentation<Conflict>
-{
-    type Layer = ddd::PresentationLayer;
+impl<Conflict: Clone + PartialEq + 'static> Layer for UnitCardsSidebarPresentation<Conflict> {
+    type Layer = PresentationLayer;
 }
 
-impl<Conflict: Clone + PartialEq + 'static> ddd::Presentation
+impl<Conflict: Clone + PartialEq + 'static> Presentation
     for UnitCardsSidebarPresentation<Conflict>
 {
     type Model = UnitCardsSidebarModel<Conflict>;

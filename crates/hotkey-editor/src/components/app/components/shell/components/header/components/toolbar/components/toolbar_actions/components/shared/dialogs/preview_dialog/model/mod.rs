@@ -1,5 +1,8 @@
 use super::view::PreviewDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PreviewDialogModel {
@@ -20,10 +23,10 @@ impl From<&PreviewDialogView> for PreviewDialogModel {
     }
 }
 
-impl ddd::Layered for PreviewDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PreviewDialogModel {
+impl Model for PreviewDialogModel {
     type View = PreviewDialogView;
 }

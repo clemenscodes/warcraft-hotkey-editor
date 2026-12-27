@@ -48,13 +48,18 @@ test.describe("Fuzzy / subsequence search", () => {
     await page.locator(".unit-card").first().waitFor();
   });
 
-  test("'ft' finds Footman (two-char subsequence)", async ({ page }) => {
+  // Footman is on screen before any search, so each test waits for the committed
+  // query first; otherwise it would pass on the listing from before the search.
+  test("'ft' lists the direct hits and leaves out the subsequence hit Footman", async ({ page }) => {
     await page.locator('input[type="search"]').fill("ft");
-    await page.locator(".unit-card").filter({ hasText: "Footman" }).first().waitFor();
+    await expect(page).toHaveURL(/search_query=ft/);
+    await page.locator(".unit-card").filter({ hasText: "Tauren Chieftain" }).first().waitFor();
+    await expect(page.locator(".unit-card").filter({ hasText: "Footman" })).toHaveCount(0);
   });
 
   test("'ftma' finds Footman (longer subsequence)", async ({ page }) => {
     await page.locator('input[type="search"]').fill("ftma");
+    await expect(page).toHaveURL(/search_query=ftma/);
     await page.locator(".unit-card").filter({ hasText: "Footman" }).first().waitFor();
   });
 

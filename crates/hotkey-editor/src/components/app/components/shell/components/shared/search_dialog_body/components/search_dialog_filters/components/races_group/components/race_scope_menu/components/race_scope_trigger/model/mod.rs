@@ -1,5 +1,8 @@
 use super::view::RaceScopeTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RaceScopeTriggerModel {
@@ -24,10 +27,10 @@ impl From<&RaceScopeTriggerView> for RaceScopeTriggerModel {
     }
 }
 
-impl ddd::Layered for RaceScopeTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceScopeTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceScopeTriggerModel {
+impl Model for RaceScopeTriggerModel {
     type View = RaceScopeTriggerView;
 }

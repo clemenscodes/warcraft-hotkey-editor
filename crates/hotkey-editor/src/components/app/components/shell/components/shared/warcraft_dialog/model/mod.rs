@@ -1,6 +1,9 @@
 use super::view::WarcraftDialogView;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct WarcraftDialogModel<Body: Render<Output = Element>, Footer: Render<Output = Element>> {
@@ -34,13 +37,13 @@ impl<Body: Render<Output = Element>, Footer: Render<Output = Element>>
     }
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> ddd::Layered
+impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Layer
     for WarcraftDialogModel<Body, Footer>
 {
-    type Layer = ddd::PresentationLayer;
+    type Layer = PresentationLayer;
 }
 
-impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> ddd::Model
+impl<Body: Render<Output = Element>, Footer: Render<Output = Element>> Model
     for WarcraftDialogModel<Body, Footer>
 {
     type View = WarcraftDialogView<Body, Footer>;

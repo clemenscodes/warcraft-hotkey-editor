@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct UnitDetailDialogPortraitSlotView {
     pub portrait_url: Option<String>,
 }
 
-impl ddd::Layered for UnitDetailDialogPortraitSlotView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailDialogPortraitSlotView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitDetailDialogPortraitSlotView {}
+impl View for UnitDetailDialogPortraitSlotView {}

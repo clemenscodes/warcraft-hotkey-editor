@@ -1,13 +1,17 @@
+pub mod commands;
 pub mod context;
 
 use crate::repository::editor_history_repository::EditorHistoryRepository;
-use ddd::ApplicationLayer;
-use ddd::ApplicationService;
-use ddd::Layered;
-use ddd::SynchronousRepository;
-use ddd::SynchronousService;
+use crate::services::undo::commands::record_snapshot_command::RecordSnapshotCommand;
+use crate::services::undo::commands::redo_edit_command::RedoEditCommand;
+use crate::services::undo::commands::undo_edit_command::UndoEditCommand;
 use dioxus::prelude::*;
-use std::convert::Infallible;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::command::Command;
+use stack_domain_driven_design_core::dispatch::Dispatch;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::service::SynchronousService;
 use warcraft_keybinds::CustomKeys;
 use warcraft_keybinds::EditorHistory;
 use warcraft_keybinds::EditorHistoryIdentity;
@@ -31,7 +35,7 @@ pub struct UndoHistory {
     keys: Signal<Option<CustomKeys>>,
     grid_layout: Signal<GridLayout>,
     history: Signal<EditorHistory>,
-    persist_generation: Signal<u32>,
+    repository: EditorHistoryRepository,
     keyboard_request: Signal<Option<KeyboardUndoRequest>>,
     handled_request_generation: Signal<u32>,
 }
@@ -39,19 +43,19 @@ pub struct UndoHistory {
 impl UndoHistory {
     pub fn use_history(keys: Signal<Option<CustomKeys>>, grid_layout: Signal<GridLayout>) -> Self {
         let boot_present = snapshot_from_state(&keys, &grid_layout);
-        let repository = EditorHistoryRepository;
-        let Ok(stored_history) = repository.find_by_id(&EditorHistoryIdentity);
+        let stored_history = EditorHistoryRepository::stored_history();
         let mut loaded_history = stored_history.unwrap_or_default();
         loaded_history.reseat_present(boot_present);
         let history = use_signal(|| loaded_history);
         let persist_generation = use_signal::<u32>(|| 0);
+        let repository = EditorHistoryRepository::new(history, persist_generation);
         let keyboard_request = use_signal(|| None);
         let handled_request_generation = use_signal::<u32>(|| 0);
         Self {
             keys,
             grid_layout,
             history,
-            persist_generation,
+            repository,
             keyboard_request,
             handled_request_generation,
         }
@@ -80,25 +84,36 @@ impl UndoHistory {
         self.history.read().can_redo()
     }
 
+    /// The history is held by its repository, which saves a change only when
+    /// the timeline moved and writes it to localStorage a second later, so an
+    /// edit that records nothing new costs nothing.
+    fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
+    where
+        CommandType: Command<EditorHistory> + Send + 'static,
+        CommandType::Outcome: Default + Send + 'static,
+    {
+        let identity = EditorHistoryIdentity;
+        let dispatch = Dispatch::from((identity, command));
+        let dispatched = self.try_dispatch_command(dispatch);
+        dispatched.unwrap_or_default()
+    }
+
     pub(crate) fn record(&self, current: EditorSnapshot) {
-        let mut aggregate = self.snapshot();
-        let recorded = aggregate.record(current);
-        if !recorded {
-            return;
-        }
-        self.replace(aggregate);
-        self.schedule_persist();
+        let command = RecordSnapshotCommand::new(current);
+        self.dispatch(command);
     }
 
     pub(crate) fn undo(&self) {
-        let Ok(restored) = self.commit(EditorHistory::undo);
+        let command = UndoEditCommand;
+        let restored = self.dispatch(command);
         if let Some(snapshot) = restored {
             self.apply(&snapshot);
         }
     }
 
     pub(crate) fn redo(&self) {
-        let Ok(restored) = self.commit(EditorHistory::redo);
+        let command = RedoEditCommand;
+        let restored = self.dispatch(command);
         if let Some(snapshot) = restored {
             self.apply(&snapshot);
         }
@@ -113,28 +128,9 @@ impl UndoHistory {
             grid_layout.set(restored_layout);
         }
     }
-
-    fn schedule_persist(&self) {
-        let mut persist_generation = self.persist_generation;
-        let next_generation = persist_generation.peek().wrapping_add(1);
-        persist_generation.set(next_generation);
-        let history = *self;
-        spawn(async move {
-            gloo_timers::future::TimeoutFuture::new(1000).await;
-            if *history.persist_generation.peek() == next_generation {
-                history.persist();
-            }
-        });
-    }
-
-    fn persist(&self) {
-        let aggregate = self.snapshot();
-        let repository = self.repository();
-        let Ok(()) = repository.save(&aggregate);
-    }
 }
 
-impl Layered for UndoHistory {
+impl Layer for UndoHistory {
     type Layer = ApplicationLayer;
 }
 
@@ -143,28 +139,8 @@ impl ApplicationService for UndoHistory {}
 impl SynchronousService<EditorHistory> for UndoHistory {
     type Repository = EditorHistoryRepository;
 
-    fn repository(&self) -> Self::Repository {
-        EditorHistoryRepository
-    }
-
-    fn snapshot(&self) -> EditorHistory {
-        self.history.peek().clone()
-    }
-
-    fn replace(&self, aggregate: EditorHistory) {
-        let mut history_signal = self.history;
-        history_signal.set(aggregate);
-    }
-
-    fn commit<Outcome>(
-        &self,
-        change: impl FnOnce(&mut EditorHistory) -> Outcome,
-    ) -> Result<Outcome, Infallible> {
-        let mut aggregate = self.snapshot();
-        let outcome = change(&mut aggregate);
-        self.replace(aggregate);
-        self.schedule_persist();
-        Ok(outcome)
+    fn repository(&self) -> &Self::Repository {
+        &self.repository
     }
 }
 

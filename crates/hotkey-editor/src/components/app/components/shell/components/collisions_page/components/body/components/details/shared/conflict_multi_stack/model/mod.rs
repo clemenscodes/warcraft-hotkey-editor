@@ -2,6 +2,9 @@ use super::super::conflict_card_model::ConflictAbilityData;
 use super::super::conflict_marker::ConflictMarker;
 use super::view::ConflictMultiStackView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictMultiStackModel {
@@ -16,10 +19,10 @@ impl From<&ConflictMultiStackView> for ConflictMultiStackModel {
     }
 }
 
-impl ddd::Layered for ConflictMultiStackModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictMultiStackModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictMultiStackModel {
+impl Model for ConflictMultiStackModel {
     type View = ConflictMultiStackView;
 }

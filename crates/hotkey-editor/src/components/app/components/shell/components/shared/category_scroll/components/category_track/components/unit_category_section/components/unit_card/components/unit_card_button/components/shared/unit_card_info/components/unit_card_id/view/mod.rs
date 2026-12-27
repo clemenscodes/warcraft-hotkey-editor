@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -6,8 +9,8 @@ pub struct UnitCardIdView {
     pub is_selected: bool,
 }
 
-impl ddd::Layered for UnitCardIdView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardIdView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCardIdView {}
+impl View for UnitCardIdView {}

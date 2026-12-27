@@ -1,5 +1,8 @@
 use super::state::MatchupStrength;
 use super::subject::MatchupSubject;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct MatchupView {
@@ -9,8 +12,8 @@ pub struct MatchupView {
     pub strength: MatchupStrength,
 }
 
-impl ddd::Layered for MatchupView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MatchupView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MatchupView {}
+impl View for MatchupView {}

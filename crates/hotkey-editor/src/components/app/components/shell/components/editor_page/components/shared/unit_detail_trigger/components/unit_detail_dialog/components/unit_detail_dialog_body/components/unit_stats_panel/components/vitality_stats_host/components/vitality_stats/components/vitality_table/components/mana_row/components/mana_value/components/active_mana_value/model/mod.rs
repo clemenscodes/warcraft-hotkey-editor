@@ -1,5 +1,8 @@
 use super::view::ActiveManaValueView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveManaValueModel {
@@ -14,10 +17,10 @@ impl From<&ActiveManaValueView> for ActiveManaValueModel {
     }
 }
 
-impl ddd::Layered for ActiveManaValueModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveManaValueModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveManaValueModel {
+impl Model for ActiveManaValueModel {
     type View = ActiveManaValueView;
 }

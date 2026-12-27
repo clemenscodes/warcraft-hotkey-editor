@@ -1,5 +1,8 @@
 use super::view::IdleBreadcrumbView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleBreadcrumbModel {
@@ -24,10 +27,10 @@ impl From<&IdleBreadcrumbView> for IdleBreadcrumbModel {
     }
 }
 
-impl ddd::Layered for IdleBreadcrumbModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleBreadcrumbModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleBreadcrumbModel {
+impl Model for IdleBreadcrumbModel {
     type View = IdleBreadcrumbView;
 }

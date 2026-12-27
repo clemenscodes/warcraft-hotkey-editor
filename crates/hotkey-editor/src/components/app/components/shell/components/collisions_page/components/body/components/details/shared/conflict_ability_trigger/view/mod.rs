@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ConflictAbilityTriggerView {
@@ -7,8 +10,8 @@ pub struct ConflictAbilityTriggerView {
     pub icon_alt: String,
 }
 
-impl ddd::Layered for ConflictAbilityTriggerView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictAbilityTriggerView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictAbilityTriggerView {}
+impl View for ConflictAbilityTriggerView {}

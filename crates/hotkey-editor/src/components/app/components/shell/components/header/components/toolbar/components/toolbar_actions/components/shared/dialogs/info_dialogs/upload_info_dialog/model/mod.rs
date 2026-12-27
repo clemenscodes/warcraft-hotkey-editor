@@ -1,5 +1,8 @@
 use super::view::UploadInfoDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UploadInfoDialogModel {
@@ -20,10 +23,10 @@ impl From<&UploadInfoDialogView> for UploadInfoDialogModel {
     }
 }
 
-impl ddd::Layered for UploadInfoDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UploadInfoDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UploadInfoDialogModel {
+impl Model for UploadInfoDialogModel {
     type View = UploadInfoDialogView;
 }

@@ -1,5 +1,8 @@
 use super::view::PassiveHotkeyBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::HotkeyToken;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&PassiveHotkeyBadgeView> for PassiveHotkeyBadgeModel {
     }
 }
 
-impl ddd::Layered for PassiveHotkeyBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PassiveHotkeyBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PassiveHotkeyBadgeModel {
+impl Model for PassiveHotkeyBadgeModel {
     type View = PassiveHotkeyBadgeView;
 }

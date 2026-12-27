@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftVersion;
 
 #[derive(Clone, PartialEq)]
@@ -6,8 +9,8 @@ pub struct SupportedWarcraftVersionView {
     pub version: WarcraftVersion,
 }
 
-impl ddd::Layered for SupportedWarcraftVersionView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SupportedWarcraftVersionView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SupportedWarcraftVersionView {}
+impl View for SupportedWarcraftVersionView {}

@@ -1,6 +1,9 @@
 use super::view::IdleUnitCardButtonView;
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -32,10 +35,10 @@ impl From<&IdleUnitCardButtonView> for IdleUnitCardButtonModel {
     }
 }
 
-impl ddd::Layered for IdleUnitCardButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleUnitCardButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleUnitCardButtonModel {
+impl Model for IdleUnitCardButtonModel {
     type View = IdleUnitCardButtonView;
 }

@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::header::components::t
 };
 use dioxus::prelude::*;
 use warcraft_keybinds::WarcraftObjectId;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct InventoryFilledSlotView {
@@ -13,8 +16,8 @@ pub struct InventoryFilledSlotView {
     pub drag_follower: Signal<Option<InventoryDragFollower>>,
 }
 
-impl ddd::Layered for InventoryFilledSlotView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InventoryFilledSlotView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for InventoryFilledSlotView {}
+impl View for InventoryFilledSlotView {}

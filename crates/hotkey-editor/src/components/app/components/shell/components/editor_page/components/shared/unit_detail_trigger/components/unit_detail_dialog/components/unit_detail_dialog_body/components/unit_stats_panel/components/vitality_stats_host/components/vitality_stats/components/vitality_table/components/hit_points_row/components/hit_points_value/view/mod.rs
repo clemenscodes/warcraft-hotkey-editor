@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::HitPoints;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct HitPointsValueView {
     pub value: HitPoints,
 }
 
-impl ddd::Layered for HitPointsValueView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HitPointsValueView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HitPointsValueView {}
+impl View for HitPointsValueView {}

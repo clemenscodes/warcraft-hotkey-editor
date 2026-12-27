@@ -1,5 +1,8 @@
 use super::model::UnitStatsPanelModel;
 use crate::services::editor_state::context::use_editor_state;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::DefenseType;
 use warcraft_api::{
     ArmorFigure as Armor, AttackStatistics, EffectiveHitPoints, Evasion, HeroStatistics, HitPoints,
@@ -61,10 +64,10 @@ pub(super) fn use_unit_stats_panel(props: &UnitStatsPanelModel) -> UnitStatsPane
     }
 }
 
-impl ddd::Layered for UnitStatsPanelPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitStatsPanelPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitStatsPanelPresentation {
+impl Presentation for UnitStatsPanelPresentation {
     type Model = UnitStatsPanelModel;
 }

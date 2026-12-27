@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct FooterHeartView {
     pub svg: &'static str,
 }
 
-impl ddd::Layered for FooterHeartView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FooterHeartView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for FooterHeartView {}
+impl View for FooterHeartView {}

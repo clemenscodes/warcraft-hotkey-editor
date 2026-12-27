@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct SpillSectionTabView {
@@ -8,8 +11,8 @@ pub struct SpillSectionTabView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for SpillSectionTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SpillSectionTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SpillSectionTabView {}
+impl View for SpillSectionTabView {}

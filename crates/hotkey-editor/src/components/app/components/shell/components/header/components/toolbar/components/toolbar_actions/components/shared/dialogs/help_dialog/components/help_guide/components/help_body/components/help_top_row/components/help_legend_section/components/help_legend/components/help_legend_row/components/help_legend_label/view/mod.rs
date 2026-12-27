@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct HelpLegendLabelView {
     pub label: String,
 }
 
-impl ddd::Layered for HelpLegendLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpLegendLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HelpLegendLabelView {}
+impl View for HelpLegendLabelView {}

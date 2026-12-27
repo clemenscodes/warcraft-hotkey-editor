@@ -1,5 +1,8 @@
 use super::view::TemplateCardNameView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TemplateCardNameModel {
@@ -14,10 +17,10 @@ impl From<&TemplateCardNameView> for TemplateCardNameModel {
     }
 }
 
-impl ddd::Layered for TemplateCardNameModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplateCardNameModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TemplateCardNameModel {
+impl Model for TemplateCardNameModel {
     type View = TemplateCardNameView;
 }

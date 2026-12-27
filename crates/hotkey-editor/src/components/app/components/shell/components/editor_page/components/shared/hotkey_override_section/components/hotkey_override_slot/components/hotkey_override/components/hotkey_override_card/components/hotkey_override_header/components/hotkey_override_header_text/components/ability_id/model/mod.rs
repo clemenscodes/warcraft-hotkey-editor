@@ -1,5 +1,8 @@
 use super::view::AbilityIdView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&AbilityIdView> for AbilityIdModel {
     }
 }
 
-impl ddd::Layered for AbilityIdModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AbilityIdModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AbilityIdModel {
+impl Model for AbilityIdModel {
     type View = AbilityIdView;
 }

@@ -1,5 +1,8 @@
 use super::view::ConflictMetaView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -24,10 +27,10 @@ impl From<&ConflictMetaView> for ConflictMetaModel {
     }
 }
 
-impl ddd::Layered for ConflictMetaModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictMetaModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictMetaModel {
+impl Model for ConflictMetaModel {
     type View = ConflictMetaView;
 }

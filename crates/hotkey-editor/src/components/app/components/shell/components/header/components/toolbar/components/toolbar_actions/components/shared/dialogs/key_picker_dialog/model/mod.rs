@@ -1,6 +1,9 @@
 use super::state::KeyPickerCell;
 use super::view::KeyPickerDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::HotkeyToken;
 
 #[derive(Props, Clone, PartialEq)]
@@ -36,10 +39,10 @@ impl From<&KeyPickerDialogView> for KeyPickerDialogModel {
     }
 }
 
-impl ddd::Layered for KeyPickerDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for KeyPickerDialogModel {
+impl Model for KeyPickerDialogModel {
     type View = KeyPickerDialogView;
 }

@@ -1,6 +1,9 @@
 use super::view::IslandDetailBodyView;
 use crate::components::app::components::shell::components::collisions_page::presentation::IslandView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandDetailBodyModel {
@@ -12,6 +15,14 @@ impl From<&IslandDetailBodyView> for IslandDetailBodyModel {
         let IslandDetailBodyView { islands } = view.clone();
         Self { islands }
     }
+}
+
+impl Layer for IslandDetailBodyModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for IslandDetailBodyModel {
+    type View = IslandDetailBodyView;
 }
 
 impl ddd::Layered for IslandDetailBodyModel {

@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct ConflictSlotKeyView {
     pub label: String,
 }
 
-impl ddd::Layered for ConflictSlotKeyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictSlotKeyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictSlotKeyView {}
+impl View for ConflictSlotKeyView {}

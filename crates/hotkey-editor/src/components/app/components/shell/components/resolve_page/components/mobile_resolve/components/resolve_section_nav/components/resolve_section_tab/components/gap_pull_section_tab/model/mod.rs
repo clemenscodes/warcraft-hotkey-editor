@@ -1,5 +1,8 @@
 use super::view::GapPullSectionTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GapPullSectionTabModel {
@@ -27,10 +30,10 @@ impl From<&GapPullSectionTabView> for GapPullSectionTabModel {
     }
 }
 
-impl ddd::Layered for GapPullSectionTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GapPullSectionTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GapPullSectionTabModel {
+impl Model for GapPullSectionTabModel {
     type View = GapPullSectionTabView;
 }

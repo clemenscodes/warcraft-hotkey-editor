@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct CoordinateView {
     pub coordinate: GridCoordinate,
 }
 
-impl ddd::Layered for CoordinateView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CoordinateView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CoordinateView {}
+impl View for CoordinateView {}

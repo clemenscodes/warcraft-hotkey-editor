@@ -1,6 +1,9 @@
 use super::view::CarriersGridView;
 use crate::services::carriers::CarrierUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CarriersGridModel {
@@ -14,10 +17,10 @@ impl From<&CarriersGridView> for CarriersGridModel {
     }
 }
 
-impl ddd::Layered for CarriersGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CarriersGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CarriersGridModel {
+impl Model for CarriersGridModel {
     type View = CarriersGridView;
 }

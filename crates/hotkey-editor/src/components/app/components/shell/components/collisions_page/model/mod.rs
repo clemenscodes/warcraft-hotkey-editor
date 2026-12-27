@@ -14,16 +14,19 @@ impl From<&CollisionsPageView> for CollisionsPageModel {
     }
 }
 
-impl ddd::Layered for CollisionsPageModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionsPageModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CollisionsPageModel {
+impl Model for CollisionsPageModel {
     type View = CollisionsPageView;
 }
 
 use super::components::body::{ContentModel, HotkeysPane, PositionsPane, UnitPositionsPane};
 use super::presentation::{CollisionUnitView, HotkeyUnitView, IslandView, UnitPositionUnitView};
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 pub(super) trait CollisionEntry {
     fn key(&self) -> &str;

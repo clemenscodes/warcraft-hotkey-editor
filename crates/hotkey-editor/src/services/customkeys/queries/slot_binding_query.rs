@@ -1,6 +1,6 @@
-use ddd::ApplicationLayer;
-use ddd::Layered;
-use ddd::Query;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::query::Query;
 use std::collections::HashMap;
 use warcraft_keybinds::CustomKeys;
 use warcraft_keybinds::KeyCode;
@@ -83,7 +83,7 @@ impl SlotBindingQuery {
     }
 }
 
-impl Layered for SlotBindingQuery {
+impl Layer for SlotBindingQuery {
     type Layer = ApplicationLayer;
 }
 

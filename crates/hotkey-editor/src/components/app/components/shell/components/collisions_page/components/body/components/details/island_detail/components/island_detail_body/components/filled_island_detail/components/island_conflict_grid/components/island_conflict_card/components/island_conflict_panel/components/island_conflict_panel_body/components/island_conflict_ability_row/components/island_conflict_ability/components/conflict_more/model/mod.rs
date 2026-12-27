@@ -1,5 +1,8 @@
 use super::view::ConflictMoreView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictMoreModel {
     pub count: usize,
@@ -13,10 +16,10 @@ impl From<&ConflictMoreView> for ConflictMoreModel {
     }
 }
 
-impl ddd::Layered for ConflictMoreModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictMoreModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictMoreModel {
+impl Model for ConflictMoreModel {
     type View = ConflictMoreView;
 }

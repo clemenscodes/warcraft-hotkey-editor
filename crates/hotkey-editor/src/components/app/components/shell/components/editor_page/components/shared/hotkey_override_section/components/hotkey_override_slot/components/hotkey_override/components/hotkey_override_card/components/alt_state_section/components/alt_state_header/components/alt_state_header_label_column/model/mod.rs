@@ -1,5 +1,8 @@
 use super::view::AltStateHeaderLabelColumnView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AltStateHeaderLabelColumnModel {
@@ -13,10 +16,10 @@ impl From<&AltStateHeaderLabelColumnView> for AltStateHeaderLabelColumnModel {
     }
 }
 
-impl ddd::Layered for AltStateHeaderLabelColumnModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AltStateHeaderLabelColumnModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AltStateHeaderLabelColumnModel {
+impl Model for AltStateHeaderLabelColumnModel {
     type View = AltStateHeaderLabelColumnView;
 }

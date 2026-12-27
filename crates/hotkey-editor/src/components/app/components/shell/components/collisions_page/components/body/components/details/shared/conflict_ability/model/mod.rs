@@ -1,5 +1,8 @@
 use super::view::ConflictAbilityView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -28,10 +31,10 @@ impl From<&ConflictAbilityView> for ConflictAbilityModel {
     }
 }
 
-impl ddd::Layered for ConflictAbilityModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictAbilityModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictAbilityModel {
+impl Model for ConflictAbilityModel {
     type View = ConflictAbilityView;
 }

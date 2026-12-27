@@ -1,6 +1,9 @@
 use super::state::GridTileState;
 use super::view::GridTileView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, RowIndex};
 
 #[derive(Props, Clone, PartialEq)]
@@ -38,10 +41,10 @@ impl From<&GridTileView> for GridTileModel {
     }
 }
 
-impl ddd::Layered for GridTileModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridTileModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GridTileModel {
+impl Model for GridTileModel {
     type View = GridTileView;
 }

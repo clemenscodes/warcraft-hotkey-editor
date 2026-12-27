@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysBreadcrumbsTriggerCaretView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemHotkeysBreadcrumbsTriggerCaretModel {
@@ -13,10 +16,10 @@ impl From<&SystemHotkeysBreadcrumbsTriggerCaretView> for SystemHotkeysBreadcrumb
     }
 }
 
-impl ddd::Layered for SystemHotkeysBreadcrumbsTriggerCaretModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysBreadcrumbsTriggerCaretModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysBreadcrumbsTriggerCaretModel {
+impl Model for SystemHotkeysBreadcrumbsTriggerCaretModel {
     type View = SystemHotkeysBreadcrumbsTriggerCaretView;
 }

@@ -2,6 +2,9 @@ use super::model::CategoryChevronModel;
 use crate::components::app::components::shell::components::shared::icons::{
     ICON_CHEVRON_DOWN, ICON_CHEVRON_RIGHT,
 };
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct CategoryChevronPresentation {
     pub(super) icon: &'static str,
@@ -17,10 +20,10 @@ impl From<&CategoryChevronModel> for CategoryChevronPresentation {
     }
 }
 
-impl ddd::Layered for CategoryChevronPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryChevronPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CategoryChevronPresentation {
+impl Presentation for CategoryChevronPresentation {
     type Model = CategoryChevronModel;
 }

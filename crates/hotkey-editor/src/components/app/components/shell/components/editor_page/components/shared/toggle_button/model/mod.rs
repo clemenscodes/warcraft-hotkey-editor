@@ -1,5 +1,8 @@
 use super::view::ToggleButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToggleButtonModel {
@@ -31,10 +34,10 @@ impl From<&ToggleButtonView> for ToggleButtonModel {
     }
 }
 
-impl ddd::Layered for ToggleButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToggleButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToggleButtonModel {
+impl Model for ToggleButtonModel {
     type View = ToggleButtonView;
 }

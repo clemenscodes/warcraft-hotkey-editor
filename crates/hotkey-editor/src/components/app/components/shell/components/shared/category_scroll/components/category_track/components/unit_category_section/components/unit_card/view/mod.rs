@@ -1,4 +1,7 @@
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::{UnitKind, WarcraftObjectId};
 
 #[derive(Clone, PartialEq)]
@@ -9,8 +12,8 @@ pub struct UnitCardView {
     pub unit_kind: UnitKind,
 }
 
-impl ddd::Layered for UnitCardView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCardView {}
+impl View for UnitCardView {}

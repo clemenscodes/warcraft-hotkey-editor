@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct StatIconImgView {
@@ -6,8 +9,8 @@ pub struct StatIconImgView {
     pub alt: String,
 }
 
-impl ddd::Layered for StatIconImgView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StatIconImgView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for StatIconImgView {}
+impl View for StatIconImgView {}

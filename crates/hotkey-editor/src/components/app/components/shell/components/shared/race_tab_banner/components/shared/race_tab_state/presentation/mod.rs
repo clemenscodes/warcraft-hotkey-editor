@@ -1,5 +1,8 @@
 use super::model::RaceTabStateModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct RaceTabStatePresentation {
     pub(super) label: String,
@@ -23,10 +26,10 @@ impl From<&RaceTabStateModel> for RaceTabStatePresentation {
     }
 }
 
-impl ddd::Layered for RaceTabStatePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabStatePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for RaceTabStatePresentation {
+impl Presentation for RaceTabStatePresentation {
     type Model = RaceTabStateModel;
 }

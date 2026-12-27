@@ -1,6 +1,6 @@
-use ddd::ApplicationLayer;
-use ddd::Layered;
-use ddd::Query;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::query::Query;
 use warcraft_api::CatalogVisibility;
 use warcraft_api::Race;
 use warcraft_api::RaceSelection;
@@ -98,7 +98,7 @@ impl From<&UnitFilterQuery> for UnitListingRequest {
     }
 }
 
-impl Layered for UnitFilterQuery {
+impl Layer for UnitFilterQuery {
     type Layer = ApplicationLayer;
 }
 

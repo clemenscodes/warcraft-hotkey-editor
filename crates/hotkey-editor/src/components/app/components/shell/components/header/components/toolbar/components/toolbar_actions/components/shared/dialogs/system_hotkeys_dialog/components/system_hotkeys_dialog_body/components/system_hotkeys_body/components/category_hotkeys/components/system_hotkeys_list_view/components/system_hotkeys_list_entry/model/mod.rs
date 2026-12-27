@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysListEntryView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -21,10 +24,10 @@ impl From<&SystemHotkeysListEntryView> for SystemHotkeysListEntryModel {
     }
 }
 
-impl ddd::Layered for SystemHotkeysListEntryModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysListEntryModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysListEntryModel {
+impl Model for SystemHotkeysListEntryModel {
     type View = SystemHotkeysListEntryView;
 }

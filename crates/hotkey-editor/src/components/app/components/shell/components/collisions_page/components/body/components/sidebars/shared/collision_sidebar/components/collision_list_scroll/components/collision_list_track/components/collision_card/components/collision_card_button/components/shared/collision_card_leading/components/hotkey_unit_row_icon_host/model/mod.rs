@@ -1,5 +1,8 @@
 use super::view::HotkeyUnitRowIconHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyUnitRowIconHostModel {
     pub icon_url: Option<String>,
@@ -14,10 +17,10 @@ impl From<&HotkeyUnitRowIconHostView> for HotkeyUnitRowIconHostModel {
     }
 }
 
-impl ddd::Layered for HotkeyUnitRowIconHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyUnitRowIconHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyUnitRowIconHostModel {
+impl Model for HotkeyUnitRowIconHostModel {
     type View = HotkeyUnitRowIconHostView;
 }

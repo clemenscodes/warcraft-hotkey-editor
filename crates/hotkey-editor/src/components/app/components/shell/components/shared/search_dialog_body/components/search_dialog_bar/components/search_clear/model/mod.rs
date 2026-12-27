@@ -1,5 +1,8 @@
 use super::view::SearchClearView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchClearModel {
@@ -13,10 +16,10 @@ impl From<&SearchClearView> for SearchClearModel {
     }
 }
 
-impl ddd::Layered for SearchClearModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchClearModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchClearModel {
+impl Model for SearchClearModel {
     type View = SearchClearView;
 }

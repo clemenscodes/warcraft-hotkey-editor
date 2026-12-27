@@ -1,5 +1,8 @@
 use super::view::IdleMenuItemView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleMenuItemModel {
@@ -41,10 +44,10 @@ impl From<&IdleMenuItemView> for IdleMenuItemModel {
     }
 }
 
-impl ddd::Layered for IdleMenuItemModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleMenuItemModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleMenuItemModel {
+impl Model for IdleMenuItemModel {
     type View = IdleMenuItemView;
 }

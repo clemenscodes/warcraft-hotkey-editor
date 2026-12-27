@@ -8,6 +8,6 @@ pub mod swap_system_bindings_command;
 #[cfg(test)]
 pub(crate) fn assert_command<TheCommand>()
 where
-    TheCommand: ddd::Command<warcraft_keybinds::CustomKeys>,
+    TheCommand: stack_domain_driven_design_core::command::Command<warcraft_keybinds::CustomKeys>,
 {
 }

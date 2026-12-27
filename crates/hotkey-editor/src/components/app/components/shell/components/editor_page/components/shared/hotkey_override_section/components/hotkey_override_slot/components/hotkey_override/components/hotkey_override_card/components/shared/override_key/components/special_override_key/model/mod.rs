@@ -1,6 +1,9 @@
 use super::view::SpecialOverrideKeyView;
 use crate::components::app::components::shell::components::shared::editable_keycap::EditableKeycapState;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SpecialOverrideKeyModel {
@@ -29,10 +32,10 @@ impl From<&SpecialOverrideKeyView> for SpecialOverrideKeyModel {
     }
 }
 
-impl ddd::Layered for SpecialOverrideKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SpecialOverrideKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SpecialOverrideKeyModel {
+impl Model for SpecialOverrideKeyModel {
     type View = SpecialOverrideKeyView;
 }

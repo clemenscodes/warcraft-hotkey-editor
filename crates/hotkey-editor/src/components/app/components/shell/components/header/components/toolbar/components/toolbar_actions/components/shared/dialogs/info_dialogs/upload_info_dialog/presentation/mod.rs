@@ -2,6 +2,9 @@ use super::data::{INTRO, PRIMARY_LABEL, TITLE};
 use super::model::UploadInfoDialogModel;
 use crate::services::files::upload;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct UploadInfoDialogPresentation {
     pub(super) open: bool,
@@ -38,10 +41,10 @@ impl From<&UploadInfoDialogModel> for UploadInfoDialogPresentation {
     }
 }
 
-impl ddd::Layered for UploadInfoDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UploadInfoDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UploadInfoDialogPresentation {
+impl Presentation for UploadInfoDialogPresentation {
     type Model = UploadInfoDialogModel;
 }

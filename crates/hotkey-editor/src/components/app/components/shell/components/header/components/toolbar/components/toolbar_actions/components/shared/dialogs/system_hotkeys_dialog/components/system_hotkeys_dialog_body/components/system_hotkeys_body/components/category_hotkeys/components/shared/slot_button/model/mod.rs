@@ -1,5 +1,8 @@
 use super::view::SlotButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -21,10 +24,10 @@ impl From<&SlotButtonView> for SlotButtonModel {
     }
 }
 
-impl ddd::Layered for SlotButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SlotButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SlotButtonModel {
+impl Model for SlotButtonModel {
     type View = SlotButtonView;
 }

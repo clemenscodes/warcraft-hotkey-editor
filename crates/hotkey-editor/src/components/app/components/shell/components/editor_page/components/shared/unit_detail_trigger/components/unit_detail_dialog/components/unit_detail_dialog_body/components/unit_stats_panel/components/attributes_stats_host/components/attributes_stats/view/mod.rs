@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::HeroStatistics;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct AttributesStatsView {
     pub hero: Option<HeroStatistics>,
 }
 
-impl ddd::Layered for AttributesStatsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttributesStatsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AttributesStatsView {}
+impl View for AttributesStatsView {}

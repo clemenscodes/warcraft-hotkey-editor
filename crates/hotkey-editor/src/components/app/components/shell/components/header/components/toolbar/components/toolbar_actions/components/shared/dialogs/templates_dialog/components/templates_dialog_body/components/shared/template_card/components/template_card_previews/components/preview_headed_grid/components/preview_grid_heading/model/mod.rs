@@ -1,5 +1,8 @@
 use super::view::PreviewGridHeadingView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PreviewGridHeadingModel {
@@ -13,10 +16,10 @@ impl From<&PreviewGridHeadingView> for PreviewGridHeadingModel {
     }
 }
 
-impl ddd::Layered for PreviewGridHeadingModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewGridHeadingModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PreviewGridHeadingModel {
+impl Model for PreviewGridHeadingModel {
     type View = PreviewGridHeadingView;
 }

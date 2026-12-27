@@ -1,5 +1,8 @@
 use super::view::SearchDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchDialogModel {
@@ -20,10 +23,10 @@ impl From<&SearchDialogView> for SearchDialogModel {
     }
 }
 
-impl ddd::Layered for SearchDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchDialogModel {
+impl Model for SearchDialogModel {
     type View = SearchDialogView;
 }

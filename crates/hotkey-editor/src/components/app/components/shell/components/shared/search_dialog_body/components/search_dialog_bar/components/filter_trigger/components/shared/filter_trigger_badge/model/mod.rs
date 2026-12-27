@@ -1,5 +1,8 @@
 use super::view::FilterTriggerBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FilterTriggerBadgeModel {
@@ -13,10 +16,10 @@ impl From<&FilterTriggerBadgeView> for FilterTriggerBadgeModel {
     }
 }
 
-impl ddd::Layered for FilterTriggerBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilterTriggerBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FilterTriggerBadgeModel {
+impl Model for FilterTriggerBadgeModel {
     type View = FilterTriggerBadgeView;
 }

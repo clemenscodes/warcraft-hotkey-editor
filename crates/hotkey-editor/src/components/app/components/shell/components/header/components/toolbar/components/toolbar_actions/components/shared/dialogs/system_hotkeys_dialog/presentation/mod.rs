@@ -23,17 +23,20 @@ use super::model::SystemHotkeysDialogModel;
 use super::state::SystemHotkeysDialogState;
 use warcraft_api::SystemHotkeysCategory;
 use warcraft_keybinds::WarcraftObjectId;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) struct SystemHotkeysDialogPresentation {
     pub(super) open: bool,
     pub(super) on_open_change: Callback<bool>,
 }
 
-impl ddd::Layered for SystemHotkeysDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SystemHotkeysDialogPresentation {
+impl Presentation for SystemHotkeysDialogPresentation {
     type Model = SystemHotkeysDialogModel;
 }
 

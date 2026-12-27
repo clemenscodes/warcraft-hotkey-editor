@@ -1,5 +1,8 @@
 use super::view::UnitDetailDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -24,10 +27,10 @@ impl From<&UnitDetailDialogView> for UnitDetailDialogModel {
     }
 }
 
-impl ddd::Layered for UnitDetailDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailDialogModel {
+impl Model for UnitDetailDialogModel {
     type View = UnitDetailDialogView;
 }

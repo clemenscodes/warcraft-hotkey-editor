@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Clone, PartialEq)]
@@ -6,8 +9,8 @@ pub struct IslandConflictMetaView {
     pub count: usize,
 }
 
-impl ddd::Layered for IslandConflictMetaView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictMetaView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandConflictMetaView {}
+impl View for IslandConflictMetaView {}

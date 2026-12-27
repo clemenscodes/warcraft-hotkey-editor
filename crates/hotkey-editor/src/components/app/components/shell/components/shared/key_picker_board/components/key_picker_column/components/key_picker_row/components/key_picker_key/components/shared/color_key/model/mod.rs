@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ColorKeyModel {
@@ -39,10 +42,10 @@ impl From<&ColorKeyView> for ColorKeyModel {
     }
 }
 
-impl ddd::Layered for ColorKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ColorKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ColorKeyModel {
+impl Model for ColorKeyModel {
     type View = ColorKeyView;
 }

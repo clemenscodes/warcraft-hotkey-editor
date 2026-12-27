@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -18,8 +21,8 @@ pub struct HotkeyOverrideHeaderView {
     pub is_info_only: bool,
 }
 
-impl ddd::Layered for HotkeyOverrideHeaderView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyOverrideHeaderView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HotkeyOverrideHeaderView {}
+impl View for HotkeyOverrideHeaderView {}

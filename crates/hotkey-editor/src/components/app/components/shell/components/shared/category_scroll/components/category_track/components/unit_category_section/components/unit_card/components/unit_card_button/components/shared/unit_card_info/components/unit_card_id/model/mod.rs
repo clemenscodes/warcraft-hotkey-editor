@@ -1,6 +1,9 @@
 use super::state::UnitCardIdState;
 use super::view::UnitCardIdView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -32,10 +35,10 @@ impl From<&UnitCardIdView> for UnitCardIdModel {
     }
 }
 
-impl ddd::Layered for UnitCardIdModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardIdModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitCardIdModel {
+impl Model for UnitCardIdModel {
     type View = UnitCardIdView;
 }

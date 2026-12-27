@@ -171,6 +171,9 @@ use crate::services::customkeys::context::use_custom_keys_service;
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::grid_layout::context::use_grid_layout_service;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct GridLayoutEditorDialogPresentation {
     pub(super) is_open: bool,
@@ -188,11 +191,11 @@ pub(super) struct GridLayoutEditorDialogPresentation {
     pub(super) on_picker_close: EventHandler<()>,
 }
 
-impl ddd::Layered for GridLayoutEditorDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridLayoutEditorDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for GridLayoutEditorDialogPresentation {
+impl Presentation for GridLayoutEditorDialogPresentation {
     type Model = GridLayoutEditorDialogModel;
 }
 

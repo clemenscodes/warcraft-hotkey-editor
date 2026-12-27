@@ -1,12 +1,15 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HeroLevelBackdropView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for HeroLevelBackdropView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelBackdropView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HeroLevelBackdropView {}
+impl View for HeroLevelBackdropView {}

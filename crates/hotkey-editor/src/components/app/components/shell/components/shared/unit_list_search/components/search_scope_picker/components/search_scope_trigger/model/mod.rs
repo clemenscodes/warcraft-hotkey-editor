@@ -1,5 +1,8 @@
 use super::view::SearchScopeTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchScopeTriggerModel {
@@ -24,10 +27,10 @@ impl From<&SearchScopeTriggerView> for SearchScopeTriggerModel {
     }
 }
 
-impl ddd::Layered for SearchScopeTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchScopeTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchScopeTriggerModel {
+impl Model for SearchScopeTriggerModel {
     type View = SearchScopeTriggerView;
 }

@@ -1,6 +1,6 @@
-use ddd::ApplicationLayer;
-use ddd::Layered;
-use ddd::Query;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::query::Query;
 use warcraft_keybinds::CustomKeys;
 use warcraft_keybinds::GridLayout;
 use warcraft_keybinds::UnitCollisionReport;
@@ -21,7 +21,7 @@ impl UnitCollisionsQuery {
     }
 }
 
-impl Layered for UnitCollisionsQuery {
+impl Layer for UnitCollisionsQuery {
     type Layer = ApplicationLayer;
 }
 

@@ -1,6 +1,9 @@
 use super::components::layout_grid::components::layout_tile::LayoutTileView;
 use super::view::LayoutWorkspaceView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LayoutWorkspaceModel {
@@ -24,10 +27,10 @@ impl From<&LayoutWorkspaceView> for LayoutWorkspaceModel {
     }
 }
 
-impl ddd::Layered for LayoutWorkspaceModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutWorkspaceModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for LayoutWorkspaceModel {
+impl Model for LayoutWorkspaceModel {
     type View = LayoutWorkspaceView;
 }

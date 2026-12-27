@@ -6,6 +6,9 @@ use crate::services::customkeys::context::use_custom_keys_service;
 use crate::services::navigation::app_view::AppView;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub struct BurgerResolveItemPresentation {
     pub(super) icon: &'static str,
@@ -40,10 +43,10 @@ pub(super) fn use_burger_resolve_item(
     }
 }
 
-impl ddd::Layered for BurgerResolveItemPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerResolveItemPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for BurgerResolveItemPresentation {
+impl Presentation for BurgerResolveItemPresentation {
     type Model = BurgerResolveItemModel;
 }

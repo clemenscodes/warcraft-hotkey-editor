@@ -1,6 +1,9 @@
 use super::BreadcrumbView;
 use super::view::BreadcrumbsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BreadcrumbsModel {
@@ -21,10 +24,10 @@ impl From<&BreadcrumbsView> for BreadcrumbsModel {
     }
 }
 
-impl ddd::Layered for BreadcrumbsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BreadcrumbsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BreadcrumbsModel {
+impl Model for BreadcrumbsModel {
     type View = BreadcrumbsView;
 }

@@ -7,6 +7,9 @@ use dioxus::prelude::*;
 use dioxus::web::WebEventExt;
 use std::cell::RefCell;
 use std::rc::Rc;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 // The template card hosts, the cards the pager snaps onto.
 const CARD_SELECTOR: &str = ".template-pager-card-host";
@@ -16,11 +19,11 @@ pub(super) struct TemplatePagerPresentation {
     pub(super) onmounted: EventHandler<MountedEvent>,
 }
 
-impl ddd::Layered for TemplatePagerPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplatePagerPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for TemplatePagerPresentation {
+impl Presentation for TemplatePagerPresentation {
     type Model = TemplatePagerModel;
 }
 

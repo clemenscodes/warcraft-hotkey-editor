@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct MatchupValueView {
     pub multiplier: f32,
 }
 
-impl ddd::Layered for MatchupValueView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MatchupValueView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MatchupValueView {}
+impl View for MatchupValueView {}

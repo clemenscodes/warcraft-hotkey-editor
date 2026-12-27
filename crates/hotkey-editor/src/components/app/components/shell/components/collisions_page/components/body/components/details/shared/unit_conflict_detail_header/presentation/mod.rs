@@ -1,4 +1,7 @@
 use super::model::UnitConflictDetailHeaderModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub struct UnitConflictDetailHeaderPresentation {
@@ -27,10 +30,10 @@ impl From<&UnitConflictDetailHeaderModel> for UnitConflictDetailHeaderPresentati
     }
 }
 
-impl ddd::Layered for UnitConflictDetailHeaderPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitConflictDetailHeaderPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitConflictDetailHeaderPresentation {
+impl Presentation for UnitConflictDetailHeaderPresentation {
     type Model = UnitConflictDetailHeaderModel;
 }

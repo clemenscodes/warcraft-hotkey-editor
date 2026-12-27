@@ -1,5 +1,8 @@
 use super::view::CardIconButtonHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CardIconButtonHostModel {
@@ -27,10 +30,10 @@ impl From<&CardIconButtonHostView> for CardIconButtonHostModel {
     }
 }
 
-impl ddd::Layered for CardIconButtonHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CardIconButtonHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CardIconButtonHostModel {
+impl Model for CardIconButtonHostModel {
     type View = CardIconButtonHostView;
 }

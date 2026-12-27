@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpGlossaryItem;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct HelpGlossaryColumnView {
     pub entries: &'static [HelpGlossaryItem],
 }
 
-impl ddd::Layered for HelpGlossaryColumnView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpGlossaryColumnView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HelpGlossaryColumnView {}
+impl View for HelpGlossaryColumnView {}

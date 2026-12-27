@@ -2,6 +2,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ConflictKeyView {
@@ -13,8 +16,8 @@ pub struct ConflictKeyView {
     pub tooltip_anchor: TooltipAnchor,
 }
 
-impl ddd::Layered for ConflictKeyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictKeyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictKeyView {}
+impl View for ConflictKeyView {}

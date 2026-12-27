@@ -1,6 +1,9 @@
 use super::icon_radius::IconRadius;
 use super::view::FramedIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FramedIconModel {
@@ -31,10 +34,10 @@ impl From<&FramedIconView> for FramedIconModel {
     }
 }
 
-impl ddd::Layered for FramedIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FramedIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FramedIconModel {
+impl Model for FramedIconModel {
     type View = FramedIconView;
 }

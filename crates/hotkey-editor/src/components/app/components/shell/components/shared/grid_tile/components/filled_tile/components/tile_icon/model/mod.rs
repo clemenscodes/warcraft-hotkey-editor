@@ -1,5 +1,8 @@
 use super::view::TileIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TileIconModel {
@@ -14,10 +17,10 @@ impl From<&TileIconView> for TileIconModel {
     }
 }
 
-impl ddd::Layered for TileIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TileIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TileIconModel {
+impl Model for TileIconModel {
     type View = TileIconView;
 }

@@ -1,5 +1,8 @@
 use super::view::BelowCenterTooltipView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BelowCenterTooltipModel {
@@ -13,10 +16,10 @@ impl From<&BelowCenterTooltipView> for BelowCenterTooltipModel {
     }
 }
 
-impl ddd::Layered for BelowCenterTooltipModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BelowCenterTooltipModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BelowCenterTooltipModel {
+impl Model for BelowCenterTooltipModel {
     type View = BelowCenterTooltipView;
 }

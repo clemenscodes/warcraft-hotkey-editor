@@ -1,6 +1,9 @@
 use super::state::ConflictMarker;
 use super::view::ConflictMarkerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictMarkerModel {
@@ -16,10 +19,10 @@ impl From<&ConflictMarkerView> for ConflictMarkerModel {
     }
 }
 
-impl ddd::Layered for ConflictMarkerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictMarkerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictMarkerModel {
+impl Model for ConflictMarkerModel {
     type View = ConflictMarkerView;
 }

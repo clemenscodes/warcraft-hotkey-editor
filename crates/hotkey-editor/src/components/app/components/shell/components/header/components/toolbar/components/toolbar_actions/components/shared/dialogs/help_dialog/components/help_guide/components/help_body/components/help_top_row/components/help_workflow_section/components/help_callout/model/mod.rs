@@ -1,6 +1,9 @@
 use super::view::HelpCalloutView;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpSegment;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpCalloutModel {
@@ -14,10 +17,10 @@ impl From<&HelpCalloutView> for HelpCalloutModel {
     }
 }
 
-impl ddd::Layered for HelpCalloutModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpCalloutModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpCalloutModel {
+impl Model for HelpCalloutModel {
     type View = HelpCalloutView;
 }

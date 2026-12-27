@@ -1,12 +1,14 @@
-use ddd::ApplicationLayer;
-use ddd::ApplicationService;
-use ddd::Layered;
-use ddd::QueryHandler;
-use ddd::SynchronousRepository;
-use ddd::SynchronousService;
 use dioxus::prelude::*;
-use std::convert::Infallible;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::command::Command;
+use stack_domain_driven_design_core::dispatch::Dispatch;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::query::SynchronousQueryHandler;
+use stack_domain_driven_design_core::repository::SynchronousRepository;
+use stack_domain_driven_design_core::service::SynchronousService;
 use warcraft_keybinds::CustomKeys;
+use warcraft_keybinds::CustomKeysIdentity;
 use warcraft_keybinds::GridLayout;
 use warcraft_keybinds::HotkeyTarget;
 use warcraft_keybinds::HotkeyToken;
@@ -37,11 +39,29 @@ use warcraft_keybinds::UnitCollisionReport;
 #[derive(Clone, Copy)]
 pub struct CustomKeysService {
     keys: Signal<Option<CustomKeys>>,
+    repository: CustomKeysRepository,
 }
 
 impl CustomKeysService {
     pub fn new(keys: Signal<Option<CustomKeys>>) -> Self {
-        Self { keys }
+        let repository = CustomKeysRepository::new(keys);
+        Self { keys, repository }
+    }
+
+    /// Every command reaches the aggregate through the repository, which
+    /// writes the changed file to localStorage and then rebuilds the signal
+    /// from it. The singleton aggregate is always stored after boot (R6), so
+    /// the absence the repository could report does not occur, and the default
+    /// outcome stands for it.
+    fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
+    where
+        CommandType: Command<CustomKeys> + Send + 'static,
+        CommandType::Outcome: Default + Send + 'static,
+    {
+        let identity = CustomKeysIdentity;
+        let dispatch = Dispatch::from((identity, command));
+        let dispatched = self.try_dispatch_command(dispatch);
+        dispatched.unwrap_or_default()
     }
 
     pub fn keys(&self) -> ReadSignal<Option<CustomKeys>> {
@@ -50,60 +70,57 @@ impl CustomKeysService {
 
     pub fn apply_grid_layout(&self, layout: GridLayout) -> usize {
         let command = ApplyGridLayoutCommand::new(layout);
-        let Ok(applied_count) = self.dispatch(command);
-        applied_count
+        self.dispatch(command)
     }
 
     pub fn override_hotkey(&self, target: HotkeyTarget, token: Option<HotkeyToken>) {
         let command = SetHotkeyCommand::new(target, token);
-        let Ok(()) = self.dispatch(command);
+        self.dispatch(command);
     }
 
     pub fn move_slot(&self, request: &MoveRequest<'_>) {
-        let owned_request = *request;
-        let command = MoveSlotCommand::new(owned_request);
-        let Ok(()) = self.dispatch(command);
+        let command = MoveSlotCommand::from(request);
+        self.dispatch(command);
     }
 
     pub fn set_system_hotkey(&self, section_id: WarcraftObjectId, code: KeyCode) {
         let command = SetSystemHotkeyCommand::new(section_id, code);
-        let Ok(()) = self.dispatch(command);
+        self.dispatch(command);
     }
 
     pub fn swap_system_bindings(&self, source_id: WarcraftObjectId, target_id: WarcraftObjectId) {
         let command = SwapSystemBindingsCommand::new(source_id, target_id);
-        let Ok(()) = self.dispatch(command);
+        self.dispatch(command);
     }
 
     pub fn resolve_conflicts(&self) -> CascadePlan {
         let command = ResolveConflictsCommand;
-        let Ok(cascade_plan) = self.dispatch(command);
-        cascade_plan
+        self.dispatch(command)
     }
 
     pub fn slot_binding(&self, section_id: WarcraftObjectId) -> SlotBindingView {
         let query = SlotBindingQuery::new(section_id);
-        self.handle(query)
+        self.resolve_query(query)
     }
 
     pub fn cross_unit_collisions(&self) -> CrossUnitCollisionReport {
         let query = CrossUnitCollisionsQuery;
-        self.handle(query)
+        self.resolve_query(query)
     }
 
     pub fn unit_collisions(&self, layout: GridLayout) -> UnitCollisionReport {
         let query = UnitCollisionsQuery::new(layout);
-        self.handle(query)
+        self.resolve_query(query)
     }
 
     pub fn resolve_preview(&self) -> CascadePlan {
         let query = ResolvePreviewQuery;
-        self.handle(query)
+        self.resolve_query(query)
     }
 
     pub fn collision_summary(&self, layout: GridLayout) -> CollisionSummary {
         let query = CollisionSummaryQuery::new(layout);
-        self.handle(query)
+        self.resolve_query(query)
     }
 
     pub fn exported_text(&self) -> String {
@@ -117,52 +134,51 @@ impl CustomKeysService {
         let imported_outcome = outcome.clone();
         let imported_keys = imported_outcome.into_keys();
         let repository = self.repository();
-        let Ok(()) = repository.save(&imported_keys);
-        self.replace(imported_keys);
+        let Ok(()) = repository.try_save_aggregate(&imported_keys);
         outcome
     }
 }
 
-impl Layered for CustomKeysService {
+impl Layer for CustomKeysService {
     type Layer = ApplicationLayer;
 }
 
 impl ApplicationService for CustomKeysService {}
 
-impl QueryHandler<SlotBindingQuery> for CustomKeysService {
-    fn handle(&self, query: SlotBindingQuery) -> SlotBindingView {
+impl SynchronousQueryHandler<SlotBindingQuery> for CustomKeysService {
+    fn resolve_query(&self, query: SlotBindingQuery) -> SlotBindingView {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl QueryHandler<CrossUnitCollisionsQuery> for CustomKeysService {
-    fn handle(&self, query: CrossUnitCollisionsQuery) -> CrossUnitCollisionReport {
+impl SynchronousQueryHandler<CrossUnitCollisionsQuery> for CustomKeysService {
+    fn resolve_query(&self, query: CrossUnitCollisionsQuery) -> CrossUnitCollisionReport {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl QueryHandler<UnitCollisionsQuery> for CustomKeysService {
-    fn handle(&self, query: UnitCollisionsQuery) -> UnitCollisionReport {
+impl SynchronousQueryHandler<UnitCollisionsQuery> for CustomKeysService {
+    fn resolve_query(&self, query: UnitCollisionsQuery) -> UnitCollisionReport {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl QueryHandler<ResolvePreviewQuery> for CustomKeysService {
-    fn handle(&self, query: ResolvePreviewQuery) -> CascadePlan {
+impl SynchronousQueryHandler<ResolvePreviewQuery> for CustomKeysService {
+    fn resolve_query(&self, query: ResolvePreviewQuery) -> CascadePlan {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl QueryHandler<CollisionSummaryQuery> for CustomKeysService {
-    fn handle(&self, query: CollisionSummaryQuery) -> CollisionSummary {
+impl SynchronousQueryHandler<CollisionSummaryQuery> for CustomKeysService {
+    fn resolve_query(&self, query: CollisionSummaryQuery) -> CollisionSummary {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
@@ -172,29 +188,7 @@ impl QueryHandler<CollisionSummaryQuery> for CustomKeysService {
 impl SynchronousService<CustomKeys> for CustomKeysService {
     type Repository = CustomKeysRepository;
 
-    fn repository(&self) -> Self::Repository {
-        CustomKeysRepository
-    }
-
-    fn snapshot(&self) -> CustomKeys {
-        let read_guard = self.keys.peek();
-        read_guard.clone().unwrap_or_default()
-    }
-
-    fn replace(&self, aggregate: CustomKeys) {
-        let mut keys_signal = self.keys;
-        keys_signal.set(Some(aggregate));
-    }
-
-    fn commit<Outcome>(
-        &self,
-        change: impl FnOnce(&mut CustomKeys) -> Outcome,
-    ) -> Result<Outcome, Infallible> {
-        let mut aggregate = self.snapshot();
-        let outcome = change(&mut aggregate);
-        let repository = self.repository();
-        repository.save(&aggregate)?;
-        self.replace(aggregate);
-        Ok(outcome)
+    fn repository(&self) -> &Self::Repository {
+        &self.repository
     }
 }

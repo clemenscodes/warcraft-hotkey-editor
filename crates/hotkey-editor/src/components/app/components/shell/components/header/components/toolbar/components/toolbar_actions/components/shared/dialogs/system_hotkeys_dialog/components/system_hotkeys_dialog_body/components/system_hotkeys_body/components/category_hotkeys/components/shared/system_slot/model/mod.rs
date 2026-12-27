@@ -2,6 +2,9 @@ use super::state::SystemSlotState;
 use super::view::SystemSlotView;
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemSlotModel {
@@ -41,10 +44,10 @@ impl From<&SystemSlotView> for SystemSlotModel {
     }
 }
 
-impl ddd::Layered for SystemSlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemSlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemSlotModel {
+impl Model for SystemSlotModel {
     type View = SystemSlotView;
 }

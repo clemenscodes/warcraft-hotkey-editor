@@ -1,5 +1,8 @@
 use super::view::ToastCloseHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToastCloseHostModel {
@@ -14,10 +17,10 @@ impl From<&ToastCloseHostView> for ToastCloseHostModel {
     }
 }
 
-impl ddd::Layered for ToastCloseHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToastCloseHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToastCloseHostModel {
+impl Model for ToastCloseHostModel {
     type View = ToastCloseHostView;
 }

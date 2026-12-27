@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysBreadcrumbsTriggerLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemHotkeysBreadcrumbsTriggerLabelModel {
@@ -14,10 +17,10 @@ impl From<&SystemHotkeysBreadcrumbsTriggerLabelView> for SystemHotkeysBreadcrumb
     }
 }
 
-impl ddd::Layered for SystemHotkeysBreadcrumbsTriggerLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysBreadcrumbsTriggerLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysBreadcrumbsTriggerLabelModel {
+impl Model for SystemHotkeysBreadcrumbsTriggerLabelModel {
     type View = SystemHotkeysBreadcrumbsTriggerLabelView;
 }

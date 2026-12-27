@@ -1,20 +1,22 @@
-use ddd::ApplicationLayer;
-use ddd::Command;
-use ddd::Layered;
+use stack_domain_driven_design_core::change::Change;
+use stack_domain_driven_design_core::command::Command;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 use warcraft_keybinds::CascadePlan;
 use warcraft_keybinds::CustomKeys;
 
 pub struct ResolveConflictsCommand;
 
-impl Layered for ResolveConflictsCommand {
+impl Layer for ResolveConflictsCommand {
     type Layer = ApplicationLayer;
 }
 
 impl Command<CustomKeys> for ResolveConflictsCommand {
     type Outcome = CascadePlan;
 
-    fn execute(self, keys: &mut CustomKeys) -> CascadePlan {
-        keys.resolve_conflicts()
+    fn change_aggregate(self, mut keys: CustomKeys) -> Change<CustomKeys, Self::Outcome> {
+        let outcome = keys.resolve_conflicts();
+        Change::from((keys, outcome))
     }
 }
 

@@ -1,5 +1,8 @@
 use super::view::RegularAttributeRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::{AttributeStatistic, Gain};
 
 #[derive(Props, Clone, PartialEq)]
@@ -24,10 +27,10 @@ impl From<&RegularAttributeRowView> for RegularAttributeRowModel {
     }
 }
 
-impl ddd::Layered for RegularAttributeRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RegularAttributeRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RegularAttributeRowModel {
+impl Model for RegularAttributeRowModel {
     type View = RegularAttributeRowView;
 }

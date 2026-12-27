@@ -1,5 +1,8 @@
 use super::state::SurfaceState;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ToolbarButtonSurfaceView {
@@ -13,8 +16,8 @@ pub struct ToolbarButtonSurfaceView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ToolbarButtonSurfaceView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToolbarButtonSurfaceView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ToolbarButtonSurfaceView {}
+impl View for ToolbarButtonSurfaceView {}

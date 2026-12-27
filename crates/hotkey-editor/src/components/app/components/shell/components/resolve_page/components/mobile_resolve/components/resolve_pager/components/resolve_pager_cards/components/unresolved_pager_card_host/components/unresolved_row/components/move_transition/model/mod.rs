@@ -1,6 +1,9 @@
 use super::view::MoveTransitionView;
 use crate::components::app::components::shell::components::resolve_page::presentation::MiniGridPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MoveTransitionModel {
@@ -14,10 +17,10 @@ impl From<&MoveTransitionView> for MoveTransitionModel {
     }
 }
 
-impl ddd::Layered for MoveTransitionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveTransitionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MoveTransitionModel {
+impl Model for MoveTransitionModel {
     type View = MoveTransitionView;
 }

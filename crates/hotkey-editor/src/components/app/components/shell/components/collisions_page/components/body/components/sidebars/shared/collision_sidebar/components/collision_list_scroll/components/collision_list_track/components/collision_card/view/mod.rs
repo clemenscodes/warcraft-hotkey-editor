@@ -1,5 +1,8 @@
 use super::state::CollisionCardContent;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct CollisionCardView {
@@ -9,8 +12,8 @@ pub struct CollisionCardView {
     pub content: CollisionCardContent,
 }
 
-impl ddd::Layered for CollisionCardView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionCardView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CollisionCardView {}
+impl View for CollisionCardView {}

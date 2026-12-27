@@ -1,5 +1,8 @@
 use super::view::ActiveManaRegenGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveManaRegenGainModel {
@@ -14,10 +17,10 @@ impl From<&ActiveManaRegenGainView> for ActiveManaRegenGainModel {
     }
 }
 
-impl ddd::Layered for ActiveManaRegenGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveManaRegenGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveManaRegenGainModel {
+impl Model for ActiveManaRegenGainModel {
     type View = ActiveManaRegenGainView;
 }

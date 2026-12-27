@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct SearchScopeOptionView {
@@ -7,8 +10,8 @@ pub struct SearchScopeOptionView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for SearchScopeOptionView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchScopeOptionView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SearchScopeOptionView {}
+impl View for SearchScopeOptionView {}

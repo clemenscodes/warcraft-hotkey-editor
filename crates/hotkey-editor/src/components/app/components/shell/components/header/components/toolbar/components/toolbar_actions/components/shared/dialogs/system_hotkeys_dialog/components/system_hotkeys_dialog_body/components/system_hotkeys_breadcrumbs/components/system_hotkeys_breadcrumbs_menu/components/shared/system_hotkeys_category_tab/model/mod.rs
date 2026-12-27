@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysCategoryTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::SystemHotkeysCategory;
 
 #[derive(Props, Clone, PartialEq)]
@@ -31,10 +34,10 @@ impl From<&SystemHotkeysCategoryTabView> for SystemHotkeysCategoryTabModel {
     }
 }
 
-impl ddd::Layered for SystemHotkeysCategoryTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysCategoryTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysCategoryTabModel {
+impl Model for SystemHotkeysCategoryTabModel {
     type View = SystemHotkeysCategoryTabView;
 }

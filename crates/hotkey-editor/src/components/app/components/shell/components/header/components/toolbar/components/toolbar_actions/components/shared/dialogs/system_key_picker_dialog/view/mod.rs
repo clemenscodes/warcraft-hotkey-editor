@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use std::collections::HashMap;
 use warcraft_keybinds::KeyCode;
 
@@ -12,8 +15,8 @@ pub struct SystemKeyPickerDialogView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for SystemKeyPickerDialogView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemKeyPickerDialogView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SystemKeyPickerDialogView {}
+impl View for SystemKeyPickerDialogView {}

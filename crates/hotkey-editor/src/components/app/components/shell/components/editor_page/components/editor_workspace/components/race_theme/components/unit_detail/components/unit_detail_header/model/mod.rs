@@ -1,5 +1,8 @@
 use super::view::UnitDetailHeaderView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -27,10 +30,10 @@ impl From<&UnitDetailHeaderView> for UnitDetailHeaderModel {
     }
 }
 
-impl ddd::Layered for UnitDetailHeaderModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailHeaderModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailHeaderModel {
+impl Model for UnitDetailHeaderModel {
     type View = UnitDetailHeaderView;
 }

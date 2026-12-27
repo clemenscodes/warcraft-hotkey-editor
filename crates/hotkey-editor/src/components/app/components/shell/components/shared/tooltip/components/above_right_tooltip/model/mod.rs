@@ -1,5 +1,8 @@
 use super::view::AboveRightTooltipView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AboveRightTooltipModel {
@@ -13,10 +16,10 @@ impl From<&AboveRightTooltipView> for AboveRightTooltipModel {
     }
 }
 
-impl ddd::Layered for AboveRightTooltipModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AboveRightTooltipModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AboveRightTooltipModel {
+impl Model for AboveRightTooltipModel {
     type View = AboveRightTooltipView;
 }

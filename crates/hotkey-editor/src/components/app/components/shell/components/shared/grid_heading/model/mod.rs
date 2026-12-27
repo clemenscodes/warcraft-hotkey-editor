@@ -1,5 +1,8 @@
 use super::view::GridHeadingView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridHeadingModel {
@@ -13,10 +16,10 @@ impl From<&GridHeadingView> for GridHeadingModel {
     }
 }
 
-impl ddd::Layered for GridHeadingModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridHeadingModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GridHeadingModel {
+impl Model for GridHeadingModel {
     type View = GridHeadingView;
 }

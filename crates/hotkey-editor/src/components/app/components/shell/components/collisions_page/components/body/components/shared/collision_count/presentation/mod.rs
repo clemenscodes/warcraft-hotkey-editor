@@ -1,5 +1,8 @@
 use super::data;
 use super::model::CollisionCountModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct CollisionCountPresentation {
     pub(super) count: usize,
@@ -17,10 +20,10 @@ impl From<&CollisionCountModel> for CollisionCountPresentation {
     }
 }
 
-impl ddd::Layered for CollisionCountPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionCountPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CollisionCountPresentation {
+impl Presentation for CollisionCountPresentation {
     type Model = CollisionCountModel;
 }

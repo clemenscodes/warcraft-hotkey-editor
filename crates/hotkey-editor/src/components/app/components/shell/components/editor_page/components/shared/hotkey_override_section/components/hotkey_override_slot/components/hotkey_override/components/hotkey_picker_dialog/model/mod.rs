@@ -3,6 +3,9 @@ use dioxus::prelude::*;
 use warcraft_keybinds::HotkeyToken;
 
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::key_picker_dialog::KeyPickerCell;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyPickerDialogDialogModel {
@@ -32,10 +35,10 @@ impl From<&HotkeyPickerDialogDialogView> for HotkeyPickerDialogDialogModel {
     }
 }
 
-impl ddd::Layered for HotkeyPickerDialogDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyPickerDialogDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyPickerDialogDialogModel {
+impl Model for HotkeyPickerDialogDialogModel {
     type View = HotkeyPickerDialogDialogView;
 }

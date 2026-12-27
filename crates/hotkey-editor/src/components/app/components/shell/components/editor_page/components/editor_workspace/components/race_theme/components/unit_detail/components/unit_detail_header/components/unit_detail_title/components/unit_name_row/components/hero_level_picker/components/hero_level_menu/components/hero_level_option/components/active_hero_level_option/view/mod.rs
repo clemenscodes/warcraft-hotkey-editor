@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ActiveHeroLevelOptionView {
@@ -6,8 +9,8 @@ pub struct ActiveHeroLevelOptionView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ActiveHeroLevelOptionView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveHeroLevelOptionView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ActiveHeroLevelOptionView {}
+impl View for ActiveHeroLevelOptionView {}

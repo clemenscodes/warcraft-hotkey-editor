@@ -1,5 +1,8 @@
 use super::view::AttackMatchupView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::{AttackType, DefenseType};
 
 #[derive(Props, Clone, PartialEq)]
@@ -21,10 +24,10 @@ impl From<&AttackMatchupView> for AttackMatchupModel {
     }
 }
 
-impl ddd::Layered for AttackMatchupModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttackMatchupModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AttackMatchupModel {
+impl Model for AttackMatchupModel {
     type View = AttackMatchupView;
 }

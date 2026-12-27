@@ -1,5 +1,8 @@
 use super::view::SwapSectionTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SwapSectionTabModel {
@@ -27,10 +30,10 @@ impl From<&SwapSectionTabView> for SwapSectionTabModel {
     }
 }
 
-impl ddd::Layered for SwapSectionTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SwapSectionTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SwapSectionTabModel {
+impl Model for SwapSectionTabModel {
     type View = SwapSectionTabView;
 }

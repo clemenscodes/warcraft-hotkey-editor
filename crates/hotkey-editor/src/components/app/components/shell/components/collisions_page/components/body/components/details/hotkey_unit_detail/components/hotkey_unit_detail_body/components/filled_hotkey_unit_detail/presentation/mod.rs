@@ -1,6 +1,9 @@
 use super::model::FilledHotkeyUnitDetailModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyConflictView;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitIconView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub struct FilledHotkeyUnitDetailPresentation {
@@ -26,10 +29,10 @@ impl From<&FilledHotkeyUnitDetailModel> for FilledHotkeyUnitDetailPresentation {
     }
 }
 
-impl ddd::Layered for FilledHotkeyUnitDetailPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilledHotkeyUnitDetailPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for FilledHotkeyUnitDetailPresentation {
+impl Presentation for FilledHotkeyUnitDetailPresentation {
     type Model = FilledHotkeyUnitDetailModel;
 }

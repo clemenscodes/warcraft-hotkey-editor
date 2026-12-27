@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -7,8 +10,8 @@ pub struct IslandConflictUnitView {
     pub name: String,
 }
 
-impl ddd::Layered for IslandConflictUnitView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictUnitView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandConflictUnitView {}
+impl View for IslandConflictUnitView {}

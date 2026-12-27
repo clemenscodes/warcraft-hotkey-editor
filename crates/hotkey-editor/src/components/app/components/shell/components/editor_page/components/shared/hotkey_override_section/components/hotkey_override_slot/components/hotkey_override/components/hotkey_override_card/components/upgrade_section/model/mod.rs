@@ -1,5 +1,8 @@
 use super::view::UpgradeSectionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UpgradeSectionModel {
@@ -32,10 +35,10 @@ impl From<&UpgradeSectionView> for UpgradeSectionModel {
     }
 }
 
-impl ddd::Layered for UpgradeSectionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UpgradeSectionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UpgradeSectionModel {
+impl Model for UpgradeSectionModel {
     type View = UpgradeSectionView;
 }

@@ -1,5 +1,8 @@
 use super::view::BrandTitleView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BrandTitleModel {
@@ -13,10 +16,10 @@ impl From<&BrandTitleView> for BrandTitleModel {
     }
 }
 
-impl ddd::Layered for BrandTitleModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BrandTitleModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BrandTitleModel {
+impl Model for BrandTitleModel {
     type View = BrandTitleView;
 }

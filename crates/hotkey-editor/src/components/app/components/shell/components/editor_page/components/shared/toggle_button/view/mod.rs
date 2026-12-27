@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ToggleButtonView {
@@ -9,8 +12,8 @@ pub struct ToggleButtonView {
     pub onkeydown: EventHandler<KeyboardEvent>,
 }
 
-impl ddd::Layered for ToggleButtonView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToggleButtonView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ToggleButtonView {}
+impl View for ToggleButtonView {}

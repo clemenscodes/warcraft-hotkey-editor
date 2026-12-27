@@ -1,5 +1,8 @@
 use super::view::MutedManaRegenGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MutedManaRegenGainModel {
@@ -14,10 +17,10 @@ impl From<&MutedManaRegenGainView> for MutedManaRegenGainModel {
     }
 }
 
-impl ddd::Layered for MutedManaRegenGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MutedManaRegenGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MutedManaRegenGainModel {
+impl Model for MutedManaRegenGainModel {
     type View = MutedManaRegenGainView;
 }

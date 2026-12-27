@@ -1,6 +1,9 @@
 use super::model::ConflictAbilityModel;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct ConflictAbilityPresentation {
@@ -28,10 +31,10 @@ pub(super) fn use_conflict_ability(props: &ConflictAbilityModel) -> ConflictAbil
     }
 }
 
-impl ddd::Layered for ConflictAbilityPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictAbilityPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for ConflictAbilityPresentation {
+impl Presentation for ConflictAbilityPresentation {
     type Model = ConflictAbilityModel;
 }

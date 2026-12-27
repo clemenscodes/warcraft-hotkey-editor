@@ -1,5 +1,8 @@
 use super::view::SwapReasonBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SwapReasonBadgeModel {
@@ -14,10 +17,10 @@ impl From<&SwapReasonBadgeView> for SwapReasonBadgeModel {
     }
 }
 
-impl ddd::Layered for SwapReasonBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SwapReasonBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SwapReasonBadgeModel {
+impl Model for SwapReasonBadgeModel {
     type View = SwapReasonBadgeView;
 }

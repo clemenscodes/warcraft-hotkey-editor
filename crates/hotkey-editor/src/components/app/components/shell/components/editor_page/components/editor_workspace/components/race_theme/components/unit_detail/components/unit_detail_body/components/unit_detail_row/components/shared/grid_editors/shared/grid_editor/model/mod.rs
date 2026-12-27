@@ -1,5 +1,8 @@
 use super::view::GridEditorView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridBehavior;
 
 #[derive(Props, Clone, PartialEq)]
@@ -17,10 +20,10 @@ impl<B: GridBehavior> From<&GridEditorView> for GridEditorModel<B> {
     }
 }
 
-impl<B: GridBehavior> ddd::Layered for GridEditorModel<B> {
-    type Layer = ddd::PresentationLayer;
+impl<B: GridBehavior> Layer for GridEditorModel<B> {
+    type Layer = PresentationLayer;
 }
 
-impl<B: GridBehavior> ddd::Model for GridEditorModel<B> {
+impl<B: GridBehavior> Model for GridEditorModel<B> {
     type View = GridEditorView;
 }

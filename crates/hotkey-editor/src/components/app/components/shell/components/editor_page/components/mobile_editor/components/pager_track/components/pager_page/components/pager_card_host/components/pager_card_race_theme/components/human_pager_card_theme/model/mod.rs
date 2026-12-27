@@ -1,5 +1,8 @@
 use super::view::HumanPagerCardThemeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&HumanPagerCardThemeView> for HumanPagerCardThemeModel {
     }
 }
 
-impl ddd::Layered for HumanPagerCardThemeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HumanPagerCardThemeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HumanPagerCardThemeModel {
+impl Model for HumanPagerCardThemeModel {
     type View = HumanPagerCardThemeView;
 }

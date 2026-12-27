@@ -1,6 +1,9 @@
 use super::components::layout_tile::LayoutTileView;
 use super::view::LayoutGridView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LayoutGridModel {
@@ -14,10 +17,10 @@ impl From<&LayoutGridView> for LayoutGridModel {
     }
 }
 
-impl ddd::Layered for LayoutGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for LayoutGridModel {
+impl Model for LayoutGridModel {
     type View = LayoutGridView;
 }

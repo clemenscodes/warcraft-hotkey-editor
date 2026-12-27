@@ -1,5 +1,8 @@
 use super::view::AttentionSurfaceView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AttentionSurfaceModel {
@@ -35,10 +38,10 @@ impl From<&AttentionSurfaceView> for AttentionSurfaceModel {
     }
 }
 
-impl ddd::Layered for AttentionSurfaceModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttentionSurfaceModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AttentionSurfaceModel {
+impl Model for AttentionSurfaceModel {
     type View = AttentionSurfaceView;
 }

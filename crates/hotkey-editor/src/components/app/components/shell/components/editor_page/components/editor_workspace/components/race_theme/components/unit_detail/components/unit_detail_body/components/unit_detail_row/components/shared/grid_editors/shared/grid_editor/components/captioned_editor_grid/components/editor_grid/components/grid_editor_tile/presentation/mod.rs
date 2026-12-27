@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::shared::grid_tile::Gr
 use crate::components::app::components::shell::components::shared::tile_face::TileFaceView;
 use dioxus::prelude::*;
 use warcraft_keybinds::{GridCoordinate, HotkeyToken, RenderedTile};
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct EditorTile {
@@ -102,10 +105,10 @@ impl From<&GridEditorTileModel> for EditorTileChrome {
     }
 }
 
-impl ddd::Layered for EditorTileChrome {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EditorTileChrome {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for EditorTileChrome {
+impl Presentation for EditorTileChrome {
     type Model = GridEditorTileModel;
 }

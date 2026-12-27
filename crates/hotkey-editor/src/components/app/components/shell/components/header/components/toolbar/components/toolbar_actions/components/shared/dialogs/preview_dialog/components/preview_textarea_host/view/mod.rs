@@ -2,15 +2,18 @@ use super::PreviewTextareaHost;
 use super::model::PreviewTextareaHostModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct PreviewTextareaHostView;
 
-impl ddd::Layered for PreviewTextareaHostView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewTextareaHostView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PreviewTextareaHostView {}
+impl View for PreviewTextareaHostView {}
 
 impl Render for PreviewTextareaHostView {
     type Model = PreviewTextareaHostModel;
@@ -21,3 +24,9 @@ impl Render for PreviewTextareaHostView {
         }
     }
 }
+
+impl ddd::Layered for PreviewTextareaHostView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for PreviewTextareaHostView {}

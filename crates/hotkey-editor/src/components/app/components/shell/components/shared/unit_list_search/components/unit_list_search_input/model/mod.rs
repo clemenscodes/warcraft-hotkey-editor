@@ -1,5 +1,8 @@
 use super::view::UnitListSearchInputView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitListSearchInputModel {
@@ -26,10 +29,10 @@ impl From<&UnitListSearchInputView> for UnitListSearchInputModel {
     }
 }
 
-impl ddd::Layered for UnitListSearchInputModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitListSearchInputModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitListSearchInputModel {
+impl Model for UnitListSearchInputModel {
     type View = UnitListSearchInputView;
 }

@@ -1,4 +1,7 @@
 use super::model::HelpLegendRowModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct HelpLegendRowPresentation {
     pub(super) icon: &'static str,
@@ -20,10 +23,10 @@ impl From<&HelpLegendRowModel> for HelpLegendRowPresentation {
     }
 }
 
-impl ddd::Layered for HelpLegendRowPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpLegendRowPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for HelpLegendRowPresentation {
+impl Presentation for HelpLegendRowPresentation {
     type Model = HelpLegendRowModel;
 }

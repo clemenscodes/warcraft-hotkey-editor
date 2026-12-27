@@ -1,5 +1,8 @@
 use super::view::CardGlowIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CardGlowIconModel {
@@ -15,10 +18,10 @@ impl From<&CardGlowIconView> for CardGlowIconModel {
     }
 }
 
-impl ddd::Layered for CardGlowIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CardGlowIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CardGlowIconModel {
+impl Model for CardGlowIconModel {
     type View = CardGlowIconView;
 }

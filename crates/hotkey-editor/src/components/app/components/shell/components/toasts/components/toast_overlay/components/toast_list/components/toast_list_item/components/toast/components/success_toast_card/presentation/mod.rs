@@ -1,4 +1,7 @@
 use super::model::SuccessToastCardModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct SuccessToastCardPresentation {
     pub(super) title: String,
@@ -19,10 +22,10 @@ impl From<&SuccessToastCardModel> for SuccessToastCardPresentation {
     }
 }
 
-impl ddd::Layered for SuccessToastCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SuccessToastCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SuccessToastCardPresentation {
+impl Presentation for SuccessToastCardPresentation {
     type Model = SuccessToastCardModel;
 }

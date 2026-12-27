@@ -1,6 +1,9 @@
 use super::view::UnitPositionsContentView;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitPositionsContentModel {
@@ -14,10 +17,10 @@ impl From<&UnitPositionsContentView> for UnitPositionsContentModel {
     }
 }
 
-impl ddd::Layered for UnitPositionsContentModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitPositionsContentModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitPositionsContentModel {
+impl Model for UnitPositionsContentModel {
     type View = UnitPositionsContentView;
 }

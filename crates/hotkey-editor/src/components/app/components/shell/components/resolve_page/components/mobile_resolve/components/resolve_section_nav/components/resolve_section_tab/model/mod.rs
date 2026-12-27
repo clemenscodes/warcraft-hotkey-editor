@@ -1,5 +1,8 @@
 use super::view::ResolveSectionTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ResolveSectionTabModel {
@@ -27,10 +30,10 @@ impl From<&ResolveSectionTabView> for ResolveSectionTabModel {
     }
 }
 
-impl ddd::Layered for ResolveSectionTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveSectionTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ResolveSectionTabModel {
+impl Model for ResolveSectionTabModel {
     type View = ResolveSectionTabView;
 }

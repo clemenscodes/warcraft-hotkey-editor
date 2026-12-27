@@ -1,5 +1,8 @@
 use super::view::HeroLevelMenuView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HeroLevelMenuModel {
@@ -13,10 +16,10 @@ impl From<&HeroLevelMenuView> for HeroLevelMenuModel {
     }
 }
 
-impl ddd::Layered for HeroLevelMenuModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelMenuModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HeroLevelMenuModel {
+impl Model for HeroLevelMenuModel {
     type View = HeroLevelMenuView;
 }

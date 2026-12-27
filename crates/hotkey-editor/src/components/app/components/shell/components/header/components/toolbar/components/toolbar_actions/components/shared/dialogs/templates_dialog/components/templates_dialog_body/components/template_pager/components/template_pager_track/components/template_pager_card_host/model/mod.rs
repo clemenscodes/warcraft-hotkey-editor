@@ -1,5 +1,8 @@
 use super::view::TemplatePagerCardHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::ResolvedTemplate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -27,10 +30,10 @@ impl From<&TemplatePagerCardHostView> for TemplatePagerCardHostModel {
     }
 }
 
-impl ddd::Layered for TemplatePagerCardHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplatePagerCardHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TemplatePagerCardHostModel {
+impl Model for TemplatePagerCardHostModel {
     type View = TemplatePagerCardHostView;
 }

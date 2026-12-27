@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct DialogFooterButtonView {
@@ -6,8 +9,8 @@ pub struct DialogFooterButtonView {
     pub label: String,
 }
 
-impl ddd::Layered for DialogFooterButtonView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogFooterButtonView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for DialogFooterButtonView {}
+impl View for DialogFooterButtonView {}

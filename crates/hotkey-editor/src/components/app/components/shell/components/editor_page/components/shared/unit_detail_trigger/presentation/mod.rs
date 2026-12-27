@@ -1,6 +1,9 @@
 use super::model::UnitDetailTriggerModel;
 use crate::components::app::components::shell::components::shared::dialog_toggle::use_dialog_toggle;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct UnitDetailTriggerPresentation {
@@ -12,11 +15,11 @@ pub(super) struct UnitDetailTriggerPresentation {
     pub(super) on_open_change: Callback<bool>,
 }
 
-impl ddd::Layered for UnitDetailTriggerPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailTriggerPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitDetailTriggerPresentation {
+impl Presentation for UnitDetailTriggerPresentation {
     type Model = UnitDetailTriggerModel;
 }
 

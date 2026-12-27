@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::shared::grid_tile::Gr
 use crate::components::app::components::shell::components::shared::icons::IconUrl;
 use dioxus::prelude::*;
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, HotkeyToken, RenderedTile, RowIndex};
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TileFaceView {
@@ -61,8 +64,8 @@ impl From<&RenderedTile> for TileFaceView {
     }
 }
 
-impl ddd::Layered for TileFaceView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TileFaceView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for TileFaceView {}
+impl View for TileFaceView {}

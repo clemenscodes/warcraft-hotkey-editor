@@ -1,5 +1,8 @@
 use super::view::ActiveSearchScopeOptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveSearchScopeOptionModel {
@@ -15,10 +18,10 @@ impl From<&ActiveSearchScopeOptionView> for ActiveSearchScopeOptionModel {
     }
 }
 
-impl ddd::Layered for ActiveSearchScopeOptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveSearchScopeOptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveSearchScopeOptionModel {
+impl Model for ActiveSearchScopeOptionModel {
     type View = ActiveSearchScopeOptionView;
 }

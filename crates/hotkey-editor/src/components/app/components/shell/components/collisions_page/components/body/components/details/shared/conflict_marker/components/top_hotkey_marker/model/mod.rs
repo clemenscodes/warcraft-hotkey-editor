@@ -1,5 +1,8 @@
 use super::view::TopHotkeyMarkerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TopHotkeyMarkerModel {
@@ -14,10 +17,10 @@ impl From<&TopHotkeyMarkerView> for TopHotkeyMarkerModel {
     }
 }
 
-impl ddd::Layered for TopHotkeyMarkerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TopHotkeyMarkerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TopHotkeyMarkerModel {
+impl Model for TopHotkeyMarkerModel {
     type View = TopHotkeyMarkerView;
 }

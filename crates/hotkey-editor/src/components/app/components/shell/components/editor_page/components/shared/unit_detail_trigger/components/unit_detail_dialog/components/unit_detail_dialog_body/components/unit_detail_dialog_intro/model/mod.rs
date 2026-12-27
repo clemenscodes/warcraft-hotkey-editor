@@ -1,5 +1,8 @@
 use super::view::UnitDetailDialogIntroView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitDetailDialogIntroModel {
@@ -21,10 +24,10 @@ impl From<&UnitDetailDialogIntroView> for UnitDetailDialogIntroModel {
     }
 }
 
-impl ddd::Layered for UnitDetailDialogIntroModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailDialogIntroModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailDialogIntroModel {
+impl Model for UnitDetailDialogIntroModel {
     type View = UnitDetailDialogIntroView;
 }

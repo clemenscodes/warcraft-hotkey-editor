@@ -1,6 +1,9 @@
 use super::super::super::presentation::SystemHotkeysCategoryTabDescriptor;
 use super::view::ClosedBreadcrumbsMenuView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ClosedBreadcrumbsMenuModel {
@@ -14,10 +17,10 @@ impl From<&ClosedBreadcrumbsMenuView> for ClosedBreadcrumbsMenuModel {
     }
 }
 
-impl ddd::Layered for ClosedBreadcrumbsMenuModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ClosedBreadcrumbsMenuModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ClosedBreadcrumbsMenuModel {
+impl Model for ClosedBreadcrumbsMenuModel {
     type View = ClosedBreadcrumbsMenuView;
 }

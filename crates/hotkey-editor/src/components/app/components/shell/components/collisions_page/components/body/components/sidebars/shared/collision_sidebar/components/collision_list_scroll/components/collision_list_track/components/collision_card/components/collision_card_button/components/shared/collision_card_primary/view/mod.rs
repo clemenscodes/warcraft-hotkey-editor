@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::shared::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::state::CollisionCardContent;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct CollisionCardPrimaryView {
     pub content: CollisionCardContent,
 }
 
-impl ddd::Layered for CollisionCardPrimaryView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionCardPrimaryView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CollisionCardPrimaryView {}
+impl View for CollisionCardPrimaryView {}

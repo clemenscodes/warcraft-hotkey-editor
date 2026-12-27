@@ -1,5 +1,8 @@
 use super::view::ArmorRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::ArmorFigure as Armor;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&ArmorRowView> for ArmorRowModel {
     }
 }
 
-impl ddd::Layered for ArmorRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ArmorRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ArmorRowModel {
+impl Model for ArmorRowModel {
     type View = ArmorRowView;
 }

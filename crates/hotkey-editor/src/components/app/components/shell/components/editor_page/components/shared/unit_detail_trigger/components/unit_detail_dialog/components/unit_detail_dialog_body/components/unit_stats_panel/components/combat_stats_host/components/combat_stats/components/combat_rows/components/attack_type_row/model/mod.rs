@@ -1,5 +1,8 @@
 use super::view::AttackTypeRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttackType;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&AttackTypeRowView> for AttackTypeRowModel {
     }
 }
 
-impl ddd::Layered for AttackTypeRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttackTypeRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AttackTypeRowModel {
+impl Model for AttackTypeRowModel {
     type View = AttackTypeRowView;
 }

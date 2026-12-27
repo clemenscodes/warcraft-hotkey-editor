@@ -1,6 +1,9 @@
 use super::view::IdleCollisionCardButtonView;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::shared::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::state::CollisionCardContent;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleCollisionCardButtonModel {
@@ -24,10 +27,10 @@ impl From<&IdleCollisionCardButtonView> for IdleCollisionCardButtonModel {
     }
 }
 
-impl ddd::Layered for IdleCollisionCardButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleCollisionCardButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleCollisionCardButtonModel {
+impl Model for IdleCollisionCardButtonModel {
     type View = IdleCollisionCardButtonView;
 }

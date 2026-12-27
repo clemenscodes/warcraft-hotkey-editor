@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ResolveSectionTabView {
@@ -8,8 +11,8 @@ pub struct ResolveSectionTabView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ResolveSectionTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveSectionTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ResolveSectionTabView {}
+impl View for ResolveSectionTabView {}

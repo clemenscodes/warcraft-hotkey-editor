@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::AttackType;
 use warcraft_api::{AttackRange, AttackSpeed, DamagePerSecond, DamageRange};
 
@@ -10,8 +13,8 @@ pub struct CombatRowsView {
     pub attack_type: AttackType,
 }
 
-impl ddd::Layered for CombatRowsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CombatRowsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CombatRowsView {}
+impl View for CombatRowsView {}

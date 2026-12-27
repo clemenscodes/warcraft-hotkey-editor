@@ -2,15 +2,18 @@ use super::EditorTabsBar;
 use super::model::EditorTabsBarModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorTabsBarView;
 
-impl ddd::Layered for EditorTabsBarView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EditorTabsBarView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for EditorTabsBarView {}
+impl View for EditorTabsBarView {}
 
 impl Render for EditorTabsBarView {
     type Model = EditorTabsBarModel;
@@ -21,3 +24,9 @@ impl Render for EditorTabsBarView {
         }
     }
 }
+
+impl ddd::Layered for EditorTabsBarView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for EditorTabsBarView {}

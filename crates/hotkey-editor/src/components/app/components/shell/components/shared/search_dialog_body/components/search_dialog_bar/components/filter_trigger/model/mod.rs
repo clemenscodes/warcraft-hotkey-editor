@@ -1,5 +1,8 @@
 use super::view::FilterTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FilterTriggerModel {
@@ -23,10 +26,10 @@ impl From<&FilterTriggerView> for FilterTriggerModel {
     }
 }
 
-impl ddd::Layered for FilterTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilterTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FilterTriggerModel {
+impl Model for FilterTriggerModel {
     type View = FilterTriggerView;
 }

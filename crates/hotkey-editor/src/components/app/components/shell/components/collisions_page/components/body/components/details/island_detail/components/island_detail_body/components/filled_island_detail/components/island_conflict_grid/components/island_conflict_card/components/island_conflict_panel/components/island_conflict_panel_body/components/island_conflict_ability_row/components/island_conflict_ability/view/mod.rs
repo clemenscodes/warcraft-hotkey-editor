@@ -1,4 +1,7 @@
 use crate::services::carriers::InspectedAbility;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -10,8 +13,8 @@ pub struct IslandConflictAbilityView {
     pub inspected: InspectedAbility,
 }
 
-impl ddd::Layered for IslandConflictAbilityView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictAbilityView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandConflictAbilityView {}
+impl View for IslandConflictAbilityView {}

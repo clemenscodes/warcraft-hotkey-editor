@@ -2,6 +2,9 @@ use super::state::MatchupStrength;
 use super::subject::MatchupSubject;
 use super::view::MatchupView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MatchupModel {
@@ -30,10 +33,10 @@ impl From<&MatchupView> for MatchupModel {
     }
 }
 
-impl ddd::Layered for MatchupModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MatchupModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MatchupModel {
+impl Model for MatchupModel {
     type View = MatchupView;
 }

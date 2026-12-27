@@ -1,5 +1,8 @@
 use super::view::CollisionsButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::CollisionSummary;
 
 #[derive(Props, Clone, PartialEq)]
@@ -15,10 +18,10 @@ impl From<&CollisionsButtonView> for CollisionsButtonModel {
     }
 }
 
-impl ddd::Layered for CollisionsButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionsButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CollisionsButtonModel {
+impl Model for CollisionsButtonModel {
     type View = CollisionsButtonView;
 }

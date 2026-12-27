@@ -1,5 +1,8 @@
 use super::view::PopoverInactiveCategoryTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PopoverInactiveCategoryTabModel {
@@ -14,10 +17,10 @@ impl From<&PopoverInactiveCategoryTabView> for PopoverInactiveCategoryTabModel {
     }
 }
 
-impl ddd::Layered for PopoverInactiveCategoryTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PopoverInactiveCategoryTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PopoverInactiveCategoryTabModel {
+impl Model for PopoverInactiveCategoryTabModel {
     type View = PopoverInactiveCategoryTabView;
 }

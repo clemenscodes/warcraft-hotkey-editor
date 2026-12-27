@@ -1,5 +1,8 @@
 use super::view::HeroLevelOptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HeroLevelOptionModel {
@@ -20,10 +23,10 @@ impl From<&HeroLevelOptionView> for HeroLevelOptionModel {
     }
 }
 
-impl ddd::Layered for HeroLevelOptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelOptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HeroLevelOptionModel {
+impl Model for HeroLevelOptionModel {
     type View = HeroLevelOptionView;
 }

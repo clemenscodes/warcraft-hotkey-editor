@@ -1,12 +1,15 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct SearchScopeBackdropView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for SearchScopeBackdropView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchScopeBackdropView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SearchScopeBackdropView {}
+impl View for SearchScopeBackdropView {}

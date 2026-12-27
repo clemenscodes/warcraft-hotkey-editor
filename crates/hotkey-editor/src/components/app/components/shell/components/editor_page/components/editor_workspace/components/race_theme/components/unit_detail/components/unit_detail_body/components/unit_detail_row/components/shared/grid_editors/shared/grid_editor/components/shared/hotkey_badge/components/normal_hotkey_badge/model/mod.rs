@@ -1,5 +1,8 @@
 use super::view::NormalHotkeyBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::HotkeyToken;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&NormalHotkeyBadgeView> for NormalHotkeyBadgeModel {
     }
 }
 
-impl ddd::Layered for NormalHotkeyBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for NormalHotkeyBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for NormalHotkeyBadgeModel {
+impl Model for NormalHotkeyBadgeModel {
     type View = NormalHotkeyBadgeView;
 }

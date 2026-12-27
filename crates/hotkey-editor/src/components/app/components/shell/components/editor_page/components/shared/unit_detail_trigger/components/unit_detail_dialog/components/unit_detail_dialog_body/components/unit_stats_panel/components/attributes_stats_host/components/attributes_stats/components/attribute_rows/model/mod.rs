@@ -1,5 +1,8 @@
 use super::view::AttributeRowsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttributeStatistic;
 
 #[derive(Props, Clone, PartialEq)]
@@ -33,10 +36,10 @@ impl From<&AttributeRowsView> for AttributeRowsModel {
     }
 }
 
-impl ddd::Layered for AttributeRowsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttributeRowsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AttributeRowsModel {
+impl Model for AttributeRowsModel {
     type View = AttributeRowsView;
 }

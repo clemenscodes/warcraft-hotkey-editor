@@ -1,6 +1,9 @@
 use super::super::stat_figure::StatFigure;
 use super::view::StatRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct StatRowModel<Figure: StatFigure> {
@@ -15,10 +18,10 @@ impl<Figure: StatFigure + Clone> From<&StatRowView<Figure>> for StatRowModel<Fig
     }
 }
 
-impl<Figure: StatFigure + Clone> ddd::Layered for StatRowModel<Figure> {
-    type Layer = ddd::PresentationLayer;
+impl<Figure: StatFigure + Clone> Layer for StatRowModel<Figure> {
+    type Layer = PresentationLayer;
 }
 
-impl<Figure: StatFigure + Clone> ddd::Model for StatRowModel<Figure> {
+impl<Figure: StatFigure + Clone> Model for StatRowModel<Figure> {
     type View = StatRowView<Figure>;
 }

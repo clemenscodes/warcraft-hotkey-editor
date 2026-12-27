@@ -1,5 +1,8 @@
 use super::view::ActiveCategoryTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveCategoryTabModel {
@@ -14,10 +17,10 @@ impl From<&ActiveCategoryTabView> for ActiveCategoryTabModel {
     }
 }
 
-impl ddd::Layered for ActiveCategoryTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveCategoryTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveCategoryTabModel {
+impl Model for ActiveCategoryTabModel {
     type View = ActiveCategoryTabView;
 }

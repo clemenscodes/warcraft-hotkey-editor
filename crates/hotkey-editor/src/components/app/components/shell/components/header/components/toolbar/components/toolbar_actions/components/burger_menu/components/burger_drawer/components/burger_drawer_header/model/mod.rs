@@ -1,5 +1,8 @@
 use super::view::BurgerDrawerHeaderView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BurgerDrawerHeaderModel {
@@ -13,10 +16,10 @@ impl From<&BurgerDrawerHeaderView> for BurgerDrawerHeaderModel {
     }
 }
 
-impl ddd::Layered for BurgerDrawerHeaderModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerDrawerHeaderModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BurgerDrawerHeaderModel {
+impl Model for BurgerDrawerHeaderModel {
     type View = BurgerDrawerHeaderView;
 }

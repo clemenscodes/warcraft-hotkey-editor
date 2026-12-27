@@ -1,5 +1,8 @@
 use super::view::ConflictHotkeyKeyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictHotkeyKeyModel {
     #[props(into)]
@@ -13,10 +16,10 @@ impl From<&ConflictHotkeyKeyView> for ConflictHotkeyKeyModel {
     }
 }
 
-impl ddd::Layered for ConflictHotkeyKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictHotkeyKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictHotkeyKeyModel {
+impl Model for ConflictHotkeyKeyModel {
     type View = ConflictHotkeyKeyView;
 }

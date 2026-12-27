@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::shared::key_picker_board::KeyColumn;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Clone, PartialEq)]
@@ -9,8 +12,8 @@ pub struct KeyPickerBoardHostView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for KeyPickerBoardHostView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerBoardHostView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for KeyPickerBoardHostView {}
+impl View for KeyPickerBoardHostView {}

@@ -1,5 +1,8 @@
 use super::view::FilterGroupLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FilterGroupLabelModel {
@@ -13,10 +16,10 @@ impl From<&FilterGroupLabelView> for FilterGroupLabelModel {
     }
 }
 
-impl ddd::Layered for FilterGroupLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilterGroupLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FilterGroupLabelModel {
+impl Model for FilterGroupLabelModel {
     type View = FilterGroupLabelView;
 }

@@ -1,5 +1,8 @@
 use super::view::BurgerMenuItemIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BurgerMenuItemIconModel {
@@ -13,10 +16,10 @@ impl From<&BurgerMenuItemIconView> for BurgerMenuItemIconModel {
     }
 }
 
-impl ddd::Layered for BurgerMenuItemIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BurgerMenuItemIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BurgerMenuItemIconModel {
+impl Model for BurgerMenuItemIconModel {
     type View = BurgerMenuItemIconView;
 }

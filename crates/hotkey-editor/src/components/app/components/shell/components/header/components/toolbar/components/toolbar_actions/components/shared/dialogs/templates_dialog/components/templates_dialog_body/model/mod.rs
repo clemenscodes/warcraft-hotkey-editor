@@ -1,6 +1,9 @@
 use super::components::shared::template_card::TemplateCardView;
 use super::view::TemplatesDialogBodyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TemplatesDialogBodyModel {
@@ -12,6 +15,14 @@ impl From<&TemplatesDialogBodyView> for TemplatesDialogBodyModel {
         let TemplatesDialogBodyView { cards } = view.clone();
         Self { cards }
     }
+}
+
+impl Layer for TemplatesDialogBodyModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for TemplatesDialogBodyModel {
+    type View = TemplatesDialogBodyView;
 }
 
 impl ddd::Layered for TemplatesDialogBodyModel {

@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct AltStateHeaderLabelColumnView {
     pub text: Option<String>,
 }
 
-impl ddd::Layered for AltStateHeaderLabelColumnView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AltStateHeaderLabelColumnView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AltStateHeaderLabelColumnView {}
+impl View for AltStateHeaderLabelColumnView {}

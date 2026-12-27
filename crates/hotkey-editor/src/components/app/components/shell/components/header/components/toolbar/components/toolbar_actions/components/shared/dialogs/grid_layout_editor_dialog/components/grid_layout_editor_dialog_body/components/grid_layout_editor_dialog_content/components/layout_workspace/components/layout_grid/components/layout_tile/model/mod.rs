@@ -1,6 +1,9 @@
 use super::state::LayoutTileState;
 use super::view::LayoutTileView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -40,10 +43,10 @@ impl From<&LayoutTileView> for LayoutTileModel {
     }
 }
 
-impl ddd::Layered for LayoutTileModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutTileModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for LayoutTileModel {
+impl Model for LayoutTileModel {
     type View = LayoutTileView;
 }

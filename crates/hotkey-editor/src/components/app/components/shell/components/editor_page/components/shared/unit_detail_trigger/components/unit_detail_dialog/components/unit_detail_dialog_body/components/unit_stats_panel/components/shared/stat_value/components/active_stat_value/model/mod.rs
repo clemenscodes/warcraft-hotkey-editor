@@ -1,5 +1,8 @@
 use super::view::ActiveStatValueView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ActiveStatValueModel {
@@ -14,10 +17,10 @@ impl From<&ActiveStatValueView> for ActiveStatValueModel {
     }
 }
 
-impl ddd::Layered for ActiveStatValueModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ActiveStatValueModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ActiveStatValueModel {
+impl Model for ActiveStatValueModel {
     type View = ActiveStatValueView;
 }

@@ -1,5 +1,8 @@
 use super::view::ConflictCardCaptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictCardCaptionModel {
     #[props(into)]
@@ -13,10 +16,10 @@ impl From<&ConflictCardCaptionView> for ConflictCardCaptionModel {
     }
 }
 
-impl ddd::Layered for ConflictCardCaptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictCardCaptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictCardCaptionModel {
+impl Model for ConflictCardCaptionModel {
     type View = ConflictCardCaptionView;
 }

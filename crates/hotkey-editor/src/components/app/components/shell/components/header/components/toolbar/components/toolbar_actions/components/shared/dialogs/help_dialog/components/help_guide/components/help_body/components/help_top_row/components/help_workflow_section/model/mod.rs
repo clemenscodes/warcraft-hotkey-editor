@@ -1,6 +1,9 @@
 use super::view::HelpWorkflowSectionView;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpSegment;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpWorkflowSectionModel {
@@ -14,10 +17,10 @@ impl From<&HelpWorkflowSectionView> for HelpWorkflowSectionModel {
     }
 }
 
-impl ddd::Layered for HelpWorkflowSectionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpWorkflowSectionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpWorkflowSectionModel {
+impl Model for HelpWorkflowSectionModel {
     type View = HelpWorkflowSectionView;
 }

@@ -1,5 +1,8 @@
 use super::view::DialogCloseView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DialogCloseModel {
@@ -13,10 +16,10 @@ impl From<&DialogCloseView> for DialogCloseModel {
     }
 }
 
-impl ddd::Layered for DialogCloseModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogCloseModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DialogCloseModel {
+impl Model for DialogCloseModel {
     type View = DialogCloseView;
 }

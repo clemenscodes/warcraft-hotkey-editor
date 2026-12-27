@@ -1,5 +1,8 @@
 use super::super::conflict_card_model::ConflictAbilityData;
 use super::super::conflict_marker::ConflictMarker;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ConflictMultiStackView {
@@ -7,8 +10,8 @@ pub struct ConflictMultiStackView {
     pub marker: ConflictMarker,
 }
 
-impl ddd::Layered for ConflictMultiStackView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictMultiStackView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictMultiStackView {}
+impl View for ConflictMultiStackView {}

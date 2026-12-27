@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -11,8 +14,8 @@ pub struct UnitCommandGridsView {
     pub research_menu_slots: Option<Rc<[GridSlotId]>>,
 }
 
-impl ddd::Layered for UnitCommandGridsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCommandGridsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitCommandGridsView {}
+impl View for UnitCommandGridsView {}

@@ -1,5 +1,8 @@
 use super::view::ClosedHeroLevelTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ClosedHeroLevelTriggerModel {
@@ -15,10 +18,10 @@ impl From<&ClosedHeroLevelTriggerView> for ClosedHeroLevelTriggerModel {
     }
 }
 
-impl ddd::Layered for ClosedHeroLevelTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ClosedHeroLevelTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ClosedHeroLevelTriggerModel {
+impl Model for ClosedHeroLevelTriggerModel {
     type View = ClosedHeroLevelTriggerView;
 }

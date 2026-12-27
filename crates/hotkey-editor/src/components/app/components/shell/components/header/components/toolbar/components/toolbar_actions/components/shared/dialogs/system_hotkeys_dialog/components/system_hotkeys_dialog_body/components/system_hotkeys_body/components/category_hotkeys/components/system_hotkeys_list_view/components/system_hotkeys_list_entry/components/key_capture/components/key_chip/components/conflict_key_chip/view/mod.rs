@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ConflictKeyChipView {
@@ -9,8 +12,8 @@ pub struct ConflictKeyChipView {
     pub tooltip_placement: TooltipPlacement,
 }
 
-impl ddd::Layered for ConflictKeyChipView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictKeyChipView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictKeyChipView {}
+impl View for ConflictKeyChipView {}

@@ -1,5 +1,8 @@
 use crate::components::app::components::shell::components::shared::race_tab_banner::components::shared::race_tab_input::RaceTabInputView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct OrcRaceTabModel {
@@ -26,10 +29,10 @@ impl From<&RaceTabInputView> for OrcRaceTabModel {
     }
 }
 
-impl ddd::Layered for OrcRaceTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for OrcRaceTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for OrcRaceTabModel {
+impl Model for OrcRaceTabModel {
     type View = RaceTabInputView;
 }

@@ -1,6 +1,9 @@
 use super::view::HotkeyUnitDetailView;
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyUnitDetailModel {
@@ -14,10 +17,10 @@ impl From<&HotkeyUnitDetailView> for HotkeyUnitDetailModel {
     }
 }
 
-impl ddd::Layered for HotkeyUnitDetailModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyUnitDetailModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyUnitDetailModel {
+impl Model for HotkeyUnitDetailModel {
     type View = HotkeyUnitDetailView;
 }

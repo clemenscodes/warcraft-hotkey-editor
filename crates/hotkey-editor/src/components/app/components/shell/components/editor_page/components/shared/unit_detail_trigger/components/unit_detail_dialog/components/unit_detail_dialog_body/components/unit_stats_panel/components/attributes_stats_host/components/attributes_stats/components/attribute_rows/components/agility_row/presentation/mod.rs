@@ -1,4 +1,7 @@
 use super::model::AgilityRowModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::PrimaryAttribute;
 use warcraft_api::{AttributeStatistic, Gain};
 
@@ -20,10 +23,10 @@ pub(super) fn use_agility_row(props: &AgilityRowModel) -> AgilityRowPresentation
     }
 }
 
-impl ddd::Layered for AgilityRowPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AgilityRowPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for AgilityRowPresentation {
+impl Presentation for AgilityRowPresentation {
     type Model = AgilityRowModel;
 }

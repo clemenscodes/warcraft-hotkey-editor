@@ -1,6 +1,9 @@
 use super::view::AbilityIconHostView;
 use crate::services::carriers::InspectedAbility;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AbilityIconHostModel {
@@ -34,10 +37,10 @@ impl From<&AbilityIconHostView> for AbilityIconHostModel {
     }
 }
 
-impl ddd::Layered for AbilityIconHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AbilityIconHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AbilityIconHostModel {
+impl Model for AbilityIconHostModel {
     type View = AbilityIconHostView;
 }

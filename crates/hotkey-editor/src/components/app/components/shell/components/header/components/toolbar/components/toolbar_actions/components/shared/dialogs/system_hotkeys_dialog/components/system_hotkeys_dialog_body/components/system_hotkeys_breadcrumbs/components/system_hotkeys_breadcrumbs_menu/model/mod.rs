@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysBreadcrumbsMenuView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::SystemHotkeysCategory;
 
 #[derive(Props, Clone, PartialEq)]
@@ -24,10 +27,10 @@ impl From<&SystemHotkeysBreadcrumbsMenuView> for SystemHotkeysBreadcrumbsMenuMod
     }
 }
 
-impl ddd::Layered for SystemHotkeysBreadcrumbsMenuModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysBreadcrumbsMenuModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysBreadcrumbsMenuModel {
+impl Model for SystemHotkeysBreadcrumbsMenuModel {
     type View = SystemHotkeysBreadcrumbsMenuView;
 }

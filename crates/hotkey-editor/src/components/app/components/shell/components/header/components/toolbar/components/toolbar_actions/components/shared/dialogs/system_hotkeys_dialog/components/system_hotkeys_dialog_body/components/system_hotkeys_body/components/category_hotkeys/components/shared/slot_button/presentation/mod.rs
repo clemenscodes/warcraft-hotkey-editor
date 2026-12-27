@@ -6,6 +6,9 @@ use crate::services::customkeys::context::use_custom_keys_service;
 use dioxus::prelude::*;
 use std::collections::HashMap;
 use warcraft_keybinds::KeyCode;
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) struct SlotButtonPresentation {
     pub(super) state: SystemSlotState,
@@ -87,10 +90,10 @@ pub(super) fn use_slot_button(props: &SlotButtonModel) -> SlotButtonPresentation
     }
 }
 
-impl ddd::Layered for SlotButtonPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SlotButtonPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SlotButtonPresentation {
+impl Presentation for SlotButtonPresentation {
     type Model = SlotButtonModel;
 }

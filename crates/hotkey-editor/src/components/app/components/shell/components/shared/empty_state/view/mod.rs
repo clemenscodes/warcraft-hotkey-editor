@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct EmptyStateView {
     pub message: String,
 }
 
-impl ddd::Layered for EmptyStateView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EmptyStateView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for EmptyStateView {}
+impl View for EmptyStateView {}

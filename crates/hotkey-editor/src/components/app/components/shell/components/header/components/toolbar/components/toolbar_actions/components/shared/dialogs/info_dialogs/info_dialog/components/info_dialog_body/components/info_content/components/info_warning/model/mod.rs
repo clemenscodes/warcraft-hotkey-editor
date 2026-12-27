@@ -1,5 +1,8 @@
 use super::view::InfoWarningView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct InfoWarningModel {
@@ -13,10 +16,10 @@ impl From<&InfoWarningView> for InfoWarningModel {
     }
 }
 
-impl ddd::Layered for InfoWarningModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InfoWarningModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for InfoWarningModel {
+impl Model for InfoWarningModel {
     type View = InfoWarningView;
 }

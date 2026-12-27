@@ -3,6 +3,9 @@ use super::components::grid_layout_editor_dialog_content::components::layout_wor
 use super::model::GridLayoutEditorDialogBodyModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct GridLayoutEditorDialogBodyView {
@@ -11,11 +14,11 @@ pub struct GridLayoutEditorDialogBodyView {
     pub on_toggle: EventHandler<FormEvent>,
 }
 
-impl ddd::Layered for GridLayoutEditorDialogBodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridLayoutEditorDialogBodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for GridLayoutEditorDialogBodyView {}
+impl View for GridLayoutEditorDialogBodyView {}
 
 impl Render for GridLayoutEditorDialogBodyView {
     type Model = GridLayoutEditorDialogBodyModel;
@@ -33,3 +36,9 @@ impl Render for GridLayoutEditorDialogBodyView {
         }
     }
 }
+
+impl ddd::Layered for GridLayoutEditorDialogBodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for GridLayoutEditorDialogBodyView {}

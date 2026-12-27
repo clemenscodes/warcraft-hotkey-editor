@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::editor_page::componen
 use crate::components::app::components::shell::components::shared::grid_tile::GridTileState;
 use dioxus::prelude::*;
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, HotkeyToken, RowIndex};
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridEditorTileModel {
@@ -88,10 +91,10 @@ impl From<&GridEditorTileView> for GridEditorTileModel {
     }
 }
 
-impl ddd::Layered for GridEditorTileModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridEditorTileModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for GridEditorTileModel {
+impl Model for GridEditorTileModel {
     type View = GridEditorTileView;
 }

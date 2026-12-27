@@ -2,6 +2,9 @@ use super::data;
 use super::model::SearchScopePickerModel;
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::SearchField;
 
 pub(super) struct SearchScopePickerPresentation {
@@ -52,10 +55,10 @@ pub(super) fn use_search_scope_picker() -> SearchScopePickerPresentation {
     }
 }
 
-impl ddd::Layered for SearchScopePickerPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchScopePickerPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SearchScopePickerPresentation {
+impl Presentation for SearchScopePickerPresentation {
     type Model = SearchScopePickerModel;
 }

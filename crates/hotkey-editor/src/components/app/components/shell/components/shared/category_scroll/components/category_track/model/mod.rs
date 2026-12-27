@@ -1,5 +1,8 @@
 use super::view::CategoryTrackView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::UnitCatalogGroup;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&CategoryTrackView> for CategoryTrackModel {
     }
 }
 
-impl ddd::Layered for CategoryTrackModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryTrackModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CategoryTrackModel {
+impl Model for CategoryTrackModel {
     type View = CategoryTrackView;
 }

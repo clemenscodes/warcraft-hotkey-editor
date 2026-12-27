@@ -1,6 +1,9 @@
 use super::view::UnitPositionPagerCardHostView;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitPositionPagerCardHostModel {
@@ -14,10 +17,10 @@ impl From<&UnitPositionPagerCardHostView> for UnitPositionPagerCardHostModel {
     }
 }
 
-impl ddd::Layered for UnitPositionPagerCardHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitPositionPagerCardHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitPositionPagerCardHostModel {
+impl Model for UnitPositionPagerCardHostModel {
     type View = UnitPositionPagerCardHostView;
 }

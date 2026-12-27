@@ -1,5 +1,8 @@
 use super::view::CategoryChevronView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CategoryChevronModel {
@@ -13,10 +16,10 @@ impl From<&CategoryChevronView> for CategoryChevronModel {
     }
 }
 
-impl ddd::Layered for CategoryChevronModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryChevronModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CategoryChevronModel {
+impl Model for CategoryChevronModel {
     type View = CategoryChevronView;
 }

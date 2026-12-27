@@ -1,5 +1,8 @@
 use super::view::MatchupValueView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MatchupValueModel {
@@ -13,10 +16,10 @@ impl From<&MatchupValueView> for MatchupValueModel {
     }
 }
 
-impl ddd::Layered for MatchupValueModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MatchupValueModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MatchupValueModel {
+impl Model for MatchupValueModel {
     type View = MatchupValueView;
 }

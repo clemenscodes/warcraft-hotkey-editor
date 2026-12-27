@@ -1,6 +1,9 @@
 use super::model::AbilityIconModel;
 use crate::services::carriers::InspectedAbility;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct AbilityIconPresentation {
     pub(super) open_state: Signal<Option<InspectedAbility>>,
@@ -40,10 +43,10 @@ pub(super) fn use_ability_icon(props: &AbilityIconModel) -> AbilityIconPresentat
     }
 }
 
-impl ddd::Layered for AbilityIconPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AbilityIconPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for AbilityIconPresentation {
+impl Presentation for AbilityIconPresentation {
     type Model = AbilityIconModel;
 }

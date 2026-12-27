@@ -1,5 +1,8 @@
 use super::view::HotkeyOverrideSlotView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use std::rc::Rc;
 use warcraft_keybinds::{GridSlotId, InspectorDetail};
 
@@ -22,10 +25,10 @@ impl From<&HotkeyOverrideSlotView> for HotkeyOverrideSlotModel {
     }
 }
 
-impl ddd::Layered for HotkeyOverrideSlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyOverrideSlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyOverrideSlotModel {
+impl Model for HotkeyOverrideSlotModel {
     type View = HotkeyOverrideSlotView;
 }

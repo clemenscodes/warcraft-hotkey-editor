@@ -1,5 +1,8 @@
 use super::view::EmptyStateView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct EmptyStateModel {
@@ -14,10 +17,10 @@ impl From<&EmptyStateView> for EmptyStateModel {
     }
 }
 
-impl ddd::Layered for EmptyStateModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EmptyStateModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for EmptyStateModel {
+impl Model for EmptyStateModel {
     type View = EmptyStateView;
 }

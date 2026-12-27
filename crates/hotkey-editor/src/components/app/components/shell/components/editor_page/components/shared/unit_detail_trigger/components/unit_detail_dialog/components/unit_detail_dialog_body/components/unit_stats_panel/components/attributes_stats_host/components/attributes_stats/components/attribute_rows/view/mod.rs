@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::AttributeStatistic;
 
 #[derive(Clone, PartialEq)]
@@ -10,8 +13,8 @@ pub struct AttributeRowsView {
     pub intelligence_is_primary: bool,
 }
 
-impl ddd::Layered for AttributeRowsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttributeRowsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AttributeRowsView {}
+impl View for AttributeRowsView {}

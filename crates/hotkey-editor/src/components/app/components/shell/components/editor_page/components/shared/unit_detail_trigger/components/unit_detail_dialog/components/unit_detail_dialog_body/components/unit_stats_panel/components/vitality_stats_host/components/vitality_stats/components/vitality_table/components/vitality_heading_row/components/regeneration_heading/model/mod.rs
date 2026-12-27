@@ -1,5 +1,8 @@
 use super::view::RegenerationHeadingView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RegenerationHeadingModel {
@@ -13,10 +16,10 @@ impl From<&RegenerationHeadingView> for RegenerationHeadingModel {
     }
 }
 
-impl ddd::Layered for RegenerationHeadingModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RegenerationHeadingModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RegenerationHeadingModel {
+impl Model for RegenerationHeadingModel {
     type View = RegenerationHeadingView;
 }

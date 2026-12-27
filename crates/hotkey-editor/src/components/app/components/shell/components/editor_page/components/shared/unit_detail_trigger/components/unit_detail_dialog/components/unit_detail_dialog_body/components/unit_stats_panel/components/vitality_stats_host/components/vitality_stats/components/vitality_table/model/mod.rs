@@ -1,5 +1,8 @@
 use super::view::VitalityTableView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::{HitPoints, HitPointsRegen, Mana, ManaRegen};
 
 #[derive(Props, Clone, PartialEq)]
@@ -27,10 +30,10 @@ impl From<&VitalityTableView> for VitalityTableModel {
     }
 }
 
-impl ddd::Layered for VitalityTableModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for VitalityTableModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for VitalityTableModel {
+impl Model for VitalityTableModel {
     type View = VitalityTableView;
 }

@@ -1,6 +1,9 @@
 use super::model::PreviewTextareaHostModel;
 use crate::services::customkeys::context::use_custom_keys_service;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct PreviewTextareaHostPresentation {
     pub(super) text: ReadSignal<String>,
@@ -13,10 +16,10 @@ pub(super) fn use_preview_textarea_host() -> PreviewTextareaHostPresentation {
     PreviewTextareaHostPresentation { text }
 }
 
-impl ddd::Layered for PreviewTextareaHostPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewTextareaHostPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for PreviewTextareaHostPresentation {
+impl Presentation for PreviewTextareaHostPresentation {
     type Model = PreviewTextareaHostModel;
 }

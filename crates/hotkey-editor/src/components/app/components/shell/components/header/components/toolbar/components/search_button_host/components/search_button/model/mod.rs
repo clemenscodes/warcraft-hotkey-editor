@@ -1,5 +1,8 @@
 use super::view::SearchButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchButtonModel {
@@ -20,10 +23,10 @@ impl From<&SearchButtonView> for SearchButtonModel {
     }
 }
 
-impl ddd::Layered for SearchButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchButtonModel {
+impl Model for SearchButtonModel {
     type View = SearchButtonView;
 }

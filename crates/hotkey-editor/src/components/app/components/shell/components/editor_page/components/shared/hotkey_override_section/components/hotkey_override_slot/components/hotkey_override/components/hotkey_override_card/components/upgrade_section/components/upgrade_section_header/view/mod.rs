@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UpgradeSectionHeaderView {
@@ -9,8 +12,8 @@ pub struct UpgradeSectionHeaderView {
     pub on_hotkey_activate: EventHandler<()>,
 }
 
-impl ddd::Layered for UpgradeSectionHeaderView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UpgradeSectionHeaderView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UpgradeSectionHeaderView {}
+impl View for UpgradeSectionHeaderView {}

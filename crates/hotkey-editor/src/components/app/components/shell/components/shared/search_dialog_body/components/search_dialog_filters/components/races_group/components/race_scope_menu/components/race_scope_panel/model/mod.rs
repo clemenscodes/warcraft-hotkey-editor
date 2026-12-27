@@ -1,5 +1,8 @@
 use super::view::RaceScopePanelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RaceScopePanelModel {
@@ -13,10 +16,10 @@ impl From<&RaceScopePanelView> for RaceScopePanelModel {
     }
 }
 
-impl ddd::Layered for RaceScopePanelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceScopePanelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceScopePanelModel {
+impl Model for RaceScopePanelModel {
     type View = RaceScopePanelView;
 }

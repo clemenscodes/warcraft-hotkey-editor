@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct SearchDialogBarView {
@@ -12,8 +15,8 @@ pub struct SearchDialogBarView {
     pub on_toggle_panel: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for SearchDialogBarView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchDialogBarView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SearchDialogBarView {}
+impl View for SearchDialogBarView {}

@@ -1,5 +1,8 @@
 use super::view::HighlightOverlayView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HighlightOverlayModel {
@@ -13,10 +16,10 @@ impl From<&HighlightOverlayView> for HighlightOverlayModel {
     }
 }
 
-impl ddd::Layered for HighlightOverlayModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HighlightOverlayModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HighlightOverlayModel {
+impl Model for HighlightOverlayModel {
     type View = HighlightOverlayView;
 }

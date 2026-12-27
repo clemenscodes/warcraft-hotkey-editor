@@ -1,5 +1,8 @@
 use super::view::HelpSectionTitleView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpSectionTitleModel {
@@ -14,10 +17,10 @@ impl From<&HelpSectionTitleView> for HelpSectionTitleModel {
     }
 }
 
-impl ddd::Layered for HelpSectionTitleModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpSectionTitleModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpSectionTitleModel {
+impl Model for HelpSectionTitleModel {
     type View = HelpSectionTitleView;
 }

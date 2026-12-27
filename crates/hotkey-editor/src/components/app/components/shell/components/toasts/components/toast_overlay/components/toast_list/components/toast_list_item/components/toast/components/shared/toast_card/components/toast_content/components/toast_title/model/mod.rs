@@ -1,5 +1,8 @@
 use super::view::ToastTitleView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ToastTitleModel {
@@ -13,10 +16,10 @@ impl From<&ToastTitleView> for ToastTitleModel {
     }
 }
 
-impl ddd::Layered for ToastTitleModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ToastTitleModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ToastTitleModel {
+impl Model for ToastTitleModel {
     type View = ToastTitleView;
 }

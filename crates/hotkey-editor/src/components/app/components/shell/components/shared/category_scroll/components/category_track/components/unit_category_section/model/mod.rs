@@ -1,5 +1,8 @@
 use super::view::UnitCategorySectionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::UnitCatalogGroup;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&UnitCategorySectionView> for UnitCategorySectionModel {
     }
 }
 
-impl ddd::Layered for UnitCategorySectionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCategorySectionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitCategorySectionModel {
+impl Model for UnitCategorySectionModel {
     type View = UnitCategorySectionView;
 }

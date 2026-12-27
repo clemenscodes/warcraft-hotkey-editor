@@ -1,5 +1,8 @@
 use super::view::SearchDialogScrimView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchDialogScrimModel {
@@ -14,10 +17,10 @@ impl From<&SearchDialogScrimView> for SearchDialogScrimModel {
     }
 }
 
-impl ddd::Layered for SearchDialogScrimModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchDialogScrimModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchDialogScrimModel {
+impl Model for SearchDialogScrimModel {
     type View = SearchDialogScrimView;
 }

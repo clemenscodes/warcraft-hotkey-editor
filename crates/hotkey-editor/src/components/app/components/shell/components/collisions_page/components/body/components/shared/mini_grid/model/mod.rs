@@ -1,5 +1,8 @@
 use super::view::MiniGridView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&MiniGridView> for MiniGridModel {
     }
 }
 
-impl ddd::Layered for MiniGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MiniGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MiniGridModel {
+impl Model for MiniGridModel {
     type View = MiniGridView;
 }

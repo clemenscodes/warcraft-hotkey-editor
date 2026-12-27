@@ -1,5 +1,8 @@
 use super::model::UnitListSearchInputModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct UnitListSearchInputPresentation {
     pub(super) value: ReadSignal<String>,
@@ -8,11 +11,11 @@ pub(super) struct UnitListSearchInputPresentation {
     pub(super) on_keydown: EventHandler<KeyboardEvent>,
 }
 
-impl ddd::Layered for UnitListSearchInputPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitListSearchInputPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitListSearchInputPresentation {
+impl Presentation for UnitListSearchInputPresentation {
     type Model = UnitListSearchInputModel;
 }
 

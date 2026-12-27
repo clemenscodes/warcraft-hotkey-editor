@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyUnitView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HotkeyUnitDetailView {
     pub units: Vec<HotkeyUnitView>,
 }
 
-impl ddd::Layered for HotkeyUnitDetailView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyUnitDetailView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HotkeyUnitDetailView {}
+impl View for HotkeyUnitDetailView {}

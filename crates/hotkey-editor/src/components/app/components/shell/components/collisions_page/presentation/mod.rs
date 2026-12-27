@@ -18,6 +18,9 @@ use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use std::collections::{HashMap, HashSet};
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::{
@@ -635,10 +638,10 @@ pub(super) fn use_collisions_page(props: &CollisionsPageModel) -> CollisionsPage
     }
 }
 
-impl ddd::Layered for CollisionsPagePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionsPagePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CollisionsPagePresentation {
+impl Presentation for CollisionsPagePresentation {
     type Model = CollisionsPageModel;
 }

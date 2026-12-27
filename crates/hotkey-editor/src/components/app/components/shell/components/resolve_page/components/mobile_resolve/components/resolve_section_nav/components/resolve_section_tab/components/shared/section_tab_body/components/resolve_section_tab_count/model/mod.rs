@@ -1,5 +1,8 @@
 use super::view::ResolveSectionTabCountView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ResolveSectionTabCountModel {
@@ -13,10 +16,10 @@ impl From<&ResolveSectionTabCountView> for ResolveSectionTabCountModel {
     }
 }
 
-impl ddd::Layered for ResolveSectionTabCountModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveSectionTabCountModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ResolveSectionTabCountModel {
+impl Model for ResolveSectionTabCountModel {
     type View = ResolveSectionTabCountView;
 }

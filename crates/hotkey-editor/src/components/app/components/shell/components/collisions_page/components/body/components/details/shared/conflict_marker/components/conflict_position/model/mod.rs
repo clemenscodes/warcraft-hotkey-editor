@@ -1,5 +1,8 @@
 use super::view::ConflictPositionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -16,10 +19,10 @@ impl From<&ConflictPositionView> for ConflictPositionModel {
     }
 }
 
-impl ddd::Layered for ConflictPositionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictPositionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictPositionModel {
+impl Model for ConflictPositionModel {
     type View = ConflictPositionView;
 }

@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct WideKeySlotModel {
@@ -39,10 +42,10 @@ impl From<&WideKeySlotView> for WideKeySlotModel {
     }
 }
 
-impl ddd::Layered for WideKeySlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for WideKeySlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for WideKeySlotModel {
+impl Model for WideKeySlotModel {
     type View = WideKeySlotView;
 }

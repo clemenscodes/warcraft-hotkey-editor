@@ -1,4 +1,7 @@
 use super::model::ErrorToastCardModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct ErrorToastCardPresentation {
     pub(super) title: String,
@@ -19,10 +22,10 @@ impl From<&ErrorToastCardModel> for ErrorToastCardPresentation {
     }
 }
 
-impl ddd::Layered for ErrorToastCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ErrorToastCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for ErrorToastCardPresentation {
+impl Presentation for ErrorToastCardPresentation {
     type Model = ErrorToastCardModel;
 }

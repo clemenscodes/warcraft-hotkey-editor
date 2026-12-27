@@ -1,6 +1,9 @@
 use super::view::IdleSlotView;
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IdleSlotModel {
@@ -33,10 +36,10 @@ impl From<&IdleSlotView> for IdleSlotModel {
     }
 }
 
-impl ddd::Layered for IdleSlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IdleSlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IdleSlotModel {
+impl Model for IdleSlotModel {
     type View = IdleSlotView;
 }

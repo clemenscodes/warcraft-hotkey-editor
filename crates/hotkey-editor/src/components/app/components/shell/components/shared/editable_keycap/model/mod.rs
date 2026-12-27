@@ -1,6 +1,9 @@
 use super::state::EditableKeycapState;
 use super::view::EditableKeycapView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct EditableKeycapModel {
@@ -17,10 +20,10 @@ impl From<&EditableKeycapView> for EditableKeycapModel {
     }
 }
 
-impl ddd::Layered for EditableKeycapModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EditableKeycapModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for EditableKeycapModel {
+impl Model for EditableKeycapModel {
     type View = EditableKeycapView;
 }

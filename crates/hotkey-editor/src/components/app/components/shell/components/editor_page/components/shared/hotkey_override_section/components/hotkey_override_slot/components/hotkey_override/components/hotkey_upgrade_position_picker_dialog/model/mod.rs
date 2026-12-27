@@ -1,5 +1,8 @@
 use super::view::HotkeyUpgradePositionPickerDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -32,10 +35,10 @@ impl From<&HotkeyUpgradePositionPickerDialogView> for HotkeyUpgradePositionPicke
     }
 }
 
-impl ddd::Layered for HotkeyUpgradePositionPickerDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyUpgradePositionPickerDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyUpgradePositionPickerDialogModel {
+impl Model for HotkeyUpgradePositionPickerDialogModel {
     type View = HotkeyUpgradePositionPickerDialogView;
 }

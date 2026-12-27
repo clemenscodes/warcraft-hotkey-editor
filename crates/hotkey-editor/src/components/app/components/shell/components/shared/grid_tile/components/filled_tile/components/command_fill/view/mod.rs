@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct CommandFillView {
     pub active: bool,
 }
 
-impl ddd::Layered for CommandFillView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CommandFillView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for CommandFillView {}
+impl View for CommandFillView {}

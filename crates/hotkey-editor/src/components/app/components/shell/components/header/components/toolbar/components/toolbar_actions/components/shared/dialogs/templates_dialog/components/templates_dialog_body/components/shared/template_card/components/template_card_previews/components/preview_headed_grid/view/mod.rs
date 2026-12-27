@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, RenderedTile};
 
 #[derive(Clone, PartialEq)]
@@ -6,8 +9,8 @@ pub struct PreviewHeadedGridView {
     pub tiles: [RenderedTile; COMMAND_GRID_TILE_COUNT],
 }
 
-impl ddd::Layered for PreviewHeadedGridView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewHeadedGridView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PreviewHeadedGridView {}
+impl View for PreviewHeadedGridView {}

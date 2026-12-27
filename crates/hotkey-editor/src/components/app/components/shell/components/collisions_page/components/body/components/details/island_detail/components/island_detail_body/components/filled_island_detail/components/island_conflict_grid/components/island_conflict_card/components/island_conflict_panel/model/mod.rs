@@ -1,6 +1,9 @@
 use super::super::super::presentation::{IslandAbilityData, IslandUnitData};
 use super::view::IslandConflictPanelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandConflictPanelModel {
@@ -24,10 +27,10 @@ impl From<&IslandConflictPanelView> for IslandConflictPanelModel {
     }
 }
 
-impl ddd::Layered for IslandConflictPanelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictPanelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictPanelModel {
+impl Model for IslandConflictPanelModel {
     type View = IslandConflictPanelView;
 }

@@ -3,6 +3,9 @@ use super::IslandConflictPanelBody;
 use super::model::IslandConflictPanelBodyModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IslandConflictCardData {
@@ -16,11 +19,11 @@ pub struct IslandConflictPanelBodyView {
     pub(crate) cards: Vec<IslandConflictCardData>,
 }
 
-impl ddd::Layered for IslandConflictPanelBodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictPanelBodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for IslandConflictPanelBodyView {}
+impl View for IslandConflictPanelBodyView {}
 
 impl Render for IslandConflictPanelBodyView {
     type Model = IslandConflictPanelBodyModel;
@@ -34,3 +37,9 @@ impl Render for IslandConflictPanelBodyView {
         }
     }
 }
+
+impl ddd::Layered for IslandConflictPanelBodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for IslandConflictPanelBodyView {}

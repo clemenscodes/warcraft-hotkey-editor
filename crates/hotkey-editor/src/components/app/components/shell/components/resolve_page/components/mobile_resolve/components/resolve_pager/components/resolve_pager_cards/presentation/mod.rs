@@ -2,6 +2,9 @@ use super::model::ResolvePagerCardsModel;
 use crate::components::app::components::shell::components::resolve_page::presentation::{
     MoveView, UnresolvedView,
 };
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct ResolvePagerCardsPresentation {
     pub(super) moves: Vec<MoveView>,
@@ -25,10 +28,10 @@ impl From<&ResolvePagerCardsModel> for ResolvePagerCardsPresentation {
     }
 }
 
-impl ddd::Layered for ResolvePagerCardsPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolvePagerCardsPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for ResolvePagerCardsPresentation {
+impl Presentation for ResolvePagerCardsPresentation {
     type Model = ResolvePagerCardsModel;
 }

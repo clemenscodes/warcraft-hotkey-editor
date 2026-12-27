@@ -1,5 +1,8 @@
 use super::view::UndeadPagerCardThemeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&UndeadPagerCardThemeView> for UndeadPagerCardThemeModel {
     }
 }
 
-impl ddd::Layered for UndeadPagerCardThemeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UndeadPagerCardThemeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UndeadPagerCardThemeModel {
+impl Model for UndeadPagerCardThemeModel {
     type View = UndeadPagerCardThemeView;
 }

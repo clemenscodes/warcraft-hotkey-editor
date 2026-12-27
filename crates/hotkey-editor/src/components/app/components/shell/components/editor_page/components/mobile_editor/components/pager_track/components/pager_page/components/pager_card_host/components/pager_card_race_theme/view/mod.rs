@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct PagerCardRaceThemeView {
     pub unit_id: WarcraftObjectId,
 }
 
-impl ddd::Layered for PagerCardRaceThemeView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PagerCardRaceThemeView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PagerCardRaceThemeView {}
+impl View for PagerCardRaceThemeView {}

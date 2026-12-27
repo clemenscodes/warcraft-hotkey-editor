@@ -1,5 +1,8 @@
 use super::components::layout_grid::components::layout_tile::LayoutTileView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct LayoutWorkspaceView {
@@ -8,8 +11,8 @@ pub struct LayoutWorkspaceView {
     pub on_toggle: EventHandler<FormEvent>,
 }
 
-impl ddd::Layered for LayoutWorkspaceView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutWorkspaceView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for LayoutWorkspaceView {}
+impl View for LayoutWorkspaceView {}

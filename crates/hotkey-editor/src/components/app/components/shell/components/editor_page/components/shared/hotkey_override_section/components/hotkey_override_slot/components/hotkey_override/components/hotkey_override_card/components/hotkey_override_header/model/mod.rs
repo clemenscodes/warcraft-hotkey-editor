@@ -1,5 +1,8 @@
 use super::view::HotkeyOverrideHeaderView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -54,10 +57,10 @@ impl From<&HotkeyOverrideHeaderView> for HotkeyOverrideHeaderModel {
     }
 }
 
-impl ddd::Layered for HotkeyOverrideHeaderModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyOverrideHeaderModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyOverrideHeaderModel {
+impl Model for HotkeyOverrideHeaderModel {
     type View = HotkeyOverrideHeaderView;
 }

@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ResolveApplyBarView {
@@ -8,8 +11,8 @@ pub struct ResolveApplyBarView {
     pub on_apply: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for ResolveApplyBarView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolveApplyBarView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ResolveApplyBarView {}
+impl View for ResolveApplyBarView {}

@@ -1,5 +1,8 @@
 use super::view::IntelligenceRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttributeStatistic;
 
 #[derive(Props, Clone, PartialEq)]
@@ -21,10 +24,10 @@ impl From<&IntelligenceRowView> for IntelligenceRowModel {
     }
 }
 
-impl ddd::Layered for IntelligenceRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IntelligenceRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IntelligenceRowModel {
+impl Model for IntelligenceRowModel {
     type View = IntelligenceRowView;
 }

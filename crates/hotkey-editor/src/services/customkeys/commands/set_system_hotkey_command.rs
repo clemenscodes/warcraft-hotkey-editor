@@ -1,6 +1,7 @@
-use ddd::ApplicationLayer;
-use ddd::Command;
-use ddd::Layered;
+use stack_domain_driven_design_core::change::Change;
+use stack_domain_driven_design_core::command::Command;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 use warcraft_keybinds::CustomKeys;
 use warcraft_keybinds::KeyCode;
 use warcraft_keybinds::WarcraftObjectId;
@@ -16,15 +17,16 @@ impl SetSystemHotkeyCommand {
     }
 }
 
-impl Layered for SetSystemHotkeyCommand {
+impl Layer for SetSystemHotkeyCommand {
     type Layer = ApplicationLayer;
 }
 
 impl Command<CustomKeys> for SetSystemHotkeyCommand {
     type Outcome = ();
 
-    fn execute(self, keys: &mut CustomKeys) {
+    fn change_aggregate(self, mut keys: CustomKeys) -> Change<CustomKeys, Self::Outcome> {
         keys.set_system_hotkey(self.section_id, self.code);
+        Change::from((keys, ()))
     }
 }
 

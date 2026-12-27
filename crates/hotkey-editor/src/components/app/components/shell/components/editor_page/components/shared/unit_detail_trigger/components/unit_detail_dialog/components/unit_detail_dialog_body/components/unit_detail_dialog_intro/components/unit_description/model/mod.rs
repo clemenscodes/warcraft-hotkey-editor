@@ -1,5 +1,8 @@
 use super::view::UnitDescriptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitDescriptionModel {
@@ -14,10 +17,10 @@ impl From<&UnitDescriptionView> for UnitDescriptionModel {
     }
 }
 
-impl ddd::Layered for UnitDescriptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDescriptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDescriptionModel {
+impl Model for UnitDescriptionModel {
     type View = UnitDescriptionView;
 }

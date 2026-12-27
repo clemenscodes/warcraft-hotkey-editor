@@ -1,5 +1,8 @@
 use super::view::AlsoIncludeSwitchView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AlsoIncludeSwitchModel {
@@ -26,10 +29,10 @@ impl From<&AlsoIncludeSwitchView> for AlsoIncludeSwitchModel {
     }
 }
 
-impl ddd::Layered for AlsoIncludeSwitchModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AlsoIncludeSwitchModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AlsoIncludeSwitchModel {
+impl Model for AlsoIncludeSwitchModel {
     type View = AlsoIncludeSwitchView;
 }

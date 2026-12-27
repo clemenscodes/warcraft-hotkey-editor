@@ -1,5 +1,8 @@
 use super::view::CombatRowsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttackType;
 use warcraft_api::{AttackRange, AttackSpeed, DamagePerSecond, DamageRange};
 
@@ -31,10 +34,10 @@ impl From<&CombatRowsView> for CombatRowsModel {
     }
 }
 
-impl ddd::Layered for CombatRowsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CombatRowsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CombatRowsModel {
+impl Model for CombatRowsModel {
     type View = CombatRowsView;
 }

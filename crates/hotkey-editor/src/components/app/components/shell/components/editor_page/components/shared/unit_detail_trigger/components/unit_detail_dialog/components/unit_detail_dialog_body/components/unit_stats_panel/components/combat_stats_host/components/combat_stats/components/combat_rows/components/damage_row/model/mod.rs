@@ -1,5 +1,8 @@
 use super::view::DamageRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::DamageRange;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&DamageRowView> for DamageRowModel {
     }
 }
 
-impl ddd::Layered for DamageRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DamageRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DamageRowModel {
+impl Model for DamageRowModel {
     type View = DamageRowView;
 }

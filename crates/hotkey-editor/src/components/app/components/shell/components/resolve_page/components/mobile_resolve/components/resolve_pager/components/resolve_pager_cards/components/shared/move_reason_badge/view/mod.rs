@@ -1,4 +1,7 @@
 use crate::components::app::components::shell::components::resolve_page::presentation::ReasonKind;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct MoveReasonBadgeView {
@@ -6,8 +9,8 @@ pub struct MoveReasonBadgeView {
     pub label: String,
 }
 
-impl ddd::Layered for MoveReasonBadgeView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveReasonBadgeView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MoveReasonBadgeView {}
+impl View for MoveReasonBadgeView {}

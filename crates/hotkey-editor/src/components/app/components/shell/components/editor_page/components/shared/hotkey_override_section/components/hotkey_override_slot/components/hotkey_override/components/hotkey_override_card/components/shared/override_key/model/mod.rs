@@ -1,5 +1,8 @@
 use super::view::OverrideKeyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct OverrideKeyModel {
@@ -31,10 +34,10 @@ impl From<&OverrideKeyView> for OverrideKeyModel {
     }
 }
 
-impl ddd::Layered for OverrideKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for OverrideKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for OverrideKeyModel {
+impl Model for OverrideKeyModel {
     type View = OverrideKeyView;
 }

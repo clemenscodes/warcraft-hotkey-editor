@@ -1,5 +1,8 @@
 use super::view::StatIconFrameView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct StatIconFrameModel {
@@ -15,10 +18,10 @@ impl From<&StatIconFrameView> for StatIconFrameModel {
     }
 }
 
-impl ddd::Layered for StatIconFrameModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StatIconFrameModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for StatIconFrameModel {
+impl Model for StatIconFrameModel {
     type View = StatIconFrameView;
 }

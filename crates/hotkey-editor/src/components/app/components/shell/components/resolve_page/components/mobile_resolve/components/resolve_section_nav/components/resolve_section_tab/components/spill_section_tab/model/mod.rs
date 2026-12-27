@@ -1,5 +1,8 @@
 use super::view::SpillSectionTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SpillSectionTabModel {
@@ -27,10 +30,10 @@ impl From<&SpillSectionTabView> for SpillSectionTabModel {
     }
 }
 
-impl ddd::Layered for SpillSectionTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SpillSectionTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SpillSectionTabModel {
+impl Model for SpillSectionTabModel {
     type View = SpillSectionTabView;
 }

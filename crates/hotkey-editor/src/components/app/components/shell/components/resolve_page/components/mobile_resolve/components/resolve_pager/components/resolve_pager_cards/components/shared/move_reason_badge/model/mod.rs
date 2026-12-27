@@ -1,6 +1,9 @@
 use super::view::MoveReasonBadgeView;
 use crate::components::app::components::shell::components::resolve_page::presentation::ReasonKind;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MoveReasonBadgeModel {
@@ -16,10 +19,10 @@ impl From<&MoveReasonBadgeView> for MoveReasonBadgeModel {
     }
 }
 
-impl ddd::Layered for MoveReasonBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveReasonBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MoveReasonBadgeModel {
+impl Model for MoveReasonBadgeModel {
     type View = MoveReasonBadgeView;
 }

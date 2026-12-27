@@ -1,5 +1,8 @@
 use super::view::SearchScopeOptionView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchScopeOptionModel {
@@ -24,10 +27,10 @@ impl From<&SearchScopeOptionView> for SearchScopeOptionModel {
     }
 }
 
-impl ddd::Layered for SearchScopeOptionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SearchScopeOptionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SearchScopeOptionModel {
+impl Model for SearchScopeOptionModel {
     type View = SearchScopeOptionView;
 }

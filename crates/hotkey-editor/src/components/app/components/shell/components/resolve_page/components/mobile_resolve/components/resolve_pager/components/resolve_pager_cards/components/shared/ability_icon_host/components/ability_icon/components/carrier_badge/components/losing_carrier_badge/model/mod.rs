@@ -1,5 +1,8 @@
 use super::view::LosingCarrierBadgeView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LosingCarrierBadgeModel {
@@ -13,10 +16,10 @@ impl From<&LosingCarrierBadgeView> for LosingCarrierBadgeModel {
     }
 }
 
-impl ddd::Layered for LosingCarrierBadgeModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LosingCarrierBadgeModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for LosingCarrierBadgeModel {
+impl Model for LosingCarrierBadgeModel {
     type View = LosingCarrierBadgeView;
 }

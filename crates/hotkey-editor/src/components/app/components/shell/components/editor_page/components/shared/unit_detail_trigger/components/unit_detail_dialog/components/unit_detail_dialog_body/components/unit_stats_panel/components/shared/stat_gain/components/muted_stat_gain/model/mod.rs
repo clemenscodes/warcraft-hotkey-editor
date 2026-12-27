@@ -1,5 +1,8 @@
 use super::view::MutedStatGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MutedStatGainModel {
@@ -14,10 +17,10 @@ impl From<&MutedStatGainView> for MutedStatGainModel {
     }
 }
 
-impl ddd::Layered for MutedStatGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MutedStatGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MutedStatGainModel {
+impl Model for MutedStatGainModel {
     type View = MutedStatGainView;
 }

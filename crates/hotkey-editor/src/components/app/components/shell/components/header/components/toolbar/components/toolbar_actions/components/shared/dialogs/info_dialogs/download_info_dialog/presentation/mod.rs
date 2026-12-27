@@ -3,6 +3,9 @@ use super::model::DownloadInfoDialogModel;
 use crate::services::customkeys::context::use_custom_keys_service;
 use crate::services::files::download;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct DownloadInfoDialogPresentation {
     pub(super) open: bool,
@@ -41,10 +44,10 @@ pub(super) fn use_download_info_dialog(
     }
 }
 
-impl ddd::Layered for DownloadInfoDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DownloadInfoDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for DownloadInfoDialogPresentation {
+impl Presentation for DownloadInfoDialogPresentation {
     type Model = DownloadInfoDialogModel;
 }

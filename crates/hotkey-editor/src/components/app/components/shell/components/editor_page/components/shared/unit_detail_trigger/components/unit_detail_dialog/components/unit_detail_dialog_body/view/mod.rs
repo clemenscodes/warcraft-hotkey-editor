@@ -2,6 +2,9 @@ use super::UnitDetailDialogBody;
 use super::model::UnitDetailDialogBodyModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::{Evasion, HeroAttributes, UnitCombat};
 
 #[derive(Clone, PartialEq, Default)]
@@ -13,11 +16,11 @@ pub struct UnitDetailDialogBodyView {
     pub evasion: Evasion,
 }
 
-impl ddd::Layered for UnitDetailDialogBodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailDialogBodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitDetailDialogBodyView {}
+impl View for UnitDetailDialogBodyView {}
 
 impl Render for UnitDetailDialogBodyView {
     type Model = UnitDetailDialogBodyModel;
@@ -39,3 +42,9 @@ impl Render for UnitDetailDialogBodyView {
         }
     }
 }
+
+impl ddd::Layered for UnitDetailDialogBodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for UnitDetailDialogBodyView {}

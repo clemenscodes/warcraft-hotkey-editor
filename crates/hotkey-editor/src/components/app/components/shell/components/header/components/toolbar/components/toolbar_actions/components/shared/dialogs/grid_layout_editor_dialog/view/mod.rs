@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct GridLayoutEditorDialogView {
@@ -6,8 +9,8 @@ pub struct GridLayoutEditorDialogView {
     pub on_open_change: Callback<bool>,
 }
 
-impl ddd::Layered for GridLayoutEditorDialogView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridLayoutEditorDialogView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for GridLayoutEditorDialogView {}
+impl View for GridLayoutEditorDialogView {}

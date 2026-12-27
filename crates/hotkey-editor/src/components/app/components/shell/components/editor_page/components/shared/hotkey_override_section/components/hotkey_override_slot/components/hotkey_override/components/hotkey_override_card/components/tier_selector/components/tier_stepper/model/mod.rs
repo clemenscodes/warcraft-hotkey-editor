@@ -1,5 +1,8 @@
 use super::view::TierStepperView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TierStepperModel {
@@ -23,10 +26,10 @@ impl From<&TierStepperView> for TierStepperModel {
     }
 }
 
-impl ddd::Layered for TierStepperModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TierStepperModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TierStepperModel {
+impl Model for TierStepperModel {
     type View = TierStepperView;
 }

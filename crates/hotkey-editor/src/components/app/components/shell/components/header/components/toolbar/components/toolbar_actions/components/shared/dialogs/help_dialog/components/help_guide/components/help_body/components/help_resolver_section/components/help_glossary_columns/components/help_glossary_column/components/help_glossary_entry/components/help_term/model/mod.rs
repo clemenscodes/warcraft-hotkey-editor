@@ -1,5 +1,8 @@
 use super::view::HelpTermView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpTermModel {
@@ -14,10 +17,10 @@ impl From<&HelpTermView> for HelpTermModel {
     }
 }
 
-impl ddd::Layered for HelpTermModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpTermModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpTermModel {
+impl Model for HelpTermModel {
     type View = HelpTermView;
 }

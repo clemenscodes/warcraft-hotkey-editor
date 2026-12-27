@@ -1,5 +1,8 @@
 use super::view::MoveHotkeyCheckboxView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MoveHotkeyCheckboxModel {
@@ -14,10 +17,10 @@ impl From<&MoveHotkeyCheckboxView> for MoveHotkeyCheckboxModel {
     }
 }
 
-impl ddd::Layered for MoveHotkeyCheckboxModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveHotkeyCheckboxModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MoveHotkeyCheckboxModel {
+impl Model for MoveHotkeyCheckboxModel {
     type View = MoveHotkeyCheckboxView;
 }

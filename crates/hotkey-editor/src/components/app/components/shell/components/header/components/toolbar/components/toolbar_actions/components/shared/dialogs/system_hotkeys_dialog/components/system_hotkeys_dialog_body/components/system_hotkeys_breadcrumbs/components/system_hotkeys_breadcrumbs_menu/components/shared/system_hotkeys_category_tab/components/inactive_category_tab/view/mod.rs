@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct InactiveCategoryTabView {
@@ -6,8 +9,8 @@ pub struct InactiveCategoryTabView {
     pub on_click: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for InactiveCategoryTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InactiveCategoryTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for InactiveCategoryTabView {}
+impl View for InactiveCategoryTabView {}

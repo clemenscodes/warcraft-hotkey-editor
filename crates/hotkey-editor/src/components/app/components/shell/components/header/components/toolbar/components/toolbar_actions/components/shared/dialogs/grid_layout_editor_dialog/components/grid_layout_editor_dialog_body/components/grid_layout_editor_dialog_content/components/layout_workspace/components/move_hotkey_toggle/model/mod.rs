@@ -1,5 +1,8 @@
 use super::view::MoveHotkeyToggleView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MoveHotkeyToggleModel {
@@ -14,10 +17,10 @@ impl From<&MoveHotkeyToggleView> for MoveHotkeyToggleModel {
     }
 }
 
-impl ddd::Layered for MoveHotkeyToggleModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveHotkeyToggleModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MoveHotkeyToggleModel {
+impl Model for MoveHotkeyToggleModel {
     type View = MoveHotkeyToggleView;
 }

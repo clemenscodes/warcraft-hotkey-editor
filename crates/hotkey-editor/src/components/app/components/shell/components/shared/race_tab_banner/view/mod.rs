@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::Race;
 
 #[derive(Clone, PartialEq)]
@@ -10,8 +13,8 @@ pub struct RaceTabBannerView {
     pub onkeydown: EventHandler<KeyboardEvent>,
 }
 
-impl ddd::Layered for RaceTabBannerView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabBannerView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for RaceTabBannerView {}
+impl View for RaceTabBannerView {}

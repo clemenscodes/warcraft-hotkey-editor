@@ -1,6 +1,9 @@
 use super::super::super::subject::MatchupSubject;
 use super::view::WeakMatchupHostView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct WeakMatchupHostModel {
@@ -25,10 +28,10 @@ impl From<&WeakMatchupHostView> for WeakMatchupHostModel {
     }
 }
 
-impl ddd::Layered for WeakMatchupHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for WeakMatchupHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for WeakMatchupHostModel {
+impl Model for WeakMatchupHostModel {
     type View = WeakMatchupHostView;
 }

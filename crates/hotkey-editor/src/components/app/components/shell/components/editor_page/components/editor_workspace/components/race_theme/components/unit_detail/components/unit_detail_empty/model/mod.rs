@@ -1,5 +1,8 @@
 use super::view::UnitDetailEmptyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitDetailEmptyModel {
@@ -14,10 +17,10 @@ impl From<&UnitDetailEmptyView> for UnitDetailEmptyModel {
     }
 }
 
-impl ddd::Layered for UnitDetailEmptyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailEmptyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailEmptyModel {
+impl Model for UnitDetailEmptyModel {
     type View = UnitDetailEmptyView;
 }

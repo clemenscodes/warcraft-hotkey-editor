@@ -1,5 +1,8 @@
 use super::view::UnitDetailButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitDetailButtonModel {
@@ -14,10 +17,10 @@ impl From<&UnitDetailButtonView> for UnitDetailButtonModel {
     }
 }
 
-impl ddd::Layered for UnitDetailButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailButtonModel {
+impl Model for UnitDetailButtonModel {
     type View = UnitDetailButtonView;
 }

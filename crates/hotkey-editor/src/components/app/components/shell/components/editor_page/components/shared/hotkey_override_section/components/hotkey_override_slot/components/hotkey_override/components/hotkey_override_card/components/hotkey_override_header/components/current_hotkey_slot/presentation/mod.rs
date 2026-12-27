@@ -1,6 +1,9 @@
 use dioxus::prelude::*;
 
 use super::model::CurrentHotkeySlotModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct HotkeySlotKeyCell {
     pub(super) label: String,
@@ -59,10 +62,10 @@ impl From<&CurrentHotkeySlotModel> for CurrentHotkeySlotDispatch {
     }
 }
 
-impl ddd::Layered for CurrentHotkeySlotDispatch {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CurrentHotkeySlotDispatch {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CurrentHotkeySlotDispatch {
+impl Presentation for CurrentHotkeySlotDispatch {
     type Model = CurrentHotkeySlotModel;
 }

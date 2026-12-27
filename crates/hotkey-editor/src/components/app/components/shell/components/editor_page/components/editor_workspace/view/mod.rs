@@ -2,15 +2,18 @@ use super::EditorWorkspace;
 use super::model::EditorWorkspaceModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorWorkspaceView;
 
-impl ddd::Layered for EditorWorkspaceView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EditorWorkspaceView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for EditorWorkspaceView {}
+impl View for EditorWorkspaceView {}
 
 impl Render for EditorWorkspaceView {
     type Model = EditorWorkspaceModel;
@@ -21,3 +24,9 @@ impl Render for EditorWorkspaceView {
         }
     }
 }
+
+impl ddd::Layered for EditorWorkspaceView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for EditorWorkspaceView {}

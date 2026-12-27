@@ -1,4 +1,7 @@
 use super::model::CollisionKindTabModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 /// The tab as drawn. A tab names its kind by the first word of the breadcrumb
 /// label ("Cross", "Intra", "Hotkey"): the page already says these are
@@ -8,11 +11,11 @@ pub(super) struct CollisionKindTabPresentation {
     pub(super) current: &'static str,
 }
 
-impl ddd::Layered for CollisionKindTabPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionKindTabPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CollisionKindTabPresentation {
+impl Presentation for CollisionKindTabPresentation {
     type Model = CollisionKindTabModel;
 }
 

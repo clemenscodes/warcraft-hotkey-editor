@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct HelpSectionTitleView {
     pub title: String,
 }
 
-impl ddd::Layered for HelpSectionTitleView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpSectionTitleView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HelpSectionTitleView {}
+impl View for HelpSectionTitleView {}

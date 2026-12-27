@@ -1,5 +1,8 @@
 use super::view::OpenSearchScopeTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct OpenSearchScopeTriggerModel {
@@ -15,10 +18,10 @@ impl From<&OpenSearchScopeTriggerView> for OpenSearchScopeTriggerModel {
     }
 }
 
-impl ddd::Layered for OpenSearchScopeTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for OpenSearchScopeTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for OpenSearchScopeTriggerModel {
+impl Model for OpenSearchScopeTriggerModel {
     type View = OpenSearchScopeTriggerView;
 }

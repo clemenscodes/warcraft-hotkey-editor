@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::editor_page::componen
 use dioxus::prelude::*;
 use warcraft_api::DefenseType;
 use warcraft_api::{ArmorFigure as Armor, EffectiveHitPoints, Evasion};
+use stack_domain_driven_design_core::presentation::Presentation;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 pub(super) struct DefenseFigures {
     pub(super) icon_src: Asset,
@@ -34,10 +37,10 @@ impl From<&DefenseStatsModel> for DefenseFigures {
     }
 }
 
-impl ddd::Layered for DefenseFigures {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DefenseFigures {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for DefenseFigures {
+impl Presentation for DefenseFigures {
     type Model = DefenseStatsModel;
 }

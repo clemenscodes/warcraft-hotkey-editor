@@ -2,6 +2,9 @@ use super::view::HotkeyAltPositionPickerGridAnchorView;
 use dioxus::prelude::*;
 
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::unit_detail::components::unit_detail_body::components::unit_detail_row::components::shared::grid_editors::shared::grid_editor::GridEditorView;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyAltPositionPickerGridAnchorModel {
@@ -21,10 +24,10 @@ impl From<&HotkeyAltPositionPickerGridAnchorView> for HotkeyAltPositionPickerGri
     }
 }
 
-impl ddd::Layered for HotkeyAltPositionPickerGridAnchorModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyAltPositionPickerGridAnchorModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyAltPositionPickerGridAnchorModel {
+impl Model for HotkeyAltPositionPickerGridAnchorModel {
     type View = HotkeyAltPositionPickerGridAnchorView;
 }

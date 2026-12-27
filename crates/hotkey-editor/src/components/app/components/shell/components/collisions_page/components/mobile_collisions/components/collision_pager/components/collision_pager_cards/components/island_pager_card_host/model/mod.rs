@@ -1,6 +1,9 @@
 use super::view::IslandPagerCardHostView;
 use crate::components::app::components::shell::components::collisions_page::presentation::IslandView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct IslandPagerCardHostModel {
@@ -14,10 +17,10 @@ impl From<&IslandPagerCardHostView> for IslandPagerCardHostModel {
     }
 }
 
-impl ddd::Layered for IslandPagerCardHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandPagerCardHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandPagerCardHostModel {
+impl Model for IslandPagerCardHostModel {
     type View = IslandPagerCardHostView;
 }

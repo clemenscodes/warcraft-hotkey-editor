@@ -1,5 +1,8 @@
 use super::view::ConflictDetailUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictDetailUnitModel {
@@ -24,10 +27,10 @@ impl From<&ConflictDetailUnitView> for ConflictDetailUnitModel {
     }
 }
 
-impl ddd::Layered for ConflictDetailUnitModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictDetailUnitModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictDetailUnitModel {
+impl Model for ConflictDetailUnitModel {
     type View = ConflictDetailUnitView;
 }

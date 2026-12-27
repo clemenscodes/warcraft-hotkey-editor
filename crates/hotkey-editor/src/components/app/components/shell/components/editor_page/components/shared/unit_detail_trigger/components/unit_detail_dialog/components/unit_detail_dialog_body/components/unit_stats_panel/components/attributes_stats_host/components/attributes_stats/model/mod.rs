@@ -1,5 +1,8 @@
 use super::view::AttributesStatsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::HeroStatistics;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&AttributesStatsView> for AttributesStatsModel {
     }
 }
 
-impl ddd::Layered for AttributesStatsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttributesStatsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AttributesStatsModel {
+impl Model for AttributesStatsModel {
     type View = AttributesStatsView;
 }

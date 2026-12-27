@@ -1,5 +1,8 @@
 use super::view::InteractiveSurfaceView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct InteractiveSurfaceModel {
@@ -35,10 +38,10 @@ impl From<&InteractiveSurfaceView> for InteractiveSurfaceModel {
     }
 }
 
-impl ddd::Layered for InteractiveSurfaceModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InteractiveSurfaceModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for InteractiveSurfaceModel {
+impl Model for InteractiveSurfaceModel {
     type View = InteractiveSurfaceView;
 }

@@ -1,4 +1,7 @@
 use super::BreadcrumbView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct BreadcrumbsView {
@@ -6,8 +9,8 @@ pub struct BreadcrumbsView {
     pub aria_label: &'static str,
 }
 
-impl ddd::Layered for BreadcrumbsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BreadcrumbsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for BreadcrumbsView {}
+impl View for BreadcrumbsView {}

@@ -1,5 +1,8 @@
 use super::view::StrengthRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::AttributeStatistic;
 
 #[derive(Props, Clone, PartialEq)]
@@ -21,10 +24,10 @@ impl From<&StrengthRowView> for StrengthRowModel {
     }
 }
 
-impl ddd::Layered for StrengthRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StrengthRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for StrengthRowModel {
+impl Model for StrengthRowModel {
     type View = StrengthRowView;
 }

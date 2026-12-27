@@ -1,5 +1,8 @@
 use super::view::ConflictAbilityTriggerView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictAbilityTriggerModel {
@@ -24,10 +27,10 @@ impl From<&ConflictAbilityTriggerView> for ConflictAbilityTriggerModel {
     }
 }
 
-impl ddd::Layered for ConflictAbilityTriggerModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictAbilityTriggerModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictAbilityTriggerModel {
+impl Model for ConflictAbilityTriggerModel {
     type View = ConflictAbilityTriggerView;
 }

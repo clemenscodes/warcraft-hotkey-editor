@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct MutedManaRegenGainView {
     pub text: String,
 }
 
-impl ddd::Layered for MutedManaRegenGainView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MutedManaRegenGainView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MutedManaRegenGainView {}
+impl View for MutedManaRegenGainView {}

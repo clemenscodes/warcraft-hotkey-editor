@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysListEntryLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemHotkeysListEntryLabelModel {
@@ -14,10 +17,10 @@ impl From<&SystemHotkeysListEntryLabelView> for SystemHotkeysListEntryLabelModel
     }
 }
 
-impl ddd::Layered for SystemHotkeysListEntryLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysListEntryLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysListEntryLabelModel {
+impl Model for SystemHotkeysListEntryLabelModel {
     type View = SystemHotkeysListEntryLabelView;
 }

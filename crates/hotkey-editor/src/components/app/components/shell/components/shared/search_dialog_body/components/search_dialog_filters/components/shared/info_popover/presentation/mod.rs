@@ -1,6 +1,9 @@
 use super::model::InfoPopoverModel;
 use crate::components::app::components::shell::components::shared::exit_presence::use_exit_presence;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct InfoPopoverPresentation {
     pub(super) text: &'static str,
@@ -36,10 +39,10 @@ pub(super) fn use_info_popover(props: &InfoPopoverModel) -> InfoPopoverPresentat
     }
 }
 
-impl ddd::Layered for InfoPopoverPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InfoPopoverPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for InfoPopoverPresentation {
+impl Presentation for InfoPopoverPresentation {
     type Model = InfoPopoverModel;
 }

@@ -1,3 +1,7 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct MutedHitPointsRegenGainView {
     pub text: String,
@@ -5,8 +9,8 @@ pub struct MutedHitPointsRegenGainView {
     pub condition: Option<&'static str>,
 }
 
-impl ddd::Layered for MutedHitPointsRegenGainView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MutedHitPointsRegenGainView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MutedHitPointsRegenGainView {}
+impl View for MutedHitPointsRegenGainView {}

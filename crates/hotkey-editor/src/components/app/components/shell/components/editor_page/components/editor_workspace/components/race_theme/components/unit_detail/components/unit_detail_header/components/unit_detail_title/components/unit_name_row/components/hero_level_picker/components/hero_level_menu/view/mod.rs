@@ -1,12 +1,15 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HeroLevelMenuView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for HeroLevelMenuView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelMenuView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HeroLevelMenuView {}
+impl View for HeroLevelMenuView {}

@@ -1,5 +1,8 @@
 use super::view::PagerCardView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&PagerCardView> for PagerCardModel {
     }
 }
 
-impl ddd::Layered for PagerCardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PagerCardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PagerCardModel {
+impl Model for PagerCardModel {
     type View = PagerCardView;
 }

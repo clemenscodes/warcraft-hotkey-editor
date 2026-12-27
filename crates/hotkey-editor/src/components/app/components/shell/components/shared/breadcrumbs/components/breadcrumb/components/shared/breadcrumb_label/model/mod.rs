@@ -1,5 +1,8 @@
 use super::view::BreadcrumbLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct BreadcrumbLabelModel {
     #[props(into)]
@@ -13,10 +16,10 @@ impl From<&BreadcrumbLabelView> for BreadcrumbLabelModel {
     }
 }
 
-impl ddd::Layered for BreadcrumbLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for BreadcrumbLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for BreadcrumbLabelModel {
+impl Model for BreadcrumbLabelModel {
     type View = BreadcrumbLabelView;
 }

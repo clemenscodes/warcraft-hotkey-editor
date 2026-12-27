@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct RaceTabView {
@@ -7,8 +10,8 @@ pub struct RaceTabView {
     pub onkeydown: EventHandler<KeyboardEvent>,
 }
 
-impl ddd::Layered for RaceTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for RaceTabView {}
+impl View for RaceTabView {}

@@ -1,20 +1,25 @@
-use ddd::ApplicationLayer;
-use ddd::ApplicationService;
-use ddd::Layered;
-use ddd::SynchronousService;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::dispatch::Dispatch;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::service::SynchronousService;
 use warcraft_keybinds::GridLayout;
+use warcraft_keybinds::GridLayoutIdentity;
 
 use crate::repository::grid_layout_repository::GridLayoutRepository;
+use crate::services::grid_layout::commands::select_grid_layout_command::SelectGridLayoutCommand;
 
 #[derive(Clone, Copy)]
 pub struct GridLayoutService {
     layout: Signal<GridLayout>,
+    repository: GridLayoutRepository,
 }
 
 impl GridLayoutService {
     pub fn new(layout: Signal<GridLayout>) -> Self {
-        Self { layout }
+        let repository = GridLayoutRepository::new(layout);
+        Self { layout, repository }
     }
 
     pub fn layout(&self) -> ReadSignal<GridLayout> {
@@ -22,13 +27,15 @@ impl GridLayoutService {
     }
 
     pub fn select(&self, layout: GridLayout) {
-        let Ok(()) = self.commit(|current| {
-            *current = layout;
-        });
+        let command = SelectGridLayoutCommand::new(layout);
+        let identity = GridLayoutIdentity;
+        let dispatch = Dispatch::from((identity, command));
+        let dispatched = self.try_dispatch_command(dispatch);
+        dispatched.unwrap_or_default();
     }
 }
 
-impl Layered for GridLayoutService {
+impl Layer for GridLayoutService {
     type Layer = ApplicationLayer;
 }
 
@@ -37,16 +44,7 @@ impl ApplicationService for GridLayoutService {}
 impl SynchronousService<GridLayout> for GridLayoutService {
     type Repository = GridLayoutRepository;
 
-    fn repository(&self) -> Self::Repository {
-        GridLayoutRepository
-    }
-
-    fn snapshot(&self) -> GridLayout {
-        *self.layout.peek()
-    }
-
-    fn replace(&self, aggregate: GridLayout) {
-        let mut layout_signal = self.layout;
-        layout_signal.set(aggregate);
+    fn repository(&self) -> &Self::Repository {
+        &self.repository
     }
 }

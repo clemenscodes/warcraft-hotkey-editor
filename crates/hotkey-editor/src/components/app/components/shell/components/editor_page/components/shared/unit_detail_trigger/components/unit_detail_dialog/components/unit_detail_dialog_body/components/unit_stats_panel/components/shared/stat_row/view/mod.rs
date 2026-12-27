@@ -1,4 +1,7 @@
 use super::super::stat_figure::StatFigure;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct StatRowView<Figure: StatFigure> {
@@ -6,8 +9,8 @@ pub struct StatRowView<Figure: StatFigure> {
     pub value: Figure,
 }
 
-impl<Figure: StatFigure> ddd::Layered for StatRowView<Figure> {
-    type Layer = ddd::PresentationLayer;
+impl<Figure: StatFigure> Layer for StatRowView<Figure> {
+    type Layer = PresentationLayer;
 }
 
-impl<Figure: StatFigure> ddd::View for StatRowView<Figure> {}
+impl<Figure: StatFigure> View for StatRowView<Figure> {}

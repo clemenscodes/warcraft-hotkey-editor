@@ -1,5 +1,8 @@
 use super::view::RaceTabView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RaceTabModel {
@@ -23,10 +26,10 @@ impl From<&RaceTabView> for RaceTabModel {
     }
 }
 
-impl ddd::Layered for RaceTabModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for RaceTabModel {
+impl Model for RaceTabModel {
     type View = RaceTabView;
 }

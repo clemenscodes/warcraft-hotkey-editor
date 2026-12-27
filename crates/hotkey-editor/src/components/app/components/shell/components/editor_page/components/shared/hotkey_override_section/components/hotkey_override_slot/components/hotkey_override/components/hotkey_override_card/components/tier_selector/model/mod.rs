@@ -1,5 +1,8 @@
 use super::view::TierSelectorView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TierSelectorModel {
@@ -26,10 +29,10 @@ impl From<&TierSelectorView> for TierSelectorModel {
     }
 }
 
-impl ddd::Layered for TierSelectorModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TierSelectorModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TierSelectorModel {
+impl Model for TierSelectorModel {
     type View = TierSelectorView;
 }

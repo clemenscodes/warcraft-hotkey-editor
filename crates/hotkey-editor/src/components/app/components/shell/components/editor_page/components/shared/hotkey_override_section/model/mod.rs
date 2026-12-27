@@ -1,6 +1,9 @@
 use super::view::HotkeyOverrideSectionView;
 use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HotkeyOverrideSectionModel {
@@ -14,10 +17,10 @@ impl From<&HotkeyOverrideSectionView> for HotkeyOverrideSectionModel {
     }
 }
 
-impl ddd::Layered for HotkeyOverrideSectionModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyOverrideSectionModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyOverrideSectionModel {
+impl Model for HotkeyOverrideSectionModel {
     type View = HotkeyOverrideSectionView;
 }

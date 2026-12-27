@@ -1,6 +1,9 @@
 use super::view::CollisionKindNavView;
 use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CollisionKindNavModel {
@@ -14,10 +17,10 @@ impl From<&CollisionKindNavView> for CollisionKindNavModel {
     }
 }
 
-impl ddd::Layered for CollisionKindNavModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionKindNavModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CollisionKindNavModel {
+impl Model for CollisionKindNavModel {
     type View = CollisionKindNavView;
 }

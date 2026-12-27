@@ -1,5 +1,8 @@
 use super::view::AltStateControlsView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct AltStateControlsModel {
@@ -32,10 +35,10 @@ impl From<&AltStateControlsView> for AltStateControlsModel {
     }
 }
 
-impl ddd::Layered for AltStateControlsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AltStateControlsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for AltStateControlsModel {
+impl Model for AltStateControlsModel {
     type View = AltStateControlsView;
 }

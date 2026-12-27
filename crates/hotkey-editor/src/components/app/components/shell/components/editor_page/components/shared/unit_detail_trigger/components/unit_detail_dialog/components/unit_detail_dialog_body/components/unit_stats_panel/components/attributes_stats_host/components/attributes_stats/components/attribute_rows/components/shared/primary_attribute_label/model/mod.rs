@@ -1,5 +1,8 @@
 use super::view::PrimaryAttributeLabelView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PrimaryAttributeLabelModel {
@@ -14,10 +17,10 @@ impl From<&PrimaryAttributeLabelView> for PrimaryAttributeLabelModel {
     }
 }
 
-impl ddd::Layered for PrimaryAttributeLabelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PrimaryAttributeLabelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PrimaryAttributeLabelModel {
+impl Model for PrimaryAttributeLabelModel {
     type View = PrimaryAttributeLabelView;
 }

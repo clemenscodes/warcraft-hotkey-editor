@@ -1,5 +1,8 @@
 use super::view::DownloadInfoDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DownloadInfoDialogModel {
@@ -20,10 +23,10 @@ impl From<&DownloadInfoDialogView> for DownloadInfoDialogModel {
     }
 }
 
-impl ddd::Layered for DownloadInfoDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DownloadInfoDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DownloadInfoDialogModel {
+impl Model for DownloadInfoDialogModel {
     type View = DownloadInfoDialogView;
 }

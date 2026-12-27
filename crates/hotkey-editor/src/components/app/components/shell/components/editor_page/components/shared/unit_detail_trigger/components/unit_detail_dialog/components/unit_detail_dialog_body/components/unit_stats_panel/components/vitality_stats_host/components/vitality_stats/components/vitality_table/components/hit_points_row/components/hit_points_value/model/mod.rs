@@ -1,5 +1,8 @@
 use super::view::HitPointsValueView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::HitPoints;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&HitPointsValueView> for HitPointsValueModel {
     }
 }
 
-impl ddd::Layered for HitPointsValueModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HitPointsValueModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HitPointsValueModel {
+impl Model for HitPointsValueModel {
     type View = HitPointsValueView;
 }

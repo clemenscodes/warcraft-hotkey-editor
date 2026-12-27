@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct PagerCardNameView {
     pub name: String,
 }
 
-impl ddd::Layered for PagerCardNameView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PagerCardNameView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PagerCardNameView {}
+impl View for PagerCardNameView {}

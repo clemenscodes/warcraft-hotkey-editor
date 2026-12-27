@@ -1,5 +1,8 @@
 use super::view::SystemHotkeysDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SystemHotkeysDialogModel {
@@ -20,10 +23,10 @@ impl From<&SystemHotkeysDialogView> for SystemHotkeysDialogModel {
     }
 }
 
-impl ddd::Layered for SystemHotkeysDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SystemHotkeysDialogModel {
+impl Model for SystemHotkeysDialogModel {
     type View = SystemHotkeysDialogView;
 }

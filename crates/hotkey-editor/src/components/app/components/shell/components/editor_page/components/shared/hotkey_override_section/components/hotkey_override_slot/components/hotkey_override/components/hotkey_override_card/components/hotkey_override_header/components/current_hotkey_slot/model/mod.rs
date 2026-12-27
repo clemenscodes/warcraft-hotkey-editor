@@ -1,5 +1,8 @@
 use super::view::CurrentHotkeySlotView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CurrentHotkeySlotModel {
@@ -47,10 +50,10 @@ impl From<&CurrentHotkeySlotView> for CurrentHotkeySlotModel {
     }
 }
 
-impl ddd::Layered for CurrentHotkeySlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CurrentHotkeySlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CurrentHotkeySlotModel {
+impl Model for CurrentHotkeySlotModel {
     type View = CurrentHotkeySlotView;
 }

@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::{HitPoints, HitPointsRegen, Mana, ManaRegen};
 
 #[derive(Clone, PartialEq)]
@@ -8,8 +11,8 @@ pub struct VitalityStatsHostView {
     pub mana_regen: ManaRegen,
 }
 
-impl ddd::Layered for VitalityStatsHostView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for VitalityStatsHostView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for VitalityStatsHostView {}
+impl View for VitalityStatsHostView {}

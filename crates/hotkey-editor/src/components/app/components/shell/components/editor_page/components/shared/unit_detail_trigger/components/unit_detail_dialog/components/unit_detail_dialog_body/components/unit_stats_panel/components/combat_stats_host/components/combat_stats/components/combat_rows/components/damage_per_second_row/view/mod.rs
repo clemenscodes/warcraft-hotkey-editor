@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::DamagePerSecond;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct DamagePerSecondRowView {
     pub value: Option<DamagePerSecond>,
 }
 
-impl ddd::Layered for DamagePerSecondRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DamagePerSecondRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for DamagePerSecondRowView {}
+impl View for DamagePerSecondRowView {}

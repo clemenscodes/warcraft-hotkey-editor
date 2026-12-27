@@ -1,6 +1,9 @@
 use super::view::ConflictPanelView;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_card_model::ConflictCardModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictPanelModel {
@@ -14,10 +17,10 @@ impl From<&ConflictPanelView> for ConflictPanelModel {
     }
 }
 
-impl ddd::Layered for ConflictPanelModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictPanelModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictPanelModel {
+impl Model for ConflictPanelModel {
     type View = ConflictPanelView;
 }

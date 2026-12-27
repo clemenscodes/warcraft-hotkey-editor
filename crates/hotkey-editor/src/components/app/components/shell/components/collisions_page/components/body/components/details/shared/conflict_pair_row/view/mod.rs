@@ -1,12 +1,15 @@
 use super::state::AbilityPair;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct ConflictPairRowView {
     pub pair: Option<AbilityPair>,
 }
 
-impl ddd::Layered for ConflictPairRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictPairRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for ConflictPairRowView {}
+impl View for ConflictPairRowView {}

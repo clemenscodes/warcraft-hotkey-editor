@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::Race;
 
 #[derive(Clone, PartialEq)]
@@ -7,8 +10,8 @@ pub struct RaceTabsView {
     pub on_select: EventHandler<Race>,
 }
 
-impl ddd::Layered for RaceTabsView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for RaceTabsView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for RaceTabsView {}
+impl View for RaceTabsView {}

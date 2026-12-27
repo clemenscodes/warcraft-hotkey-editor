@@ -1,6 +1,9 @@
 use super::model::LayoutTileModel;
 use crate::components::app::components::shell::components::shared::editable_keycap::EditableKeycapState;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct LayoutTilePresentation {
     pub(super) label: String,
@@ -33,10 +36,10 @@ impl From<&LayoutTileModel> for LayoutTilePresentation {
     }
 }
 
-impl ddd::Layered for LayoutTilePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutTilePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for LayoutTilePresentation {
+impl Presentation for LayoutTilePresentation {
     type Model = LayoutTileModel;
 }

@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct TierStepperView {
@@ -7,8 +10,8 @@ pub struct TierStepperView {
     pub on_next: EventHandler<()>,
 }
 
-impl ddd::Layered for TierStepperView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TierStepperView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for TierStepperView {}
+impl View for TierStepperView {}

@@ -1,6 +1,9 @@
 use super::view::KeyPickerBoardHostView;
 use crate::components::app::components::shell::components::shared::key_picker_board::KeyColumn;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Props, Clone, PartialEq)]
@@ -25,10 +28,10 @@ impl From<&KeyPickerBoardHostView> for KeyPickerBoardHostModel {
     }
 }
 
-impl ddd::Layered for KeyPickerBoardHostModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerBoardHostModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for KeyPickerBoardHostModel {
+impl Model for KeyPickerBoardHostModel {
     type View = KeyPickerBoardHostView;
 }

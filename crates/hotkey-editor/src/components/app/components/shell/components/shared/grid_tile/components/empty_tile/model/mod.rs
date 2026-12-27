@@ -1,6 +1,9 @@
 use super::super::super::GridTileState;
 use super::view::EmptyTileView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct EmptyTileModel {
@@ -21,10 +24,10 @@ impl From<&EmptyTileView> for EmptyTileModel {
     }
 }
 
-impl ddd::Layered for EmptyTileModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EmptyTileModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for EmptyTileModel {
+impl Model for EmptyTileModel {
     type View = EmptyTileView;
 }

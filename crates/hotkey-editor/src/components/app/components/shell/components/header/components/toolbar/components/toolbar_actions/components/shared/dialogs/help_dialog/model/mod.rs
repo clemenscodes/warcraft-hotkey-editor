@@ -1,5 +1,8 @@
 use super::view::HelpDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpDialogModel {
@@ -20,10 +23,10 @@ impl From<&HelpDialogView> for HelpDialogModel {
     }
 }
 
-impl ddd::Layered for HelpDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpDialogModel {
+impl Model for HelpDialogModel {
     type View = HelpDialogView;
 }

@@ -1,5 +1,8 @@
 use super::view::LayoutIntroLineView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LayoutIntroLineModel {
@@ -13,10 +16,10 @@ impl From<&LayoutIntroLineView> for LayoutIntroLineModel {
     }
 }
 
-impl ddd::Layered for LayoutIntroLineModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for LayoutIntroLineModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for LayoutIntroLineModel {
+impl Model for LayoutIntroLineModel {
     type View = LayoutIntroLineView;
 }

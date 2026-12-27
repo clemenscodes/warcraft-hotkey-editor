@@ -1,5 +1,8 @@
 use super::model::UnitCardIconModel;
 use crate::components::app::components::shell::components::shared::framed_icon::IconRadius;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct UnitCardIconPresentation {
     pub(super) src: Option<String>,
@@ -29,10 +32,10 @@ impl From<&UnitCardIconModel> for UnitCardIconPresentation {
     }
 }
 
-impl ddd::Layered for UnitCardIconPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitCardIconPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitCardIconPresentation {
+impl Presentation for UnitCardIconPresentation {
     type Model = UnitCardIconModel;
 }

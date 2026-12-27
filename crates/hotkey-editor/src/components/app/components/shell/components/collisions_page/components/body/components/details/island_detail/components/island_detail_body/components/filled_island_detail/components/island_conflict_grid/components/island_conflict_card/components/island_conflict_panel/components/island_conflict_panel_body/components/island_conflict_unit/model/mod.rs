@@ -1,5 +1,8 @@
 use super::view::IslandConflictUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -25,10 +28,10 @@ impl From<&IslandConflictUnitView> for IslandConflictUnitModel {
     }
 }
 
-impl ddd::Layered for IslandConflictUnitModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IslandConflictUnitModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for IslandConflictUnitModel {
+impl Model for IslandConflictUnitModel {
     type View = IslandConflictUnitView;
 }

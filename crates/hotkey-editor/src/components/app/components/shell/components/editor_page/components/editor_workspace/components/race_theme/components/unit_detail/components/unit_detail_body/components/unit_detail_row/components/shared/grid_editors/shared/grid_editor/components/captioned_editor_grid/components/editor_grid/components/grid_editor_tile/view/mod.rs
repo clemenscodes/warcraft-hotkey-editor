@@ -2,6 +2,9 @@ use crate::components::app::components::shell::components::editor_page::componen
 use crate::components::app::components::shell::components::shared::grid_tile::GridTileState;
 use dioxus::prelude::*;
 use warcraft_keybinds::{GridCoordinate, HotkeyToken};
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct GridEditorTileView {
@@ -25,8 +28,8 @@ pub struct GridEditorTileView {
     pub ondoubleclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for GridEditorTileView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for GridEditorTileView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for GridEditorTileView {}
+impl View for GridEditorTileView {}

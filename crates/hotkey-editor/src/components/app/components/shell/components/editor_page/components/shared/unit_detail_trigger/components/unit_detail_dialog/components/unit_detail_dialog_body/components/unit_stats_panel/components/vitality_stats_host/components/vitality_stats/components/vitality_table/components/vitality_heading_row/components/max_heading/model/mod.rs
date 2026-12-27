@@ -1,5 +1,8 @@
 use super::view::MaxHeadingView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MaxHeadingModel {
@@ -13,10 +16,10 @@ impl From<&MaxHeadingView> for MaxHeadingModel {
     }
 }
 
-impl ddd::Layered for MaxHeadingModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MaxHeadingModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MaxHeadingModel {
+impl Model for MaxHeadingModel {
     type View = MaxHeadingView;
 }

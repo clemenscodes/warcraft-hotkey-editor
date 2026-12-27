@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::resolve_page::present
     MoveSection, UnresolvedView,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ResolvePagerCardsModel {
@@ -23,10 +26,10 @@ impl From<&ResolvePagerCardsView> for ResolvePagerCardsModel {
     }
 }
 
-impl ddd::Layered for ResolvePagerCardsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ResolvePagerCardsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ResolvePagerCardsModel {
+impl Model for ResolvePagerCardsModel {
     type View = ResolvePagerCardsView;
 }

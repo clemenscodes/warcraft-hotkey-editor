@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct PopoverActiveCategoryTabView {
@@ -6,8 +9,8 @@ pub struct PopoverActiveCategoryTabView {
     pub on_click: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for PopoverActiveCategoryTabView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PopoverActiveCategoryTabView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for PopoverActiveCategoryTabView {}
+impl View for PopoverActiveCategoryTabView {}

@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpSegment;
+use stack_domain_driven_design_core::view::View;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct HelpWorkflowView {
     pub steps: &'static [&'static [HelpSegment]],
 }
 
-impl ddd::Layered for HelpWorkflowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpWorkflowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for HelpWorkflowView {}
+impl View for HelpWorkflowView {}

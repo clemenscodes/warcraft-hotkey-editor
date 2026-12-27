@@ -1,5 +1,8 @@
 use super::view::HotkeyAltPositionPickerDialogView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -32,10 +35,10 @@ impl From<&HotkeyAltPositionPickerDialogView> for HotkeyAltPositionPickerDialogM
     }
 }
 
-impl ddd::Layered for HotkeyAltPositionPickerDialogModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HotkeyAltPositionPickerDialogModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HotkeyAltPositionPickerDialogModel {
+impl Model for HotkeyAltPositionPickerDialogModel {
     type View = HotkeyAltPositionPickerDialogView;
 }

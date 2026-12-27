@@ -1,6 +1,9 @@
 use super::view::BodyView;
 use super::view::ContentModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct BodyModel {
@@ -12,6 +15,14 @@ impl From<&BodyView> for BodyModel {
         let BodyView { content } = view.clone();
         Self { content }
     }
+}
+
+impl Layer for BodyModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for BodyModel {
+    type View = BodyView;
 }
 
 impl ddd::Layered for BodyModel {

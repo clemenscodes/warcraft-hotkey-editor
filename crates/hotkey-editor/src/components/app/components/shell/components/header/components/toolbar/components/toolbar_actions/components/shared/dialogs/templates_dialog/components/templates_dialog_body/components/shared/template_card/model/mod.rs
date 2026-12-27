@@ -1,5 +1,8 @@
 use super::view::TemplateCardView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::ResolvedTemplate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -27,10 +30,10 @@ impl From<&TemplateCardView> for TemplateCardModel {
     }
 }
 
-impl ddd::Layered for TemplateCardModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplateCardModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for TemplateCardModel {
+impl Model for TemplateCardModel {
     type View = TemplateCardView;
 }

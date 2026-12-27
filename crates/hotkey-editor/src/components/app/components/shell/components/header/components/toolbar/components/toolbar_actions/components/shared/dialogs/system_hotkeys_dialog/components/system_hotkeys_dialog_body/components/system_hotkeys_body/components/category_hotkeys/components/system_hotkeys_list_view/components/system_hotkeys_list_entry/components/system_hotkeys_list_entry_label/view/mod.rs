@@ -1,10 +1,14 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct SystemHotkeysListEntryLabelView {
     pub text: String,
 }
 
-impl ddd::Layered for SystemHotkeysListEntryLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SystemHotkeysListEntryLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SystemHotkeysListEntryLabelView {}
+impl View for SystemHotkeysListEntryLabelView {}

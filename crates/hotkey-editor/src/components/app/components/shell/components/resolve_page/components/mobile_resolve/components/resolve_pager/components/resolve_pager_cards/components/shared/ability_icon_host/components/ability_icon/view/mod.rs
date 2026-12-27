@@ -1,4 +1,7 @@
 use crate::services::carriers::InspectedAbility;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct AbilityIconView {
@@ -10,8 +13,8 @@ pub struct AbilityIconView {
     pub inspected: InspectedAbility,
 }
 
-impl ddd::Layered for AbilityIconView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AbilityIconView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AbilityIconView {}
+impl View for AbilityIconView {}

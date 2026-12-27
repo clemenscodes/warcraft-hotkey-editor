@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct DialogHeaderView {
@@ -6,8 +9,8 @@ pub struct DialogHeaderView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for DialogHeaderView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogHeaderView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for DialogHeaderView {}
+impl View for DialogHeaderView {}

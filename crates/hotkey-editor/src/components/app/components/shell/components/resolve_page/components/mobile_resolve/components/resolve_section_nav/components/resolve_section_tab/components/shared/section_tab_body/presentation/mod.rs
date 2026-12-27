@@ -1,5 +1,8 @@
 use super::model::SectionTabBodyModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct SectionTabBodyPresentation {
     pub(super) text: String,
@@ -26,10 +29,10 @@ impl From<&SectionTabBodyModel> for SectionTabBodyPresentation {
     }
 }
 
-impl ddd::Layered for SectionTabBodyPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SectionTabBodyPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for SectionTabBodyPresentation {
+impl Presentation for SectionTabBodyPresentation {
     type Model = SectionTabBodyModel;
 }

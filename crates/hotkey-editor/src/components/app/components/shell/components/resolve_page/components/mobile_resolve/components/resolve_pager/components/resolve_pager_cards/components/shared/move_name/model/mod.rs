@@ -1,5 +1,8 @@
 use super::view::MoveNameView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct MoveNameModel {
     #[props(into)]
@@ -14,10 +17,10 @@ impl From<&MoveNameView> for MoveNameModel {
     }
 }
 
-impl ddd::Layered for MoveNameModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveNameModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MoveNameModel {
+impl Model for MoveNameModel {
     type View = MoveNameView;
 }

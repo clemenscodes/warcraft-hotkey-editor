@@ -1,5 +1,8 @@
 use super::view::ClearStateView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ClearStateModel {
@@ -13,10 +16,10 @@ impl From<&ClearStateView> for ClearStateModel {
     }
 }
 
-impl ddd::Layered for ClearStateModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ClearStateModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ClearStateModel {
+impl Model for ClearStateModel {
     type View = ClearStateView;
 }

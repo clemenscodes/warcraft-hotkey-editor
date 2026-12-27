@@ -1,5 +1,8 @@
 use super::view::PreviewGridView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::{COMMAND_GRID_TILE_COUNT, RenderedTile};
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&PreviewGridView> for PreviewGridModel {
     }
 }
 
-impl ddd::Layered for PreviewGridModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PreviewGridModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PreviewGridModel {
+impl Model for PreviewGridModel {
     type View = PreviewGridView;
 }

@@ -1,5 +1,8 @@
 use super::view::SectionTabBodyView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SectionTabBodyModel {
@@ -27,10 +30,10 @@ impl From<&SectionTabBodyView> for SectionTabBodyModel {
     }
 }
 
-impl ddd::Layered for SectionTabBodyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SectionTabBodyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for SectionTabBodyModel {
+impl Model for SectionTabBodyModel {
     type View = SectionTabBodyView;
 }

@@ -1,6 +1,9 @@
 use super::view::CollisionPagerCardsView;
 use crate::components::app::components::shell::components::collisions_page::components::body::ContentModel;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CollisionPagerCardsModel {
@@ -14,10 +17,10 @@ impl From<&CollisionPagerCardsView> for CollisionPagerCardsModel {
     }
 }
 
-impl ddd::Layered for CollisionPagerCardsModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CollisionPagerCardsModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CollisionPagerCardsModel {
+impl Model for CollisionPagerCardsModel {
     type View = CollisionPagerCardsView;
 }

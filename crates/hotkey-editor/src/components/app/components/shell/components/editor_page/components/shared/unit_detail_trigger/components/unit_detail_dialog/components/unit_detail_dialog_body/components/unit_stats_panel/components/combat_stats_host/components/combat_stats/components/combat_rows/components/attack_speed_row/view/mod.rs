@@ -1,3 +1,6 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_api::AttackSpeed;
 
 #[derive(Clone, PartialEq)]
@@ -5,8 +8,8 @@ pub struct AttackSpeedRowView {
     pub value: AttackSpeed,
 }
 
-impl ddd::Layered for AttackSpeedRowView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for AttackSpeedRowView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for AttackSpeedRowView {}
+impl View for AttackSpeedRowView {}

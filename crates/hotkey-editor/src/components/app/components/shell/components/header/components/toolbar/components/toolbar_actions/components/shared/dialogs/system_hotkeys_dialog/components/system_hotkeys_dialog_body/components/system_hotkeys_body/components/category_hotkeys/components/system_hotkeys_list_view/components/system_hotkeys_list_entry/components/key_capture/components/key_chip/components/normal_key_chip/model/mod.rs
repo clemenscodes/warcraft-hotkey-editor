@@ -1,6 +1,9 @@
 use super::view::NormalKeyChipView;
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct NormalKeyChipModel {
@@ -27,10 +30,10 @@ impl From<&NormalKeyChipView> for NormalKeyChipModel {
     }
 }
 
-impl ddd::Layered for NormalKeyChipModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for NormalKeyChipModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for NormalKeyChipModel {
+impl Model for NormalKeyChipModel {
     type View = NormalKeyChipView;
 }

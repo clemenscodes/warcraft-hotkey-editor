@@ -1,4 +1,7 @@
 use super::model::InfoToastCardModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub struct InfoToastCardPresentation {
     pub(super) title: String,
@@ -19,10 +22,10 @@ impl From<&InfoToastCardModel> for InfoToastCardPresentation {
     }
 }
 
-impl ddd::Layered for InfoToastCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for InfoToastCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for InfoToastCardPresentation {
+impl Presentation for InfoToastCardPresentation {
     type Model = InfoToastCardModel;
 }

@@ -3,6 +3,9 @@ mod title_fit;
 use super::model::DialogTitleModel;
 use dioxus::prelude::*;
 use dioxus::web::WebEventExt;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use std::cell::RefCell;
 use std::rc::Rc;
 use title_fit::TitleFit;
@@ -13,11 +16,11 @@ pub(super) struct DialogTitlePresentation {
     pub(super) onmounted: EventHandler<MountedEvent>,
 }
 
-impl ddd::Layered for DialogTitlePresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogTitlePresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for DialogTitlePresentation {
+impl Presentation for DialogTitlePresentation {
     type Model = DialogTitleModel;
 }
 

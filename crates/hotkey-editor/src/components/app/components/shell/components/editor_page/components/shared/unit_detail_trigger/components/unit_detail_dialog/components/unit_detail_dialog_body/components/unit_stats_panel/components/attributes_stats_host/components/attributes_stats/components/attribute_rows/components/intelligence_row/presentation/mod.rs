@@ -1,4 +1,7 @@
 use super::model::IntelligenceRowModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::PrimaryAttribute;
 use warcraft_api::{AttributeStatistic, Gain};
 
@@ -20,10 +23,10 @@ pub(super) fn use_intelligence_row(props: &IntelligenceRowModel) -> Intelligence
     }
 }
 
-impl ddd::Layered for IntelligenceRowPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for IntelligenceRowPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for IntelligenceRowPresentation {
+impl Presentation for IntelligenceRowPresentation {
     type Model = IntelligenceRowModel;
 }

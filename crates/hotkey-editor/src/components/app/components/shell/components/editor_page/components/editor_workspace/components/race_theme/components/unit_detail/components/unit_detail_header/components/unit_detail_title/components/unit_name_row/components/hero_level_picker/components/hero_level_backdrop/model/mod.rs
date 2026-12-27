@@ -1,5 +1,8 @@
 use super::view::HeroLevelBackdropView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HeroLevelBackdropModel {
@@ -13,10 +16,10 @@ impl From<&HeroLevelBackdropView> for HeroLevelBackdropModel {
     }
 }
 
-impl ddd::Layered for HeroLevelBackdropModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HeroLevelBackdropModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HeroLevelBackdropModel {
+impl Model for HeroLevelBackdropModel {
     type View = HeroLevelBackdropView;
 }

@@ -1,5 +1,8 @@
 use super::view::FightNameButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Props, Clone, PartialEq)]
@@ -28,10 +31,10 @@ impl From<&FightNameButtonView> for FightNameButtonModel {
     }
 }
 
-impl ddd::Layered for FightNameButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FightNameButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FightNameButtonModel {
+impl Model for FightNameButtonModel {
     type View = FightNameButtonView;
 }

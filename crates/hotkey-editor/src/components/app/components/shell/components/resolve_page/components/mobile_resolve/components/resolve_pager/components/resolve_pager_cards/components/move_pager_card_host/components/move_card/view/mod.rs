@@ -1,12 +1,15 @@
 use crate::components::app::components::shell::components::resolve_page::presentation::MoveView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct MoveCardView {
     pub move_view: MoveView,
 }
 
-impl ddd::Layered for MoveCardView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MoveCardView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for MoveCardView {}
+impl View for MoveCardView {}

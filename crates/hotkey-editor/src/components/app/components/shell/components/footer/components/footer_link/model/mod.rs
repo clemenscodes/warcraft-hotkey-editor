@@ -1,5 +1,8 @@
 use super::view::FooterLinkView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FooterLinkModel {
@@ -15,10 +18,10 @@ impl From<&FooterLinkView> for FooterLinkModel {
     }
 }
 
-impl ddd::Layered for FooterLinkModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FooterLinkModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FooterLinkModel {
+impl Model for FooterLinkModel {
     type View = FooterLinkView;
 }

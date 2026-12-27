@@ -1,6 +1,9 @@
 use super::super::super::GridTileState;
 use super::view::FilledTileView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct FilledTileModel {
@@ -30,10 +33,10 @@ impl From<&FilledTileView> for FilledTileModel {
     }
 }
 
-impl ddd::Layered for FilledTileModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for FilledTileModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for FilledTileModel {
+impl Model for FilledTileModel {
     type View = FilledTileView;
 }

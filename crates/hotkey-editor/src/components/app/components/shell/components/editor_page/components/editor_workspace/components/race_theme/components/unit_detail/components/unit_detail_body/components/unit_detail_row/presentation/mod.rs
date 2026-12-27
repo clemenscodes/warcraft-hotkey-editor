@@ -1,5 +1,8 @@
 use super::model::UnitDetailRowModel;
 use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use std::rc::Rc;
 use warcraft_api::WarcraftObjectId;
 use warcraft_keybinds::GridSlotId;
@@ -33,10 +36,10 @@ impl From<&UnitDetailRowModel> for UnitDetailRowPresentation {
     }
 }
 
-impl ddd::Layered for UnitDetailRowPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailRowPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for UnitDetailRowPresentation {
+impl Presentation for UnitDetailRowPresentation {
     type Model = UnitDetailRowModel;
 }

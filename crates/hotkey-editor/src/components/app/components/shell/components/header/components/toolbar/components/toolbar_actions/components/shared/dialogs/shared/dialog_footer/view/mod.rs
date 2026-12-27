@@ -2,6 +2,9 @@ use super::DialogFooter;
 use super::model::DialogFooterModel;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct DialogFooterView {
@@ -9,11 +12,11 @@ pub struct DialogFooterView {
     pub onclick: EventHandler<MouseEvent>,
 }
 
-impl ddd::Layered for DialogFooterView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogFooterView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for DialogFooterView {}
+impl View for DialogFooterView {}
 
 impl Render for DialogFooterView {
     type Model = DialogFooterModel;
@@ -29,3 +32,9 @@ impl Render for DialogFooterView {
         }
     }
 }
+
+impl ddd::Layered for DialogFooterView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for DialogFooterView {}

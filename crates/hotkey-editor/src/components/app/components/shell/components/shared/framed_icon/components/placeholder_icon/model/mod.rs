@@ -1,5 +1,8 @@
 use super::view::PlaceholderIconView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct PlaceholderIconModel {
@@ -15,10 +18,10 @@ impl From<&PlaceholderIconView> for PlaceholderIconModel {
     }
 }
 
-impl ddd::Layered for PlaceholderIconModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for PlaceholderIconModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for PlaceholderIconModel {
+impl Model for PlaceholderIconModel {
     type View = PlaceholderIconView;
 }

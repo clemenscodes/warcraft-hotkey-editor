@@ -1,5 +1,8 @@
 use super::view::DialogFooterButtonView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct DialogFooterButtonModel {
@@ -15,10 +18,10 @@ impl From<&DialogFooterButtonView> for DialogFooterButtonModel {
     }
 }
 
-impl ddd::Layered for DialogFooterButtonModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for DialogFooterButtonModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for DialogFooterButtonModel {
+impl Model for DialogFooterButtonModel {
     type View = DialogFooterButtonView;
 }

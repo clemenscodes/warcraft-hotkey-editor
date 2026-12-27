@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct NarrowKeySlotModel {
@@ -39,10 +42,10 @@ impl From<&NarrowKeySlotView> for NarrowKeySlotModel {
     }
 }
 
-impl ddd::Layered for NarrowKeySlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for NarrowKeySlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for NarrowKeySlotModel {
+impl Model for NarrowKeySlotModel {
     type View = NarrowKeySlotView;
 }

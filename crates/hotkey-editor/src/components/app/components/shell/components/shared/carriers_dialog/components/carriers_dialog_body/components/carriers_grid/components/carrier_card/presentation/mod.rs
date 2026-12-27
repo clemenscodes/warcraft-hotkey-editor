@@ -37,6 +37,9 @@ impl From<CarrierCardInputs> for CarrierCardPresentation {
 }
 use super::model::CarrierCardModel;
 use crate::services::navigation::context::use_view_navigation;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 
 pub(super) fn use_carrier_card(props: &CarrierCardModel) -> CarrierCardPresentation {
     let view_navigation = use_view_navigation();
@@ -48,10 +51,10 @@ pub(super) fn use_carrier_card(props: &CarrierCardModel) -> CarrierCardPresentat
     CarrierCardPresentation::from(inputs)
 }
 
-impl ddd::Layered for CarrierCardPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CarrierCardPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for CarrierCardPresentation {
+impl Presentation for CarrierCardPresentation {
     type Model = CarrierCardModel;
 }

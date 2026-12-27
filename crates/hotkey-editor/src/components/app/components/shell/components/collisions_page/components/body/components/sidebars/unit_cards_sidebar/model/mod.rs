@@ -1,6 +1,9 @@
 use super::view::UnitCardsSidebarView;
 use crate::components::app::components::shell::components::collisions_page::presentation::CollisionUnitView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitCardsSidebarModel<Conflict: Clone + PartialEq + 'static> {
@@ -16,10 +19,10 @@ impl<Conflict: Clone + PartialEq + 'static> From<&UnitCardsSidebarView<Conflict>
     }
 }
 
-impl<Conflict: Clone + PartialEq + 'static> ddd::Layered for UnitCardsSidebarModel<Conflict> {
-    type Layer = ddd::PresentationLayer;
+impl<Conflict: Clone + PartialEq + 'static> Layer for UnitCardsSidebarModel<Conflict> {
+    type Layer = PresentationLayer;
 }
 
-impl<Conflict: Clone + PartialEq + 'static> ddd::Model for UnitCardsSidebarModel<Conflict> {
+impl<Conflict: Clone + PartialEq + 'static> Model for UnitCardsSidebarModel<Conflict> {
     type View = UnitCardsSidebarView<Conflict>;
 }

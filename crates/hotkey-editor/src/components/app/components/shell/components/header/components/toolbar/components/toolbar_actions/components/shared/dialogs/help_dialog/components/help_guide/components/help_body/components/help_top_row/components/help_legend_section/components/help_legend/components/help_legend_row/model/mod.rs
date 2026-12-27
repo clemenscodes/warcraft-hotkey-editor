@@ -1,6 +1,9 @@
 use super::view::HelpLegendRowView;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::components::help_guide::data::HelpLegendEntry;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HelpLegendRowModel {
@@ -14,10 +17,10 @@ impl From<&HelpLegendRowView> for HelpLegendRowModel {
     }
 }
 
-impl ddd::Layered for HelpLegendRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for HelpLegendRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for HelpLegendRowModel {
+impl Model for HelpLegendRowModel {
     type View = HelpLegendRowView;
 }

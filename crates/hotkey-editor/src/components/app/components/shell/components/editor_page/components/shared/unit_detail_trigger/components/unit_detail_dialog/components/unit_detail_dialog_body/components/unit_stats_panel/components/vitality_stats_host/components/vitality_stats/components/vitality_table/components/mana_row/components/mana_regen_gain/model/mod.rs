@@ -1,5 +1,8 @@
 use super::view::ManaRegenGainView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::ManaRegen;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&ManaRegenGainView> for ManaRegenGainModel {
     }
 }
 
-impl ddd::Layered for ManaRegenGainModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ManaRegenGainModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ManaRegenGainModel {
+impl Model for ManaRegenGainModel {
     type View = ManaRegenGainView;
 }

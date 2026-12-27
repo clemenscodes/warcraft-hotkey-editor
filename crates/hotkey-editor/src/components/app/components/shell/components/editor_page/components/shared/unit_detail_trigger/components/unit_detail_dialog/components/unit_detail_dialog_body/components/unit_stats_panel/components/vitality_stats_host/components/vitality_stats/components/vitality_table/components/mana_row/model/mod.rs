@@ -1,5 +1,8 @@
 use super::view::ManaRowView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::{Mana, ManaRegen};
 
 #[derive(Props, Clone, PartialEq)]
@@ -15,10 +18,10 @@ impl From<&ManaRowView> for ManaRowModel {
     }
 }
 
-impl ddd::Layered for ManaRowModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ManaRowModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ManaRowModel {
+impl Model for ManaRowModel {
     type View = ManaRowView;
 }

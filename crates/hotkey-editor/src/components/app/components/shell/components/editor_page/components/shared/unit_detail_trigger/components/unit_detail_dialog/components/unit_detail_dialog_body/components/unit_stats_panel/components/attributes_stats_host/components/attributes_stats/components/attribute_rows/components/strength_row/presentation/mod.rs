@@ -1,4 +1,7 @@
 use super::model::StrengthRowModel;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_api::PrimaryAttribute;
 use warcraft_api::{AttributeStatistic, Gain};
 
@@ -20,10 +23,10 @@ pub(super) fn use_strength_row(props: &StrengthRowModel) -> StrengthRowPresentat
     }
 }
 
-impl ddd::Layered for StrengthRowPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for StrengthRowPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for StrengthRowPresentation {
+impl Presentation for StrengthRowPresentation {
     type Model = StrengthRowModel;
 }

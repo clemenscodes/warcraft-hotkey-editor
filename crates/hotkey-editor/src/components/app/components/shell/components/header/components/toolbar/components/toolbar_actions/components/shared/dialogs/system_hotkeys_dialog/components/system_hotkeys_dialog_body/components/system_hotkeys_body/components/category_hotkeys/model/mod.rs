@@ -1,5 +1,8 @@
 use super::view::CategoryHotkeysView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_api::SystemHotkeysCategory;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&CategoryHotkeysView> for CategoryHotkeysModel {
     }
 }
 
-impl ddd::Layered for CategoryHotkeysModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CategoryHotkeysModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CategoryHotkeysModel {
+impl Model for CategoryHotkeysModel {
     type View = CategoryHotkeysView;
 }

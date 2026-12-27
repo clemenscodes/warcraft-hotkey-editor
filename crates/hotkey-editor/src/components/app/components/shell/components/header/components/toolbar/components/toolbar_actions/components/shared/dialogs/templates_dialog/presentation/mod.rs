@@ -5,6 +5,9 @@ use crate::components::app::components::shell::components::toasts::use_toast;
 use crate::services::customkeys::context::{use_custom_keys_service, use_upload_status};
 use crate::services::customkeys::upload_status::UploadStatus;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::presentation::Presentation;
 use warcraft_keybinds::ResolvedTemplate;
 
 pub(super) struct TemplatesDialogPresentation {
@@ -13,11 +16,11 @@ pub(super) struct TemplatesDialogPresentation {
     pub(super) cards: Vec<TemplateCardView>,
 }
 
-impl ddd::Layered for TemplatesDialogPresentation {
-    type Layer = ddd::PresentationLayer;
+impl Layer for TemplatesDialogPresentation {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Presentation for TemplatesDialogPresentation {
+impl Presentation for TemplatesDialogPresentation {
     type Model = TemplatesDialogModel;
 }
 

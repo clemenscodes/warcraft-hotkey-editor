@@ -1,5 +1,8 @@
 use super::view::CoordinateView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 use warcraft_keybinds::GridCoordinate;
 
 #[derive(Props, Clone, PartialEq)]
@@ -14,10 +17,10 @@ impl From<&CoordinateView> for CoordinateModel {
     }
 }
 
-impl ddd::Layered for CoordinateModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for CoordinateModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for CoordinateModel {
+impl Model for CoordinateModel {
     type View = CoordinateView;
 }

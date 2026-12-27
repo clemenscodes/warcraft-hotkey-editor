@@ -3,6 +3,9 @@ use crate::components::app::components::shell::components::shared::tooltip::{
     TooltipAnchor, TooltipPlacement,
 };
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictKeyModel {
@@ -35,10 +38,10 @@ impl From<&ConflictKeyView> for ConflictKeyModel {
     }
 }
 
-impl ddd::Layered for ConflictKeyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictKeyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictKeyModel {
+impl Model for ConflictKeyModel {
     type View = ConflictKeyView;
 }

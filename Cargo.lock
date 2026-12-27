@@ -1478,6 +1478,7 @@ dependencies = [
  "dioxus-kit",
  "dioxus-primitives",
  "gloo-timers 0.4.0",
+ "stack_domain_driven_design_core",
  "tw-macro",
  "warcraft-api",
  "warcraft-keybinds",
@@ -2874,6 +2875,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
+name = "stack_domain_driven_design_core"
+version = "0.7.0"
+source = "git+https://github.com/clemenscodes/warcraft-data?rev=84d2127393fb3fa986be3a35df4c54688b48c8e6#84d2127393fb3fa986be3a35df4c54688b48c8e6"
+
+[[package]]
 name = "subsecond"
 version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3364,27 +3370,27 @@ dependencies = [
 [[package]]
 name = "warcraft-api"
 version = "0.7.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.11.2#3f206079eac016dd13e1296750e22ef955031c57"
+source = "git+https://github.com/clemenscodes/warcraft-data?rev=84d2127393fb3fa986be3a35df4c54688b48c8e6#84d2127393fb3fa986be3a35df4c54688b48c8e6"
 dependencies = [
- "ddd",
  "serde",
  "serde_json",
+ "stack_domain_driven_design_core",
  "warcraft-primitives",
 ]
 
 [[package]]
 name = "warcraft-keybinds"
 version = "0.7.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.11.2#3f206079eac016dd13e1296750e22ef955031c57"
+source = "git+https://github.com/clemenscodes/warcraft-data?rev=84d2127393fb3fa986be3a35df4c54688b48c8e6#84d2127393fb3fa986be3a35df4c54688b48c8e6"
 dependencies = [
- "ddd",
+ "stack_domain_driven_design_core",
  "warcraft-api",
 ]
 
 [[package]]
 name = "warcraft-primitives"
 version = "0.7.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.11.2#3f206079eac016dd13e1296750e22ef955031c57"
+source = "git+https://github.com/clemenscodes/warcraft-data?rev=84d2127393fb3fa986be3a35df4c54688b48c8e6#84d2127393fb3fa986be3a35df4c54688b48c8e6"
 dependencies = [
  "serde",
  "serde_json",

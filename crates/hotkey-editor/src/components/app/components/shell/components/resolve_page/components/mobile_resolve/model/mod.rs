@@ -4,6 +4,9 @@ use crate::components::app::components::shell::components::resolve_page::present
 };
 use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct MobileResolveModel {
@@ -40,10 +43,10 @@ impl From<&MobileResolveView> for MobileResolveModel {
     }
 }
 
-impl ddd::Layered for MobileResolveModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for MobileResolveModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for MobileResolveModel {
+impl Model for MobileResolveModel {
     type View = MobileResolveView;
 }

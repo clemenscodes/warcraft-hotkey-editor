@@ -1,4 +1,7 @@
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitListSearchInputView {
@@ -8,8 +11,8 @@ pub struct UnitListSearchInputView {
     pub on_keydown: EventHandler<KeyboardEvent>,
 }
 
-impl ddd::Layered for UnitListSearchInputView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitListSearchInputView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for UnitListSearchInputView {}
+impl View for UnitListSearchInputView {}

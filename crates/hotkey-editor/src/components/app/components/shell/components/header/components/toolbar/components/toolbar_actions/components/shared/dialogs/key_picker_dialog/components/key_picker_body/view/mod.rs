@@ -3,6 +3,9 @@ use super::model::KeyPickerBodyModel;
 use crate::components::app::components::shell::components::shared::key_picker_board::KeyColumn;
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
 use warcraft_keybinds::KeyCode;
 
 #[derive(Clone, PartialEq, Default)]
@@ -12,11 +15,11 @@ pub struct KeyPickerBodyView {
     pub on_close: EventHandler<()>,
 }
 
-impl ddd::Layered for KeyPickerBodyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for KeyPickerBodyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for KeyPickerBodyView {}
+impl View for KeyPickerBodyView {}
 
 impl Render for KeyPickerBodyView {
     type Model = KeyPickerBodyModel;
@@ -34,3 +37,9 @@ impl Render for KeyPickerBodyView {
         }
     }
 }
+
+impl ddd::Layered for KeyPickerBodyView {
+    type Layer = ddd::PresentationLayer;
+}
+
+impl ddd::View for KeyPickerBodyView {}

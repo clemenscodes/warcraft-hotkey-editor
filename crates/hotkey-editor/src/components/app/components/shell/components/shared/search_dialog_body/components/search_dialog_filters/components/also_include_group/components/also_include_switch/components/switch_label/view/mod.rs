@@ -1,11 +1,15 @@
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::view::View;
+
 #[derive(Clone, PartialEq)]
 pub struct SwitchLabelView {
     pub text: &'static str,
     pub popover_text: &'static str,
 }
 
-impl ddd::Layered for SwitchLabelView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for SwitchLabelView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for SwitchLabelView {}
+impl View for SwitchLabelView {}

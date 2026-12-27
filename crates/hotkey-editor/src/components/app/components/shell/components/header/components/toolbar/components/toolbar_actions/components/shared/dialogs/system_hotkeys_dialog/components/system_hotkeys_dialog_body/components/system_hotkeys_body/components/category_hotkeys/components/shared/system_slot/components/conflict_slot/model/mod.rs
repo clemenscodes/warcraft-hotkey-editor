@@ -1,6 +1,9 @@
 use super::view::ConflictSlotView;
 use crate::components::app::components::shell::components::shared::tooltip::TooltipPlacement;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ConflictSlotModel {
@@ -33,10 +36,10 @@ impl From<&ConflictSlotView> for ConflictSlotModel {
     }
 }
 
-impl ddd::Layered for ConflictSlotModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for ConflictSlotModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for ConflictSlotModel {
+impl Model for ConflictSlotModel {
     type View = ConflictSlotView;
 }

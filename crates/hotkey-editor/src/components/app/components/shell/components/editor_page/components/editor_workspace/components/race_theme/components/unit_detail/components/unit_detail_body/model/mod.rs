@@ -2,6 +2,9 @@ use super::view::UnitDetailBodyView;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::unit_detail::presentation::UnitCommandGridSlots;
 use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::layer::PresentationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitDetailBodyModel {
@@ -22,10 +25,10 @@ impl From<&UnitDetailBodyView> for UnitDetailBodyModel {
     }
 }
 
-impl ddd::Layered for UnitDetailBodyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for UnitDetailBodyModel {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::Model for UnitDetailBodyModel {
+impl Model for UnitDetailBodyModel {
     type View = UnitDetailBodyView;
 }
