@@ -4,8 +4,8 @@ mod view;
 pub use view::IdleBreadcrumbView;
 mod style;
 
-use super::breadcrumb_count::BreadcrumbCount;
 use super::breadcrumb_label::BreadcrumbLabel;
+use super::trail_count::TrailCount;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IdleBreadcrumbModel;
 use style::CLASS;
@@ -25,7 +25,7 @@ pub fn IdleBreadcrumb(props: IdleBreadcrumbModel) -> Element {
             BreadcrumbLabel {
                 text,
             }
-            BreadcrumbCount {
+            TrailCount {
                 count,
             }
         }

@@ -4,8 +4,8 @@ use warcraft_api::CatalogVisibility;
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::unit_catalog::UnitCatalogService;
-use crate::services::unit_catalog::queries::unit_filter_query::UnitFilterQuery;
-use crate::services::unit_catalog::queries::unit_roster_query::UnitRosterQuery;
+use hotkey_editor_application::unit_catalog::filter::UnitFilterQuery;
+use hotkey_editor_application::unit_catalog::roster::UnitRosterQuery;
 
 pub(crate) fn use_unit_catalog() -> UnitCatalogService {
     use_context()
@@ -31,7 +31,7 @@ pub(crate) fn use_unit_catalog_provider() -> UnitCatalogService {
             expand_variants: *expand_variants.read(),
         };
         let scope = search_race_scope.read().clone();
-        UnitFilterQuery::new(race, modes, query, field, visibility, scope)
+        UnitFilterQuery::from((race, modes, query, field, visibility, scope))
     });
     let listing = use_memo(move || {
         let current_filter = filter.read().clone();
@@ -42,10 +42,10 @@ pub(crate) fn use_unit_catalog_provider() -> UnitCatalogService {
             include_abilityless: *show_abilityless_units.read(),
             expand_variants: *expand_variants.read(),
         };
-        let query = UnitRosterQuery::new(visibility);
+        let query = UnitRosterQuery::from(visibility);
         query.answer()
     });
-    let service = UnitCatalogService::new(filter, listing, roster);
+    let service = UnitCatalogService::from((filter, listing, roster));
     use_context_provider(|| service);
     service
 }

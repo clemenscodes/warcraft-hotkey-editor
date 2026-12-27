@@ -5,9 +5,9 @@ mod view;
 
 pub use view::SystemHotkeysDialogBodyView;
 
+use components::category_breadcrumbs::CategoryBreadcrumbs;
 use components::inventory_drag_overlay::InventoryDragOverlay;
 use components::system_hotkeys_body::SystemHotkeysBody;
-use components::system_hotkeys_breadcrumbs::SystemHotkeysBreadcrumbs;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{SystemHotkeysDialogBodyWiring, use_system_hotkeys_dialog_body};
 use style::CLASS;
@@ -22,7 +22,7 @@ pub fn SystemHotkeysDialogBody() -> Element {
     rsx! {
         div {
             class: CLASS,
-            SystemHotkeysBreadcrumbs {
+            CategoryBreadcrumbs {
                 active_category,
             }
             SystemHotkeysBody {}

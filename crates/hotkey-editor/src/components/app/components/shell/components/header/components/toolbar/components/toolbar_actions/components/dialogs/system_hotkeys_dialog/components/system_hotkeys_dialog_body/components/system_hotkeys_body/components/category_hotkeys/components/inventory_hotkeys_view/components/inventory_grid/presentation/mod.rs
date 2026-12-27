@@ -38,7 +38,8 @@ impl DragMovePoint {
         let Some(document) = web_sys::window().and_then(|window| window.document()) else {
             return;
         };
-        let cursor_point = CursorPoint::new(cursor_horizontal_position, cursor_vertical_position);
+        let cursor_point =
+            CursorPoint::from((cursor_horizontal_position, cursor_vertical_position));
         let hit_test_point = HitTestPoint::from(cursor_point);
         let hit_test_horizontal = hit_test_point.horizontal_position();
         let hit_test_vertical = hit_test_point.vertical_position();

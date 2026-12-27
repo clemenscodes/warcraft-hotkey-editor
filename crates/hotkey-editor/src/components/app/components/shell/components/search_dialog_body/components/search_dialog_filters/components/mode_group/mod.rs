@@ -2,7 +2,7 @@ mod data;
 mod presentation;
 mod style;
 
-use super::filter_group_label::FilterGroupLabel;
+use super::group_label::GroupLabel;
 use super::segmented_control::SegmentedControl;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_mode_group;
@@ -15,7 +15,7 @@ pub fn ModeGroup() -> Element {
     rsx! {
         div {
             class: CLASS,
-            FilterGroupLabel {
+            GroupLabel {
                 label: data::LABEL,
             }
             SegmentedControl {

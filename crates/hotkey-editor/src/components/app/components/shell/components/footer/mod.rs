@@ -3,11 +3,11 @@ mod data;
 mod presentation;
 mod style;
 
-use components::footer_credit::FooterCredit;
-use components::footer_disclaimer::FooterDisclaimer;
-use components::footer_link::FooterLink;
+use components::credit_line::CreditLine;
+use components::disclaimer_text::DisclaimerText;
 use components::footer_scroll_tuck::FooterScrollTuck;
-use components::footer_separator::FooterSeparator;
+use components::separator_dot::SeparatorDot;
+use components::source_link::SourceLink;
 use components::supported_warcraft_version::SupportedWarcraftVersion;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_footer_scrolled_away;
@@ -27,27 +27,27 @@ pub fn Footer() -> Element {
     rsx! {
         footer {
             class: CLASS,
-            FooterCredit {
+            CreditLine {
                 lead,
                 tail,
                 heart,
             }
             for (index, link) in data::LINKS.iter().enumerate() {
                 if index > 0 {
-                    FooterSeparator {}
+                    SeparatorDot {}
                 }
-                FooterLink {
+                SourceLink {
                     label: link.label,
                     href: link.href,
                     icon: link.icon,
                 }
             }
-            FooterSeparator {}
+            SeparatorDot {}
             SupportedWarcraftVersion {
                 label: version_label,
                 version,
             }
-            FooterDisclaimer {
+            DisclaimerText {
                 text: data::DISCLAIMER,
             }
             if scrolled_away {

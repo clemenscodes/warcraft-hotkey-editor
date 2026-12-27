@@ -5,9 +5,9 @@ mod view;
 pub use view::InfoContentView;
 mod style;
 
-use components::info_filename::InfoFilename;
-use components::info_intro::InfoIntro;
+use components::filename_text::FilenameText;
 use components::info_warning::InfoWarning;
+use components::introduction_line::IntroductionLine;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::InfoContentModel;
 use style::CLASS;
@@ -20,10 +20,10 @@ pub fn InfoContent(props: InfoContentModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            InfoIntro {
+            IntroductionLine {
                 intro,
             }
-            InfoFilename {}
+            FilenameText {}
             InfoWarning {
                 caution,
             }

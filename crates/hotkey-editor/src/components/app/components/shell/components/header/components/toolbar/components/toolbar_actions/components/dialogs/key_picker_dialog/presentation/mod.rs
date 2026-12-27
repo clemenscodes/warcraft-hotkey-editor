@@ -4,7 +4,7 @@ use crate::components::app::components::shell::components::key_picker_board::{
     KeyCell, KeyCellState, KeyColumn, KeyWidth,
 };
 use crate::components::app::components::shell::components::tooltip::{
-    TooltipAnchor, TooltipPlacement,
+    TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{Callback, EventHandler};
 use domain_driven_design_core::layer::Layer;
@@ -21,7 +21,7 @@ impl From<LetterColumnInputs> for KeyColumn {
     fn from(inputs: LetterColumnInputs) -> Self {
         let mut column_rows: Vec<Vec<KeyCell>> = Vec::new();
         for row in &inputs.rows {
-            let tooltip_position = TooltipPlacement::Above;
+            let tooltip_position = TooltipPosition::Above;
             let last_index = row.len().saturating_sub(1);
             let mut cells: Vec<KeyCell> = Vec::new();
             for (key_index, cell) in row.iter().enumerate() {
@@ -60,12 +60,12 @@ impl From<LetterColumnInputs> for KeyColumn {
                     }
                 };
                 let pickable = !is_conflict || inputs.allow_conflict_pick;
-                let board_cell = KeyCell::new(key_code, label, width, state, pickable);
+                let board_cell = KeyCell::from((key_code, label, width, state, pickable));
                 cells.push(board_cell);
             }
             column_rows.push(cells);
         }
-        Self::new(column_rows)
+        Self::from(column_rows)
     }
 }
 

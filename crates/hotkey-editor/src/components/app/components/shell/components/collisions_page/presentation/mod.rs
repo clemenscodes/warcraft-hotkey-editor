@@ -96,13 +96,13 @@ impl UnitIconView {
 }
 
 #[derive(Clone, PartialEq)]
-pub struct ConflictAbilityView {
+pub struct RivalAbilityView {
     ability: AbilityIconView,
     carrier_unit_ids: Vec<WarcraftObjectId>,
     carrier_count: usize,
 }
 
-impl ConflictAbilityView {
+impl RivalAbilityView {
     pub fn ability(&self) -> &AbilityIconView {
         &self.ability
     }
@@ -119,8 +119,8 @@ impl ConflictAbilityView {
 #[derive(Clone, PartialEq)]
 pub struct ConflictView {
     unit: UnitIconView,
-    own_ability: ConflictAbilityView,
-    shared_ability: ConflictAbilityView,
+    own_ability: RivalAbilityView,
+    shared_ability: RivalAbilityView,
 }
 
 impl ConflictView {
@@ -128,11 +128,11 @@ impl ConflictView {
         &self.unit
     }
 
-    pub fn own_ability(&self) -> &ConflictAbilityView {
+    pub fn own_ability(&self) -> &RivalAbilityView {
         &self.own_ability
     }
 
-    pub fn shared_ability(&self) -> &ConflictAbilityView {
+    pub fn shared_ability(&self) -> &RivalAbilityView {
         &self.shared_ability
     }
 }
@@ -206,7 +206,7 @@ impl From<&CrossUnitPositionGroup> for IslandView {
                 shared_carrier_unit_ids.push(carrier_value);
             }
             let shared_carrier_count = shared_entry.unit_count();
-            let shared_ability = ConflictAbilityView {
+            let shared_ability = RivalAbilityView {
                 ability: shared_ability_icon,
                 carrier_unit_ids: shared_carrier_unit_ids,
                 carrier_count: shared_carrier_count,
@@ -224,7 +224,7 @@ impl From<&CrossUnitPositionGroup> for IslandView {
                 Some(entry) => entry.unit_count(),
                 None => 1,
             };
-            let own_ability = ConflictAbilityView {
+            let own_ability = RivalAbilityView {
                 ability: own_ability_icon,
                 carrier_unit_ids: own_carrier_unit_ids,
                 carrier_count: own_carrier_count,

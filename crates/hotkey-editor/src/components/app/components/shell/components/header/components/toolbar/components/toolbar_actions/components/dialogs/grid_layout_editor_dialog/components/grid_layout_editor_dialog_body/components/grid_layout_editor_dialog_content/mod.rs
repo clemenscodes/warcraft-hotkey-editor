@@ -5,7 +5,7 @@ mod view;
 pub use view::GridLayoutEditorDialogContentView;
 mod style;
 
-use components::layout_intro::LayoutIntro;
+use components::introduction_text::IntroductionText;
 use components::layout_workspace::LayoutWorkspace;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::GridLayoutEditorDialogContentModel;
@@ -20,7 +20,7 @@ pub fn GridLayoutEditorDialogContent(props: GridLayoutEditorDialogContentModel) 
     rsx! {
         div {
             class: CLASS,
-            LayoutIntro {}
+            IntroductionText {}
             LayoutWorkspace {
                 cells,
                 check_state: toggle_state,

@@ -20,8 +20,8 @@ pub struct CustomKeysRepository {
     keys: Signal<Option<CustomKeys>>,
 }
 
-impl CustomKeysRepository {
-    pub fn new(keys: Signal<Option<CustomKeys>>) -> Self {
+impl From<Signal<Option<CustomKeys>>> for CustomKeysRepository {
+    fn from(keys: Signal<Option<CustomKeys>>) -> Self {
         Self { keys }
     }
 }

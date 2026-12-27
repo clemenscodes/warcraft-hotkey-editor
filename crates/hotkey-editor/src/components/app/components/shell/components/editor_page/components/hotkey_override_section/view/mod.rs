@@ -1,11 +1,11 @@
-use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
 
 #[derive(Clone, PartialEq)]
 pub struct HotkeyOverrideSectionView {
-    pub(crate) override_target: UnitOverrideTargetView,
+    pub(crate) override_target: OverrideTargetView,
 }
 
 impl Layer for HotkeyOverrideSectionView {

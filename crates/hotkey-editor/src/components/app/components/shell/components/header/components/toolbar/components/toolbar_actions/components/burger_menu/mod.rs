@@ -2,10 +2,10 @@ pub mod components;
 mod presentation;
 mod style;
 
-use components::burger_backdrop::BurgerBackdrop;
+use components::menu_backdrop::MenuBackdrop;
 use components::burger_drawer::BurgerDrawer;
-use components::burger_onboarding::BurgerOnboarding;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_icon::ToolbarButtonIcon;
+use components::onboarding_hint::OnboardingHint;
+use crate::components::app::components::shell::components::header::components::toolbar::components::button_icon::ButtonIcon;
 use crate::components::app::components::shell::components::icons::ICON_BURGER;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{BurgerMenuView, use_burger_menu};
@@ -29,13 +29,13 @@ pub fn BurgerMenu() -> Element {
             aria_expanded: "{is_open}",
             aria_controls: "burger-drawer",
             onclick: toggle,
-            ToolbarButtonIcon {
+            ButtonIcon {
                 icon: ICON_BURGER,
             }
         }
-        BurgerOnboarding {}
+        OnboardingHint {}
         if is_open {
-            BurgerBackdrop {
+            MenuBackdrop {
                 onclick: on_close_click,
             }
             BurgerDrawer {

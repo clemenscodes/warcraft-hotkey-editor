@@ -6,7 +6,7 @@ pub use view::GridLayoutEditorButtonView;
 mod style;
 
 use components::grid_layout_editor_button_icon::GridLayoutEditorButtonIcon;
-use components::grid_layout_editor_button_label::GridLayoutEditorButtonLabel;
+use components::layout_button_label::LayoutButtonLabel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::GridLayoutEditorButtonModel;
 use style::CLASS;
@@ -25,7 +25,7 @@ pub fn GridLayoutEditorButton(props: GridLayoutEditorButtonModel) -> Element {
             aria_expanded: is_open,
             onclick,
             GridLayoutEditorButtonIcon {}
-            GridLayoutEditorButtonLabel {}
+            LayoutButtonLabel {}
         }
     }
 }

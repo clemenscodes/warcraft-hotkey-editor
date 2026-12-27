@@ -68,7 +68,7 @@ async function objectIdAt(page: Page, coordinate: GridCoordinate): Promise<strin
   await target.click();
   const namePanel = page.locator(".ability-name");
   if (label) await expect(namePanel).toContainText(label);
-  const idPanel = page.locator(".ability-id");
+  const idPanel = page.locator(".slot-object-id");
   await expect(idPanel).toBeVisible();
   return (await idPanel.textContent())?.trim() ?? "";
 }

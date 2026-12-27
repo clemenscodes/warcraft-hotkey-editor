@@ -1,0 +1,15 @@
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
+use warcraft_api::AttackType;
+
+#[derive(Clone, PartialEq)]
+pub struct WeaponTypeRowView {
+    pub value: AttackType,
+}
+
+impl Layer for WeaponTypeRowView {
+    type Layer = PresentationLayer;
+}
+
+impl View for WeaponTypeRowView {}

@@ -7,6 +7,6 @@ pub(super) fn tooltip_positions(unresolved_view: &UnresolvedView) -> Vec<MiniGri
     let name = ability.name().to_owned();
     let icon_url = ability.icon_url().map(str::to_owned);
     let position = unresolved_view.position();
-    let tooltip_position = MiniGridPlacement::new(position, icon_url, name);
+    let tooltip_position = MiniGridPlacement::from((position, icon_url, name));
     vec![tooltip_position]
 }

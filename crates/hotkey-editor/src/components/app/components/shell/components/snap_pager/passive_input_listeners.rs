@@ -11,15 +11,17 @@ struct ListenerRegistration {
     callback: Closure<dyn FnMut(web_sys::Event)>,
 }
 
-impl PassiveInputListeners {
-    pub(crate) fn new(target: &web_sys::Element) -> Self {
+impl From<&web_sys::Element> for PassiveInputListeners {
+    fn from(target: &web_sys::Element) -> Self {
         let event_target: &web_sys::EventTarget = target.as_ref();
         Self {
             target: event_target.clone(),
             registrations: Vec::new(),
         }
     }
+}
 
+impl PassiveInputListeners {
     pub(crate) fn listen(
         &mut self,
         event_type: &'static str,

@@ -152,7 +152,7 @@ impl LayoutPickerBoard {
                         } else {
                             KeyPickerCellState::Available
                         };
-                        KeyPickerCell::new(token, state)
+                        KeyPickerCell::from((token, state))
                     })
                     .collect()
             })

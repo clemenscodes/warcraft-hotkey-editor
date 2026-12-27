@@ -48,7 +48,7 @@ pub(super) fn use_system_hotkeys_dialog(
     let active_category = use_signal(|| SystemHotkeysCategory::Inventory);
     let editing_section = use_signal::<Option<WarcraftObjectId>>(|| None);
     let drag_follower = use_signal::<Option<InventoryDragFollower>>(|| None);
-    let state = SystemHotkeysDialogState::new(active_category, editing_section, drag_follower);
+    let state = SystemHotkeysDialogState::from((active_category, editing_section, drag_follower));
     use_context_provider(|| state);
     SystemHotkeysDialogPresentation {
         open,

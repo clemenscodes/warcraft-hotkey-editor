@@ -35,7 +35,7 @@ test.describe("Navigation", () => {
     await page.locator('.unit-list [aria-label="Filter"]').click();
     const panel = page.locator(".unit-list .search-dialog-filters");
     await expect(panel).toBeVisible();
-    const card = await page.locator(".unit-detail").boundingBox();
+    const card = await page.locator(".detail-view").boundingBox();
     if (!card) throw new Error("unit detail not rendered");
     await page.mouse.click(card.x + card.width / 2, card.y + card.height / 2);
     await expect(panel).toHaveCount(0);

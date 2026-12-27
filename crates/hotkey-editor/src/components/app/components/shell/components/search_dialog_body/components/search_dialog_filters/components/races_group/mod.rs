@@ -2,7 +2,7 @@ pub mod components;
 mod data;
 mod style;
 
-use super::filter_group_label::FilterGroupLabel;
+use super::group_label::GroupLabel;
 use components::race_scope_menu::RaceScopeMenu;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
@@ -13,7 +13,7 @@ pub fn RacesGroup() -> Element {
     rsx! {
         div {
             class: CLASS,
-            FilterGroupLabel {
+            GroupLabel {
                 label: data::LABEL,
             }
             RaceScopeMenu {}

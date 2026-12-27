@@ -7,7 +7,7 @@ pub use view::FilledHotkeyUnitDetailView;
 mod style;
 
 use components::hotkey_conflict_grid::HotkeyConflictGrid;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::unit_conflict_detail_header::UnitConflictDetailHeader;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::header_block::HeaderBlock;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FilledHotkeyUnitDetailModel;
 use presentation::FilledHotkeyUnitDetailPresentation;
@@ -25,7 +25,7 @@ pub fn FilledHotkeyUnitDetail(props: FilledHotkeyUnitDetailModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            UnitConflictDetailHeader {
+            HeaderBlock {
                 unit,
                 count,
             }

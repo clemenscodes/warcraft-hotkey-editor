@@ -5,7 +5,7 @@ mod view;
 pub use view::TemplateCardTextView;
 mod style;
 
-use components::template_card_description::TemplateCardDescription;
+use components::summary_text::SummaryText;
 use components::template_card_name::TemplateCardName;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::TemplateCardTextModel;
@@ -22,7 +22,7 @@ pub fn TemplateCardText(props: TemplateCardTextModel) -> Element {
             TemplateCardName {
                 name,
             }
-            TemplateCardDescription {
+            SummaryText {
                 description,
             }
         }

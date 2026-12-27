@@ -7,7 +7,7 @@ mod view;
 pub use view::CollisionsButtonView;
 
 use components::collisions_button_badge::CollisionsButtonBadge;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::ToolbarButtonSurface;
+use crate::components::app::components::shell::components::header::components::toolbar::components::surface_button::SurfaceButton;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CollisionsButtonModel;
 use presentation::CollisionsButtonPresentation;
@@ -28,7 +28,7 @@ pub fn CollisionsButton(props: CollisionsButtonModel) -> Element {
         div {
             class: CLASS,
             "aria-label": aria_label,
-            ToolbarButtonSurface {
+            SurfaceButton {
                 icon,
                 aria_label: "View collisions",
                 state: surface_state,

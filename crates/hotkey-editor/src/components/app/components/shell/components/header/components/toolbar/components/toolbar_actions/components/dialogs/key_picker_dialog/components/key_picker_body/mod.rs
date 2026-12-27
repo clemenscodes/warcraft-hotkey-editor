@@ -4,7 +4,7 @@ mod view;
 pub use view::KeyPickerBodyView;
 mod style;
 
-use crate::components::app::components::shell::components::key_picker_board_host::KeyPickerBoardHost;
+use crate::components::app::components::shell::components::picker_board_host::PickerBoardHost;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::KeyPickerBodyModel;
 use style::CLASS;
@@ -18,7 +18,7 @@ pub fn KeyPickerBody(props: KeyPickerBodyModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            KeyPickerBoardHost {
+            PickerBoardHost {
                 columns,
                 on_pick,
                 on_close,

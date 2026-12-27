@@ -6,7 +6,7 @@ pub use view::UnitPositionConflictCardView;
 mod style;
 
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_card_model::ConflictCardModel;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_panel::ConflictPanel;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::frame_panel::FramePanel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitPositionConflictCardModel;
 use style::CLASS;
@@ -18,7 +18,7 @@ pub fn UnitPositionConflictCard(props: UnitPositionConflictCardModel) -> Element
     rsx! {
         div {
             class: CLASS,
-            ConflictPanel {
+            FramePanel {
                 model,
             }
         }

@@ -6,8 +6,8 @@ mod view;
 pub use view::BurgerDrawerHeaderView;
 mod style;
 
-use components::burger_close::BurgerClose;
 use components::burger_drawer_title::BurgerDrawerTitle;
+use components::drawer_close::DrawerClose;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BurgerDrawerHeaderModel;
 use style::CLASS;
@@ -22,7 +22,7 @@ pub fn BurgerDrawerHeader(props: BurgerDrawerHeaderModel) -> Element {
             BurgerDrawerTitle {
                 title: data::TITLE,
             }
-            BurgerClose {
+            DrawerClose {
                 onclick,
             }
         }

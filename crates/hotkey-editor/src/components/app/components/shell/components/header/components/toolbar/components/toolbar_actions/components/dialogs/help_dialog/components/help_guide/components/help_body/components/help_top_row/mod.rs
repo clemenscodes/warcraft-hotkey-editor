@@ -5,8 +5,8 @@ mod view;
 pub use view::HelpTopRowView;
 mod style;
 
-use components::help_legend_section::HelpLegendSection;
 use components::help_workflow_section::HelpWorkflowSection;
+use components::legend_section::LegendSection;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HelpTopRowModel;
 use style::CLASS;
@@ -23,7 +23,7 @@ pub fn HelpTopRow(props: HelpTopRowModel) -> Element {
             HelpWorkflowSection {
                 steps,
             }
-            HelpLegendSection {
+            LegendSection {
                 rows,
             }
         }

@@ -7,8 +7,8 @@ mod style;
 
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 
+use components::glyph_icon::GlyphIcon;
 use components::search_scope_picker::SearchScopePicker;
-use components::unit_list_search_icon::UnitListSearchIcon;
 use components::unit_list_search_input::UnitListSearchInput;
 use style::CLASS;
 use tw_macro::assert_component;
@@ -25,7 +25,7 @@ pub fn UnitListSearch(props: UnitListSearchModel) -> Element {
         div {
             class: CLASS,
             SearchScopePicker {}
-            UnitListSearchIcon {}
+            GlyphIcon {}
             UnitListSearchInput {
                 value,
                 placeholder,

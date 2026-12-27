@@ -16,6 +16,8 @@ tasks:
       outputStyle: stream
     inputs:
       - "@group(sources)"
+      - "/crates/hotkey_editor/**/*.rs"
+      - "/crates/hotkey_editor/**/Cargo.toml"
       - "@group(configs)"
 
   rust/lint:
@@ -26,6 +28,8 @@ tasks:
       outputStyle: stream
     inputs:
       - "@group(sources)"
+      - "/crates/hotkey_editor/**/*.rs"
+      - "/crates/hotkey_editor/**/Cargo.toml"
       - "@group(configs)"
 
   rust/check:
@@ -36,6 +40,8 @@ tasks:
       outputStyle: stream
     inputs:
       - "@group(sources)"
+      - "/crates/hotkey_editor/**/*.rs"
+      - "/crates/hotkey_editor/**/Cargo.toml"
       - "@group(configs)"
 
   tailwind/build:
@@ -148,6 +154,8 @@ tasks:
       - tailwind/build
     inputs:
       - "@group(sources)"
+      - "/crates/hotkey_editor/**/*.rs"
+      - "/crates/hotkey_editor/**/Cargo.toml"
       - "@group(configs)"
       - "@group(static-assets)"
       - "Dioxus.toml"

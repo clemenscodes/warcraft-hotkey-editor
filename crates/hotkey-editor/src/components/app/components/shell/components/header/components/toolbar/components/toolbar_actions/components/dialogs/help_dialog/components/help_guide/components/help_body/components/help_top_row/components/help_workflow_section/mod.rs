@@ -5,7 +5,7 @@ mod view;
 pub use view::HelpWorkflowSectionView;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::help_dialog::components::help_guide::components::help_body::components::help_section_title::HelpSectionTitle;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::help_dialog::components::help_guide::components::help_body::components::section_title::SectionTitle;
 use components::help_callout::HelpCallout;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HelpWorkflowSectionModel;
@@ -18,7 +18,7 @@ pub fn HelpWorkflowSection(props: HelpWorkflowSectionModel) -> Element {
     rsx! {
         section {
             class: CLASS,
-            HelpSectionTitle {
+            SectionTitle {
                 title: "The workflow",
             }
             HelpCallout {

@@ -5,8 +5,8 @@ mod view;
 pub use view::TemplateCardView;
 mod style;
 
-use crate::components::app::components::shell::components::grid_carousel_dots::GridCarouselDots;
-use components::template_card_previews::TemplateCardPreviews;
+use crate::components::app::components::shell::components::carousel_dots::CarouselDots;
+use components::preview_strip::PreviewStrip;
 use components::template_card_text::TemplateCardText;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::TemplateCardModel;
@@ -33,11 +33,11 @@ pub fn TemplateCard(props: TemplateCardModel) -> Element {
                 name,
                 description,
             }
-            TemplateCardPreviews {
+            PreviewStrip {
                 template,
                 onscroll,
             }
-            GridCarouselDots {
+            CarouselDots {
                 grid_count: PREVIEW_GRID_COUNT,
                 active_grid_index,
             }

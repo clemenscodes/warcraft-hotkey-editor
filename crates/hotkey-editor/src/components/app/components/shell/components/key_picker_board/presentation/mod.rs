@@ -32,7 +32,7 @@ impl From<&KeyPickerBoardModel> for KeyPickerBoardPresentation {
                 return;
             }
             let code_value = event.data().code().to_string();
-            let browser_event = BrowserKeyEvent::new(&key_value, &code_value);
+            let browser_event = BrowserKeyEvent::from((key_value.as_str(), code_value.as_str()));
             let Some(icon) = browser_event.pick_among(&pickable_codes) else {
                 return;
             };

@@ -1,8 +1,7 @@
 pub mod context;
-pub mod queries;
 
 use dioxus::prelude::{Memo, ReadableExt};
-use queries::unit_filter_query::UnitFilterQuery;
+use hotkey_editor_application::unit_catalog::filter::UnitFilterQuery;
 use warcraft_api::UnitCatalogListing;
 use warcraft_api::UnitRoster;
 
@@ -13,11 +12,19 @@ pub struct UnitCatalogService {
     roster: Memo<UnitRoster>,
 }
 
-impl UnitCatalogService {
-    pub(crate) fn new(
-        filter: Memo<UnitFilterQuery>,
-        listing: Memo<UnitCatalogListing>,
-        roster: Memo<UnitRoster>,
+impl
+    From<(
+        Memo<UnitFilterQuery>,
+        Memo<UnitCatalogListing>,
+        Memo<UnitRoster>,
+    )> for UnitCatalogService
+{
+    fn from(
+        (filter, listing, roster): (
+            Memo<UnitFilterQuery>,
+            Memo<UnitCatalogListing>,
+            Memo<UnitRoster>,
+        ),
     ) -> Self {
         Self {
             filter,
@@ -25,7 +32,9 @@ impl UnitCatalogService {
             roster,
         }
     }
+}
 
+impl UnitCatalogService {
     pub fn filter(&self) -> UnitFilterQuery {
         self.filter.read().clone()
     }

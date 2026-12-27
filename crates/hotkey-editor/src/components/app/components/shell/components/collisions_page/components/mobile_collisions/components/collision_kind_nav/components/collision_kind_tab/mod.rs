@@ -7,7 +7,7 @@ pub use view::CollisionKindTabView;
 mod style;
 
 use components::collision_kind_tab_count::CollisionKindTabCount;
-use components::collision_kind_tab_label::CollisionKindTabLabel;
+use components::kind_label::KindLabel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CollisionKindTabModel;
 use presentation::CollisionKindTabPresentation;
@@ -27,7 +27,7 @@ pub fn CollisionKindTab(props: CollisionKindTabModel) -> Element {
             r#type: "button",
             "aria-current": current,
             onclick,
-            CollisionKindTabLabel {
+            KindLabel {
                 text,
             }
             CollisionKindTabCount {

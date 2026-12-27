@@ -1,3 +1,3 @@
-pub mod search_dialog_bar;
+pub mod input_bar;
+pub mod scrim;
 pub mod search_dialog_filters;
-pub mod search_dialog_scrim;

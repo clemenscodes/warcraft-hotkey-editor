@@ -5,10 +5,10 @@ mod view;
 pub use view::DialogHeaderView;
 mod style;
 
-use components::dialog_close_host::DialogCloseHost;
-use components::dialog_header_decoration_leading::DialogHeaderDecorationLeading;
-use components::dialog_header_decoration_trailing::DialogHeaderDecorationTrailing;
+use components::close_host::CloseHost;
 use components::dialog_title::DialogTitle;
+use components::leading_ornament::LeadingOrnament;
+use components::trailing_ornament::TrailingOrnament;
 use dioxus::prelude::{Element, EventHandler, MouseEvent, component, dioxus_elements, rsx};
 use model::DialogHeaderModel;
 use style::CLASS;
@@ -22,12 +22,12 @@ pub fn DialogHeader(props: DialogHeaderModel) -> Element {
     rsx! {
         header {
             class: CLASS,
-            DialogHeaderDecorationLeading {}
+            LeadingOrnament {}
             DialogTitle {
                 title,
             }
-            DialogHeaderDecorationTrailing {}
-            DialogCloseHost {
+            TrailingOrnament {}
+            CloseHost {
                 onclick,
             }
         }

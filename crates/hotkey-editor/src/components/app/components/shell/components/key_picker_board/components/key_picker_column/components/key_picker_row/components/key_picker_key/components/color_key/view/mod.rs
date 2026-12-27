@@ -1,6 +1,6 @@
 use super::state::ColorKeyState;
 use crate::components::app::components::shell::components::tooltip::{
-    TooltipAnchor, TooltipPlacement,
+    TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
@@ -14,7 +14,7 @@ pub struct ColorKeyView {
     pub lock_state: bool,
     pub onclick: EventHandler<MouseEvent>,
     pub tooltip_text: String,
-    pub tooltip_placement: TooltipPlacement,
+    pub tooltip_placement: TooltipPosition,
     pub tooltip_anchor: TooltipAnchor,
 }
 

@@ -1,3 +1,3 @@
+pub mod gallery_grid;
+pub mod pager_section;
 pub mod template_card;
-pub mod template_gallery;
-pub mod template_pager;

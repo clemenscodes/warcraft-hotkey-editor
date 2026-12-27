@@ -5,8 +5,8 @@ mod view;
 
 pub use view::UnitCategorySectionView;
 
+use components::category_heading::CategoryHeading;
 use components::unit_card::UnitCard;
-use components::unit_category_heading::UnitCategoryHeading;
 use dioxus::prelude::{Element, component, rsx};
 use model::UnitCategorySectionModel;
 use presentation::use_unit_category_section;
@@ -19,7 +19,7 @@ pub fn UnitCategorySection(props: UnitCategorySectionModel) -> Element {
     let collapse_state = model.collapse_state;
     let cards = model.cards;
     rsx! {
-        UnitCategoryHeading {
+        CategoryHeading {
             label: heading.label,
             collapse_state: heading.collapse_state,
             on_toggle: heading.on_toggle,

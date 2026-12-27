@@ -26,7 +26,7 @@ impl AnchorColumnPresentation {
         let carrier_unit_ids = carrier_unit_ids_ref.to_vec();
         let lock_state = carrier_unit_ids.is_empty();
         let inspection_name = name.clone();
-        let inspection = InspectedAbility::new(inspection_name, carrier_unit_ids);
+        let inspection = InspectedAbility::from((inspection_name, carrier_unit_ids));
         let model = Self {
             name,
             object_id,

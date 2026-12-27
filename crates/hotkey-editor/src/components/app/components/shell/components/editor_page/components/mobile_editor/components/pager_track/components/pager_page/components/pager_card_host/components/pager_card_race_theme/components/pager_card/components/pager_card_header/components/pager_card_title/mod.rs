@@ -5,8 +5,8 @@ mod view;
 pub use view::PagerCardTitleView;
 mod style;
 
+use components::card_name::CardName;
 use components::pager_card_id::PagerCardId;
-use components::pager_card_name::PagerCardName;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PagerCardTitleModel;
 use style::CLASS;
@@ -19,7 +19,7 @@ pub fn PagerCardTitle(props: PagerCardTitleModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            PagerCardName {
+            CardName {
                 name,
             }
             PagerCardId {

@@ -7,8 +7,8 @@ mod view;
 
 pub use view::SearchScopePickerView;
 
-use components::search_scope_backdrop::SearchScopeBackdrop;
-use components::search_scope_menu::SearchScopeMenu;
+use components::menu_list::MenuList;
+use components::scope_backdrop::ScopeBackdrop;
 use components::search_scope_trigger::SearchScopeTrigger;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{SearchScopePickerPresentation, use_search_scope_picker};
@@ -36,7 +36,7 @@ pub fn SearchScopePicker() -> Element {
                 onclick: toggle,
             }
             if is_open {
-                SearchScopeMenu {
+                MenuList {
                     unit_label: data::UNIT,
                     ability_label: data::ABILITY,
                     unit_is_active,
@@ -44,7 +44,7 @@ pub fn SearchScopePicker() -> Element {
                     select_unit,
                     select_ability,
                 }
-                SearchScopeBackdrop {
+                ScopeBackdrop {
                     onclick: dismiss,
                 }
             }

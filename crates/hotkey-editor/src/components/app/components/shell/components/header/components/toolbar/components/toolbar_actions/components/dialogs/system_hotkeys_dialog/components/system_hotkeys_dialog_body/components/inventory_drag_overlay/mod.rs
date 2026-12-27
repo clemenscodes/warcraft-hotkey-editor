@@ -5,7 +5,7 @@ mod view;
 pub use view::InventoryDragOverlayView;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_slot_key::SystemSlotKey;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::slot_key_label::SlotKeyLabel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_inventory_drag_overlay;
 use model::InventoryDragOverlayModel;
@@ -24,7 +24,7 @@ pub fn InventoryDragOverlay(props: InventoryDragOverlayModel) -> Element {
         div {
             class: CLASS,
             style: tooltip_position,
-            SystemSlotKey {
+            SlotKeyLabel {
                 label,
                 conflict,
             }

@@ -1,5 +1,5 @@
 use super::model::CollisionsButtonModel;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::SurfaceState;
+use crate::components::app::components::shell::components::header::components::toolbar::components::surface_button::SurfaceState;
 use crate::components::app::components::shell::components::icons::{
     ICON_COLLISIONS, ICON_COLLISIONS_CLEAR,
 };

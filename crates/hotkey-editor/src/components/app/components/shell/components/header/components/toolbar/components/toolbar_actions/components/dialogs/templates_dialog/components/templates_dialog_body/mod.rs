@@ -6,8 +6,8 @@ pub use view::TemplatesDialogBodyView;
 mod style;
 
 use crate::services::viewport::use_is_pager_viewport;
-use components::template_gallery::TemplateGallery;
-use components::template_pager::TemplatePager;
+use components::gallery_grid::GalleryGrid;
+use components::pager_section::PagerSection;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::TemplatesDialogBodyModel;
 use style::CLASS;
@@ -21,7 +21,7 @@ pub fn TemplatesDialogBody(props: TemplatesDialogBodyModel) -> Element {
         return rsx! {
             div {
                 class: CLASS,
-                TemplatePager {
+                PagerSection {
                     cards,
                 }
             }
@@ -30,7 +30,7 @@ pub fn TemplatesDialogBody(props: TemplatesDialogBodyModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            TemplateGallery {
+            GalleryGrid {
                 cards,
             }
         }

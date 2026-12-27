@@ -8,8 +8,8 @@ pub(super) struct PagerPaging {
     units_per_page: usize,
 }
 
-impl PagerPaging {
-    pub(super) fn new(is_laptop: bool) -> Self {
+impl From<bool> for PagerPaging {
+    fn from(is_laptop: bool) -> Self {
         let units_per_page = if is_laptop {
             LAPTOP_UNITS_PER_PAGE
         } else {
@@ -17,7 +17,9 @@ impl PagerPaging {
         };
         Self { units_per_page }
     }
+}
 
+impl PagerPaging {
     fn page_starts(&self, races: &[Race]) -> Vec<usize> {
         let mut starts = Vec::new();
         let mut units_on_page = 0;

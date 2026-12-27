@@ -20,12 +20,13 @@ pub(crate) struct PagerCallbacks {
     on_near_edge: Box<dyn Fn(PagerEdge)>,
 }
 
-impl PagerCallbacks {
-    pub(crate) fn new(
-        on_settle: impl Fn(usize) + 'static,
-        on_scroll: impl Fn(f64) + 'static,
-        on_near_edge: impl Fn(PagerEdge) + 'static,
-    ) -> Self {
+impl<Settle, Scroll, NearEdge> From<(Settle, Scroll, NearEdge)> for PagerCallbacks
+where
+    Settle: Fn(usize) + 'static,
+    Scroll: Fn(f64) + 'static,
+    NearEdge: Fn(PagerEdge) + 'static,
+{
+    fn from((on_settle, on_scroll, on_near_edge): (Settle, Scroll, NearEdge)) -> Self {
         Self {
             on_settle: Box::new(on_settle),
             on_scroll: Box::new(on_scroll),
@@ -75,7 +76,7 @@ impl SnapPager {
         let scroll_top = container.scroll_top();
         state.last_scroll_top.set(f64::from(scroll_top));
         let callbacks = Rc::new(callbacks);
-        let mut listeners = PassiveInputListeners::new(&container);
+        let mut listeners = PassiveInputListeners::from(&container);
 
         let scroll_container = container.clone();
         let scroll_state = state.clone();

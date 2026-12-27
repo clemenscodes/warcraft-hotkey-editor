@@ -348,15 +348,17 @@ pub struct MiniGridPlacement {
     name: String,
 }
 
-impl MiniGridPlacement {
-    pub fn new(coordinate: GridCoordinate, icon_url: Option<String>, name: String) -> Self {
+impl From<(GridCoordinate, Option<String>, String)> for MiniGridPlacement {
+    fn from((coordinate, icon_url, name): (GridCoordinate, Option<String>, String)) -> Self {
         Self {
             coordinate,
             icon_url,
             name,
         }
     }
+}
 
+impl MiniGridPlacement {
     pub fn coordinate(&self) -> GridCoordinate {
         self.coordinate
     }
@@ -371,12 +373,12 @@ impl MiniGridPlacement {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
-pub(super) struct PlanCounts {
+pub(super) struct CountLine {
     pub(super) move_count: usize,
     pub(super) unresolved_count: usize,
 }
 
-impl From<Option<&PlanView>> for PlanCounts {
+impl From<Option<&PlanView>> for CountLine {
     fn from(plan: Option<&PlanView>) -> Self {
         let move_count = plan.map(PlanView::move_count).unwrap_or(0);
         let unresolved_count = plan.map(|view| view.obstacles.len()).unwrap_or(0);
@@ -625,7 +627,7 @@ pub(super) fn use_resolve_page(props: &ResolvePageModel) -> ResolvePagePresentat
     let apply = use_apply_plan();
     let has_file = loaded_keys.read().is_some();
     let plan_option = plan_memo();
-    let counts = PlanCounts::from(plan_option.as_ref());
+    let counts = CountLine::from(plan_option.as_ref());
     if !has_file {
         return ResolvePagePresentation::NoFile;
     }

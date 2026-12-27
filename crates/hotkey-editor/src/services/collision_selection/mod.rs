@@ -9,11 +9,19 @@ pub struct CollisionSelection {
     selected_unit_position: Signal<Option<String>>,
 }
 
-impl CollisionSelection {
-    pub fn new(
-        selected_island: Signal<Option<String>>,
-        selected_hotkey_unit: Signal<Option<String>>,
-        selected_unit_position: Signal<Option<String>>,
+impl
+    From<(
+        Signal<Option<String>>,
+        Signal<Option<String>>,
+        Signal<Option<String>>,
+    )> for CollisionSelection
+{
+    fn from(
+        (selected_island, selected_hotkey_unit, selected_unit_position): (
+            Signal<Option<String>>,
+            Signal<Option<String>>,
+            Signal<Option<String>>,
+        ),
     ) -> Self {
         Self {
             selected_island,
@@ -21,7 +29,9 @@ impl CollisionSelection {
             selected_unit_position,
         }
     }
+}
 
+impl CollisionSelection {
     pub fn selected_island(&self) -> Signal<Option<String>> {
         self.selected_island
     }

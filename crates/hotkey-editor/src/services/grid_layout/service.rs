@@ -8,7 +8,7 @@ use warcraft_keybinds::GridLayout;
 use warcraft_keybinds::GridLayoutIdentity;
 
 use crate::repository::grid_layout_repository::GridLayoutRepository;
-use crate::services::grid_layout::commands::select_grid_layout_command::SelectGridLayoutCommand;
+use hotkey_editor_application::grid_layout::selection::GridLayoutSelection;
 
 #[derive(Clone, Copy)]
 pub struct GridLayoutService {
@@ -16,18 +16,20 @@ pub struct GridLayoutService {
     repository: GridLayoutRepository,
 }
 
-impl GridLayoutService {
-    pub fn new(layout: Signal<GridLayout>) -> Self {
-        let repository = GridLayoutRepository::new(layout);
+impl From<Signal<GridLayout>> for GridLayoutService {
+    fn from(layout: Signal<GridLayout>) -> Self {
+        let repository = GridLayoutRepository::from(layout);
         Self { layout, repository }
     }
+}
 
+impl GridLayoutService {
     pub fn layout(&self) -> ReadSignal<GridLayout> {
         self.layout.into()
     }
 
     pub fn select(&self, layout: GridLayout) {
-        let command = SelectGridLayoutCommand::new(layout);
+        let command = GridLayoutSelection::from(layout);
         let identity = GridLayoutIdentity;
         let dispatch = Dispatch::from((identity, command));
         let dispatch_outcome = self.try_dispatch_command(dispatch);

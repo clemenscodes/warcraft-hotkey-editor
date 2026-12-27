@@ -1,3 +1,3 @@
-pub mod info_filename;
-pub mod info_intro;
+pub mod filename_text;
 pub mod info_warning;
+pub mod introduction_line;

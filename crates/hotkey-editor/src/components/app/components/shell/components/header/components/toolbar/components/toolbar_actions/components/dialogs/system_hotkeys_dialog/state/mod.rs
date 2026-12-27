@@ -10,11 +10,19 @@ pub struct SystemHotkeysDialogState {
     drag_follower: Signal<Option<InventoryDragFollower>>,
 }
 
-impl SystemHotkeysDialogState {
-    pub fn new(
-        active_category: Signal<SystemHotkeysCategory>,
-        editing_section: Signal<Option<WarcraftObjectId>>,
-        drag_follower: Signal<Option<InventoryDragFollower>>,
+impl
+    From<(
+        Signal<SystemHotkeysCategory>,
+        Signal<Option<WarcraftObjectId>>,
+        Signal<Option<InventoryDragFollower>>,
+    )> for SystemHotkeysDialogState
+{
+    fn from(
+        (active_category, editing_section, drag_follower): (
+            Signal<SystemHotkeysCategory>,
+            Signal<Option<WarcraftObjectId>>,
+            Signal<Option<InventoryDragFollower>>,
+        ),
     ) -> Self {
         Self {
             active_category,
@@ -22,7 +30,9 @@ impl SystemHotkeysDialogState {
             drag_follower,
         }
     }
+}
 
+impl SystemHotkeysDialogState {
     pub(crate) fn active_category(&self) -> Signal<SystemHotkeysCategory> {
         self.active_category
     }

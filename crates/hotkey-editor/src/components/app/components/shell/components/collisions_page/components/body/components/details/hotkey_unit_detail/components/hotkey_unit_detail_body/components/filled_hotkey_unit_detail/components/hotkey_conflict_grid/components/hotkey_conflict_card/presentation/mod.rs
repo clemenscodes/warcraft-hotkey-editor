@@ -2,7 +2,7 @@ use super::model::HotkeyConflictCardModel;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_card_model::{
     ConflictAbilityData, ConflictCardModel,
 };
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_marker::ConflictMarker;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::clash_marker::ClashMarker;
 
 impl From<&HotkeyConflictCardModel> for ConflictCardModel {
     fn from(props: &HotkeyConflictCardModel) -> Self {
@@ -19,9 +19,9 @@ impl From<&HotkeyConflictCardModel> for ConflictCardModel {
                 unit_id: props.unit_id,
             })
             .collect();
-        let marker = ConflictMarker::Hotkey {
+        let marker = ClashMarker::Hotkey {
             label: hotkey_label,
         };
-        Self::new(role_label, marker, abilities)
+        Self::from((role_label, marker, abilities))
     }
 }

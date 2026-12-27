@@ -3,7 +3,7 @@ mod presentation;
 mod style;
 
 use components::inventory_grid::InventoryGrid;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::system_hotkeys_section_intro::SystemHotkeysSectionIntro;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::section_introduction::SectionIntroduction;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{use_inventory_hotkeys_view, InventoryHotkeysViewModel};
 use style::CLASS;
@@ -15,7 +15,7 @@ pub fn InventoryHotkeysView() -> Element {
     rsx! {
         div {
             class: CLASS,
-            SystemHotkeysSectionIntro {
+            SectionIntroduction {
                 text: caption,
             }
             InventoryGrid {}

@@ -1,5 +1,5 @@
-use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::unit_detail::components::unit_detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
-use crate::components::app::components::shell::components::grid_tile::GridTileState;
+use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
+use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::icons::IconUrl;
 use dioxus::prelude::{Props};
 use warcraft_keybinds::{ColumnIndex, GridCoordinate, HotkeyToken, RenderedTile, RowIndex};

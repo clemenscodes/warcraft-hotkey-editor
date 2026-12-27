@@ -4,7 +4,7 @@ mod view;
 pub use view::UnitDetailButtonView;
 mod style;
 
-use super::unit_detail_portrait::UnitDetailPortrait;
+use super::portrait_frame::PortraitFrame;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailButtonModel;
 use style::CLASS;
@@ -21,7 +21,7 @@ pub fn UnitDetailButton(props: UnitDetailButtonModel) -> Element {
             aria_label: "Show unit details",
             aria_haspopup: "dialog",
             onclick,
-            UnitDetailPortrait {
+            PortraitFrame {
                 src,
             }
         }

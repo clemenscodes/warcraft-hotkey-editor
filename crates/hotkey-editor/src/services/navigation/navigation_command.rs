@@ -12,14 +12,16 @@ pub struct NavigationCommand {
     history_mode: NavigationHistoryMode,
 }
 
-impl NavigationCommand {
-    pub fn new(snapshot: NavigationSnapshot, history_mode: NavigationHistoryMode) -> Self {
+impl From<(NavigationSnapshot, NavigationHistoryMode)> for NavigationCommand {
+    fn from((snapshot, history_mode): (NavigationSnapshot, NavigationHistoryMode)) -> Self {
         Self {
             snapshot,
             history_mode,
         }
     }
+}
 
+impl NavigationCommand {
     pub fn snapshot(&self) -> &NavigationSnapshot {
         &self.snapshot
     }

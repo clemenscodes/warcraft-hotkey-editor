@@ -1574,6 +1574,7 @@ dependencies = [
  "frame_infrastructure_container_dioxus",
  "frame_infrastructure_region_dioxus",
  "gloo-timers 0.4.0",
+ "hotkey_editor_application",
  "stack_domain_driven_design_core",
  "toast_application",
  "toast_infrastructure_queue_store_dioxus",
@@ -1582,6 +1583,15 @@ dependencies = [
  "warcraft-keybinds",
  "wasm-bindgen",
  "web-sys",
+]
+
+[[package]]
+name = "hotkey_editor_application"
+version = "0.1.0"
+dependencies = [
+ "stack_domain_driven_design_core",
+ "warcraft-api",
+ "warcraft-keybinds",
 ]
 
 [[package]]

@@ -3,7 +3,7 @@ mod data;
 mod presentation;
 mod style;
 
-use super::filter_group_label::FilterGroupLabel;
+use super::group_label::GroupLabel;
 use components::also_include_switch::AlsoIncludeSwitch;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_also_include_group;
@@ -16,7 +16,7 @@ pub fn AlsoIncludeGroup() -> Element {
     rsx! {
         div {
             class: CLASS,
-            FilterGroupLabel {
+            GroupLabel {
                 label: data::LABEL,
             }
             for switch in switches {

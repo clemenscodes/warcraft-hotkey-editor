@@ -6,7 +6,7 @@ mod view;
 pub use view::{IslandConflictCardData, IslandConflictPanelBodyView};
 
 use super::super::super::super::presentation::IslandUnitData;
-use components::island_conflict_ability_row::IslandConflictAbilityRow;
+use components::ability_row::AbilityRow;
 use components::island_conflict_unit::IslandConflictUnit;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictPanelBodyModel;
@@ -35,7 +35,7 @@ pub fn IslandConflictPanelBody(props: IslandConflictPanelBodyModel) -> Element {
                     icon_url,
                     name,
                 }
-                IslandConflictAbilityRow {
+                AbilityRow {
                     own_ability,
                     shared_ability,
                 }

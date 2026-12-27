@@ -1,4 +1,6 @@
+use std::fmt::{self, Display, Formatter};
 use wasm_bindgen::JsCast;
+use wasm_bindgen::JsValue;
 use wasm_bindgen::closure::Closure;
 
 pub(super) struct TitleFit {
@@ -6,9 +8,26 @@ pub(super) struct TitleFit {
     _on_resize: Closure<dyn FnMut()>,
 }
 
-impl TitleFit {
-    pub(super) fn new(title: web_sys::HtmlElement) -> Option<Self> {
-        let header = title.parent_element()?;
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum TitleFitError {
+    HeaderAbsence,
+    Observer { error: JsValue },
+}
+
+impl Display for TitleFitError {
+    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::HeaderAbsence => formatter.write_str("the title has no header"),
+            Self::Observer { error } => write!(formatter, "no observer of the header: {error:?}"),
+        }
+    }
+}
+
+impl TryFrom<web_sys::HtmlElement> for TitleFit {
+    type Error = TitleFitError;
+
+    fn try_from(title: web_sys::HtmlElement) -> Result<Self, Self::Error> {
+        let header = title.parent_element().ok_or(TitleFitError::HeaderAbsence)?;
         let observed_header = header.clone();
         let mut fitted_header_width: i32 = -1;
         let on_resize = move || {
@@ -22,14 +41,17 @@ impl TitleFit {
         let boxed_callback: Box<dyn FnMut()> = Box::new(on_resize);
         let closure = Closure::wrap(boxed_callback);
         let callback = closure.as_ref().unchecked_ref();
-        let observer = web_sys::ResizeObserver::new(callback).ok()?;
+        let observer = web_sys::ResizeObserver::new(callback)
+            .map_err(|error| TitleFitError::Observer { error })?;
         observer.observe(&header);
-        Some(Self {
+        Ok(Self {
             observer,
             _on_resize: closure,
         })
     }
+}
 
+impl TitleFit {
     fn fit(title: &web_sys::HtmlElement) {
         let style = title.style();
         let _ = style.remove_property("font-size");

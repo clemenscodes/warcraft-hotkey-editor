@@ -8,10 +8,10 @@ mod state;
 
 use dioxus::prelude::{Element, component, rsx};
 
-use components::hotkey_alt_position_picker_dialog::HotkeyAltPositionPickerDialog;
-use components::hotkey_override_card::HotkeyOverrideCard;
 use components::hotkey_picker_dialog::HotkeyPickerDialog;
-use components::hotkey_upgrade_position_picker_dialog::HotkeyUpgradePositionPickerDialog;
+use components::override_card::OverrideCard;
+use components::state_position_picker_dialog::StatePositionPickerDialog;
+use components::upgrade_position_picker_dialog::UpgradePositionPickerDialog;
 use model::{HotkeyOverrideModel, HotkeyOverridePresentation};
 use presentation::use_hotkey_override;
 use tw_macro::assert_component;
@@ -65,7 +65,7 @@ pub fn HotkeyOverride(props: HotkeyOverrideModel) -> Element {
         on_upgrade_open_change,
     } = use_hotkey_override(&props);
     rsx! {
-        HotkeyOverrideCard {
+        OverrideCard {
             name_text,
             object_id,
             show_hotkey_field,
@@ -104,14 +104,14 @@ pub fn HotkeyOverride(props: HotkeyOverrideModel) -> Element {
             on_pick,
             on_close,
         }
-        HotkeyAltPositionPickerDialog {
+        StatePositionPickerDialog {
             object_id,
             display_name: alt_display_name,
             picker_slots: alt_picker_slots,
             open: alt_open,
             on_open_change: on_alt_open_change,
         }
-        HotkeyUpgradePositionPickerDialog {
+        UpgradePositionPickerDialog {
             upgrade_unit_id,
             display_name: upgrade_display_name,
             picker_slots: upgrade_picker_slots,

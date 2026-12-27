@@ -6,7 +6,7 @@ pub use view::HotkeyConflictCardView;
 mod style;
 
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_card_model::ConflictCardModel;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_panel::ConflictPanel;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::frame_panel::FramePanel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HotkeyConflictCardModel;
 use style::CLASS;
@@ -18,7 +18,7 @@ pub fn HotkeyConflictCard(props: HotkeyConflictCardModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            ConflictPanel {
+            FramePanel {
                 model,
             }
         }

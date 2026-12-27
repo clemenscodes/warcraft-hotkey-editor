@@ -13,11 +13,13 @@ pub struct KeyPickerCell {
     state: KeyPickerCellState,
 }
 
-impl KeyPickerCell {
-    pub fn new(token: HotkeyToken, state: KeyPickerCellState) -> Self {
+impl From<(HotkeyToken, KeyPickerCellState)> for KeyPickerCell {
+    fn from((token, state): (HotkeyToken, KeyPickerCellState)) -> Self {
         Self { token, state }
     }
+}
 
+impl KeyPickerCell {
     pub fn token(&self) -> HotkeyToken {
         self.token
     }

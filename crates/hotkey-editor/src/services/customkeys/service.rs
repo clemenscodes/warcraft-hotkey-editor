@@ -19,18 +19,18 @@ use warcraft_keybinds::WarcraftObjectId;
 
 use crate::persistence::custom_keys_persistence::CustomKeysPersistence;
 use crate::repository::custom_keys_repository::CustomKeysRepository;
-use crate::services::customkeys::commands::apply_grid_layout_command::ApplyGridLayoutCommand;
-use crate::services::customkeys::commands::move_slot_command::MoveSlotCommand;
-use crate::services::customkeys::commands::resolve_conflicts_command::ResolveConflictsCommand;
-use crate::services::customkeys::commands::set_hotkey_command::SetHotkeyCommand;
-use crate::services::customkeys::commands::set_system_hotkey_command::SetSystemHotkeyCommand;
-use crate::services::customkeys::commands::swap_system_bindings_command::SwapSystemBindingsCommand;
-use crate::services::customkeys::queries::collision_summary_query::CollisionSummaryQuery;
-use crate::services::customkeys::queries::cross_unit_collisions_query::CrossUnitCollisionsQuery;
-use crate::services::customkeys::queries::resolve_preview_query::ResolvePreviewQuery;
-use crate::services::customkeys::queries::slot_binding_query::SlotBindingQuery;
-use crate::services::customkeys::queries::slot_binding_query::SlotBindingView;
-use crate::services::customkeys::queries::unit_collisions_query::UnitCollisionsQuery;
+use hotkey_editor_application::custom_keys::command::binding_swap::BindingSwap;
+use hotkey_editor_application::custom_keys::command::conflict_resolution::ConflictResolution;
+use hotkey_editor_application::custom_keys::command::hotkey_assignment::HotkeyAssignment;
+use hotkey_editor_application::custom_keys::command::layout_adoption::LayoutAdoption;
+use hotkey_editor_application::custom_keys::command::slot_move::SlotMove;
+use hotkey_editor_application::custom_keys::command::system_hotkey_assignment::SystemHotkeyAssignment;
+use hotkey_editor_application::custom_keys::query::collision_summary::CollisionSummaryQuery;
+use hotkey_editor_application::custom_keys::query::cross_unit_collision::CrossUnitCollisionQuery;
+use hotkey_editor_application::custom_keys::query::resolution_preview::ResolutionPreviewQuery;
+use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingQuery;
+use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingView;
+use hotkey_editor_application::custom_keys::query::unit_collision::UnitCollisionQuery;
 use warcraft_keybinds::CascadePlan;
 use warcraft_keybinds::CollisionSummary;
 use warcraft_keybinds::CrossUnitCollisionReport;
@@ -42,12 +42,14 @@ pub struct CustomKeysService {
     repository: CustomKeysRepository,
 }
 
-impl CustomKeysService {
-    pub fn new(keys: Signal<Option<CustomKeys>>) -> Self {
-        let repository = CustomKeysRepository::new(keys);
+impl From<Signal<Option<CustomKeys>>> for CustomKeysService {
+    fn from(keys: Signal<Option<CustomKeys>>) -> Self {
+        let repository = CustomKeysRepository::from(keys);
         Self { keys, repository }
     }
+}
 
+impl CustomKeysService {
     fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
     where
         CommandType: Command<CustomKeys> + Send + 'static,
@@ -64,57 +66,57 @@ impl CustomKeysService {
     }
 
     pub fn apply_grid_layout(&self, layout: GridLayout) -> usize {
-        let command = ApplyGridLayoutCommand::new(layout);
+        let command = LayoutAdoption::from(layout);
         self.dispatch(command)
     }
 
     pub fn override_hotkey(&self, target: HotkeyTarget, token: Option<HotkeyToken>) {
-        let command = SetHotkeyCommand::new(target, token);
+        let command = HotkeyAssignment::from((target, token));
         self.dispatch(command);
     }
 
     pub fn move_slot(&self, request: &MoveRequest<'_>) {
-        let command = MoveSlotCommand::from(request);
+        let command = SlotMove::from(request);
         self.dispatch(command);
     }
 
     pub fn set_system_hotkey(&self, section_id: WarcraftObjectId, code: KeyCode) {
-        let command = SetSystemHotkeyCommand::new(section_id, code);
+        let command = SystemHotkeyAssignment::from((section_id, code));
         self.dispatch(command);
     }
 
     pub fn swap_system_bindings(&self, source_id: WarcraftObjectId, target_id: WarcraftObjectId) {
-        let command = SwapSystemBindingsCommand::new(source_id, target_id);
+        let command = BindingSwap::from((source_id, target_id));
         self.dispatch(command);
     }
 
     pub fn resolve_conflicts(&self) -> CascadePlan {
-        let command = ResolveConflictsCommand;
+        let command = ConflictResolution;
         self.dispatch(command)
     }
 
     pub fn slot_binding(&self, section_id: WarcraftObjectId) -> SlotBindingView {
-        let query = SlotBindingQuery::new(section_id);
+        let query = SlotBindingQuery::from(section_id);
         self.resolve_query(query)
     }
 
     pub fn cross_unit_collisions(&self) -> CrossUnitCollisionReport {
-        let query = CrossUnitCollisionsQuery;
+        let query = CrossUnitCollisionQuery;
         self.resolve_query(query)
     }
 
     pub fn unit_collisions(&self, layout: GridLayout) -> UnitCollisionReport {
-        let query = UnitCollisionsQuery::new(layout);
+        let query = UnitCollisionQuery::from(layout);
         self.resolve_query(query)
     }
 
     pub fn resolve_preview(&self) -> CascadePlan {
-        let query = ResolvePreviewQuery;
+        let query = ResolutionPreviewQuery;
         self.resolve_query(query)
     }
 
     pub fn collision_summary(&self, layout: GridLayout) -> CollisionSummary {
-        let query = CollisionSummaryQuery::new(layout);
+        let query = CollisionSummaryQuery::from(layout);
         self.resolve_query(query)
     }
 
@@ -148,24 +150,24 @@ impl SynchronousQueryHandler<SlotBindingQuery> for CustomKeysService {
     }
 }
 
-impl SynchronousQueryHandler<CrossUnitCollisionsQuery> for CustomKeysService {
-    fn resolve_query(&self, query: CrossUnitCollisionsQuery) -> CrossUnitCollisionReport {
+impl SynchronousQueryHandler<CrossUnitCollisionQuery> for CustomKeysService {
+    fn resolve_query(&self, query: CrossUnitCollisionQuery) -> CrossUnitCollisionReport {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl SynchronousQueryHandler<UnitCollisionsQuery> for CustomKeysService {
-    fn resolve_query(&self, query: UnitCollisionsQuery) -> UnitCollisionReport {
+impl SynchronousQueryHandler<UnitCollisionQuery> for CustomKeysService {
+    fn resolve_query(&self, query: UnitCollisionQuery) -> UnitCollisionReport {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)
     }
 }
 
-impl SynchronousQueryHandler<ResolvePreviewQuery> for CustomKeysService {
-    fn resolve_query(&self, query: ResolvePreviewQuery) -> CascadePlan {
+impl SynchronousQueryHandler<ResolutionPreviewQuery> for CustomKeysService {
+    fn resolve_query(&self, query: ResolutionPreviewQuery) -> CascadePlan {
         let read_guard = self.keys.read();
         let custom_keys = read_guard.as_ref();
         query.answer(custom_keys)

@@ -4,8 +4,8 @@ mod view;
 pub use view::SelectedCollisionCardButtonView;
 mod style;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::components::collision_card_button::components::collision_card_meta::CollisionCardMeta;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::components::collision_card_button::components::collision_card_leading::CollisionCardLeading;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::components::collision_card_button::components::metadata_caption::MetadataCaption;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::components::collision_card_button::components::leading_icon::LeadingIcon;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::SelectedCollisionCardButtonModel;
 use style::CLASS;
@@ -22,10 +22,10 @@ pub fn SelectedCollisionCardButton(props: SelectedCollisionCardButtonModel) -> E
             class: CLASS,
             r#type: "button",
             onclick,
-            CollisionCardLeading {
+            LeadingIcon {
                 content: visual_content,
             }
-            CollisionCardMeta {
+            MetadataCaption {
                 content,
                 count,
             }

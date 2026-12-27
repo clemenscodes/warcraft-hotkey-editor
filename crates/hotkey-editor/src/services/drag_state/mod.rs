@@ -14,11 +14,19 @@ pub struct DragState {
     drag_follower: Signal<Option<DragFollower>>,
 }
 
-impl DragState {
-    pub fn new(
-        dragging_slot: Signal<Option<DraggingSlot>>,
-        drop_target_tile: Signal<Option<DropTargetTile>>,
-        drag_follower: Signal<Option<DragFollower>>,
+impl
+    From<(
+        Signal<Option<DraggingSlot>>,
+        Signal<Option<DropTargetTile>>,
+        Signal<Option<DragFollower>>,
+    )> for DragState
+{
+    fn from(
+        (dragging_slot, drop_target_tile, drag_follower): (
+            Signal<Option<DraggingSlot>>,
+            Signal<Option<DropTargetTile>>,
+            Signal<Option<DragFollower>>,
+        ),
     ) -> Self {
         Self {
             dragging_slot,
@@ -26,7 +34,9 @@ impl DragState {
             drag_follower,
         }
     }
+}
 
+impl DragState {
     pub fn dragging_slot(&self) -> Signal<Option<DraggingSlot>> {
         self.dragging_slot
     }

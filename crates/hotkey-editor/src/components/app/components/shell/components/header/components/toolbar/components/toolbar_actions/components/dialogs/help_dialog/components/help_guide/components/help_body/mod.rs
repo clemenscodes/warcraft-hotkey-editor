@@ -5,8 +5,8 @@ mod view;
 pub use view::HelpBodyView;
 mod style;
 
-use components::help_resolver_section::HelpResolverSection;
 use components::help_top_row::HelpTopRow;
+use components::resolver_section::ResolverSection;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HelpBodyModel;
 use style::CLASS;
@@ -22,7 +22,7 @@ pub fn HelpBody(props: HelpBodyModel) -> Element {
             HelpTopRow {
                 content,
             }
-            HelpResolverSection {
+            ResolverSection {
                 glossary,
             }
         }

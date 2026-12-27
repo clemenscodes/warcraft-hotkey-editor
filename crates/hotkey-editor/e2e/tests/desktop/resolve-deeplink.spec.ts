@@ -15,11 +15,11 @@ async function applyDefaultTemplate(page: Page): Promise<void> {
 async function openResolvePlan(page: Page): Promise<void> {
   await page.goto(`${APP}resolve`);
   await page.locator('.mobile-resolve').waitFor();
-  await page.locator(".resolve-section-nav button").first().waitFor();
+  await page.locator(".section-navigation button").first().waitFor();
 }
 
 function breadcrumbs(page: Page) {
-  return page.locator(".resolve-section-nav button");
+  return page.locator(".section-navigation button");
 }
 
 // A breadcrumb tab is identified by its visible label text (its slug is no longer
@@ -27,7 +27,7 @@ function breadcrumbs(page: Page) {
 // another, so `hasText` uniquely and stably picks the tab; the count child does
 // not interfere.
 function breadcrumbByLabel(page: Page, label: string) {
-  return page.locator(".resolve-section-nav button", { hasText: label });
+  return page.locator(".section-navigation button", { hasText: label });
 }
 
 // The move-category slug is not a DOM attribute; it is what the app writes to

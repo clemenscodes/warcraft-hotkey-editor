@@ -6,7 +6,7 @@ pub use view::MobileCollisionsView;
 mod style;
 
 use components::collision_kind_nav::CollisionKindNav;
-use components::collision_pager::CollisionPager;
+use components::conflict_pager::ConflictPager;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MobileCollisionsModel;
 use style::CLASS;
@@ -22,7 +22,7 @@ pub fn MobileCollisions(props: MobileCollisionsModel) -> Element {
             CollisionKindNav {
                 breadcrumbs,
             }
-            CollisionPager {
+            ConflictPager {
                 content,
             }
         }

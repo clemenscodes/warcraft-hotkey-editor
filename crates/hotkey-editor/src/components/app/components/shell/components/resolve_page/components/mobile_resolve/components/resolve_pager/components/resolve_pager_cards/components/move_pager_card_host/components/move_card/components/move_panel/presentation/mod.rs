@@ -24,11 +24,11 @@ impl From<&MoveView> for MovePanelPresentation {
         let mover_icon_url_for_from = mover_icon_url.clone();
         let mover_name_for_from = mover_name.clone();
         let mover_from_placement =
-            MiniGridPlacement::new(from, mover_icon_url_for_from, mover_name_for_from);
+            MiniGridPlacement::from((from, mover_icon_url_for_from, mover_name_for_from));
         let mover_icon_url_for_to = mover_icon_url.clone();
         let mover_name_for_to = mover_name.clone();
         let mover_to_placement =
-            MiniGridPlacement::new(to, mover_icon_url_for_to, mover_name_for_to);
+            MiniGridPlacement::from((to, mover_icon_url_for_to, mover_name_for_to));
         let mut from_placements: Vec<MiniGridPlacement> = vec![mover_from_placement];
         let mut to_placements: Vec<MiniGridPlacement> = vec![mover_to_placement];
         let maybe_partner_ability = reason.other_ability();
@@ -39,11 +39,11 @@ impl From<&MoveView> for MovePanelPresentation {
             let anchor_icon_url_for_after = anchor_icon_url.clone();
             let anchor_name_for_after = anchor_name.clone();
             let anchor_after_placement =
-                MiniGridPlacement::new(from, anchor_icon_url_for_after, anchor_name_for_after);
+                MiniGridPlacement::from((from, anchor_icon_url_for_after, anchor_name_for_after));
             to_placements.push(anchor_after_placement);
             if is_swap {
                 let anchor_before_placement =
-                    MiniGridPlacement::new(to, anchor_icon_url, anchor_name);
+                    MiniGridPlacement::from((to, anchor_icon_url, anchor_name));
                 from_placements.push(anchor_before_placement);
             }
         }

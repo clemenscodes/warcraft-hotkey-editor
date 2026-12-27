@@ -1,8 +1,8 @@
-use crate::components::app::components::shell::components::race_tab_banner::components::race_tab_input::RaceTabInputView;
+use crate::components::app::components::shell::components::race_tab_banner::components::tab_input::TabInputView;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, Props};
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct RaceTabStateModel {
@@ -12,9 +12,9 @@ pub struct RaceTabStateModel {
     pub onkeydown: EventHandler<KeyboardEvent>,
 }
 
-impl From<&RaceTabInputView> for RaceTabStateModel {
-    fn from(view: &RaceTabInputView) -> Self {
-        let RaceTabInputView {
+impl From<&TabInputView> for RaceTabStateModel {
+    fn from(view: &TabInputView) -> Self {
+        let TabInputView {
             is_active,
             label,
             onclick,
@@ -34,5 +34,5 @@ impl Layer for RaceTabStateModel {
 }
 
 impl Model for RaceTabStateModel {
-    type View = RaceTabInputView;
+    type View = TabInputView;
 }

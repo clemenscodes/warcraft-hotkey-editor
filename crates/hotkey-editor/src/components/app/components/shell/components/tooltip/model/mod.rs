@@ -1,4 +1,4 @@
-use super::state::{TooltipAnchor, TooltipPlacement};
+use super::state::{TooltipAnchor, TooltipPosition};
 use super::view::TooltipView;
 use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
@@ -9,7 +9,7 @@ use domain_driven_design_core::model::Model;
 pub struct TooltipModel {
     pub text: String,
     #[props(default)]
-    pub tooltip_position: TooltipPlacement,
+    pub tooltip_position: TooltipPosition,
     #[props(default)]
     pub anchor: TooltipAnchor,
 }

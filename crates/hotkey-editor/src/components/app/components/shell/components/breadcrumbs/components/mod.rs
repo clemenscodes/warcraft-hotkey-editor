@@ -1,2 +1,2 @@
 pub mod breadcrumb;
-pub mod breadcrumb_separator;
+pub mod trail_separator;

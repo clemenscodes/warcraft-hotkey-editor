@@ -22,13 +22,23 @@ pub struct EditorNavigationSignals {
     search_query: Signal<String>,
 }
 
-impl EditorNavigationSignals {
-    pub fn new(
-        current_view: Signal<AppView>,
-        active_race: Signal<Race>,
-        unit_modes: Signal<UnitModeSelection>,
-        selected_unit_id: Signal<Option<WarcraftObjectId>>,
-        search_query: Signal<String>,
+impl
+    From<(
+        Signal<AppView>,
+        Signal<Race>,
+        Signal<UnitModeSelection>,
+        Signal<Option<WarcraftObjectId>>,
+        Signal<String>,
+    )> for EditorNavigationSignals
+{
+    fn from(
+        (current_view, active_race, unit_modes, selected_unit_id, search_query): (
+            Signal<AppView>,
+            Signal<Race>,
+            Signal<UnitModeSelection>,
+            Signal<Option<WarcraftObjectId>>,
+            Signal<String>,
+        ),
     ) -> Self {
         Self {
             current_view,
@@ -53,13 +63,23 @@ pub struct ViewNavigationContext {
     dispatch: Callback<NavigationCommand>,
 }
 
-impl ViewNavigationContext {
-    pub fn new(
-        editor: EditorNavigationSignals,
-        collision_selection: CollisionSelection,
-        resolve_selection: ResolveSelection,
-        search_session: SearchSession,
-        dispatch: Callback<NavigationCommand>,
+impl
+    From<(
+        EditorNavigationSignals,
+        CollisionSelection,
+        ResolveSelection,
+        SearchSession,
+        Callback<NavigationCommand>,
+    )> for ViewNavigationContext
+{
+    fn from(
+        (editor, collision_selection, resolve_selection, search_session, dispatch): (
+            EditorNavigationSignals,
+            CollisionSelection,
+            ResolveSelection,
+            SearchSession,
+            Callback<NavigationCommand>,
+        ),
     ) -> Self {
         let EditorNavigationSignals {
             current_view,
@@ -80,7 +100,9 @@ impl ViewNavigationContext {
             dispatch,
         }
     }
+}
 
+impl ViewNavigationContext {
     pub fn current_view(&self) -> Signal<AppView> {
         self.current_view
     }
@@ -108,8 +130,12 @@ impl ViewNavigationContext {
                 let unit_modes = *self.unit_modes.peek();
                 let selected_unit_id = *self.selected_unit_id.peek();
                 let search_query = self.search_query.peek().clone();
-                let navigation =
-                    DecodedEditorNavigation::new(race, unit_modes, selected_unit_id, search_query);
+                let navigation = DecodedEditorNavigation::from((
+                    race,
+                    unit_modes,
+                    selected_unit_id,
+                    search_query,
+                ));
                 NavigationSnapshot::Editor(navigation)
             }
             AppView::Collisions { kind } => {
@@ -135,13 +161,13 @@ impl ViewNavigationContext {
 
     fn push(&self, snapshot: NavigationSnapshot) {
         self.adopt(&snapshot);
-        let command = NavigationCommand::new(snapshot, NavigationHistoryMode::Push);
+        let command = NavigationCommand::from((snapshot, NavigationHistoryMode::Push));
         self.dispatch.call(command);
     }
 
     fn replace(&self, snapshot: NavigationSnapshot) {
         self.adopt(&snapshot);
-        let command = NavigationCommand::new(snapshot, NavigationHistoryMode::Replace);
+        let command = NavigationCommand::from((snapshot, NavigationHistoryMode::Replace));
         self.dispatch.call(command);
     }
 
@@ -162,11 +188,11 @@ impl ViewNavigationContext {
     pub fn select_race(self, race: Race, mut selected_slot: Signal<Option<GridSlotId>>) {
         selected_slot.set(None);
         let unit_modes = *self.unit_modes.peek();
-        let default_unit_request = DefaultUnitRequest::new(race, unit_modes);
+        let default_unit_request = DefaultUnitRequest::from((race, unit_modes));
         let default_unit = DefaultUnit::from(&default_unit_request);
         let next_unit = default_unit.unit_id();
         let search_query = self.search_query.peek().clone();
-        let navigation = DecodedEditorNavigation::new(race, unit_modes, next_unit, search_query);
+        let navigation = DecodedEditorNavigation::from((race, unit_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
@@ -179,11 +205,11 @@ impl ViewNavigationContext {
         if next_modes == current_modes {
             return;
         }
-        let default_unit_request = DefaultUnitRequest::new(race, next_modes);
+        let default_unit_request = DefaultUnitRequest::from((race, next_modes));
         let default_unit = DefaultUnit::from(&default_unit_request);
         let next_unit = default_unit.unit_id();
         let search_query = self.search_query.peek().clone();
-        let navigation = DecodedEditorNavigation::new(race, next_modes, next_unit, search_query);
+        let navigation = DecodedEditorNavigation::from((race, next_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
@@ -199,11 +225,11 @@ impl ViewNavigationContext {
             return;
         }
         let race = *self.active_race.peek();
-        let default_unit_request = DefaultUnitRequest::new(race, next_modes);
+        let default_unit_request = DefaultUnitRequest::from((race, next_modes));
         let default_unit = DefaultUnit::from(&default_unit_request);
         let next_unit = default_unit.unit_id();
         let search_query = self.search_query.peek().clone();
-        let navigation = DecodedEditorNavigation::new(race, next_modes, next_unit, search_query);
+        let navigation = DecodedEditorNavigation::from((race, next_modes, next_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
@@ -231,7 +257,7 @@ impl ViewNavigationContext {
         let search_query = self.search_query.peek().clone();
         let selected_unit = Some(unit_id);
         let navigation =
-            DecodedEditorNavigation::new(race, unit_modes, selected_unit, search_query);
+            DecodedEditorNavigation::from((race, unit_modes, selected_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
@@ -242,7 +268,7 @@ impl ViewNavigationContext {
         let search_query = self.search_query.peek().clone();
         let selected_unit = Some(unit_id);
         let navigation =
-            DecodedEditorNavigation::new(race, unit_modes, selected_unit, search_query);
+            DecodedEditorNavigation::from((race, unit_modes, selected_unit, search_query));
         let snapshot = NavigationSnapshot::Editor(navigation);
         self.push(snapshot);
     }
@@ -271,7 +297,7 @@ impl ViewNavigationContext {
         let race = *self.active_race.peek();
         let unit_modes = *self.unit_modes.peek();
         let selected_unit_id = *self.selected_unit_id.peek();
-        let navigation = DecodedEditorNavigation::new(race, unit_modes, selected_unit_id, value);
+        let navigation = DecodedEditorNavigation::from((race, unit_modes, selected_unit_id, value));
         let snapshot = NavigationSnapshot::Editor(navigation);
         let mut session_active = self.search_session.active();
         let mut session_generation = self.search_session.generation();

@@ -1,13 +1,13 @@
 use crate::components::app::components::shell::components::icons::IconUrl;
 use crate::services::customkeys::context::use_loaded_keys;
-use crate::services::customkeys::queries::unit_override_target_query::{
-    UnitOverrideTargetQuery, UnitOverrideTargetRequest, UnitOverrideTargetView,
-};
 use crate::services::editor_state::context::use_editor_state;
 use dioxus::prelude::{
     EventHandler, ReadableExt, ScrollEvent, WritableExt, use_hook, use_memo, use_signal,
 };
 use dioxus::web::WebEventExt;
+use hotkey_editor_application::custom_keys::query::override_target::{
+    OverrideTargetQuery, OverrideTargetRequest, OverrideTargetView,
+};
 use std::rc::Rc;
 use warcraft_api::{WarcraftApi, WarcraftObjectId};
 use warcraft_keybinds::{CustomKeys, GridSlotId, UnitSlotContainers};
@@ -32,7 +32,7 @@ pub(super) struct PagerCardPresentation {
     pub(super) grid_count: usize,
     pub(super) active_grid_index: usize,
     pub(super) onscroll: EventHandler<ScrollEvent>,
-    pub(super) override_target: UnitOverrideTargetView,
+    pub(super) override_target: OverrideTargetView,
 }
 
 pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
@@ -53,13 +53,13 @@ pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
         let inspector_uproot_state = *uproot_selection.read();
         let keys_guard = loaded_keys.read();
         let custom_keys_ref: &Option<CustomKeys> = &keys_guard;
-        let override_request = UnitOverrideTargetRequest {
+        let override_request = OverrideTargetRequest {
             unit_id,
             selected_slot: inspector_slot,
             uproot_state: inspector_uproot_state,
             from_research: inspector_from_research,
         };
-        let override_query = UnitOverrideTargetQuery::new(override_request);
+        let override_query = OverrideTargetQuery::from(override_request);
         override_query.answer(custom_keys_ref)
     });
     let slot_data = use_memo(move || UnitSlotContainers::from(unit_id));

@@ -8,8 +8,8 @@ pub struct DefaultUnitRequest {
     modes: UnitModeSelection,
 }
 
-impl DefaultUnitRequest {
-    pub fn new(race: Race, modes: UnitModeSelection) -> Self {
+impl From<(Race, UnitModeSelection)> for DefaultUnitRequest {
+    fn from((race, modes): (Race, UnitModeSelection)) -> Self {
         Self { race, modes }
     }
 }
@@ -59,7 +59,7 @@ mod tests {
             Race::Undead,
             Race::Neutral,
         ] {
-            let request = DefaultUnitRequest::new(race, melee);
+            let request = DefaultUnitRequest::from((race, melee));
             let default_unit = DefaultUnit::from(&request);
             assert!(
                 default_unit.unit_id().is_some(),
@@ -74,7 +74,7 @@ mod tests {
             melee: false,
             campaign: false,
         };
-        let request = DefaultUnitRequest::new(Race::Human, neither);
+        let request = DefaultUnitRequest::from((Race::Human, neither));
         let default_unit = DefaultUnit::from(&request);
         assert!(
             default_unit.unit_id().is_none(),

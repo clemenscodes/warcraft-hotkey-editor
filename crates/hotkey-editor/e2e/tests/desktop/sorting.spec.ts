@@ -19,7 +19,7 @@ const LABEL_TO_KIND: Record<string, string> = {
 };
 
 async function headingKinds(page: any) {
-  const headings = page.locator(".unit-category-heading");
+  const headings = page.locator(".category-heading");
   await headings.first().waitFor();
   const texts: string[] = await headings.evaluateAll((els: Element[]) =>
     els.map((el) => el.textContent ?? ""),

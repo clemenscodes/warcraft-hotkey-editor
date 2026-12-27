@@ -20,8 +20,8 @@ pub struct GridLayoutRepository {
     layout: Signal<GridLayout>,
 }
 
-impl GridLayoutRepository {
-    pub fn new(layout: Signal<GridLayout>) -> Self {
+impl From<Signal<GridLayout>> for GridLayoutRepository {
+    fn from(layout: Signal<GridLayout>) -> Self {
         Self { layout }
     }
 }

@@ -4,8 +4,8 @@ mod view;
 pub use view::ToolbarButtonView;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::{
-    SurfaceState, ToolbarButtonSurface,
+use crate::components::app::components::shell::components::header::components::toolbar::components::surface_button::{
+    SurfaceState, SurfaceButton,
 };
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ToolbarButtonModel;
@@ -25,7 +25,7 @@ pub fn ToolbarButton(props: ToolbarButtonModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            ToolbarButtonSurface {
+            SurfaceButton {
                 icon,
                 aria_label,
                 state,

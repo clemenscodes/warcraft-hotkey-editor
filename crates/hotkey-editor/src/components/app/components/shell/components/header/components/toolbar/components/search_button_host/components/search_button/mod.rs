@@ -6,7 +6,7 @@ mod view;
 
 pub use view::SearchButtonView;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::ToolbarButtonSurface;
+use crate::components::app::components::shell::components::header::components::toolbar::components::surface_button::SurfaceButton;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::SearchButtonModel;
 use presentation::SearchButtonPresentation;
@@ -25,7 +25,7 @@ pub fn SearchButton(props: SearchButtonModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            ToolbarButtonSurface {
+            SurfaceButton {
                 icon,
                 aria_label,
                 aria_haspopup,

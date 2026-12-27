@@ -4,7 +4,7 @@ mod view;
 
 pub use view::InventorySlotView;
 
-use components::inventory_empty_slot::InventoryEmptySlot;
+use components::empty_inventory_slot::EmptyInventorySlot;
 use components::inventory_filled_slot::InventoryFilledSlot;
 use dioxus::prelude::{Element, component, rsx};
 use model::InventorySlotModel;
@@ -14,7 +14,7 @@ use tw_macro::assert_component;
 pub fn InventorySlot(props: InventorySlotModel) -> Element {
     let Some(content_entry) = props.content_entry else {
         return rsx! {
-            InventoryEmptySlot {}
+            EmptyInventorySlot {}
         };
     };
     let slot_index = content_entry.slot_index;

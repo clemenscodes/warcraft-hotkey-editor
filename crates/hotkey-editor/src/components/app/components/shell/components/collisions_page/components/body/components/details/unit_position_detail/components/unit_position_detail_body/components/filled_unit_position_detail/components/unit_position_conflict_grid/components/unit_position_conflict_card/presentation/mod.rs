@@ -2,7 +2,7 @@ use super::model::UnitPositionConflictCardModel;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_card_model::{
     ConflictAbilityData, ConflictCardModel,
 };
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_marker::ConflictMarker;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::clash_marker::ClashMarker;
 
 impl From<&UnitPositionConflictCardModel> for ConflictCardModel {
     fn from(props: &UnitPositionConflictCardModel) -> Self {
@@ -19,7 +19,7 @@ impl From<&UnitPositionConflictCardModel> for ConflictCardModel {
                 unit_id: props.unit_id,
             })
             .collect();
-        let marker = ConflictMarker::Position { coordinate };
-        Self::new(role_label, marker, abilities)
+        let marker = ClashMarker::Position { coordinate };
+        Self::from((role_label, marker, abilities))
     }
 }

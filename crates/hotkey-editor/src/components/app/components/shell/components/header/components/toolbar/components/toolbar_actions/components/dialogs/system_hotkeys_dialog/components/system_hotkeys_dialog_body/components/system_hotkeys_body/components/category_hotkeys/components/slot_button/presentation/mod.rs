@@ -1,7 +1,7 @@
 use super::model::SlotButtonModel;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::system_slot::SystemSlotState;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::SystemSlotState;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::state::use_system_hotkeys_dialog_state;
-use crate::components::app::components::shell::components::tooltip::TooltipPlacement;
+use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use crate::services::customkeys::context::use_custom_keys_service;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt, use_memo};
 use std::collections::HashMap;
@@ -15,7 +15,7 @@ pub(super) struct SlotButtonPresentation {
     pub(super) slot_label: String,
     pub(super) key_label: String,
     pub(super) tooltip_text: String,
-    pub(super) tooltip_placement: TooltipPlacement,
+    pub(super) tooltip_placement: TooltipPosition,
     pub(super) conflict: bool,
     pub(super) drag_state: bool,
     pub(super) edit_state: bool,
@@ -67,7 +67,7 @@ pub(super) fn use_slot_button(props: &SlotButtonModel) -> SlotButtonPresentation
         editing_section.set(None);
     });
     let on_close = EventHandler::new(move |_event: ()| editing_section.set(None));
-    let tooltip_placement = TooltipPlacement::Below;
+    let tooltip_placement = TooltipPosition::Below;
     let drag_state = false;
     let title = String::from("Pick a hotkey");
     let open = true;

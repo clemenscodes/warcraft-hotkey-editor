@@ -1,5 +1,5 @@
 use super::model::IslandConflictCardModel;
-use crate::components::app::components::shell::components::collisions_page::presentation::ConflictAbilityView;
+use crate::components::app::components::shell::components::collisions_page::presentation::RivalAbilityView;
 use crate::services::carriers::InspectedAbility;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
@@ -53,14 +53,14 @@ impl From<&IslandConflictCardModel> for IslandConflictCardPresentation {
 }
 
 impl IslandConflictCardPresentation {
-    fn ability(view: &ConflictAbilityView) -> IslandAbilityData {
+    fn ability(view: &RivalAbilityView) -> IslandAbilityData {
         let ability_view = view.ability();
         let ability_name = ability_view.name().to_owned();
         let ability_id = ability_view.object_id();
         let icon_url = ability_view.icon_url().map(str::to_owned);
         let extra_count = view.extra_count();
         let carrier_unit_ids = view.carrier_unit_ids().to_vec();
-        let inspection = InspectedAbility::new(ability_name.clone(), carrier_unit_ids);
+        let inspection = InspectedAbility::from((ability_name.clone(), carrier_unit_ids));
         IslandAbilityData {
             ability_name,
             ability_id,

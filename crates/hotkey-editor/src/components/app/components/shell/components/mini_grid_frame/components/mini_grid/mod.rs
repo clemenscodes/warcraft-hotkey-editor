@@ -4,7 +4,7 @@ mod view;
 pub use view::MiniGridView;
 mod style;
 
-use crate::components::app::components::shell::components::grid_tile::GridTile;
+use crate::components::app::components::shell::components::board_tile::BoardTile;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MiniGridModel;
 use style::CLASS;
@@ -17,7 +17,7 @@ pub fn MiniGrid(props: MiniGridModel) -> Element {
         div {
             class: CLASS,
             for tile in tiles {
-                GridTile {
+                BoardTile {
                     coordinate: tile.coordinate,
                     icon: tile.icon,
                     label: tile.label,

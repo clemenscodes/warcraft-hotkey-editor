@@ -88,14 +88,16 @@ pub(crate) struct PagerAnchor {
     offset_from_top: f64,
 }
 
-impl PagerAnchor {
-    pub(crate) fn new(slot: isize, offset_from_top: f64) -> Self {
+impl From<(isize, f64)> for PagerAnchor {
+    fn from((slot, offset_from_top): (isize, f64)) -> Self {
         Self {
             slot,
             offset_from_top,
         }
     }
+}
 
+impl PagerAnchor {
     pub(crate) fn aligned(slot: isize) -> Self {
         Self {
             slot,

@@ -60,7 +60,7 @@ test.describe("Collision page entry deep-linking", () => {
     await expect(targetCard.locator(".selected-collision-card-button")).toBeVisible();
 
     // Open the affected unit in the editor.
-    await page.locator(".conflict-detail-unit").click();
+    await page.locator(".subject-unit").click();
     await expect(page).not.toHaveURL(/\/collisions/);
     await expect(page.locator(".filled-tile").first()).toBeVisible();
 

@@ -22,14 +22,16 @@ pub struct EditorHistoryRepository {
     persist_generation: Signal<u32>,
 }
 
-impl EditorHistoryRepository {
-    pub fn new(history: Signal<EditorHistory>, persist_generation: Signal<u32>) -> Self {
+impl From<(Signal<EditorHistory>, Signal<u32>)> for EditorHistoryRepository {
+    fn from((history, persist_generation): (Signal<EditorHistory>, Signal<u32>)) -> Self {
         Self {
             history,
             persist_generation,
         }
     }
+}
 
+impl EditorHistoryRepository {
     pub fn stored_history() -> Option<EditorHistory> {
         let stored_text = EditorHistoryPersistence::load()?;
         EditorHistory::from_str(stored_text.as_str()).ok()

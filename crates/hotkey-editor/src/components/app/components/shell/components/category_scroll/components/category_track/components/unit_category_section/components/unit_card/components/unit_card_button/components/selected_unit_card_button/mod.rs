@@ -4,8 +4,8 @@ mod view;
 pub use view::SelectedUnitCardButtonView;
 mod style;
 
-use crate::components::app::components::shell::components::category_scroll::components::category_track::components::unit_category_section::components::unit_card::components::unit_card_button::components::unit_card_icon::UnitCardIcon;
-use crate::components::app::components::shell::components::category_scroll::components::category_track::components::unit_category_section::components::unit_card::components::unit_card_button::components::unit_card_info::UnitCardInfo;
+use crate::components::app::components::shell::components::category_scroll::components::category_track::components::unit_category_section::components::unit_card::components::unit_card_button::components::unit_portrait_icon::UnitPortraitIcon;
+use crate::components::app::components::shell::components::category_scroll::components::category_track::components::unit_category_section::components::unit_card::components::unit_card_button::components::card_summary::CardSummary;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::SelectedUnitCardButtonModel;
 use style::CLASS;
@@ -26,11 +26,11 @@ pub fn SelectedUnitCardButton(props: SelectedUnitCardButtonModel) -> Element {
             r#type: "button",
             onclick,
             onkeydown,
-            UnitCardIcon {
+            UnitPortraitIcon {
                 icon_path,
                 display_name: icon_display_name,
             }
-            UnitCardInfo {
+            CardSummary {
                 display_name,
                 unit_id,
                 selection_state,

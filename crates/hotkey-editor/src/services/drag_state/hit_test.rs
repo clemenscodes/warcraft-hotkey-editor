@@ -3,8 +3,8 @@ pub(crate) struct CursorPoint {
     vertical_position: f64,
 }
 
-impl CursorPoint {
-    pub(crate) fn new(horizontal_position: f64, vertical_position: f64) -> Self {
+impl From<(f64, f64)> for CursorPoint {
+    fn from((horizontal_position, vertical_position): (f64, f64)) -> Self {
         Self {
             horizontal_position,
             vertical_position,

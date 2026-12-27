@@ -7,14 +7,16 @@ pub struct InspectedAbility {
     carrier_unit_ids: Vec<WarcraftObjectId>,
 }
 
-impl InspectedAbility {
-    pub(crate) fn new(ability_name: String, carrier_unit_ids: Vec<WarcraftObjectId>) -> Self {
+impl From<(String, Vec<WarcraftObjectId>)> for InspectedAbility {
+    fn from((ability_name, carrier_unit_ids): (String, Vec<WarcraftObjectId>)) -> Self {
         Self {
             ability_name,
             carrier_unit_ids,
         }
     }
+}
 
+impl InspectedAbility {
     pub(crate) fn ability_name(&self) -> &str {
         &self.ability_name
     }

@@ -5,8 +5,8 @@ mod view;
 pub use view::BurgerDrawerView;
 mod style;
 
-use components::burger_drawer_body::BurgerDrawerBody;
 use components::burger_drawer_header::BurgerDrawerHeader;
+use components::drawer_body::DrawerBody;
 use dioxus::prelude::{Element, EventHandler, MouseEvent, component, dioxus_elements, rsx};
 use model::BurgerDrawerModel;
 use style::CLASS;
@@ -25,7 +25,7 @@ pub fn BurgerDrawer(props: BurgerDrawerModel) -> Element {
             BurgerDrawerHeader {
                 onclick: close_click,
             }
-            BurgerDrawerBody {
+            DrawerBody {
                 on_close,
             }
         }

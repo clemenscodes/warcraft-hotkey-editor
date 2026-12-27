@@ -28,7 +28,7 @@ classes! {
         "tablet:inset-4",
         "tablet:h-auto",
         "tablet:self-center",
-        "tablet:has-[.template-pager,.search-dialog-body,.preview-textarea,.system-hotkeys-dialog-body]:self-stretch",
+        "tablet:has-[.pager-section,.search-dialog-body,.preview-textarea,.system-hotkeys-dialog-body]:self-stretch",
     ],
     laptop: tw![
         "laptop:inset-4",
@@ -37,7 +37,7 @@ classes! {
         "laptop:h-auto",
         "laptop:justify-self-center",
         "laptop:self-center",
-        "laptop:has-[.template-pager,.search-dialog-body,.preview-textarea,.system-hotkeys-dialog-body]:self-stretch",
+        "laptop:has-[.pager-section,.search-dialog-body,.preview-textarea,.system-hotkeys-dialog-body]:self-stretch",
     ],
     desktop: tw![
         "desktop:inset-0",

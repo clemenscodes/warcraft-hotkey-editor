@@ -6,7 +6,7 @@ mod view;
 pub use view::ClearStateView;
 
 use components::clear_icon::ClearIcon;
-use components::clear_label::ClearLabel;
+use components::empty_state_label::EmptyStateLabel;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ClearStateModel;
 use style::CLASS;
@@ -19,7 +19,7 @@ pub fn ClearState(props: ClearStateModel) -> Element {
         section {
             class: CLASS,
             ClearIcon {}
-            ClearLabel {
+            EmptyStateLabel {
                 text,
             }
         }

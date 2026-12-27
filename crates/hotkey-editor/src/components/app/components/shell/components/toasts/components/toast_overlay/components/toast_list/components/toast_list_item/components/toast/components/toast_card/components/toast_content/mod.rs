@@ -5,7 +5,7 @@ mod view;
 pub use view::ToastContentView;
 mod style;
 
-use components::toast_description::ToastDescription;
+use components::notice_text::NoticeText;
 use components::toast_title::ToastTitle;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ToastContentModel;
@@ -22,7 +22,7 @@ pub fn ToastContent(props: ToastContentModel) -> Element {
             ToastTitle {
                 title,
             }
-            ToastDescription {
+            NoticeText {
                 description,
             }
         }

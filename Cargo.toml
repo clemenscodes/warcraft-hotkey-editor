@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/hotkey-editor"]
+members = ["crates/hotkey-editor", "crates/hotkey_editor/application"]
 
 [workspace.package]
 authors = ["clemenscodes"]
@@ -24,6 +24,7 @@ browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscode
 browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
 browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
 browser_infrastructure_file_picker_input_element = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+hotkey_editor_application = { path = "crates/hotkey_editor/application" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
 frame_infrastructure_container_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
 frame_infrastructure_region_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }

@@ -5,9 +5,9 @@ mod view;
 pub use view::ToastCardView;
 mod style;
 
-use components::toast_close_host::ToastCloseHost;
+use components::close_button_host::CloseButtonHost;
+use components::status_icon::StatusIcon;
 use components::toast_content::ToastContent;
-use components::toast_icon::ToastIcon;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ToastCardModel;
 use style::CLASS;
@@ -26,14 +26,14 @@ pub fn ToastCard(props: ToastCardModel) -> Element {
             role: "alertdialog",
             "aria-modal": "false",
             tabindex: "0",
-            ToastIcon {
+            StatusIcon {
                 icon,
             }
             ToastContent {
                 title,
                 description,
             }
-            ToastCloseHost {
+            CloseButtonHost {
                 id,
                 on_remove,
             }

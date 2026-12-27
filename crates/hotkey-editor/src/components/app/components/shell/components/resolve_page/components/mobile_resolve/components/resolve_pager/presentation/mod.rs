@@ -65,7 +65,7 @@ pub(super) fn use_resolve_pager(props: &ResolvePagerModel) -> ResolvePagerPresen
         };
         let settled_card = rested_card_cell.clone();
         let scroll_footer_intent = footer_intent.clone();
-        let callbacks = PagerCallbacks::new(
+        let callbacks = PagerCallbacks::from((
             move |card_index| settled_card.set(card_index),
             move |moved_distance| {
                 let mut footer_hidden_signal = footer_hidden;
@@ -80,7 +80,7 @@ pub(super) fn use_resolve_pager(props: &ResolvePagerModel) -> ResolvePagerPresen
                 }
             },
             |_edge| {},
-        );
+        ));
         let pager = SnapPager::attach(element, CARD_SELECTOR, callbacks);
         *snap_pager.borrow_mut() = Some(pager);
     });

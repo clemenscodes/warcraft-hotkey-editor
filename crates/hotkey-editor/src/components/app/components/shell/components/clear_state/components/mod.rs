@@ -1,2 +1,2 @@
 pub mod clear_icon;
-pub mod clear_label;
+pub mod empty_state_label;

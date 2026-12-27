@@ -1,7 +1,7 @@
 use super::view::WideKeySlotView;
 use crate::components::app::components::shell::components::key_picker_board::components::key_picker_column::components::key_picker_row::components::key_picker_key::components::color_key::ColorKeyState;
 use crate::components::app::components::shell::components::tooltip::{
-    TooltipAnchor, TooltipPlacement,
+    TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::model::Model;
@@ -15,7 +15,7 @@ pub struct WideKeySlotModel {
     pub lock_state: bool,
     pub onclick: EventHandler<MouseEvent>,
     pub tooltip_text: String,
-    pub tooltip_placement: TooltipPlacement,
+    pub tooltip_placement: TooltipPosition,
     pub tooltip_anchor: TooltipAnchor,
 }
 

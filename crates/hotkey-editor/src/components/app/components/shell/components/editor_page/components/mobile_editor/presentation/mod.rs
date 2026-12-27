@@ -68,7 +68,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
     let opening_unit_ids = unit_ids_memo.peek().clone();
     let opening_races = unit_races_memo.peek().clone();
     let opening_unit_id = *selected_unit_id.peek();
-    let initial_layout = PagerPaging::new(*laptop_viewport.peek());
+    let initial_layout = PagerPaging::from(*laptop_viewport.peek());
     let opening_slot = opening_unit_id
         .and_then(|unit_id| opening_unit_ids.iter().position(|id| *id == unit_id))
         .map(|unit_index| initial_layout.find_page(unit_index, &opening_races))
@@ -104,7 +104,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
         let current_window = *settle_window.peek();
         let unit_ids = settle_unit_ids_memo.peek().clone();
         let races = unit_races_memo.peek().clone();
-        let pager_layout = PagerPaging::new(*laptop_viewport.peek());
+        let pager_layout = PagerPaging::from(*laptop_viewport.peek());
         let roster_len = pager_layout.page_count(&races);
         settle_settled_slot.set(Some(settled_slot));
         let first_slot = current_window.first_slot();
@@ -121,7 +121,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
                 .unwrap_or(0.0);
             let trim_window = PagerWindow::centered_on(settled_slot, TRIM_BUFFER, roster_len);
             settle_window.set(trim_window);
-            let page_anchor = PagerAnchor::new(settled_slot, offset_from_top);
+            let page_anchor = PagerAnchor::from((settled_slot, offset_from_top));
             settle_pending_anchor.set(Some(page_anchor));
         }
         if *search_dialog_open.peek() {
@@ -164,7 +164,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
     use_effect(move || {
         let unit_ids = jump_unit_ids_memo();
         let races = unit_races_memo();
-        let pager_layout = PagerPaging::new(*laptop_viewport.read());
+        let pager_layout = PagerPaging::from(*laptop_viewport.read());
         let roster_len = pager_layout.page_count(&races);
         let Some(target_unit_id) = *selected_unit_id.read() else {
             return;
@@ -232,7 +232,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
             return;
         }
         let current_window = *window.peek();
-        let pager_layout = PagerPaging::new(*laptop_viewport.peek());
+        let pager_layout = PagerPaging::from(*laptop_viewport.peek());
         let roster_len = pager_layout.page_count(&unit_races_memo.peek());
         let extended = match edge {
             PagerEdge::Start => current_window.extended_backward(EXTENSION_STEP, roster_len),
@@ -260,7 +260,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
         let settle_window = window;
         let scroll_footer_intent = footer_intent.clone();
         let near_edge_handler = on_near_edge.clone();
-        let callbacks = PagerCallbacks::new(
+        let callbacks = PagerCallbacks::from((
             move |page_index| {
                 let slot = settle_window.peek().slot_at(page_index);
                 let mut settled_slot = rested_slot;
@@ -279,7 +279,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
                 }
             },
             near_edge_handler,
-        );
+        ));
         let pager = SnapPager::attach(element, CARD_SELECTOR, callbacks);
         *snap_pager.borrow_mut() = Some(pager);
         mounted_pager.set(true);
@@ -287,7 +287,7 @@ pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
 
     let unit_ids = unit_ids_memo();
     let races = unit_races_memo();
-    let pager_layout = PagerPaging::new(*laptop_viewport.read());
+    let pager_layout = PagerPaging::from(*laptop_viewport.read());
     let page_count = pager_layout.page_count(&races);
     let current_window = *window.read();
     let window_pages = (0..current_window.slot_count())

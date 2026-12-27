@@ -6,8 +6,8 @@ mod view;
 pub use view::FilledIslandDetailView;
 mod style;
 
+use components::group_detail_header::GroupDetailHeader;
 use components::island_conflict_grid::IslandConflictGrid;
-use components::island_detail_header::IslandDetailHeader;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FilledIslandDetailModel;
 use presentation::FilledIslandDetailPresentation;
@@ -24,7 +24,7 @@ pub fn FilledIslandDetail(props: FilledIslandDetailModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            IslandDetailHeader {
+            GroupDetailHeader {
                 coordinate,
                 count,
             }

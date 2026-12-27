@@ -5,9 +5,9 @@ mod view;
 pub use view::MobileResolveView;
 mod style;
 
-use components::resolve_apply_bar::ResolveApplyBar;
+use components::apply_bar::ApplyBar;
 use components::resolve_pager::ResolvePager;
-use components::resolve_section_nav::ResolveSectionNav;
+use components::section_navigation::SectionNavigation;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MobileResolveModel;
 use style::CLASS;
@@ -25,13 +25,13 @@ pub fn MobileResolve(props: MobileResolveModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            ResolveApplyBar {
+            ApplyBar {
                 moves_text,
                 unresolved_count,
                 run_state,
                 on_apply,
             }
-            ResolveSectionNav {
+            SectionNavigation {
                 breadcrumbs,
             }
             ResolvePager {

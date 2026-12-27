@@ -4,7 +4,7 @@ mod style;
 
 use crate::components::app::components::shell::components::search_dialog_body::components::search_dialog_filters::components::popover_backdrop::PopoverBackdrop;
 use components::race_scope_panel::RaceScopePanel;
-use components::race_scope_trigger::RaceScopeTrigger;
+use components::scope_trigger::ScopeTrigger;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{RaceScopeMenuPresentation, use_race_scope_menu};
 use style::CLASS;
@@ -23,7 +23,7 @@ pub fn RaceScopeMenu() -> Element {
     rsx! {
         div {
             class: CLASS,
-            RaceScopeTrigger {
+            ScopeTrigger {
                 summary,
                 is_open,
                 onclick: toggle,

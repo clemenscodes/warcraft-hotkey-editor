@@ -8,7 +8,7 @@ mod style;
 pub use components::breadcrumb::BreadcrumbView;
 
 use components::breadcrumb::Breadcrumb;
-use components::breadcrumb_separator::BreadcrumbSeparator;
+use components::trail_separator::TrailSeparator;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BreadcrumbsModel;
 use style::CLASS;
@@ -22,7 +22,7 @@ pub fn Breadcrumbs(props: BreadcrumbsModel) -> Element {
         nav { class: CLASS, aria_label,
             for (index , breadcrumb) in breadcrumbs.into_iter().enumerate() {
                 if index > 0 {
-                    BreadcrumbSeparator {}
+                    TrailSeparator {}
                 }
                 Breadcrumb {
                     label: breadcrumb.label,

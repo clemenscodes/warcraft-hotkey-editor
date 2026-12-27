@@ -4,7 +4,7 @@ use crate::components::app::components::shell::components::key_picker_board::{
     KeyCellState, KeyWidth,
 };
 use crate::components::app::components::shell::components::tooltip::{
-    TooltipAnchor, TooltipPlacement,
+    TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::presentation::Presentation;
@@ -14,7 +14,7 @@ use domain_driven_design_core::layer::Layer;
 #[derive(Clone, Debug, PartialEq, Default)]
 struct ConflictTooltip {
     text: String,
-    tooltip_position: TooltipPlacement,
+    tooltip_position: TooltipPosition,
     anchor: TooltipAnchor,
 }
 
@@ -41,7 +41,7 @@ pub(super) struct KeyPickerKeyPresentation {
     pub(super) lock_state: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) tooltip_text: String,
-    pub(super) tooltip_placement: TooltipPlacement,
+    pub(super) tooltip_placement: TooltipPosition,
     pub(super) tooltip_anchor: TooltipAnchor,
     pub(super) width: KeyWidth,
 }

@@ -6,11 +6,13 @@ pub struct SearchSession {
     generation: Signal<u32>,
 }
 
-impl SearchSession {
-    pub fn new(active: Signal<bool>, generation: Signal<u32>) -> Self {
+impl From<(Signal<bool>, Signal<u32>)> for SearchSession {
+    fn from((active, generation): (Signal<bool>, Signal<u32>)) -> Self {
         Self { active, generation }
     }
+}
 
+impl SearchSession {
     pub fn active(&self) -> Signal<bool> {
         self.active
     }

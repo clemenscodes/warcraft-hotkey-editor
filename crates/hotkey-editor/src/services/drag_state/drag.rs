@@ -6,14 +6,16 @@ pub struct DraggingSlot {
     coordinate: GridCoordinate,
 }
 
-impl DraggingSlot {
-    pub fn new(grid_id: &'static str, coordinate: GridCoordinate) -> Self {
+impl From<(&'static str, GridCoordinate)> for DraggingSlot {
+    fn from((grid_id, coordinate): (&'static str, GridCoordinate)) -> Self {
         Self {
             grid_id,
             coordinate,
         }
     }
+}
 
+impl DraggingSlot {
     pub fn grid_id(&self) -> &'static str {
         self.grid_id
     }
@@ -29,14 +31,16 @@ pub struct DropTargetTile {
     coordinate: GridCoordinate,
 }
 
-impl DropTargetTile {
-    pub fn new(grid_id: &'static str, coordinate: GridCoordinate) -> Self {
+impl From<(&'static str, GridCoordinate)> for DropTargetTile {
+    fn from((grid_id, coordinate): (&'static str, GridCoordinate)) -> Self {
         Self {
             grid_id,
             coordinate,
         }
     }
+}
 
+impl DropTargetTile {
     pub fn grid_id(&self) -> &'static str {
         self.grid_id
     }
@@ -55,13 +59,15 @@ pub struct DragFollowerVisual {
     is_command_cell: bool,
 }
 
-impl DragFollowerVisual {
-    pub fn new(
-        icon_source: String,
-        label_text: String,
-        displayed_letter: HotkeyToken,
-        is_passive_command: bool,
-        is_command_cell: bool,
+impl From<(String, String, HotkeyToken, bool, bool)> for DragFollowerVisual {
+    fn from(
+        (icon_source, label_text, displayed_letter, is_passive_command, is_command_cell): (
+            String,
+            String,
+            HotkeyToken,
+            bool,
+            bool,
+        ),
     ) -> Self {
         Self {
             icon_source,
@@ -71,7 +77,9 @@ impl DragFollowerVisual {
             is_command_cell,
         }
     }
+}
 
+impl DragFollowerVisual {
     pub fn icon_source(&self) -> &str {
         &self.icon_source
     }
@@ -104,15 +112,17 @@ pub struct DragFollower {
     tile_height: f64,
 }
 
-impl DragFollower {
-    pub fn new(
-        visual: DragFollowerVisual,
-        click_offset_horizontal: f64,
-        click_offset_vertical: f64,
-        cursor_horizontal_position: f64,
-        cursor_vertical_position: f64,
-        tile_width: f64,
-        tile_height: f64,
+impl From<(DragFollowerVisual, f64, f64, f64, f64, f64, f64)> for DragFollower {
+    fn from(
+        (
+            visual,
+            click_offset_horizontal,
+            click_offset_vertical,
+            cursor_horizontal_position,
+            cursor_vertical_position,
+            tile_width,
+            tile_height,
+        ): (DragFollowerVisual, f64, f64, f64, f64, f64, f64),
     ) -> Self {
         Self {
             visual,
@@ -124,7 +134,9 @@ impl DragFollower {
             tile_height,
         }
     }
+}
 
+impl DragFollower {
     pub fn visual(&self) -> &DragFollowerVisual {
         &self.visual
     }

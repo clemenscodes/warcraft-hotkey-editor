@@ -6,8 +6,8 @@ mod view;
 pub use view::UnitDetailTriggerView;
 mod style;
 
+use components::detail_dialog::DetailDialog;
 use components::unit_detail_button::UnitDetailButton;
-use components::unit_detail_dialog::UnitDetailDialog;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailTriggerModel;
 use presentation::{UnitDetailTriggerPresentation, use_unit_detail_trigger};
@@ -32,7 +32,7 @@ pub fn UnitDetailTrigger(props: UnitDetailTriggerModel) -> Element {
                 src: icon_url,
                 onclick,
             }
-            UnitDetailDialog {
+            DetailDialog {
                 unit_id,
                 open,
                 on_open_change,

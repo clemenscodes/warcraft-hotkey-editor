@@ -88,7 +88,7 @@ impl From<PositionsContent> for ContentModel {
             return Self::Clear;
         }
         let islands = content.list.views;
-        let pane = PositionsPane::new(islands);
+        let pane = PositionsPane::from(islands);
         let box_pane = Box::new(pane);
         Self::Positions(box_pane)
     }
@@ -110,7 +110,7 @@ impl From<HotkeysContent> for ContentModel {
             return Self::Clear;
         }
         let units = content.list.views;
-        let pane = HotkeysPane::new(units);
+        let pane = HotkeysPane::from(units);
         let box_pane = Box::new(pane);
         Self::Hotkeys(box_pane)
     }
@@ -132,7 +132,7 @@ impl From<UnitPositionsContent> for ContentModel {
             return Self::Clear;
         }
         let units = content.list.views;
-        let pane = UnitPositionsPane::new(units);
+        let pane = UnitPositionsPane::from(units);
         let box_pane = Box::new(pane);
         Self::UnitPositions(box_pane)
     }

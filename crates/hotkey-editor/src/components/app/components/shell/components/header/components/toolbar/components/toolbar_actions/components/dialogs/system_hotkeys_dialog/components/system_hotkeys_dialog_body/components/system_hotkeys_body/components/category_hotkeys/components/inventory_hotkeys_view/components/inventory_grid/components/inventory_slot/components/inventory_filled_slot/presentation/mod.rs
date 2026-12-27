@@ -1,10 +1,10 @@
 use super::model::InventoryFilledSlotModel;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::{DID_DRAG_MOVE, DRAG_MOVEMENT_THRESHOLD_PIXELS, DRAG_ORIGIN, DRAG_RAF_CLOSURE, DRAG_RAF_HANDLE, DragMovePoint, DragOrigin, DragRafClosure, InventoryDragFollower, InventoryDragSource, LATEST_DRAG_MOVE, PENDING_INVENTORY_DRAG, PendingInventoryDrag, SUPPRESS_NEXT_CLICK, cancel_drag_raf};
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::system_slot::SystemSlotState;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::SystemSlotState;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::state::use_system_hotkeys_dialog_state;
-use crate::components::app::components::shell::components::tooltip::TooltipPlacement;
+use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use crate::services::customkeys::context::use_custom_keys_service;
-use crate::services::customkeys::queries::slot_binding_query::SlotBindingView;
+use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingView;
 use dioxus::html::input_data::MouseButton;
 use dioxus::html::point_interaction::PointerInteraction;
 use dioxus::prelude::{Event, EventHandler, MouseEvent, PointerData, ReadableExt, Signal, WritableExt};
@@ -101,7 +101,7 @@ pub(super) struct InventoryFilledSlotPresentation {
     pub(super) slot_label: String,
     pub(super) key_label: String,
     pub(super) tooltip_text: String,
-    pub(super) tooltip_placement: TooltipPlacement,
+    pub(super) tooltip_placement: TooltipPosition,
     pub(super) conflict: bool,
     pub(super) edit_state: bool,
     pub(super) title: String,
@@ -344,7 +344,7 @@ pub(super) fn use_inventory_filled_slot(
     let label_for_drag = view.key_label.clone();
     let drag = use_inventory_drag(props, label_for_drag);
     let override_edit = use_inventory_editing(props, editing_section);
-    let tooltip_placement = TooltipPlacement::Above;
+    let tooltip_placement = TooltipPosition::Above;
     let title = String::from("Pick a hotkey");
     let open = true;
     InventoryFilledSlotPresentation {

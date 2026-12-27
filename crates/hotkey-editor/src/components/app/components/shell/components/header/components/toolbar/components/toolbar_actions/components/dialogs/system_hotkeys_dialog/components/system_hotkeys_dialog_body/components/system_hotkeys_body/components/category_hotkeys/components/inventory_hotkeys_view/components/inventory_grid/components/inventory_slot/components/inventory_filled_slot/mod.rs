@@ -5,8 +5,8 @@ mod view;
 pub use view::InventoryFilledSlotView;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::system_slot::SystemSlot;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_key_picker_dialog::SystemKeyPickerDialog;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::HotkeySlot;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::picker_dialog::PickerDialog;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::InventoryFilledSlotPresentation;
 use presentation::use_inventory_filled_slot;
@@ -46,7 +46,7 @@ pub fn InventoryFilledSlot(props: InventoryFilledSlotModel) -> Element {
             onpointerup: on_pointerup,
             onpointercancel: on_pointercancel,
             onclick: on_click,
-            SystemSlot {
+            HotkeySlot {
                 state,
                 slot_label,
                 key_label,
@@ -57,7 +57,7 @@ pub fn InventoryFilledSlot(props: InventoryFilledSlotModel) -> Element {
             }
         }
         if edit_state {
-            SystemKeyPickerDialog {
+            PickerDialog {
                 title,
                 current_code,
                 conflicts,

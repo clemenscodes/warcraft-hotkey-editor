@@ -1,6 +1,6 @@
-pub mod footer_credit;
-pub mod footer_disclaimer;
-pub mod footer_link;
+pub mod credit_line;
+pub mod disclaimer_text;
 pub mod footer_scroll_tuck;
-pub mod footer_separator;
+pub mod separator_dot;
+pub mod source_link;
 pub mod supported_warcraft_version;

@@ -5,8 +5,8 @@ mod view;
 pub use view::SlotButtonView;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::system_slot::SystemSlot;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_key_picker_dialog::SystemKeyPickerDialog;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::HotkeySlot;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::picker_dialog::PickerDialog;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::SlotButtonPresentation;
 use presentation::use_slot_button;
@@ -39,7 +39,7 @@ pub fn SlotButton(props: SlotButtonModel) -> Element {
             r#type: "button",
             tabindex: "0",
             onclick: on_click,
-            SystemSlot {
+            HotkeySlot {
                 state,
                 slot_label,
                 key_label,
@@ -50,7 +50,7 @@ pub fn SlotButton(props: SlotButtonModel) -> Element {
             }
         }
         if edit_state {
-            SystemKeyPickerDialog {
+            PickerDialog {
                 title,
                 current_code,
                 conflicts,

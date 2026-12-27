@@ -115,7 +115,7 @@ fn use_custom_keys_document() -> Signal<Option<CustomKeys>> {
         let canonical_text = file.to_string();
         CustomKeysPersistence::save(&canonical_text);
     });
-    let custom_keys_service = CustomKeysService::new(loaded_keys);
+    let custom_keys_service = CustomKeysService::from(loaded_keys);
     use_context_provider(|| custom_keys_service);
     use_context_provider(|| loaded_keys);
     loaded_keys
@@ -129,7 +129,7 @@ fn use_grid_layout_document() -> Signal<GridLayout> {
         let snapshot = *grid_layout.read();
         GridLayoutPersistence::save(snapshot);
     });
-    let grid_layout_service = GridLayoutService::new(grid_layout);
+    let grid_layout_service = GridLayoutService::from(grid_layout);
     use_context_provider(|| grid_layout_service);
     use_context_provider(|| grid_layout);
     grid_layout

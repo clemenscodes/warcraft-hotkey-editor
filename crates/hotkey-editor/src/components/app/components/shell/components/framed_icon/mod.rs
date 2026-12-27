@@ -11,8 +11,8 @@ pub use icon_radius::IconRadius;
 use components::card_glow_icon::CardGlowIcon;
 use components::control_plain_icon::ControlPlainIcon;
 use components::placeholder_icon::PlaceholderIcon;
+use components::plain_icon::PlainIcon;
 use components::tile_glow_icon::TileGlowIcon;
-use components::tile_plain_icon::TilePlainIcon;
 use dioxus::prelude::{Element, component, rsx};
 use model::FramedIconModel;
 use state::FramedIconStyle;
@@ -29,7 +29,7 @@ pub fn FramedIcon(props: FramedIconModel) -> Element {
             let source = props.src.clone();
             let alt = props.alt.clone();
             rsx! {
-                TilePlainIcon {
+                PlainIcon {
                     source,
                     alt,
                 }

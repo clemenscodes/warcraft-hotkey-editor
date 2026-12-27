@@ -5,11 +5,13 @@ pub(crate) struct BrowserKeyEvent<'a> {
     code: &'a str,
 }
 
-impl<'a> BrowserKeyEvent<'a> {
-    pub(crate) fn new(key: &'a str, code: &'a str) -> Self {
+impl<'a> From<(&'a str, &'a str)> for BrowserKeyEvent<'a> {
+    fn from((key, code): (&'a str, &'a str)) -> Self {
         Self { key, code }
     }
+}
 
+impl<'a> BrowserKeyEvent<'a> {
     pub(crate) fn key_code(&self) -> Option<KeyCode> {
         let raw_code = self.raw_code()?;
         KeyCode::try_from(raw_code).ok()

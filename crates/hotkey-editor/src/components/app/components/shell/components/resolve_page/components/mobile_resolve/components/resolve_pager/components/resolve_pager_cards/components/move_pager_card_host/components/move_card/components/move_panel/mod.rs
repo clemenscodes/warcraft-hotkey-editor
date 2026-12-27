@@ -6,7 +6,7 @@ mod view;
 pub use view::MovePanelView;
 mod style;
 
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::move_reason_badge::MoveReasonBadge;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::cause_badge::CauseBadge;
 use components::fight_row::FightRow;
 use components::move_transition::MoveTransition;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
@@ -28,7 +28,7 @@ pub fn MovePanel(props: MovePanelModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            MoveReasonBadge {
+            CauseBadge {
                 kind: reason_kind,
                 label: reason_label,
             }

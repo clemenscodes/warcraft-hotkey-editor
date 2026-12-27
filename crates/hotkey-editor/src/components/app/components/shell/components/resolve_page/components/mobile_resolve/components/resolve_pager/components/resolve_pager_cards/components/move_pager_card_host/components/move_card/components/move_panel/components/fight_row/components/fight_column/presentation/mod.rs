@@ -32,7 +32,7 @@ pub(super) fn use_fight_column(props: &FightColumnModel) -> FightColumnPresentat
     let carrier_unit_ids = carrier_unit_ids_ref.to_vec();
     let lock_state = carrier_unit_ids.is_empty();
     let inspection_name = name.clone();
-    let inspection = InspectedAbility::new(inspection_name, carrier_unit_ids);
+    let inspection = InspectedAbility::from((inspection_name, carrier_unit_ids));
     let open_unit_id = mover_unit_id;
     let onclick = EventHandler::new(move |_event: MouseEvent| {
         if let Some(unit_id) = open_unit_id {

@@ -1,2 +1,2 @@
-pub mod toast_description;
+pub mod notice_text;
 pub mod toast_title;

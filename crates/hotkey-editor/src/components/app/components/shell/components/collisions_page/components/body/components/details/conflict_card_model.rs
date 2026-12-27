@@ -1,5 +1,5 @@
-use super::conflict_marker::ConflictMarker;
-use super::conflict_pair_row::AbilityPair;
+use super::clash_marker::ClashMarker;
+use super::pair_row::AbilityPair;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, PartialEq)]
@@ -15,7 +15,7 @@ pub(crate) struct ConflictCardModel {
     pub(crate) role_label: String,
     pub(crate) pair: Option<AbilityPair>,
     pub(crate) multi: Vec<ConflictAbilityData>,
-    pub(crate) marker: ConflictMarker,
+    pub(crate) marker: ClashMarker,
 }
 
 struct ClashLayout {
@@ -23,18 +23,16 @@ struct ClashLayout {
     multi: Vec<ConflictAbilityData>,
 }
 
-impl ConflictCardModel {
-    pub(crate) fn new(
-        role_label: String,
-        marker: ConflictMarker,
-        abilities: Vec<ConflictAbilityData>,
+impl From<(String, ClashMarker, Vec<ConflictAbilityData>)> for ConflictCardModel {
+    fn from(
+        (role_label, marker, abilities): (String, ClashMarker, Vec<ConflictAbilityData>),
     ) -> Self {
         let clash = if abilities.len() == 2 {
             let mut ability_iter = abilities.into_iter();
             let left = ability_iter.next().expect("checked len == 2");
             let right = ability_iter.next().expect("checked len == 2");
             let pair_marker = marker.clone();
-            let ability_pair = AbilityPair::new(left, right, pair_marker);
+            let ability_pair = AbilityPair::from((left, right, pair_marker));
             ClashLayout {
                 pair: Some(ability_pair),
                 multi: Vec::new(),

@@ -27,7 +27,7 @@ test.describe("Cascade plan move classification", () => {
     // The "Gap pulls" tab (?entry=gap-pulls) is the active one, identified by its
     // visible label text rather than a DOM slug attribute.
     await expect(
-      page.locator(".resolve-section-nav button", { hasText: "Gap pulls" }),
+      page.locator(".section-navigation button", { hasText: "Gap pulls" }),
     ).toHaveAttribute("aria-current", "true");
 
     const gapPulls = page.locator(".resolve-pager");

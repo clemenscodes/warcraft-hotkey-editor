@@ -30,7 +30,7 @@ test.describe("Mobile search dialog", () => {
     await expect(page.locator(".find-units-by-group")).toBeVisible();
     await expect(page.locator(".mode-group")).toBeVisible();
     await expect(page.locator(".also-include-switch")).toHaveCount(2);
-    await expect(page.locator(".race-scope-trigger")).toBeVisible();
+    await expect(page.locator(".scope-trigger")).toBeVisible();
   });
 
   test("mode is a single choice of melee, campaign, or both", async ({ page }) => {
@@ -73,7 +73,7 @@ test.describe("Mobile search dialog", () => {
     page,
   }) => {
     await openPanel(page);
-    await page.locator(".race-scope-trigger").click();
+    await page.locator(".scope-trigger").click();
     await page.locator(".race-scope-panel").waitFor();
 
     await page
@@ -90,7 +90,7 @@ test.describe("Mobile search dialog", () => {
 
   test("the last race in scope stays on", async ({ page }) => {
     await openPanel(page);
-    await page.locator(".race-scope-trigger").click();
+    await page.locator(".scope-trigger").click();
     await page.locator(".race-scope-panel").waitFor();
     const races = page.locator(".race-scope-panel .race-tab");
 

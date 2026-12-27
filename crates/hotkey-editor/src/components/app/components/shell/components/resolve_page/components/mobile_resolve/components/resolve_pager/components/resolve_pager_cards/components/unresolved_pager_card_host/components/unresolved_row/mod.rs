@@ -7,7 +7,7 @@ mod view;
 pub use view::UnresolvedRowView;
 mod style;
 
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::move_reason_badge::MoveReasonBadge;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::cause_badge::CauseBadge;
 use crate::components::app::components::shell::components::resolve_page::presentation::ReasonKind;
 use components::fight_row::FightRow;
 use components::move_transition::MoveTransition;
@@ -23,7 +23,7 @@ pub fn UnresolvedRow(props: UnresolvedRowModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            MoveReasonBadge {
+            CauseBadge {
                 kind: ReasonKind::Stuck,
                 label: data::STUCK_LABEL,
             }

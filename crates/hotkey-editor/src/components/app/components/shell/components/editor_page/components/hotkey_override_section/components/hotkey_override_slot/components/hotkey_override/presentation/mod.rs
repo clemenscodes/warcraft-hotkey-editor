@@ -199,8 +199,8 @@ pub(super) struct HotkeyFieldView {
     pub(super) edit_state: bool,
 }
 
-impl HotkeyFieldView {
-    pub(super) fn new(token: Option<HotkeyToken>, edit_state: bool) -> Self {
+impl From<(Option<HotkeyToken>, bool)> for HotkeyFieldView {
+    fn from((token, edit_state): (Option<HotkeyToken>, bool)) -> Self {
         let display = token.map(|token| token.display_label()).unwrap_or_default();
         let label = if display.is_empty() {
             String::from("\u{2013}")
@@ -312,7 +312,7 @@ impl PickerBoard {
                         } else {
                             KeyPickerCellState::Available
                         };
-                        KeyPickerCell::new(token_value, state)
+                        KeyPickerCell::from((token_value, state))
                     })
                     .collect()
             })
@@ -571,10 +571,10 @@ pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverride
     let research_edit_state = override_edit.snapshot == Some(OverrideEditTarget::ResearchHotkey);
     let alt_edit_state = override_edit.snapshot == Some(OverrideEditTarget::AltHotkey);
     let upgrade_edit_state = override_edit.snapshot == Some(OverrideEditTarget::UpgradeHotkey);
-    let hotkey_view = HotkeyFieldView::new(tokens.hotkey, hotkey_edit_state);
-    let research_view = HotkeyFieldView::new(tokens.research, research_edit_state);
-    let alt_view = HotkeyFieldView::new(tokens.alt, alt_edit_state);
-    let upgrade_view = HotkeyFieldView::new(tokens.upgrade, upgrade_edit_state);
+    let hotkey_view = HotkeyFieldView::from((tokens.hotkey, hotkey_edit_state));
+    let research_view = HotkeyFieldView::from((tokens.research, research_edit_state));
+    let alt_view = HotkeyFieldView::from((tokens.alt, alt_edit_state));
+    let upgrade_view = HotkeyFieldView::from((tokens.upgrade, upgrade_edit_state));
 
     let picker_rows = if override_edit.picker.open {
         let container_slots = props.active_container_slots.clone();

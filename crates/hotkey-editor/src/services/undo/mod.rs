@@ -1,11 +1,10 @@
-pub mod commands;
 pub mod context;
 
 use crate::repository::editor_history_repository::EditorHistoryRepository;
-use crate::services::undo::commands::record_snapshot_command::RecordSnapshotCommand;
-use crate::services::undo::commands::redo_edit_command::RedoEditCommand;
-use crate::services::undo::commands::undo_edit_command::UndoEditCommand;
 use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_signal};
+use hotkey_editor_application::editor_history::redo::Redo;
+use hotkey_editor_application::editor_history::snapshot_record::SnapshotRecord;
+use hotkey_editor_application::editor_history::undo::Undo;
 use stack_domain_driven_design_core::application_service::ApplicationService;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -48,7 +47,7 @@ impl UndoHistory {
         loaded_history.reseat_present(boot_present);
         let history = use_signal(|| loaded_history);
         let persist_generation = use_signal::<u32>(|| 0);
-        let repository = EditorHistoryRepository::new(history, persist_generation);
+        let repository = EditorHistoryRepository::from((history, persist_generation));
         let keyboard_request = use_signal(|| None);
         let handled_request_generation = use_signal::<u32>(|| 0);
         Self {
@@ -96,12 +95,12 @@ impl UndoHistory {
     }
 
     pub(crate) fn record(&self, current: EditorSnapshot) {
-        let command = RecordSnapshotCommand::new(current);
+        let command = SnapshotRecord::from(current);
         self.dispatch(command);
     }
 
     pub(crate) fn undo(&self) {
-        let command = UndoEditCommand;
+        let command = Undo;
         let snapshot = self.dispatch(command);
         if let Some(snapshot) = snapshot {
             self.apply(&snapshot);
@@ -109,7 +108,7 @@ impl UndoHistory {
     }
 
     pub(crate) fn redo(&self) {
-        let command = RedoEditCommand;
+        let command = Redo;
         let snapshot = self.dispatch(command);
         if let Some(snapshot) = snapshot {
             self.apply(&snapshot);

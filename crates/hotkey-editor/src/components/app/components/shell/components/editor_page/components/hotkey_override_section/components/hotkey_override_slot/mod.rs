@@ -5,8 +5,8 @@ mod view;
 
 pub use view::HotkeyOverrideSlotView;
 
+use components::empty_override::EmptyOverride;
 use components::hotkey_override::HotkeyOverride;
-use components::hotkey_override_empty::HotkeyOverrideEmpty;
 use dioxus::prelude::{Element, component, rsx};
 use model::HotkeyOverrideSlotModel;
 use tw_macro::assert_component;
@@ -20,7 +20,7 @@ pub fn HotkeyOverrideSlot(props: HotkeyOverrideSlotModel) -> Element {
     let Some(detail) = detail else {
         let message = data::EMPTY_PROMPT.to_string();
         return rsx! {
-            HotkeyOverrideEmpty {
+            EmptyOverride {
                 message,
             }
         };

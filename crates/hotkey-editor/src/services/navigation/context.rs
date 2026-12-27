@@ -33,21 +33,21 @@ pub(crate) fn use_view_navigation_provider(
     let search_query = use_signal::<String>(move || initial_search);
     let search_session_active = use_signal::<bool>(|| false);
     let search_session_generation = use_signal::<u32>(|| 0);
-    let search_session = SearchSession::new(search_session_active, search_session_generation);
-    let editor_navigation = EditorNavigationSignals::new(
+    let search_session = SearchSession::from((search_session_active, search_session_generation));
+    let editor_navigation = EditorNavigationSignals::from((
         current_view,
         active_race,
         unit_modes,
         selected_unit_id,
         search_query,
-    );
-    let view_navigation = ViewNavigationContext::new(
+    ));
+    let view_navigation = ViewNavigationContext::from((
         editor_navigation,
         collision_selection,
         resolve_selection,
         search_session,
         dispatch,
-    );
+    ));
     use_context_provider(|| view_navigation);
     view_navigation
 }

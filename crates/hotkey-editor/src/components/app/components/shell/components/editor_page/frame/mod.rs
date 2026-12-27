@@ -1,18 +1,18 @@
-use super::components::editor_tabs_bar::EditorTabsBarView;
 use super::components::editor_workspace::EditorWorkspaceView;
+use super::components::tabs_bar::TabsBarView;
 use browser_application::frame::Frame;
 use dioxus::prelude::Element;
 use frame_infrastructure_region_dioxus::EmptyRegion;
 
 #[derive(Clone, PartialEq, Default)]
 pub struct EditorPageFrame {
-    pub(super) header: EditorTabsBarView,
+    pub(super) header: TabsBarView,
     pub(super) body: EditorWorkspaceView,
 }
 
 impl Frame for EditorPageFrame {
     type Output = Element;
-    type Header = EditorTabsBarView;
+    type Header = TabsBarView;
     type Body = EditorWorkspaceView;
     type Footer = EmptyRegion;
 

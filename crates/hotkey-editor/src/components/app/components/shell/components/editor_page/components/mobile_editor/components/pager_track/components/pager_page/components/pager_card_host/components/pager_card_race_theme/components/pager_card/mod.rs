@@ -7,8 +7,8 @@ pub use view::PagerCardView;
 mod style;
 
 use crate::components::app::components::shell::components::editor_page::components::hotkey_override_section::HotkeyOverrideSection;
-use crate::components::app::components::shell::components::editor_page::components::unit_command_grids::UnitCommandGrids;
-use crate::components::app::components::shell::components::grid_carousel_dots::GridCarouselDots;
+use crate::components::app::components::shell::components::editor_page::components::command_grids::CommandGrids;
+use crate::components::app::components::shell::components::carousel_dots::CarouselDots;
 use components::pager_card_header::PagerCardHeader;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PagerCardModel;
@@ -40,7 +40,7 @@ pub fn PagerCard(props: PagerCardModel) -> Element {
                 name,
                 unit_id,
             }
-            UnitCommandGrids {
+            CommandGrids {
                 unit_id,
                 command_card_slots,
                 build_menu_slots,
@@ -48,7 +48,7 @@ pub fn PagerCard(props: PagerCardModel) -> Element {
                 research_menu_slots,
                 onscroll,
             }
-            GridCarouselDots {
+            CarouselDots {
                 grid_count,
                 active_grid_index,
             }

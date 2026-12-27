@@ -5,7 +5,7 @@ mod view;
 
 pub use view::TileFaceView;
 
-use crate::components::app::components::shell::components::grid_tile::GridTile;
+use crate::components::app::components::shell::components::board_tile::BoardTile;
 use components::tile_badge::TileBadge;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::TileFaceModel;
@@ -25,7 +25,7 @@ pub fn TileFace(props: TileFaceModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            GridTile {
+            BoardTile {
                 coordinate,
                 icon,
                 label,

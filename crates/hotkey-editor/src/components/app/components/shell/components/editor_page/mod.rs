@@ -8,10 +8,10 @@ pub use view::EditorPageView;
 mod style;
 
 use crate::services::viewport::use_is_pager_viewport;
-use components::editor_tabs_bar::EditorTabsBarView;
 use components::editor_workspace::EditorWorkspaceView;
 use components::mobile_editor::MobileEditor;
-use components::mobile_race_nav::MobileRaceNav;
+use components::race_navigation::RaceNavigation;
+use components::tabs_bar::TabsBarView;
 use dioxus::prelude::{Element, GlobalAttributesExtension, component, rsx};
 use frame::EditorPageFrame;
 use frame_infrastructure_container_dioxus::page::Page;
@@ -26,11 +26,11 @@ pub fn EditorPage(props: EditorPageModel) -> Element {
     let is_pager = use_is_pager_viewport();
     if is_pager {
         return rsx! {
-            MobileRaceNav {}
+            RaceNavigation {}
             MobileEditor {}
         };
     }
-    let header = EditorTabsBarView;
+    let header = TabsBarView;
     let body = EditorWorkspaceView;
     let frame = EditorPageFrame { header, body };
     rsx! {

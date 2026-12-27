@@ -5,9 +5,9 @@ mod view;
 
 pub use view::CarrierCardView;
 mod style;
-use components::carrier_card_icon::CarrierCardIcon;
 use components::carrier_card_name::CarrierCardName;
-use components::carrier_object_id::CarrierObjectId;
+use components::portrait_icon::PortraitIcon;
+use components::source_object_id::SourceObjectId;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CarrierCardModel;
 use presentation::CarrierCardPresentation;
@@ -29,14 +29,14 @@ pub fn CarrierCard(props: CarrierCardModel) -> Element {
             class: CLASS,
             r#type: "button",
             onclick,
-            CarrierCardIcon {
+            PortraitIcon {
                 src: icon_src,
                 alt: icon_alt,
             }
             CarrierCardName {
                 text: name,
             }
-            CarrierObjectId {
+            SourceObjectId {
                 unit_id,
             }
         }

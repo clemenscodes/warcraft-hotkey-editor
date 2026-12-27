@@ -34,7 +34,10 @@ pub(super) fn use_dialog_title(props: &DialogTitleModel) -> DialogTitlePresentat
         let Ok(title_element) = element.dyn_into::<web_sys::HtmlElement>() else {
             return;
         };
-        *title_fit.borrow_mut() = TitleFit::new(title_element);
+        match TitleFit::try_from(title_element) {
+            Ok(fit) => *title_fit.borrow_mut() = Some(fit),
+            Err(error) => dioxus::logger::tracing::error!("title: {error}"),
+        }
     });
     DialogTitlePresentation { title, on_mount }
 }

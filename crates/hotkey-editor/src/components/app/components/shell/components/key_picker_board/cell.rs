@@ -1,5 +1,5 @@
 use crate::components::app::components::shell::components::tooltip::{
-    TooltipAnchor, TooltipPlacement,
+    TooltipAnchor, TooltipPosition,
 };
 use warcraft_keybinds::KeyCode;
 
@@ -16,7 +16,7 @@ pub enum KeyCellState {
     Current,
     Conflict {
         tooltip: String,
-        tooltip_position: TooltipPlacement,
+        tooltip_position: TooltipPosition,
         anchor: TooltipAnchor,
     },
 }
@@ -30,13 +30,9 @@ pub struct KeyCell {
     pickable: bool,
 }
 
-impl KeyCell {
-    pub fn new(
-        key_code: KeyCode,
-        label: String,
-        width: KeyWidth,
-        state: KeyCellState,
-        pickable: bool,
+impl From<(KeyCode, String, KeyWidth, KeyCellState, bool)> for KeyCell {
+    fn from(
+        (key_code, label, width, state, pickable): (KeyCode, String, KeyWidth, KeyCellState, bool),
     ) -> Self {
         Self {
             key_code,
@@ -46,7 +42,9 @@ impl KeyCell {
             pickable,
         }
     }
+}
 
+impl KeyCell {
     pub fn key_code(&self) -> KeyCode {
         self.key_code
     }
@@ -73,11 +71,13 @@ pub struct KeyColumn {
     rows: Vec<Vec<KeyCell>>,
 }
 
-impl KeyColumn {
-    pub fn new(rows: Vec<Vec<KeyCell>>) -> Self {
+impl From<Vec<Vec<KeyCell>>> for KeyColumn {
+    fn from(rows: Vec<Vec<KeyCell>>) -> Self {
         Self { rows }
     }
+}
 
+impl KeyColumn {
     pub fn rows(&self) -> &[Vec<KeyCell>] {
         &self.rows
     }

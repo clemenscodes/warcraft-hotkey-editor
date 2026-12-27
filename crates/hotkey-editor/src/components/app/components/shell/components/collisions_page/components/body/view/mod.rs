@@ -36,11 +36,13 @@ pub struct PositionsPane {
     islands: Vec<IslandView>,
 }
 
-impl PositionsPane {
-    pub fn new(islands: Vec<IslandView>) -> Self {
+impl From<Vec<IslandView>> for PositionsPane {
+    fn from(islands: Vec<IslandView>) -> Self {
         Self { islands }
     }
+}
 
+impl PositionsPane {
     pub fn islands(&self) -> &[IslandView] {
         &self.islands
     }
@@ -51,11 +53,13 @@ pub struct HotkeysPane {
     units: Vec<HotkeyUnitView>,
 }
 
-impl HotkeysPane {
-    pub fn new(units: Vec<HotkeyUnitView>) -> Self {
+impl From<Vec<HotkeyUnitView>> for HotkeysPane {
+    fn from(units: Vec<HotkeyUnitView>) -> Self {
         Self { units }
     }
+}
 
+impl HotkeysPane {
     pub fn units(&self) -> &[HotkeyUnitView] {
         &self.units
     }
@@ -66,11 +70,13 @@ pub struct UnitPositionsPane {
     units: Vec<UnitPositionUnitView>,
 }
 
-impl UnitPositionsPane {
-    pub fn new(units: Vec<UnitPositionUnitView>) -> Self {
+impl From<Vec<UnitPositionUnitView>> for UnitPositionsPane {
+    fn from(units: Vec<UnitPositionUnitView>) -> Self {
         Self { units }
     }
+}
 
+impl UnitPositionsPane {
     pub fn units(&self) -> &[UnitPositionUnitView] {
         &self.units
     }

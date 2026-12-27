@@ -7,9 +7,9 @@ mod view;
 pub use view::SearchDialogBodyView;
 
 use crate::components::app::components::shell::components::category_scroll::CategoryScroll;
-use components::search_dialog_bar::SearchDialogBar;
+use components::input_bar::InputBar;
+use components::scrim::Scrim;
 use components::search_dialog_filters::SearchDialogFilters;
-use components::search_dialog_scrim::SearchDialogScrim;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::SearchDialogBodyModel;
 use presentation::use_search_dialog_body;
@@ -35,7 +35,7 @@ pub fn SearchDialogBody(props: SearchDialogBodyModel) -> Element {
     rsx! {
         div {
             class: CLASS,
-            SearchDialogBar {
+            InputBar {
                 value: search_value,
                 placeholder: search_placeholder,
                 on_input,
@@ -54,7 +54,7 @@ pub fn SearchDialogBody(props: SearchDialogBodyModel) -> Element {
                 groups,
             }
             if panel_mount_state {
-                SearchDialogScrim {
+                Scrim {
                     onclick: on_dismiss_panel,
                     departure_state: panel_departure_state,
                 }
