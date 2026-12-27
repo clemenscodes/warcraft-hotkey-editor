@@ -6,9 +6,9 @@ mod view;
 pub use view::UnitDetailRowView;
 mod style;
 
-use crate::components::app::components::shell::components::editor_page::components::shared::hotkey_override_section::HotkeyOverrideSection;
-use crate::components::app::components::shell::components::editor_page::components::shared::unit_command_grids::UnitCommandGrids;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::editor_page::components::hotkey_override_section::HotkeyOverrideSection;
+use crate::components::app::components::shell::components::editor_page::components::unit_command_grids::UnitCommandGrids;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailRowModel;
 use presentation::UnitDetailRowPresentation;
 use style::CLASS;

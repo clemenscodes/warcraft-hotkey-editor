@@ -1,5 +1,5 @@
 use super::view::CollisionsPageView;
-use dioxus::prelude::*;
+use dioxus::prelude::Props;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CollisionsPageModel {
@@ -89,8 +89,8 @@ impl From<PositionsContent> for ContentModel {
         }
         let islands = content.list.views;
         let pane = PositionsPane::new(islands);
-        let boxed = Box::new(pane);
-        Self::Positions(boxed)
+        let box_pane = Box::new(pane);
+        Self::Positions(box_pane)
     }
 }
 
@@ -111,8 +111,8 @@ impl From<HotkeysContent> for ContentModel {
         }
         let units = content.list.views;
         let pane = HotkeysPane::new(units);
-        let boxed = Box::new(pane);
-        Self::Hotkeys(boxed)
+        let box_pane = Box::new(pane);
+        Self::Hotkeys(box_pane)
     }
 }
 
@@ -133,7 +133,7 @@ impl From<UnitPositionsContent> for ContentModel {
         }
         let units = content.list.views;
         let pane = UnitPositionsPane::new(units);
-        let boxed = Box::new(pane);
-        Self::UnitPositions(boxed)
+        let box_pane = Box::new(pane);
+        Self::UnitPositions(box_pane)
     }
 }

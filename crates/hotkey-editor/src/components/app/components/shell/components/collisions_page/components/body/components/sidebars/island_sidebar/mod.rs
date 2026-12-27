@@ -4,8 +4,8 @@ mod view;
 
 pub use view::IslandSidebarView;
 
-use super::shared::collision_sidebar::CollisionSidebar;
-use dioxus::prelude::*;
+use super::collision_sidebar::CollisionSidebar;
+use dioxus::prelude::{Element, component, rsx};
 use model::IslandSidebarModel;
 use presentation::{IslandSidebarPresentation, use_island_sidebar_presentation};
 use tw_macro::assert_component;

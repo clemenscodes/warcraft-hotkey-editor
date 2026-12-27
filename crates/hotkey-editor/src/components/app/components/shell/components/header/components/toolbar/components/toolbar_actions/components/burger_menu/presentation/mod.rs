@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt, use_effect, use_signal};
 
 pub struct BurgerMenuView {
     pub(super) is_open: bool,

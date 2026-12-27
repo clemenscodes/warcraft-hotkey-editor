@@ -1,7 +1,7 @@
 mod style;
 
-use crate::components::app::components::shell::components::shared::icons::ICON_CHEVRON_DOWN;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::icons::ICON_CHEVRON_DOWN;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

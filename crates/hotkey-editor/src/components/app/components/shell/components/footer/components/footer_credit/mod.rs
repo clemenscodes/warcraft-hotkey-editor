@@ -6,7 +6,7 @@ pub use view::FooterCreditView;
 mod style;
 
 use components::footer_heart::FooterHeart;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FooterCreditModel;
 use style::CLASS;
 use tw_macro::assert_component;

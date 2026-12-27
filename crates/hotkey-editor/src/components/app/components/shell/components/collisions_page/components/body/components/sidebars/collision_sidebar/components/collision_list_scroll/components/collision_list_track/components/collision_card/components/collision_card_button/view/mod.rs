@@ -1,0 +1,19 @@
+use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::state::CollisionCardContent;
+use dioxus::prelude::{EventHandler, MouseEvent};
+use domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
+
+#[derive(Clone, PartialEq)]
+pub struct CollisionCardButtonView {
+    pub selection_state: bool,
+    pub onclick: EventHandler<MouseEvent>,
+    pub count: usize,
+    pub content: CollisionCardContent,
+}
+
+impl Layer for CollisionCardButtonView {
+    type Layer = PresentationLayer;
+}
+
+impl View for CollisionCardButtonView {}

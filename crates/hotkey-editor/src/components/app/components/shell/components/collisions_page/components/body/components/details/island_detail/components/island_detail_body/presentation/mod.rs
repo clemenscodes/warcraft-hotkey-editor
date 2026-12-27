@@ -1,6 +1,6 @@
 use super::model::IslandDetailBodyModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::IslandView;
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal};
 
 pub(super) const EMPTY_PROMPT: &str = "Select a collision to inspect.";
 

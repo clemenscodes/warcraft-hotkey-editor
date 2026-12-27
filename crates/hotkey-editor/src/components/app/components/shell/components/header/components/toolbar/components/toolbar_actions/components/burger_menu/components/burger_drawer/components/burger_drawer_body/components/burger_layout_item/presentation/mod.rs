@@ -1,14 +1,14 @@
 use super::data::{ARIA_LABEL, LABEL};
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerItemState;
-use crate::components::app::components::shell::components::shared::icons::ICON_GRID;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerItemState;
+use crate::components::app::components::shell::components::icons::ICON_GRID;
+use dioxus::prelude::{Callback, EventHandler, MouseEvent, ReadableExt, WritableExt, use_signal};
 
 pub(super) struct BurgerLayoutItemPresentation {
     pub(super) icon: &'static str,
     pub(super) label: String,
     pub(super) state: BurgerItemState,
     pub(super) aria_haspopup: Option<&'static str>,
-    pub(super) aria_expanded: Option<&'static str>,
+    pub(super) expansion_state: Option<&'static str>,
     pub(super) aria_label: Option<&'static str>,
     pub(super) open: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
@@ -26,14 +26,14 @@ pub(super) fn use_burger_layout_item() -> BurgerLayoutItemPresentation {
         open_signal.set(is_open);
     });
     let aria_haspopup = Some("dialog");
-    let aria_expanded = if open { Some("true") } else { Some("false") };
+    let expansion_state = if open { Some("true") } else { Some("false") };
     let aria_label = Some(ARIA_LABEL);
     BurgerLayoutItemPresentation {
         icon: ICON_GRID,
         label: String::from(LABEL),
         state: BurgerItemState::Primary,
         aria_haspopup,
-        aria_expanded,
+        expansion_state,
         aria_label,
         open,
         onclick,

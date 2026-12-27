@@ -1,7 +1,7 @@
 use super::data::LABEL;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerItemState;
-use crate::components::app::components::shell::components::shared::icons::ICON_COG;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerItemState;
+use crate::components::app::components::shell::components::icons::ICON_COG;
+use dioxus::prelude::{Callback, EventHandler, MouseEvent, ReadableExt, WritableExt, use_signal};
 
 pub(super) struct BurgerSystemHotkeysItemPresentation {
     pub(super) icon: &'static str,
@@ -9,7 +9,7 @@ pub(super) struct BurgerSystemHotkeysItemPresentation {
     pub(super) state: BurgerItemState,
     pub(super) role: Option<&'static str>,
     pub(super) aria_haspopup: Option<&'static str>,
-    pub(super) aria_expanded: Option<&'static str>,
+    pub(super) expansion_state: Option<&'static str>,
     pub(super) open: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) on_open_change: Callback<bool>,
@@ -25,14 +25,14 @@ pub(super) fn use_burger_system_hotkeys_item() -> BurgerSystemHotkeysItemPresent
     let on_open_change = Callback::new(move |is_open: bool| {
         open_signal.set(is_open);
     });
-    let aria_expanded = if open { Some("true") } else { Some("false") };
+    let expansion_state = if open { Some("true") } else { Some("false") };
     BurgerSystemHotkeysItemPresentation {
         icon: ICON_COG,
         label: String::from(LABEL),
         state: BurgerItemState::Idle,
         role: Some("menuitem"),
         aria_haspopup: Some("dialog"),
-        aria_expanded,
+        expansion_state,
         open,
         onclick,
         on_open_change,

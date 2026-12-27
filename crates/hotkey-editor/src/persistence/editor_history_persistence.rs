@@ -6,7 +6,6 @@ const UNDO_STORAGE: BrowserEntry = BrowserEntry::new(
     EntryNotation::Compressed,
 );
 
-/// The undo history, stored compressed under its own key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct EditorHistoryPersistence;
 

@@ -2,9 +2,9 @@ mod data;
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerMenuItem;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::preview_dialog::PreviewDialog;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerMenuItem;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::preview_dialog::PreviewDialog;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{BurgerPreviewItemPresentation, use_burger_preview_item};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -16,7 +16,7 @@ pub fn BurgerPreviewItem() -> Element {
         label,
         state,
         role,
-        aria_pressed,
+        press_state,
         open,
         onclick,
         on_open_change,
@@ -28,11 +28,11 @@ pub fn BurgerPreviewItem() -> Element {
                 icon,
                 label,
                 state,
-                disabled: false,
+                lock_state: false,
                 role,
                 aria_haspopup: None,
-                aria_expanded: None,
-                aria_pressed,
+                expansion_state: None,
+                press_state,
                 aria_label: None,
                 onclick,
             }

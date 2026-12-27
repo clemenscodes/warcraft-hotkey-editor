@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::Signal;
 
 pub mod context;
 

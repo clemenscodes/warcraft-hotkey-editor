@@ -5,7 +5,7 @@ use crate::repository::editor_history_repository::EditorHistoryRepository;
 use crate::services::undo::commands::record_snapshot_command::RecordSnapshotCommand;
 use crate::services::undo::commands::redo_edit_command::RedoEditCommand;
 use crate::services::undo::commands::undo_edit_command::UndoEditCommand;
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_signal};
 use stack_domain_driven_design_core::application_service::ApplicationService;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -61,7 +61,7 @@ impl UndoHistory {
         }
     }
 
-    pub(crate) fn handle_keyboard_request(&self) {
+    pub(crate) fn edit_history_by_key(&self) {
         let Some(request) = *self.keyboard_request.read() else {
             return;
         };
@@ -84,9 +84,6 @@ impl UndoHistory {
         self.history.read().can_redo()
     }
 
-    /// The history is held by its repository, which saves a change only when
-    /// the timeline moved and writes it to localStorage a second later, so an
-    /// edit that records nothing new costs nothing.
     fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
     where
         CommandType: Command<EditorHistory> + Send + 'static,
@@ -94,8 +91,8 @@ impl UndoHistory {
     {
         let identity = EditorHistoryIdentity;
         let dispatch = Dispatch::from((identity, command));
-        let dispatched = self.try_dispatch_command(dispatch);
-        dispatched.unwrap_or_default()
+        let dispatch_outcome = self.try_dispatch_command(dispatch);
+        dispatch_outcome.unwrap_or_default()
     }
 
     pub(crate) fn record(&self, current: EditorSnapshot) {
@@ -105,16 +102,16 @@ impl UndoHistory {
 
     pub(crate) fn undo(&self) {
         let command = UndoEditCommand;
-        let restored = self.dispatch(command);
-        if let Some(snapshot) = restored {
+        let snapshot = self.dispatch(command);
+        if let Some(snapshot) = snapshot {
             self.apply(&snapshot);
         }
     }
 
     pub(crate) fn redo(&self) {
         let command = RedoEditCommand;
-        let restored = self.dispatch(command);
-        if let Some(snapshot) = restored {
+        let snapshot = self.dispatch(command);
+        if let Some(snapshot) = snapshot {
             self.apply(&snapshot);
         }
     }
@@ -183,8 +180,8 @@ impl UndoHistory {
                     return;
                 }
                 event.prevent_default();
-                let redo_requested = is_y || (is_z && event.shift_key());
-                let direction = if redo_requested {
+                let redo_request = is_y || (is_z && event.shift_key());
+                let direction = if redo_request {
                     UndoDirection::Redo
                 } else {
                     UndoDirection::Undo

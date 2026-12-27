@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{Signal, use_context};
 use warcraft_keybinds::CustomKeys;
 
 use crate::services::customkeys::service::CustomKeysService;

@@ -1,6 +1,6 @@
 use super::model::ResolvePageModel;
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use crate::components::app::components::shell::components::shared::icons::ResolvedIcon;
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
+use crate::components::app::components::shell::components::icons::ResolvedIcon;
 use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::{use_custom_keys_service, use_loaded_keys};
 use crate::services::navigation::app_view::AppView;
@@ -8,7 +8,10 @@ use crate::services::navigation::context::use_view_navigation;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
 use crate::services::resolve_selection::ResolveSelection;
 use crate::services::resolve_selection::context::use_resolve_selection;
-use dioxus::prelude::*;
+use dioxus::prelude::{
+    EventHandler, MouseEvent, ReadableExt, WritableExt, spawn, use_effect, use_memo, use_reactive,
+    use_signal,
+};
 use domain_driven_design_core::command::SynchronousCommandHandler;
 use gloo_timers::future::TimeoutFuture;
 use std::collections::{HashMap, HashSet};
@@ -27,9 +30,9 @@ pub struct AbilityDisplay {
 impl From<GridSlotId> for AbilityDisplay {
     fn from(slot_id: GridSlotId) -> Self {
         let object_id = slot_id.id();
-        let resolved = ResolvedIcon::lookup(object_id);
-        let icon_url = resolved.icon_url().map(str::to_owned);
-        let name = match resolved.name() {
+        let icon = ResolvedIcon::lookup(object_id);
+        let icon_url = icon.icon_url().map(str::to_owned);
+        let name = match icon.name() {
             Some(name) => name.to_owned(),
             None => slot_id.display_name(None, None),
         };
@@ -114,9 +117,9 @@ impl From<MoveCategory> for ReasonKind {
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ReasonParts {
     label: &'static str,
-    other_ability: Option<AbilityDisplay>,
-    other_carriers: Option<usize>,
-    other_carrier_unit_ids: Vec<WarcraftObjectId>,
+    partner_ability: Option<AbilityDisplay>,
+    carrier_count: Option<usize>,
+    carrier_unit_ids: Vec<WarcraftObjectId>,
     is_swap: bool,
     category: MoveCategory,
 }
@@ -129,42 +132,41 @@ impl From<&MoveReason> for ReasonParts {
                 anchor_carrier_unit_ids,
             } => {
                 let anchor = AbilityDisplay::from(*anchor_slot);
-                let other_carrier_unit_ids: Vec<WarcraftObjectId> =
-                    anchor_carrier_unit_ids.to_vec();
-                let anchor_carrier_count = other_carrier_unit_ids.len();
+                let carrier_unit_ids: Vec<WarcraftObjectId> = anchor_carrier_unit_ids.to_vec();
+                let anchor_carrier_count = carrier_unit_ids.len();
                 Self {
                     label: "Fight",
-                    other_ability: Some(anchor),
-                    other_carriers: Some(anchor_carrier_count),
-                    other_carrier_unit_ids,
+                    partner_ability: Some(anchor),
+                    carrier_count: Some(anchor_carrier_count),
+                    carrier_unit_ids,
                     is_swap: false,
                     category: MoveCategory::Fight,
                 }
             }
             MoveReason::Swap { swapped_with } => {
-                let other = AbilityDisplay::from(*swapped_with);
+                let partner = AbilityDisplay::from(*swapped_with);
                 Self {
                     label: "Swap",
-                    other_ability: Some(other),
-                    other_carriers: None,
-                    other_carrier_unit_ids: Vec::new(),
+                    partner_ability: Some(partner),
+                    carrier_count: None,
+                    carrier_unit_ids: Vec::new(),
                     is_swap: true,
                     category: MoveCategory::Swap,
                 }
             }
             MoveReason::Spill { .. } => Self {
                 label: "Spill",
-                other_ability: None,
-                other_carriers: None,
-                other_carrier_unit_ids: Vec::new(),
+                partner_ability: None,
+                carrier_count: None,
+                carrier_unit_ids: Vec::new(),
                 is_swap: false,
                 category: MoveCategory::Spill,
             },
             MoveReason::GapPull { .. } => Self {
                 label: "Gap pull",
-                other_ability: None,
-                other_carriers: None,
-                other_carrier_unit_ids: Vec::new(),
+                partner_ability: None,
+                carrier_count: None,
+                carrier_unit_ids: Vec::new(),
                 is_swap: false,
                 category: MoveCategory::GapPull,
             },
@@ -185,7 +187,7 @@ pub struct MoveView {
 
 impl MoveView {
     fn contributor_count(&self) -> usize {
-        let rival_carriers = self.reason.other_carriers.unwrap_or(0);
+        let rival_carriers = self.reason.carrier_count.unwrap_or(0);
         self.mover_carriers.max(rival_carriers)
     }
 }
@@ -208,7 +210,7 @@ pub struct MoveSection {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct PlanView {
     sections: Vec<MoveSection>,
-    unresolved: Vec<UnresolvedView>,
+    obstacles: Vec<UnresolvedView>,
 }
 
 impl PlanView {
@@ -250,8 +252,8 @@ impl PlanView {
                     let partner_carrier_unit_ids: Vec<WarcraftObjectId> =
                         partner_carrier_objects.to_vec();
                     let partner_carrier_count = partner_move.carrier_count();
-                    reason.other_carriers = Some(partner_carrier_count);
-                    reason.other_carrier_unit_ids = partner_carrier_unit_ids;
+                    reason.carrier_count = Some(partner_carrier_count);
+                    reason.carrier_unit_ids = partner_carrier_unit_ids;
                 }
             }
             let move_view = MoveView {
@@ -265,7 +267,7 @@ impl PlanView {
             };
             moves.push(move_view);
         }
-        let mut unresolved: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_count());
+        let mut obstacles: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_count());
         for stuck in plan.unresolved() {
             let ability = AbilityDisplay::from(stuck.slot_id());
             let position = stuck.collision_position();
@@ -278,12 +280,12 @@ impl PlanView {
                 carrier_unit_ids,
                 position,
             };
-            unresolved.push(unresolved_view);
+            obstacles.push(unresolved_view);
         }
         let sections = Self::group_into_sections(moves);
         Self {
             sections,
-            unresolved,
+            obstacles,
         }
     }
 
@@ -293,8 +295,8 @@ impl PlanView {
             let mut group: Vec<MoveView> = Vec::new();
             for move_view in &moves {
                 if move_view.reason.category == category {
-                    let cloned = move_view.clone();
-                    group.push(cloned);
+                    let move_clone = move_view.clone();
+                    group.push(move_clone);
                 }
             }
             if category == MoveCategory::Fight {
@@ -318,8 +320,8 @@ impl PlanView {
     }
 
     pub fn active_section(&self, selected_slug: Option<&str>) -> Option<&MoveSection> {
-        let selected = selected_slug.and_then(MoveCategory::from_entry_slug);
-        let selected_exists = selected
+        let selection = selected_slug.and_then(MoveCategory::from_entry_slug);
+        let selected_exists = selection
             .map(|category| {
                 self.sections
                     .iter()
@@ -327,7 +329,7 @@ impl PlanView {
             })
             .unwrap_or(false);
         let active_category = if selected_exists {
-            selected
+            selection
         } else {
             self.sections.first().map(|section| section.category)
         };
@@ -377,7 +379,7 @@ pub(super) struct PlanCounts {
 impl From<Option<&PlanView>> for PlanCounts {
     fn from(plan: Option<&PlanView>) -> Self {
         let move_count = plan.map(PlanView::move_count).unwrap_or(0);
-        let unresolved_count = plan.map(|view| view.unresolved.len()).unwrap_or(0);
+        let unresolved_count = plan.map(|view| view.obstacles.len()).unwrap_or(0);
         Self {
             move_count,
             unresolved_count,
@@ -388,7 +390,7 @@ impl From<Option<&PlanView>> for PlanCounts {
 pub(super) struct ActivePlanView {
     pub(super) breadcrumbs: Vec<BreadcrumbView>,
     pub(super) section: Option<MoveSection>,
-    pub(super) unresolved: Vec<UnresolvedView>,
+    pub(super) obstacles: Vec<UnresolvedView>,
 }
 
 pub(super) struct ActivePlanInputs<'a> {
@@ -426,11 +428,11 @@ impl From<ActivePlanInputs<'_>> for ActivePlanView {
         }
         let breadcrumbs = breadcrumb_list;
         let section = active.cloned();
-        let unresolved = plan.unresolved.clone();
+        let obstacles = plan.obstacles.clone();
         Self {
             breadcrumbs,
             section,
-            unresolved,
+            obstacles,
         }
     }
 }
@@ -452,13 +454,13 @@ impl ReasonParts {
         self.label
     }
     pub fn other_ability(&self) -> Option<&AbilityDisplay> {
-        self.other_ability.as_ref()
+        self.partner_ability.as_ref()
     }
-    pub fn other_carriers(&self) -> Option<usize> {
-        self.other_carriers
+    pub fn carrier_count(&self) -> Option<usize> {
+        self.carrier_count
     }
-    pub fn other_carrier_unit_ids(&self) -> &[WarcraftObjectId] {
-        &self.other_carrier_unit_ids
+    pub fn carrier_unit_ids(&self) -> &[WarcraftObjectId] {
+        &self.carrier_unit_ids
     }
     pub fn is_swap(&self) -> bool {
         self.is_swap
@@ -523,8 +525,8 @@ impl PlanView {
     pub fn sections(&self) -> &[MoveSection] {
         &self.sections
     }
-    pub fn unresolved(&self) -> &[UnresolvedView] {
-        &self.unresolved
+    pub fn obstacles(&self) -> &[UnresolvedView] {
+        &self.obstacles
     }
 }
 
@@ -537,15 +539,15 @@ pub(super) enum ResolvePagePresentation {
 pub(super) struct ResolvePlanPresentation {
     pub moves_text: String,
     pub unresolved_count: usize,
-    pub running: bool,
+    pub run_state: bool,
     pub on_apply: EventHandler<MouseEvent>,
     pub breadcrumbs: Vec<BreadcrumbView>,
     pub section: Option<MoveSection>,
-    pub unresolved: Vec<UnresolvedView>,
+    pub obstacles: Vec<UnresolvedView>,
 }
 
 pub(super) struct ApplyPlan {
-    pub(super) running: bool,
+    pub(super) run_state: bool,
     pub(super) on_apply: EventHandler<MouseEvent>,
 }
 
@@ -556,9 +558,9 @@ fn use_route_reconcile(
 ) {
     use_effect(use_reactive!(|entry| {
         view_navigation.restore_view(AppView::Resolve);
-        let mut selected = resolve_selection.selected_move_category();
-        if *selected.peek() != entry {
-            selected.set(entry.clone());
+        let mut selection = resolve_selection.selected_move_category();
+        if *selection.peek() != entry {
+            selection.set(entry.clone());
         }
     }));
 }
@@ -567,10 +569,10 @@ fn use_apply_plan() -> ApplyPlan {
     let loaded_keys = use_loaded_keys();
     let custom_keys_service = use_custom_keys_service();
     let announcer = use_announcer();
-    let mut is_running = use_signal(|| false);
-    let running = *is_running.read();
+    let mut run_signal = use_signal(|| false);
+    let run_state = *run_signal.read();
     let on_apply = EventHandler::new(move |_event: MouseEvent| {
-        if *is_running.read() {
+        if *run_signal.read() {
             return;
         }
         let read_guard = loaded_keys.peek();
@@ -578,13 +580,13 @@ fn use_apply_plan() -> ApplyPlan {
             return;
         }
         drop(read_guard);
-        is_running.set(true);
+        run_signal.set(true);
         spawn(async move {
             TimeoutFuture::new(0).await;
             let plan = custom_keys_service.resolve_conflicts();
             let move_count = plan.move_count();
             let unresolved_count = plan.unresolved_count();
-            is_running.set(false);
+            run_signal.set(false);
             let summary = if unresolved_count == 0 {
                 format!("Moved {move_count} ability slot(s). No remaining conflicts.")
             } else {
@@ -598,7 +600,10 @@ fn use_apply_plan() -> ApplyPlan {
             announcer.dispatch_command(announcement);
         });
     });
-    ApplyPlan { running, on_apply }
+    ApplyPlan {
+        run_state,
+        on_apply,
+    }
 }
 
 pub(super) fn use_resolve_page(props: &ResolvePageModel) -> ResolvePagePresentation {
@@ -641,11 +646,11 @@ pub(super) fn use_resolve_page(props: &ResolvePageModel) -> ResolvePagePresentat
     let presentation = ResolvePlanPresentation {
         moves_text,
         unresolved_count: counts.unresolved_count,
-        running: apply.running,
+        run_state: apply.run_state,
         on_apply: apply.on_apply,
         breadcrumbs: active.breadcrumbs,
         section: active.section,
-        unresolved: active.unresolved,
+        obstacles: active.obstacles,
     };
     ResolvePagePresentation::Plan(Box::new(presentation))
 }

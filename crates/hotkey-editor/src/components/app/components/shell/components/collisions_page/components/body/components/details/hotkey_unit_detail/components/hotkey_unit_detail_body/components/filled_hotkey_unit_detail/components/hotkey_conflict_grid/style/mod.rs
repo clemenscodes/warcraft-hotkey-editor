@@ -1,7 +1,4 @@
 use tw_macro::tw;
-// Every panel spans two tracks of a grid twice as fine as its columns, so a
-// last row that is not full starts further in and sits centred, the panels
-// keeping their size.
 classes! {
     base: tw![
         "grid",

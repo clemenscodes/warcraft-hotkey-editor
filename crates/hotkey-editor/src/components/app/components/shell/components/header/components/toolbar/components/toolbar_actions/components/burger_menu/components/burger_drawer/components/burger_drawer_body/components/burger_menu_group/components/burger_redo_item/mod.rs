@@ -6,8 +6,8 @@ mod view;
 
 pub use view::BurgerRedoItemView;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerMenuItem;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerMenuItem;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BurgerRedoItemModel;
 use presentation::{BurgerRedoItemPresentation, use_burger_redo_item};
 use style::CLASS;
@@ -19,7 +19,7 @@ pub fn BurgerRedoItem(props: BurgerRedoItemModel) -> Element {
         icon,
         label,
         state,
-        disabled,
+        lock_state,
         role,
         onclick,
     } = use_burger_redo_item(&props);
@@ -30,11 +30,11 @@ pub fn BurgerRedoItem(props: BurgerRedoItemModel) -> Element {
                 icon,
                 label,
                 state,
-                disabled,
+                lock_state,
                 role,
                 aria_haspopup: None,
-                aria_expanded: None,
-                aria_pressed: None,
+                expansion_state: None,
+                press_state: None,
                 aria_label: None,
                 onclick,
             }

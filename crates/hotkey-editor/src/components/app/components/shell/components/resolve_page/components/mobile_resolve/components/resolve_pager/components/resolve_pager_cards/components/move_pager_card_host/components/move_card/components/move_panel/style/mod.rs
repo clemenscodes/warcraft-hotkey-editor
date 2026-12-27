@@ -13,8 +13,6 @@ classes! {
         "box-border",
         "border-warcraft-blue-deep",
     ],
-    // The panel fills the full height pager card on a phone so the bordered
-    // card reads like the unit card rather than a small block of content.
     mobile: tw![
         "mobile:h-full",
         "mobile:min-h-0",

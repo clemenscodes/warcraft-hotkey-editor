@@ -1,7 +1,7 @@
 use super::components::editor_tabs_bar::EditorTabsBarView;
 use super::components::editor_workspace::EditorWorkspaceView;
 use browser_application::frame::Frame;
-use dioxus::prelude::*;
+use dioxus::prelude::Element;
 use frame_infrastructure_region_dioxus::EmptyRegion;
 
 #[derive(Clone, PartialEq, Default)]

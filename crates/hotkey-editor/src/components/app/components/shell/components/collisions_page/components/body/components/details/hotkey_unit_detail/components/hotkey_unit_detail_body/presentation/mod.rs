@@ -1,6 +1,6 @@
 use super::model::HotkeyUnitDetailBodyModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::HotkeyUnitView;
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal};
 
 pub(super) const EMPTY_PROMPT: &str = "Select a unit to inspect.";
 

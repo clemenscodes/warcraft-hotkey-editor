@@ -7,8 +7,8 @@ mod view;
 pub use view::CollisionsButtonView;
 
 use components::collisions_button_badge::CollisionsButtonBadge;
-use crate::components::app::components::shell::components::header::components::toolbar::components::shared::toolbar_button_surface::ToolbarButtonSurface;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::ToolbarButtonSurface;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CollisionsButtonModel;
 use presentation::CollisionsButtonPresentation;
 use style::CLASS;

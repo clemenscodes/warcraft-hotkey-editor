@@ -6,7 +6,7 @@ pub use view::MoveCardView;
 mod style;
 
 use components::move_panel::MovePanel;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MoveCardModel;
 use style::CLASS;
 use tw_macro::assert_component;

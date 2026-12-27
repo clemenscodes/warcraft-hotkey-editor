@@ -1,5 +1,5 @@
 use super::model::RaceTabsModel;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent};
 use warcraft_api::AllRaces;
 use warcraft_api::Race;
 

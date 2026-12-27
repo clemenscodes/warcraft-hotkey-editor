@@ -1,5 +1,5 @@
 use super::view::ClosedHeroLevelTriggerView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
@@ -7,14 +7,14 @@ use domain_driven_design_core::model::Model;
 #[derive(Props, Clone, PartialEq)]
 pub struct ClosedHeroLevelTriggerModel {
     #[props(into)]
-    pub number: String,
+    pub text: String,
     pub onclick: EventHandler<MouseEvent>,
 }
 
 impl From<&ClosedHeroLevelTriggerView> for ClosedHeroLevelTriggerModel {
     fn from(view: &ClosedHeroLevelTriggerView) -> Self {
-        let ClosedHeroLevelTriggerView { number, onclick } = view.clone();
-        Self { number, onclick }
+        let ClosedHeroLevelTriggerView { text, onclick } = view.clone();
+        Self { text, onclick }
     }
 }
 

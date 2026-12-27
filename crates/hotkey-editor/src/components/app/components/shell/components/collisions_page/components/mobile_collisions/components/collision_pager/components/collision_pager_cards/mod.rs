@@ -6,13 +6,13 @@ mod view;
 pub use view::CollisionPagerCardsView;
 mod style;
 
+use crate::components::app::components::shell::components::clear_state::ClearState;
 use crate::components::app::components::shell::components::collisions_page::components::body::ContentModel;
-use crate::components::app::components::shell::components::shared::clear_state::ClearState;
-use crate::components::app::components::shell::components::shared::empty_state::EmptyState;
+use crate::components::app::components::shell::components::empty_state::EmptyState;
 use components::hotkey_pager_card_host::HotkeyPagerCardHost;
 use components::island_pager_card_host::IslandPagerCardHost;
 use components::unit_position_pager_card_host::UnitPositionPagerCardHost;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CollisionPagerCardsModel;
 use style::CLASS;
 use tw_macro::assert_component;

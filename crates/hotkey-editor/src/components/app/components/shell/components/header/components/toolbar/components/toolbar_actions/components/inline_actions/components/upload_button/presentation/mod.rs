@@ -1,9 +1,11 @@
 use super::data::ARIA_LABEL;
-use crate::components::app::components::shell::components::shared::icons::ICON_UPLOAD;
+use crate::components::app::components::shell::components::icons::ICON_UPLOAD;
 use crate::services::announcer::context::use_announcer;
 use crate::services::customkeys::context::{use_custom_keys_service, use_upload_status};
 use crate::services::customkeys::upload_status::UploadStatus;
-use dioxus::prelude::*;
+use dioxus::prelude::{
+    Callback, EventHandler, FormEvent, MouseEvent, WritableExt, spawn, use_signal,
+};
 use domain_driven_design_core::command::SynchronousCommandHandler;
 use toast_application::announcement::Announcement;
 use toast_application::announcement::lifetime::Lifetime;

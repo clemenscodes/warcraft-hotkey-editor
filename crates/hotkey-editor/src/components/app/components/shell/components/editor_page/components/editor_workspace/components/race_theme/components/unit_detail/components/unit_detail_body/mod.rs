@@ -6,7 +6,7 @@ pub use view::UnitDetailBodyView;
 mod style;
 
 use components::unit_detail_row::UnitDetailRow;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailBodyModel;
 use style::CLASS;
 use tw_macro::assert_component;

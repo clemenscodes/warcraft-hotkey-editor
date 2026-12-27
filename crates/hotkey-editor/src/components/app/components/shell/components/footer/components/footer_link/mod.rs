@@ -6,7 +6,7 @@ pub use view::FooterLinkView;
 mod style;
 
 use components::footer_link_icon::FooterLinkIcon;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FooterLinkModel;
 use style::CLASS;
 use tw_macro::assert_component;

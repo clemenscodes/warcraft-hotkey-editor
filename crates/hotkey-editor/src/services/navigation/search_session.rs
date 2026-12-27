@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::Signal;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct SearchSession {

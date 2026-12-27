@@ -7,12 +7,12 @@ pub use view::IslandConflictAbilityView;
 
 mod style;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_ability_name::ConflictAbilityName;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_ability_trigger::ConflictAbilityTrigger;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::shared::conflict_object_id::ConflictObjectId;
-use crate::components::app::components::shell::components::shared::carriers_dialog::CarriersDialog;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_ability_name::ConflictAbilityName;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_ability_trigger::ConflictAbilityTrigger;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::conflict_object_id::ConflictObjectId;
+use crate::components::app::components::shell::components::carriers_dialog::CarriersDialog;
 use components::conflict_more::ConflictMore;
-use dioxus::prelude::*;
+use dioxus::prelude::{Callback, Element, ReadableExt, WritableExt, component, dioxus_elements, rsx};
 use presentation::{IslandConflictAbilityPresentation, use_island_conflict_ability};
 use model::IslandConflictAbilityModel;
 use style::CLASS;

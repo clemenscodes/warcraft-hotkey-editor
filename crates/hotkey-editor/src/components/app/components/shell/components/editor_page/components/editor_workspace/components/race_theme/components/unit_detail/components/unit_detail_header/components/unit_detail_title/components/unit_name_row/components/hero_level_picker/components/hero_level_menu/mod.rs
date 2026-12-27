@@ -7,7 +7,7 @@ pub use view::HeroLevelMenuView;
 mod style;
 
 use components::hero_level_option::HeroLevelOption;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HeroLevelMenuModel;
 use presentation::hero_level_options;
 use style::CLASS;

@@ -1,12 +1,10 @@
 use super::model::UnitCardsSidebarModel;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::shared::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::{CollisionCardContent, CollisionCardData};
-use crate::components::app::components::shell::components::collisions_page::presentation::{
-    HotkeyConflictView, UnitPositionConflictView,
-};
+use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::collision_sidebar::components::collision_list_scroll::components::collision_list_track::components::collision_card::{CollisionCardContent, CollisionCardData};
+use crate::components::app::components::shell::components::collisions_page::presentation::{HotkeyConflictView, UnitPositionConflictView};
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::navigation::context::use_view_navigation;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, Signal};
 use std::marker::PhantomData;
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
@@ -56,7 +54,7 @@ pub(super) fn use_unit_cards_sidebar_presentation<
         .units
         .iter()
         .map(|unit_view| {
-            let is_selected = selected_key.as_deref() == Some(unit_view.key());
+            let selection_state = selected_key.as_deref() == Some(unit_view.key());
             let unit = unit_view.unit();
             let icon_url = unit.icon_url().map(str::to_owned);
             let name = unit.name().to_owned();
@@ -72,7 +70,7 @@ pub(super) fn use_unit_cards_sidebar_presentation<
                 unit_id,
             };
             CollisionCardData {
-                is_selected,
+                selection_state,
                 onclick,
                 count: collision_count,
                 content,

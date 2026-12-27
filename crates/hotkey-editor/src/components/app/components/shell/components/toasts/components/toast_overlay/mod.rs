@@ -6,7 +6,7 @@ pub use view::ToastOverlayView;
 mod style;
 
 use components::toast_list::ToastList;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ToastOverlayModel;
 use style::CLASS;
 use tw_macro::assert_component;

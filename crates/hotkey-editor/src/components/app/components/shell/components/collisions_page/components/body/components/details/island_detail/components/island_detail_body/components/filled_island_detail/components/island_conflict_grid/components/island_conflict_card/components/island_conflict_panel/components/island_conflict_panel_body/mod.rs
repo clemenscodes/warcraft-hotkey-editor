@@ -8,7 +8,7 @@ pub use view::{IslandConflictCardData, IslandConflictPanelBodyView};
 use super::super::super::super::presentation::IslandUnitData;
 use components::island_conflict_ability_row::IslandConflictAbilityRow;
 use components::island_conflict_unit::IslandConflictUnit;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictPanelBodyModel;
 use style::CLASS;
 use tw_macro::assert_component;

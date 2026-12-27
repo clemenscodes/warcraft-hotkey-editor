@@ -5,12 +5,12 @@ mod view;
 
 pub use view::BodyView;
 
-use crate::components::app::components::shell::components::shared::clear_state::ClearState;
-use crate::components::app::components::shell::components::shared::empty_state::EmptyState;
+use crate::components::app::components::shell::components::clear_state::ClearState;
+use crate::components::app::components::shell::components::empty_state::EmptyState;
 use components::hotkeys_content::HotkeysContent;
 use components::positions_content::PositionsContent;
 use components::unit_positions_content::UnitPositionsContent;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::BodyModel;
 use tw_macro::assert_component;
 pub use view::{ContentModel, HotkeysPane, PositionsPane, UnitPositionsPane};

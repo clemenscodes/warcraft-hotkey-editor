@@ -6,10 +6,10 @@ mod view;
 
 pub use view::ResolvePageView;
 
-use crate::components::app::components::shell::components::shared::clear_state::ClearState;
-use crate::components::app::components::shell::components::shared::empty_state::EmptyState;
+use crate::components::app::components::shell::components::clear_state::ClearState;
+use crate::components::app::components::shell::components::empty_state::EmptyState;
 use components::mobile_resolve::MobileResolve;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::ResolvePageModel;
 use presentation::{ResolvePagePresentation, ResolvePlanPresentation, use_resolve_page};
 use tw_macro::assert_component;
@@ -36,21 +36,21 @@ pub fn ResolvePage(props: ResolvePageModel) -> Element {
     let ResolvePlanPresentation {
         moves_text,
         unresolved_count,
-        running,
+        run_state,
         on_apply,
         breadcrumbs,
         section,
-        unresolved,
+        obstacles,
     } = plan;
     rsx! {
         MobileResolve {
             moves_text,
             unresolved_count,
-            running,
+            run_state,
             on_apply,
             breadcrumbs,
             section,
-            unresolved,
+            obstacles,
         }
     }
 }

@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{Signal, use_context, use_context_provider, use_signal};
 use std::collections::{HashMap, HashSet};
 use warcraft_api::{RaceSelection, SearchField, UnitKind, WarcraftObjectId};
 use warcraft_keybinds::GridSlotId;
@@ -14,7 +14,7 @@ pub(crate) fn use_editor_state_provider(update_hotkeys_on_move: Signal<bool>) ->
     let selected_unit = use_signal::<Option<WarcraftObjectId>>(|| None);
     let selected_hero_level = use_signal::<u32>(|| 1);
     let selected_from_research = use_signal::<bool>(|| false);
-    let selected_from_uprooted = use_signal::<bool>(|| false);
+    let uproot_selection = use_signal::<bool>(|| false);
     let hotkey_assign_request = use_signal::<bool>(|| false);
     let tier_overrides = use_signal::<HashMap<WarcraftObjectId, usize>>(HashMap::new);
     let search_field = use_signal(SearchField::default);
@@ -30,7 +30,7 @@ pub(crate) fn use_editor_state_provider(update_hotkeys_on_move: Signal<bool>) ->
         selected_unit,
         selected_hero_level,
         selected_from_research,
-        selected_from_uprooted,
+        uproot_selection,
         hotkey_assign_request,
         tier_overrides,
         search_field,

@@ -2,9 +2,9 @@ mod data;
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::shared::toolbar_button::ToolbarButton;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::preview_dialog::PreviewDialog;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::toolbar_button::ToolbarButton;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::preview_dialog::PreviewDialog;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{PreviewButtonPresentation, use_preview_button};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -14,7 +14,7 @@ pub fn PreviewButton() -> Element {
     let PreviewButtonPresentation {
         icon,
         aria_label,
-        aria_pressed,
+        press_state,
         open,
         onpointerdown,
         onclick,
@@ -27,7 +27,7 @@ pub fn PreviewButton() -> Element {
             ToolbarButton {
                 icon,
                 aria_label,
-                aria_pressed,
+                press_state,
                 onclick,
             }
             PreviewDialog {

@@ -2,9 +2,9 @@ mod data;
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::shared::toolbar_button::ToolbarButton;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::HelpDialog;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::toolbar_button::ToolbarButton;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::help_dialog::HelpDialog;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{HelpButtonPresentation, use_help_button};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -15,7 +15,7 @@ pub fn HelpButton() -> Element {
         icon,
         aria_label,
         aria_haspopup,
-        aria_expanded,
+        expansion_state,
         open,
         onpointerdown,
         onclick,
@@ -29,7 +29,7 @@ pub fn HelpButton() -> Element {
                 icon,
                 aria_label,
                 aria_haspopup,
-                aria_expanded,
+                expansion_state,
                 onclick,
             }
             HelpDialog {

@@ -8,7 +8,7 @@ mod style;
 use super::super::super::super::super::super::presentation::IslandAbilityData;
 use components::conflict_separator::ConflictSeparator;
 use components::island_conflict_ability::IslandConflictAbility;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictAbilityRowModel;
 use style::CLASS;
 use tw_macro::assert_component;
@@ -24,14 +24,14 @@ pub fn IslandConflictAbilityRow(props: IslandConflictAbilityRowModel) -> Element
         ability_id: own_id,
         icon_url: own_icon,
         extra_count: own_extra,
-        inspected: own_inspected,
+        inspection: ability_inspection,
     } = own_ability;
     let IslandAbilityData {
         ability_name: shared_name,
         ability_id: shared_id,
         icon_url: shared_icon,
         extra_count: shared_extra,
-        inspected: shared_inspected,
+        inspection: partner_inspection,
     } = shared_ability;
     rsx! {
         div {
@@ -41,7 +41,7 @@ pub fn IslandConflictAbilityRow(props: IslandConflictAbilityRowModel) -> Element
                 ability_id: own_id,
                 icon_url: own_icon,
                 extra_count: own_extra,
-                inspected: own_inspected,
+                inspection: ability_inspection,
             }
             ConflictSeparator {}
             IslandConflictAbility {
@@ -49,7 +49,7 @@ pub fn IslandConflictAbilityRow(props: IslandConflictAbilityRowModel) -> Element
                 ability_id: shared_id,
                 icon_url: shared_icon,
                 extra_count: shared_extra,
-                inspected: shared_inspected,
+                inspection: partner_inspection,
             }
         }
     }

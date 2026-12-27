@@ -34,7 +34,7 @@ mod ddd_marker_tests {
     use crate::services::customkeys::commands::assert_command;
 
     #[test]
-    fn apply_grid_layout_is_a_command() {
+    fn a_grid_layout_change_is_a_command() {
         assert_command::<ApplyGridLayoutCommand>();
     }
 }

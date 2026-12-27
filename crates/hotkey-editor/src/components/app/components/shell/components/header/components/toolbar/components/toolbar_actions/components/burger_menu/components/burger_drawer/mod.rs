@@ -7,7 +7,7 @@ mod style;
 
 use components::burger_drawer_body::BurgerDrawerBody;
 use components::burger_drawer_header::BurgerDrawerHeader;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, EventHandler, MouseEvent, component, dioxus_elements, rsx};
 use model::BurgerDrawerModel;
 use style::CLASS;
 use tw_macro::assert_component;

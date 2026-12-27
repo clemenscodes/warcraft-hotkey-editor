@@ -1,6 +1,6 @@
 use super::EditorWorkspace;
 use browser_application::frame::Region;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, rsx};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;

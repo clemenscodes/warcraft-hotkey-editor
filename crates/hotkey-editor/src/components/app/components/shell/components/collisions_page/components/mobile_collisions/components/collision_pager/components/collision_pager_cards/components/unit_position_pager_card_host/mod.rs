@@ -6,7 +6,7 @@ pub use view::UnitPositionPagerCardHostView;
 mod style;
 
 use components::unit_position_pager_card::UnitPositionPagerCard;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitPositionPagerCardHostModel;
 use style::CLASS;
 use tw_macro::assert_component;

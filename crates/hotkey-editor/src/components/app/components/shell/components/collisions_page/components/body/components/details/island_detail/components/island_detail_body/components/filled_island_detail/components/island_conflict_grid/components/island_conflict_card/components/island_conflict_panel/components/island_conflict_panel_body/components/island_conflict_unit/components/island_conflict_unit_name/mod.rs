@@ -3,7 +3,7 @@ mod view;
 
 pub use view::IslandConflictUnitNameView;
 mod style;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictUnitNameModel;
 use style::CLASS;
 use tw_macro::assert_component;

@@ -1,6 +1,6 @@
 use super::view::MoveTransitionView;
 use crate::components::app::components::shell::components::resolve_page::presentation::MiniGridPlacement;
-use dioxus::prelude::*;
+use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;

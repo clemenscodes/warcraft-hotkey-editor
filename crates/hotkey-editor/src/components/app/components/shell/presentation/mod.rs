@@ -20,7 +20,10 @@ use crate::services::navigation::navigation_snapshot::NavigationSnapshot;
 use crate::services::resolve_selection::context::use_resolve_selection_provider;
 use crate::services::undo::UndoHistory;
 use crate::services::unit_catalog::context::use_unit_catalog_provider;
-use dioxus::prelude::*;
+use dioxus::prelude::{
+    Callback, Event, EventHandler, KeyboardData, KeyboardEvent, ReadableExt, Signal, WritableExt,
+    router, use_callback, use_context_provider, use_effect, use_hook, use_navigator, use_signal,
+};
 use warcraft_keybinds::CustomKeys;
 use warcraft_keybinds::EditorSnapshot;
 use warcraft_keybinds::GridLayout;
@@ -97,7 +100,7 @@ fn use_custom_keys_document() -> Signal<Option<CustomKeys>> {
     let loaded_keys = use_signal::<Option<CustomKeys>>(|| {
         let stored_text = CustomKeysPersistence::load();
         let initial_file = match stored_text {
-            Some(stored) => CustomKeys::from_text(stored.as_str()),
+            Some(entry) => CustomKeys::from_text(entry.as_str()),
             None => CustomKeys::from_text(""),
         };
         let canonical_text = initial_file.to_string();
@@ -135,8 +138,8 @@ fn use_grid_layout_document() -> Signal<GridLayout> {
 fn use_editor_preferences() -> Signal<bool> {
     let update_hotkeys_on_move = use_signal(UpdateHotkeysOnMovePersistence::load);
     use_effect(move || {
-        let enabled = *update_hotkeys_on_move.read();
-        UpdateHotkeysOnMovePersistence::save(enabled);
+        let toggle_state = *update_hotkeys_on_move.read();
+        UpdateHotkeysOnMovePersistence::save(toggle_state);
     });
     update_hotkeys_on_move
 }
@@ -155,7 +158,7 @@ fn use_editor_history(loaded_keys: Signal<Option<CustomKeys>>, grid_layout: Sign
         undo_history.record(snapshot);
     });
     use_hook(move || undo_history.install_keyboard_shortcuts());
-    use_effect(move || undo_history.handle_keyboard_request());
+    use_effect(move || undo_history.edit_history_by_key());
 }
 
 fn use_route_bootstrap() -> RouteBootstrap {
@@ -164,9 +167,6 @@ fn use_route_bootstrap() -> RouteBootstrap {
     let navigator = use_navigator();
     let needs_canonicalize = bootstrap.needs_canonicalize;
     let canonical_route = bootstrap.canonical_route.clone();
-    // The effect runs after the first render, so a quick first click may already
-    // have navigated. Only an untouched start route is rewritten; replacing a route
-    // the user has since chosen would undo that choice.
     use_effect(move || {
         let current_route = router().current::<Route>();
         let still_initial = current_route == initial_route;
@@ -241,8 +241,6 @@ pub(super) fn use_shell() -> ShellModel {
         navigation_dispatch,
     );
     use_editor_state_provider(update_hotkeys_on_move);
-    // Sits below navigation and editor state because it reads both: the filter it
-    // resolves is assembled out of their signals.
     use_unit_catalog_provider();
     let drag_state = use_drag_state_provider();
     let upload_status = use_signal::<UploadStatus>(|| UploadStatus::Idle);

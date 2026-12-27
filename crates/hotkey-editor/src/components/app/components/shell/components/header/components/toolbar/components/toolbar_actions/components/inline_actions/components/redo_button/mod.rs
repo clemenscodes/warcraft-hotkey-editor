@@ -2,8 +2,8 @@ mod data;
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::shared::toolbar_button::ToolbarButton;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::inline_actions::components::toolbar_button::ToolbarButton;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{RedoButtonPresentation, use_redo_button};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -13,7 +13,7 @@ pub fn RedoButton() -> Element {
     let RedoButtonPresentation {
         icon,
         aria_label,
-        disabled,
+        lock_state,
         onclick,
     } = use_redo_button();
     rsx! {
@@ -22,7 +22,7 @@ pub fn RedoButton() -> Element {
             ToolbarButton {
                 icon,
                 aria_label,
-                disabled,
+                lock_state,
                 onclick,
             }
         }

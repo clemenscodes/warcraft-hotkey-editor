@@ -6,25 +6,25 @@ pub use view::HeroLevelTriggerView;
 
 use components::closed_hero_level_trigger::ClosedHeroLevelTrigger;
 use components::open_hero_level_trigger::OpenHeroLevelTrigger;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::HeroLevelTriggerModel;
 use tw_macro::assert_component;
 
 #[component]
 pub fn HeroLevelTrigger(props: HeroLevelTriggerModel) -> Element {
-    let number = props.number;
+    let text = props.text;
     let onclick = props.onclick;
     if props.is_open {
         rsx! {
             OpenHeroLevelTrigger {
-                number,
+                text,
                 onclick,
             }
         }
     } else {
         rsx! {
             ClosedHeroLevelTrigger {
-                number,
+                text,
                 onclick,
             }
         }

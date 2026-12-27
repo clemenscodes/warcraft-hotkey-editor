@@ -3,9 +3,6 @@ use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
 
-/// The tab as drawn. A tab names its kind by the first word of the breadcrumb
-/// label ("Cross", "Intra", "Hotkey"): the page already says these are
-/// collisions, and a third of a phone's width holds one word above its count.
 pub(super) struct CollisionKindTabPresentation {
     pub(super) label: String,
     pub(super) current: &'static str,

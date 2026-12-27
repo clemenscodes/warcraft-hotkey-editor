@@ -1,9 +1,9 @@
 use super::view::MobileResolveView;
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
 use crate::components::app::components::shell::components::resolve_page::presentation::{
     MoveSection, UnresolvedView,
 };
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
@@ -13,11 +13,11 @@ pub struct MobileResolveModel {
     #[props(into)]
     pub moves_text: String,
     pub unresolved_count: usize,
-    pub running: bool,
+    pub run_state: bool,
     pub on_apply: EventHandler<MouseEvent>,
     pub breadcrumbs: Vec<BreadcrumbView>,
     pub section: Option<MoveSection>,
-    pub unresolved: Vec<UnresolvedView>,
+    pub obstacles: Vec<UnresolvedView>,
 }
 
 impl From<&MobileResolveView> for MobileResolveModel {
@@ -25,20 +25,20 @@ impl From<&MobileResolveView> for MobileResolveModel {
         let MobileResolveView {
             moves_text,
             unresolved_count,
-            running,
+            run_state,
             on_apply,
             breadcrumbs,
             section,
-            unresolved,
+            obstacles,
         } = view.clone();
         Self {
             moves_text,
             unresolved_count,
-            running,
+            run_state,
             on_apply,
             breadcrumbs,
             section,
-            unresolved,
+            obstacles,
         }
     }
 }

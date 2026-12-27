@@ -1,7 +1,5 @@
 use tw_macro::tw;
 
-// From a desktop up the label sits at the foot of each tab under its banner,
-// as it does in the race nav.
 classes! {
     base: tw![
         "@container",

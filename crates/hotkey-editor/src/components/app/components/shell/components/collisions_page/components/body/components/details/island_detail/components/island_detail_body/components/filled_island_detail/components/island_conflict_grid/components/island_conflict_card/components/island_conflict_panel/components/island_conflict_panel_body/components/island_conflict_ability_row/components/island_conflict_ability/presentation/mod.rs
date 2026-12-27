@@ -1,6 +1,6 @@
 use super::model::IslandConflictAbilityModel;
 use crate::services::carriers::InspectedAbility;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Signal, WritableExt, use_signal};
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct IslandConflictAbilityPresentation {
@@ -17,10 +17,10 @@ pub(super) fn use_island_conflict_ability(
     props: &IslandConflictAbilityModel,
 ) -> IslandConflictAbilityPresentation {
     let mut open_state = use_signal(|| None::<InspectedAbility>);
-    let inspected = props.inspected.clone();
+    let inspection = props.inspection.clone();
     let onclick = EventHandler::new(move |_event: MouseEvent| {
-        let opened = inspected.clone();
-        open_state.set(Some(opened));
+        let open_inspection = inspection.clone();
+        open_state.set(Some(open_inspection));
     });
     let ability_name = props.ability_name.clone();
     let icon_src = props.icon_url.clone();

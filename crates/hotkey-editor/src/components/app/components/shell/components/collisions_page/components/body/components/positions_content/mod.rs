@@ -6,7 +6,7 @@ mod style;
 
 use crate::components::app::components::shell::components::collisions_page::components::body::components::details::island_detail::IslandDetail;
 use crate::components::app::components::shell::components::collisions_page::components::body::components::sidebars::island_sidebar::IslandSidebar;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PositionsContentModel;
 use style::CLASS;
 use tw_macro::assert_component;

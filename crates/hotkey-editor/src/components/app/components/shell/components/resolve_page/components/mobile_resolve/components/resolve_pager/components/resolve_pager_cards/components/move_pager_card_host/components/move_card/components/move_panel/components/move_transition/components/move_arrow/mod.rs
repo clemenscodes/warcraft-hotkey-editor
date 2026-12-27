@@ -1,6 +1,6 @@
 mod style;
-use crate::components::app::components::shell::components::shared::icons::ICON_ARROW_RIGHT;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::icons::ICON_ARROW_RIGHT;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

@@ -1,5 +1,5 @@
 use super::model::HeroLevelMenuModel;
-use dioxus::prelude::*;
+use dioxus::prelude::EventHandler;
 
 const MAX_HERO_LEVEL_DISPLAY: u32 = 10;
 

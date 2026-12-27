@@ -1,5 +1,5 @@
 use super::view::ResolveApplyBarView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
@@ -9,7 +9,7 @@ pub struct ResolveApplyBarModel {
     #[props(into)]
     pub moves_text: String,
     pub unresolved_count: usize,
-    pub running: bool,
+    pub run_state: bool,
     pub on_apply: EventHandler<MouseEvent>,
 }
 
@@ -18,13 +18,13 @@ impl From<&ResolveApplyBarView> for ResolveApplyBarModel {
         let ResolveApplyBarView {
             moves_text,
             unresolved_count,
-            running,
+            run_state,
             on_apply,
         } = view.clone();
         Self {
             moves_text,
             unresolved_count,
-            running,
+            run_state,
             on_apply,
         }
     }

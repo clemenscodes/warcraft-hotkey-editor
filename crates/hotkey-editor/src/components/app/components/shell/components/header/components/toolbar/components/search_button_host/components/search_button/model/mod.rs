@@ -1,23 +1,23 @@
 use super::view::SearchButtonView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SearchButtonModel {
-    pub aria_expanded: Option<bool>,
+    pub expansion_state: Option<bool>,
     pub onclick: EventHandler<MouseEvent>,
 }
 
 impl From<&SearchButtonView> for SearchButtonModel {
     fn from(view: &SearchButtonView) -> Self {
         let SearchButtonView {
-            aria_expanded,
+            expansion_state,
             onclick,
         } = view.clone();
         Self {
-            aria_expanded,
+            expansion_state,
             onclick,
         }
     }

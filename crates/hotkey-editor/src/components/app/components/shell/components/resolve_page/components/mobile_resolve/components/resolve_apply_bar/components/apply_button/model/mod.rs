@@ -1,19 +1,19 @@
 use super::view::ApplyButtonView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, Props};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct ApplyButtonModel {
-    pub running: bool,
+    pub run_state: bool,
     pub onclick: EventHandler<MouseEvent>,
 }
 
 impl From<&ApplyButtonView> for ApplyButtonModel {
     fn from(view: &ApplyButtonView) -> Self {
-        let ApplyButtonView { running, onclick } = view.clone();
-        Self { running, onclick }
+        let ApplyButtonView { run_state, onclick } = view.clone();
+        Self { run_state, onclick }
     }
 }
 

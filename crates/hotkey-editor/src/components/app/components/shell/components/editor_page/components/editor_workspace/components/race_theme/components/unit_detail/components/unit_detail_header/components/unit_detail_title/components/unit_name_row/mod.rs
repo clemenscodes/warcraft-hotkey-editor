@@ -7,7 +7,7 @@ mod style;
 
 use components::hero_level_picker::HeroLevelPicker;
 use components::unit_name::UnitName;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitNameRowModel;
 use style::CLASS;
 use tw_macro::assert_component;

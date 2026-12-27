@@ -1,7 +1,7 @@
 use super::components::body::BodyView;
 use super::components::collisions_breadcrumbs::CollisionsBreadcrumbsView;
 use browser_application::frame::Frame;
-use dioxus::prelude::*;
+use dioxus::prelude::Element;
 use frame_infrastructure_region_dioxus::EmptyRegion;
 
 #[derive(Clone, PartialEq, Default)]

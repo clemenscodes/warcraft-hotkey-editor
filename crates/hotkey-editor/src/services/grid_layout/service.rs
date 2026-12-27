@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadSignal, Signal};
 use stack_domain_driven_design_core::application_service::ApplicationService;
 use stack_domain_driven_design_core::dispatch::Dispatch;
 use stack_domain_driven_design_core::layer::ApplicationLayer;
@@ -30,8 +30,8 @@ impl GridLayoutService {
         let command = SelectGridLayoutCommand::new(layout);
         let identity = GridLayoutIdentity;
         let dispatch = Dispatch::from((identity, command));
-        let dispatched = self.try_dispatch_command(dispatch);
-        dispatched.unwrap_or_default();
+        let dispatch_outcome = self.try_dispatch_command(dispatch);
+        dispatch_outcome.unwrap_or_default();
     }
 }
 

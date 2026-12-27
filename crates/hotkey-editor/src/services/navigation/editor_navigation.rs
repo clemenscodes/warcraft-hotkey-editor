@@ -54,8 +54,6 @@ impl DecodedEditorNavigation {
         let race_param = race.unwrap_or_default();
         let race = Race::try_from(race_param).unwrap_or(Race::Human);
         let mode_param = mode.unwrap_or_default();
-        // A link may name one mode, both, or something stale; anything that names
-        // no real mode falls back to the default rather than listing nothing.
         let unit_modes = UnitModeSelection::from_str(mode_param).unwrap_or_default();
         let unit_param = unit.unwrap_or_default();
         let selected_unit_id = if unit_param.is_empty() {

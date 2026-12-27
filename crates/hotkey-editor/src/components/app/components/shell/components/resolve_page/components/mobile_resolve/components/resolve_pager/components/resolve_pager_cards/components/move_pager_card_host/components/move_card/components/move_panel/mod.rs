@@ -6,10 +6,10 @@ mod view;
 pub use view::MovePanelView;
 mod style;
 
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::shared::move_reason_badge::MoveReasonBadge;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::move_reason_badge::MoveReasonBadge;
 use components::fight_row::FightRow;
 use components::move_transition::MoveTransition;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::MovePanelPresentation;
 use model::MovePanelModel;
 use style::CLASS;

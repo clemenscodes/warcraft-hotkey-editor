@@ -31,8 +31,8 @@ impl From<&MoveView> for MovePanelPresentation {
             MiniGridPlacement::new(to, mover_icon_url_for_to, mover_name_for_to);
         let mut from_placements: Vec<MiniGridPlacement> = vec![mover_from_placement];
         let mut to_placements: Vec<MiniGridPlacement> = vec![mover_to_placement];
-        let other_ability_option = reason.other_ability();
-        if let Some(anchor_ability) = other_ability_option {
+        let maybe_partner_ability = reason.other_ability();
+        if let Some(anchor_ability) = maybe_partner_ability {
             let anchor_name = anchor_ability.name().to_owned();
             let anchor_icon_url_ref = anchor_ability.icon_url();
             let anchor_icon_url = anchor_icon_url_ref.map(str::to_owned);

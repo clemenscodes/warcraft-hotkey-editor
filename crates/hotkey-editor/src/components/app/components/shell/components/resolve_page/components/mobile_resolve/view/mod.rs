@@ -1,8 +1,8 @@
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
 use crate::components::app::components::shell::components::resolve_page::presentation::{
     MoveSection, UnresolvedView,
 };
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::view::View;
@@ -11,11 +11,11 @@ use domain_driven_design_core::view::View;
 pub struct MobileResolveView {
     pub moves_text: String,
     pub unresolved_count: usize,
-    pub running: bool,
+    pub run_state: bool,
     pub on_apply: EventHandler<MouseEvent>,
     pub breadcrumbs: Vec<BreadcrumbView>,
     pub section: Option<MoveSection>,
-    pub unresolved: Vec<UnresolvedView>,
+    pub obstacles: Vec<UnresolvedView>,
 }
 
 impl Layer for MobileResolveView {

@@ -8,7 +8,7 @@ mod style;
 
 use components::island_conflict_grid::IslandConflictGrid;
 use components::island_detail_header::IslandDetailHeader;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FilledIslandDetailModel;
 use presentation::FilledIslandDetailPresentation;
 use style::CLASS;

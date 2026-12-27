@@ -1,13 +1,13 @@
 use super::model::UnitDetailInputs;
 use super::state::{UnitDetailModel, UnitDetailView};
-use crate::components::app::components::shell::components::shared::icons::IconUrl;
+use crate::components::app::components::shell::components::icons::IconUrl;
 use crate::services::customkeys::context::use_loaded_keys;
 use crate::services::customkeys::queries::unit_override_target_query::{
     UnitOverrideTargetQuery, UnitOverrideTargetRequest,
 };
 use crate::services::editor_state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_effect, use_memo};
 use std::rc::Rc;
 use warcraft_api::WarcraftApi;
 use warcraft_api::{HeroAttributes, WarcraftObjectId, WarcraftObjectMeta};
@@ -71,7 +71,7 @@ pub(super) fn use_unit_detail_panel() -> UnitDetailView {
     let selected_slot = editor.selected_slot();
     let selected_unit = editor.selected_unit();
     let selected_from_research = editor.selected_from_research();
-    let selected_from_uprooted = editor.selected_from_uprooted();
+    let uproot_selection = editor.uproot_selection();
     let loaded_keys = use_loaded_keys();
     use_hero_level_reset(selected_unit_id);
     let slot_data_memo = use_memo(move || {
@@ -84,7 +84,7 @@ pub(super) fn use_unit_detail_panel() -> UnitDetailView {
         return UnitDetailView::Empty("Select a unit to view its command card.");
     };
     let resolved_unit = match ResolvedUnit::try_from(unit_id) {
-        Ok(resolved) => resolved,
+        Ok(icon) => icon,
         Err(message) => return UnitDetailView::Empty(message),
     };
     let slot_containers = slot_data_memo.read();
@@ -92,21 +92,19 @@ pub(super) fn use_unit_detail_panel() -> UnitDetailView {
     let build_menu_slots = slot_containers.build_menu();
     let uprooted_menu_slots = slot_containers.uprooted();
     let research_menu_slots = slot_containers.research();
-    // Only a selection made on this unit fills its override, so a stale selection
-    // from another unit (say after a layout switch) does not leak in.
     let inspector_slot = if *selected_unit.read() == Some(unit_id) {
         *selected_slot.read()
     } else {
         None
     };
-    let inspector_from_uprooted = *selected_from_uprooted.read();
+    let inspector_uproot_state = *uproot_selection.read();
     let inspector_from_research = *selected_from_research.read();
     let keys_guard = loaded_keys.read();
     let custom_keys_ref: &Option<CustomKeys> = &keys_guard;
     let override_request = UnitOverrideTargetRequest {
         unit_id,
         selected_slot: inspector_slot,
-        from_uprooted: inspector_from_uprooted,
+        uproot_state: inspector_uproot_state,
         from_research: inspector_from_research,
     };
     let override_query = UnitOverrideTargetQuery::new(override_request);

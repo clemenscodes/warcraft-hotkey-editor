@@ -12,7 +12,7 @@ use crate::services::viewport::use_is_pager_viewport;
 use components::body::BodyView;
 use components::collisions_breadcrumbs::CollisionsBreadcrumbsView;
 use components::mobile_collisions::MobileCollisions;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, GlobalAttributesExtension, component, rsx};
 use frame::CollisionsPageFrame;
 use frame_infrastructure_container_dioxus::page::Page;
 use model::CollisionsPageModel;

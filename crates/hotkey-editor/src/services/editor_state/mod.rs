@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::Signal;
 use std::collections::{HashMap, HashSet};
 use warcraft_api::RaceSelection;
 use warcraft_api::SearchField;
@@ -11,15 +11,10 @@ pub mod context;
 #[derive(Clone, Copy, PartialEq)]
 pub struct EditorState {
     selected_slot: Signal<Option<GridSlotId>>,
-    // Which unit's tile the current selection was made on. A `GridSlotId` is the
-    // ability alone, shared across every unit that has it, so on the mobile pager
-    // (many cards visible at once) the selection would light up on all of them.
-    // Reads gate on this matching the card's own unit. It can go stale after a
-    // clear — harmless, since a `None` `selected_slot` already suppresses the reads.
     selected_unit: Signal<Option<WarcraftObjectId>>,
     selected_hero_level: Signal<u32>,
     selected_from_research: Signal<bool>,
-    selected_from_uprooted: Signal<bool>,
+    uproot_selection: Signal<bool>,
     hotkey_assign_request: Signal<bool>,
     tier_overrides: Signal<HashMap<WarcraftObjectId, usize>>,
     search_field: Signal<SearchField>,
@@ -29,15 +24,7 @@ pub struct EditorState {
     expand_variants: Signal<bool>,
     search_race_scope: Signal<RaceSelection>,
     update_hotkeys_on_move: Signal<bool>,
-    // True while the mobile footer is slid away. The pager sets it by scroll
-    // direction (down hides, up reveals) so browsing the cards is not crowded by
-    // the persistent chrome; the footer reads it to collapse and expand.
     footer_hidden: Signal<bool>,
-    // True while the search dialog overlay is open. The search button sets it,
-    // and the mobile pager reads it to stop committing scroll driven navigation
-    // while the dialog owns the navigation intent. Without this the pager
-    // underneath keeps re publishing whatever card is centred, which fights the
-    // unit and mode the dialog navigated to.
     search_dialog_open: Signal<bool>,
 }
 
@@ -58,8 +45,8 @@ impl EditorState {
         self.selected_from_research
     }
 
-    pub fn selected_from_uprooted(&self) -> Signal<bool> {
-        self.selected_from_uprooted
+    pub fn uproot_selection(&self) -> Signal<bool> {
+        self.uproot_selection
     }
 
     pub fn hotkey_assign_request(&self) -> Signal<bool> {

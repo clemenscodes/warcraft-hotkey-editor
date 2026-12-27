@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadSignal, ReadableExt, Signal};
 use stack_domain_driven_design_core::application_service::ApplicationService;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -48,11 +48,6 @@ impl CustomKeysService {
         Self { keys, repository }
     }
 
-    /// Every command reaches the aggregate through the repository, which
-    /// writes the changed file to localStorage and then rebuilds the signal
-    /// from it. The singleton aggregate is always stored after boot (R6), so
-    /// the absence the repository could report does not occur, and the default
-    /// outcome stands for it.
     fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
     where
         CommandType: Command<CustomKeys> + Send + 'static,
@@ -60,8 +55,8 @@ impl CustomKeysService {
     {
         let identity = CustomKeysIdentity;
         let dispatch = Dispatch::from((identity, command));
-        let dispatched = self.try_dispatch_command(dispatch);
-        dispatched.unwrap_or_default()
+        let dispatch_outcome = self.try_dispatch_command(dispatch);
+        dispatch_outcome.unwrap_or_default()
     }
 
     pub fn keys(&self) -> ReadSignal<Option<CustomKeys>> {

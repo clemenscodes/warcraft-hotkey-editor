@@ -23,8 +23,8 @@ impl Command<EditorHistory> for RecordSnapshotCommand {
     type Outcome = bool;
 
     fn change_aggregate(self, mut history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
-        let recorded = history.record(self.current);
-        Change::from((history, recorded))
+        let record_outcome = history.record(self.current);
+        Change::from((history, record_outcome))
     }
 }
 

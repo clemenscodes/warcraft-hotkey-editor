@@ -13,17 +13,12 @@ use domain_driven_design_core::query::SynchronousQueryHandler;
 #[cfg(target_arch = "wasm32")]
 use std::fmt::Display;
 
-/// Whether the text of an entry is written as it is or compressed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub(super) enum EntryNotation {
     Plain,
     Compressed,
 }
 
-/// One entry of localStorage under its own key. A store that fails is reported
-/// on the console and reads like an absent entry, so the editor still starts in
-/// a browser that forbids localStorage. A native build has no browser, hence no
-/// entry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub(super) struct BrowserEntry {
     key: &'static str,

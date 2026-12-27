@@ -8,7 +8,7 @@ mod style;
 
 use components::burger_close::BurgerClose;
 use components::burger_drawer_title::BurgerDrawerTitle;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BurgerDrawerHeaderModel;
 use style::CLASS;
 use tw_macro::assert_component;

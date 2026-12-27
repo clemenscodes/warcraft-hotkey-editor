@@ -5,7 +5,7 @@ mod style;
 use components::hero_level_backdrop::HeroLevelBackdrop;
 use components::hero_level_menu::HeroLevelMenu;
 use components::hero_level_trigger::HeroLevelTrigger;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{HeroLevelPickerPresentation, use_hero_level_picker};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -14,7 +14,7 @@ use tw_macro::assert_component;
 pub fn HeroLevelPicker() -> Element {
     let HeroLevelPickerPresentation {
         is_open,
-        level_number,
+        level_text,
         toggle,
         on_close,
         dismiss,
@@ -23,7 +23,7 @@ pub fn HeroLevelPicker() -> Element {
         div {
             class: CLASS,
             HeroLevelTrigger {
-                number: level_number,
+                text: level_text,
                 is_open,
                 onclick: toggle,
             }

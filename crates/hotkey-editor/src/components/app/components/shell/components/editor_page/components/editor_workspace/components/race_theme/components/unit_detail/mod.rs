@@ -7,7 +7,7 @@ mod style;
 use components::unit_detail_body::UnitDetailBody;
 use components::unit_detail_empty::UnitDetailEmpty;
 use components::unit_detail_header::UnitDetailHeader;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_unit_detail_panel;
 use state::{UnitDetailModel, UnitDetailView};
 use style::CLASS;

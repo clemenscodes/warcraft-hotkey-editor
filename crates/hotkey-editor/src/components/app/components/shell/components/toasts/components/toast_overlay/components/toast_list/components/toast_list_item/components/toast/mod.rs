@@ -9,7 +9,7 @@ use components::error_toast_card::ErrorToastCard;
 use components::info_toast_card::InfoToastCard;
 use components::success_toast_card::SuccessToastCard;
 use components::warning_toast_card::WarningToastCard;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::ToastModel;
 use presentation::use_toast_auto_dismiss;
 use toast_application::announcement::status::Status;

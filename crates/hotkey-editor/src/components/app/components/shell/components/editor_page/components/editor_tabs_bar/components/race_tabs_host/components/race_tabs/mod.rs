@@ -5,8 +5,8 @@ mod view;
 pub use view::RaceTabsView;
 mod style;
 
-use crate::components::app::components::shell::components::shared::race_tab_banner::RaceTabBanner;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::race_tab_banner::RaceTabBanner;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::RaceTabsModel;
 use presentation::RaceTabsPresentation;
 use style::CLASS;

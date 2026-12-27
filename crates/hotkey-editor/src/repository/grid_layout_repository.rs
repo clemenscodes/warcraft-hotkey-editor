@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal, WritableExt};
 use stack_domain_driven_design_core::adapter::Adapter;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -15,8 +15,6 @@ use warcraft_keybinds::GridLayoutIdentity;
 
 use crate::persistence::grid_layout_persistence::GridLayoutPersistence;
 
-/// The chosen grid layout in localStorage and the signal the renderer reads as
-/// its read cache, written in that order on every save.
 #[derive(Clone, Copy)]
 pub struct GridLayoutRepository {
     layout: Signal<GridLayout>,
@@ -49,14 +47,14 @@ impl SynchronousRepository<GridLayout> for GridLayoutRepository {
         &self,
         identities: &Identities<GridLayoutIdentity>,
     ) -> Result<Aggregates<GridLayout>, Infallible> {
-        let mut found_layouts = Vec::new();
+        let mut layout_list = Vec::new();
         for identity in identities {
-            let read = self.try_read_aggregate(identity);
-            if let Ok(layout) = read {
-                found_layouts.push(layout);
+            let outcome = self.try_read_aggregate(identity);
+            if let Ok(layout) = outcome {
+                layout_list.push(layout);
             }
         }
-        let aggregates = Aggregates::from_iter(found_layouts);
+        let aggregates = Aggregates::from_iter(layout_list);
         Ok(aggregates)
     }
 

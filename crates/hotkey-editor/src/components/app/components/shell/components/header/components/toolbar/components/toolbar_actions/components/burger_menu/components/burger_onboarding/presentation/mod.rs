@@ -1,15 +1,12 @@
 use crate::persistence::onboarding_persistence::OnboardingPersistence;
 use crate::services::viewport::use_is_pager_viewport;
-use dioxus::prelude::*;
+use dioxus::prelude::{Callback, WritableExt, use_signal};
 
 pub(super) struct BurgerOnboardingPresentation {
     pub(super) open: bool,
     pub(super) on_open_change: Callback<bool>,
 }
 
-// Below the desktop band the toolbar's help button is hidden and the burger
-// drawer is mounted only while the menu is open, so neither can show the guide
-// on a first visit. This opens it there once, on its own, outside the drawer.
 pub(super) fn use_burger_onboarding() -> BurgerOnboardingPresentation {
     let pager_viewport = use_is_pager_viewport();
     let mut open_signal =

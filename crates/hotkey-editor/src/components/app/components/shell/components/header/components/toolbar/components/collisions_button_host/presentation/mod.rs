@@ -2,7 +2,7 @@ use crate::services::customkeys::context::use_custom_keys_service;
 use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::context::use_view_navigation;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, use_memo};
 use warcraft_keybinds::CollisionSummary;
 
 pub(super) struct CollisionsButtonModel {

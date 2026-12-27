@@ -8,7 +8,7 @@ mod style;
 use components::resolve_apply_bar::ResolveApplyBar;
 use components::resolve_pager::ResolvePager;
 use components::resolve_section_nav::ResolveSectionNav;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MobileResolveModel;
 use style::CLASS;
 use tw_macro::assert_component;
@@ -17,18 +17,18 @@ use tw_macro::assert_component;
 pub fn MobileResolve(props: MobileResolveModel) -> Element {
     let moves_text = props.moves_text;
     let unresolved_count = props.unresolved_count;
-    let running = props.running;
+    let run_state = props.run_state;
     let on_apply = props.on_apply;
     let breadcrumbs = props.breadcrumbs;
     let section = props.section;
-    let unresolved = props.unresolved;
+    let obstacles = props.obstacles;
     rsx! {
         div {
             class: CLASS,
             ResolveApplyBar {
                 moves_text,
                 unresolved_count,
-                running,
+                run_state,
                 on_apply,
             }
             ResolveSectionNav {
@@ -36,7 +36,7 @@ pub fn MobileResolve(props: MobileResolveModel) -> Element {
             }
             ResolvePager {
                 section,
-                unresolved,
+                obstacles,
             }
         }
     }

@@ -10,7 +10,7 @@ pub struct IslandConflictAbilityView {
     pub ability_id: WarcraftObjectId,
     pub icon_url: Option<String>,
     pub extra_count: usize,
-    pub inspected: InspectedAbility,
+    pub inspection: InspectedAbility,
 }
 
 impl Layer for IslandConflictAbilityView {

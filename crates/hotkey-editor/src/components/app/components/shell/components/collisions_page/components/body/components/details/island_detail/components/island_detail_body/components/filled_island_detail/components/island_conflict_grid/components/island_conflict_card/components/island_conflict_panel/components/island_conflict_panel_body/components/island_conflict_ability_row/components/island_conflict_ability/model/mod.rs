@@ -1,6 +1,6 @@
 use super::view::IslandConflictAbilityView;
 use crate::services::carriers::InspectedAbility;
-use dioxus::prelude::*;
+use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;
@@ -13,7 +13,7 @@ pub struct IslandConflictAbilityModel {
     pub ability_id: WarcraftObjectId,
     pub icon_url: Option<String>,
     pub extra_count: usize,
-    pub inspected: InspectedAbility,
+    pub inspection: InspectedAbility,
 }
 
 impl From<&IslandConflictAbilityView> for IslandConflictAbilityModel {
@@ -23,14 +23,14 @@ impl From<&IslandConflictAbilityView> for IslandConflictAbilityModel {
             ability_id,
             icon_url,
             extra_count,
-            inspected,
+            inspection,
         } = view.clone();
         Self {
             ability_name,
             ability_id,
             icon_url,
             extra_count,
-            inspected,
+            inspection,
         }
     }
 }

@@ -1,7 +1,7 @@
 mod style;
 
-use super::shared::brand_decoration_host::BrandDecorationHost;
-use dioxus::prelude::*;
+use super::brand_decoration_host::BrandDecorationHost;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

@@ -1,7 +1,7 @@
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::view_navigation::ViewNavigationContext;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent};
 
 const CROSS_COLLISIONS: &str = "Cross Collisions";
 const INTRA_COLLISIONS: &str = "Intra Collisions";

@@ -4,7 +4,7 @@ use domain_driven_design_core::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct HeroLevelTriggerNumberView {
-    pub number: String,
+    pub text: String,
 }
 
 impl Layer for HeroLevelTriggerNumberView {

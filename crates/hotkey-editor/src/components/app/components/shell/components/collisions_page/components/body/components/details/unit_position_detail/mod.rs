@@ -4,9 +4,9 @@ mod view;
 
 pub use view::UnitPositionDetailView;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::detail_card::DetailCard;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::detail_card::DetailCard;
 use components::unit_position_detail_body::UnitPositionDetailBodyView;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::UnitPositionDetailModel;
 use tw_macro::assert_component;
 

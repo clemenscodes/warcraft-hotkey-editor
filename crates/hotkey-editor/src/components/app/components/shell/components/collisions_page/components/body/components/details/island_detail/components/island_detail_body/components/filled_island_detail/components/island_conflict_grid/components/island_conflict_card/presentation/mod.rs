@@ -19,7 +19,7 @@ pub(crate) struct IslandAbilityData {
     pub(super) ability_id: WarcraftObjectId,
     pub(super) icon_url: Option<String>,
     pub(super) extra_count: usize,
-    pub(super) inspected: InspectedAbility,
+    pub(super) inspection: InspectedAbility,
 }
 
 pub(super) struct IslandConflictCardPresentation {
@@ -40,10 +40,10 @@ impl From<&IslandConflictCardModel> for IslandConflictCardPresentation {
             icon_url,
             name,
         };
-        let own = conflict.own_ability();
-        let own_ability = Self::ability(own);
-        let shared = conflict.shared_ability();
-        let shared_ability = Self::ability(shared);
+        let ability = conflict.own_ability();
+        let own_ability = Self::ability(ability);
+        let partner = conflict.shared_ability();
+        let shared_ability = Self::ability(partner);
         Self {
             unit,
             own_ability,
@@ -60,13 +60,13 @@ impl IslandConflictCardPresentation {
         let icon_url = ability_view.icon_url().map(str::to_owned);
         let extra_count = view.extra_count();
         let carrier_unit_ids = view.carrier_unit_ids().to_vec();
-        let inspected = InspectedAbility::new(ability_name.clone(), carrier_unit_ids);
+        let inspection = InspectedAbility::new(ability_name.clone(), carrier_unit_ids);
         IslandAbilityData {
             ability_name,
             ability_id,
             icon_url,
             extra_count,
-            inspected,
+            inspection,
         }
     }
 }

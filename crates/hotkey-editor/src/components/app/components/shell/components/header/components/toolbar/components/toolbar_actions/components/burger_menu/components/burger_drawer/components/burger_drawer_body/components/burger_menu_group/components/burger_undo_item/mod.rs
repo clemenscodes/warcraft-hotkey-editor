@@ -6,8 +6,8 @@ mod view;
 
 pub use view::BurgerUndoItemView;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerMenuItem;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerMenuItem;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BurgerUndoItemModel;
 use presentation::{BurgerUndoItemPresentation, use_burger_undo_item};
 use style::CLASS;
@@ -19,7 +19,7 @@ pub fn BurgerUndoItem(props: BurgerUndoItemModel) -> Element {
         icon,
         label,
         state,
-        disabled,
+        lock_state,
         role,
         onclick,
     } = use_burger_undo_item(&props);
@@ -30,11 +30,11 @@ pub fn BurgerUndoItem(props: BurgerUndoItemModel) -> Element {
                 icon,
                 label,
                 state,
-                disabled,
+                lock_state,
                 role,
                 aria_haspopup: None,
-                aria_expanded: None,
-                aria_pressed: None,
+                expansion_state: None,
+                press_state: None,
                 aria_label: None,
                 onclick,
             }

@@ -5,9 +5,9 @@ mod view;
 pub use view::UnitPositionConflictCardView;
 mod style;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_card_model::ConflictCardModel;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::conflict_panel::ConflictPanel;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_card_model::ConflictCardModel;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::conflict_panel::ConflictPanel;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitPositionConflictCardModel;
 use style::CLASS;
 use tw_macro::assert_component;

@@ -2,9 +2,9 @@ mod data;
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerMenuItem;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::info_dialogs::upload_info_dialog::UploadInfoDialog;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerMenuItem;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::info_dialogs::upload_info_dialog::UploadInfoDialog;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{BurgerUploadItemPresentation, use_burger_upload_item};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -27,11 +27,11 @@ pub fn BurgerUploadItem() -> Element {
                 icon,
                 label,
                 state,
-                disabled: false,
+                lock_state: false,
                 role,
                 aria_haspopup: None,
-                aria_expanded: None,
-                aria_pressed: None,
+                expansion_state: None,
+                press_state: None,
                 aria_label: None,
                 onclick,
             }

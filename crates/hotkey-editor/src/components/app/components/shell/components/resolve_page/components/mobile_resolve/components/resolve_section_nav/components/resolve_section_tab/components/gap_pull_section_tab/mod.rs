@@ -4,8 +4,8 @@ mod view;
 
 pub use view::GapPullSectionTabView;
 
-use super::shared::section_tab_body::SectionTabBody;
-use dioxus::prelude::*;
+use super::section_tab_body::SectionTabBody;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::GapPullSectionTabModel;
 use style::CLASS;
 use tw_macro::assert_component;

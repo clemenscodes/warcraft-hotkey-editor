@@ -7,8 +7,8 @@ pub(super) struct FightColumnPresentation {
     pub(super) object_id: WarcraftObjectId,
     pub(super) icon_url: Option<String>,
     pub(super) carrier_count: usize,
-    pub(super) disabled: bool,
-    pub(super) inspected: InspectedAbility,
+    pub(super) lock_state: bool,
+    pub(super) inspection: InspectedAbility,
 }
 
 impl From<&UnresolvedView> for FightColumnPresentation {
@@ -20,16 +20,16 @@ impl From<&UnresolvedView> for FightColumnPresentation {
         let carrier_count = unresolved_view.carrier_count();
         let carrier_unit_ids_ref = unresolved_view.carrier_unit_ids();
         let carrier_unit_ids = carrier_unit_ids_ref.to_vec();
-        let disabled = carrier_unit_ids.is_empty();
-        let name_for_inspected = name.clone();
-        let inspected = InspectedAbility::new(name_for_inspected, carrier_unit_ids);
+        let lock_state = carrier_unit_ids.is_empty();
+        let inspection_name = name.clone();
+        let inspection = InspectedAbility::new(inspection_name, carrier_unit_ids);
         Self {
             name,
             object_id,
             icon_url,
             carrier_count,
-            disabled,
-            inspected,
+            lock_state,
+            inspection,
         }
     }
 }

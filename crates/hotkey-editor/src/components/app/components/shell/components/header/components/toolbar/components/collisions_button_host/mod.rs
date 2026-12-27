@@ -3,7 +3,7 @@ mod presentation;
 mod style;
 
 use components::collisions_button::CollisionsButton;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_collisions_button;
 use style::CLASS;
 use tw_macro::assert_component;

@@ -7,8 +7,8 @@ pub use view::FilledHotkeyUnitDetailView;
 mod style;
 
 use components::hotkey_conflict_grid::HotkeyConflictGrid;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::unit_conflict_detail_header::UnitConflictDetailHeader;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::unit_conflict_detail_header::UnitConflictDetailHeader;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FilledHotkeyUnitDetailModel;
 use presentation::FilledHotkeyUnitDetailPresentation;
 use style::CLASS;

@@ -6,8 +6,8 @@ pub use view::UnitDetailHeaderView;
 mod style;
 
 use components::unit_detail_title::UnitDetailTitle;
-use crate::components::app::components::shell::components::editor_page::components::shared::unit_detail_trigger::UnitDetailTrigger;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::UnitDetailTrigger;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailHeaderModel;
 use style::CLASS;
 use tw_macro::assert_component;

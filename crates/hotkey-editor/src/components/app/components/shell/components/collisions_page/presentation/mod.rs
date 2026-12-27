@@ -7,8 +7,8 @@ use super::model::CollisionsPageModel;
 use super::model::{
     CollisionEntry, CollisionList, HotkeysContent, PositionsContent, UnitPositionsContent,
 };
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use crate::components::app::components::shell::components::shared::icons::ResolvedIcon;
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
+use crate::components::app::components::shell::components::icons::ResolvedIcon;
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::customkeys::context::use_custom_keys_service;
@@ -17,7 +17,7 @@ use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
-use dioxus::prelude::*;
+use dioxus::prelude::{Memo, ReadableExt, Signal, WritableExt, use_effect, use_memo, use_reactive};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
@@ -70,9 +70,9 @@ pub struct UnitIconView {
 
 impl From<WarcraftObjectId> for UnitIconView {
     fn from(unit_id: WarcraftObjectId) -> Self {
-        let resolved = ResolvedIcon::lookup(unit_id);
-        let icon_url = resolved.icon_url().map(str::to_owned);
-        let name = resolved.name_or(unit_id);
+        let icon = ResolvedIcon::lookup(unit_id);
+        let icon_url = icon.icon_url().map(str::to_owned);
+        let name = icon.name_or(unit_id);
         Self {
             unit_id,
             name,
@@ -159,14 +159,14 @@ impl From<&CrossUnitPositionGroup> for IslandView {
         let shared_entries = group.shared_abilities();
         let mut shared_map: HashMap<&'static str, &SharedAbilityEntry> =
             HashMap::with_capacity(shared_entries.len());
-        for shared in shared_entries {
-            let slot_key = shared.slot_id().as_str();
-            shared_map.insert(slot_key, shared);
+        for partner in shared_entries {
+            let slot_key = partner.slot_id().as_str();
+            shared_map.insert(slot_key, partner);
         }
         let affected_entries = group.affected_units();
         let mut conflicts: Vec<ConflictView> = Vec::with_capacity(affected_entries.len());
-        for affected in affected_entries {
-            let colliding_slot_ids = affected.colliding_slot_ids();
+        for affected_entry in affected_entries {
+            let colliding_slot_ids = affected_entry.colliding_slot_ids();
             let mut shared_slot_option: Option<GridSlotId> = None;
             let mut shared_entry_option: Option<&SharedAbilityEntry> = None;
             for slot_id in colliding_slot_ids {
@@ -197,7 +197,7 @@ impl From<&CrossUnitPositionGroup> for IslandView {
                 .unwrap_or(shared_slot);
             let own_ability_icon = AbilityIconView::from(own_slot);
             let shared_ability_icon = AbilityIconView::from(shared_slot);
-            let affected_unit_object_id = affected.unit_id();
+            let affected_unit_object_id = affected_entry.unit_id();
             let affected_unit = UnitIconView::from(affected_unit_object_id);
             let mut shared_carrier_unit_ids: Vec<WarcraftObjectId> =
                 Vec::with_capacity(shared_entry.unit_ids().len());
@@ -255,7 +255,7 @@ impl From<&CrossUnitPositionGroup> for IslandView {
         let collision_count = conflicts.len();
         let first_shared_str = shared_entries
             .first()
-            .map(|shared| shared.slot_id().as_str())
+            .map(|partner| partner.slot_id().as_str())
             .unwrap_or("");
         let key = format!("{key_column}:{key_row}:{first_shared_str}");
         Self {
@@ -292,9 +292,9 @@ struct AbilityResolution {
 
 impl From<GridSlotId> for AbilityResolution {
     fn from(slot_id: GridSlotId) -> Self {
-        let resolved = ResolvedIcon::lookup(slot_id.id());
-        let icon_url = resolved.icon_url().map(str::to_owned);
-        let name = match resolved.name() {
+        let icon = ResolvedIcon::lookup(slot_id.id());
+        let icon_url = icon.icon_url().map(str::to_owned);
+        let name = match icon.name() {
             Some(name) => name.to_owned(),
             None => slot_id.display_name(None, None),
         };
@@ -528,29 +528,29 @@ fn use_route_reconcile(
     use_effect(use_reactive!(|(kind, entry)| {
         let view = AppView::Collisions { kind };
         view_navigation.restore_view(view);
-        let mut selected = match kind {
+        let mut selection = match kind {
             CollisionKind::Positions => selection.selected_island(),
             CollisionKind::Hotkeys => selection.selected_hotkey_unit(),
             CollisionKind::UnitPositions => selection.selected_unit_position(),
         };
-        if *selected.peek() != entry {
-            selected.set(entry.clone());
+        if *selection.peek() != entry {
+            selection.set(entry.clone());
         }
     }));
 }
 
-fn use_valid_selection<View>(memo: Memo<CollisionList<View>>, selected: Signal<Option<String>>)
+fn use_valid_selection<View>(memo: Memo<CollisionList<View>>, selection: Signal<Option<String>>)
 where
     View: CollisionEntry + PartialEq + 'static,
 {
-    let mut selected = selected;
+    let mut selection = selection;
     use_effect(move || {
         let list = memo.read();
         let views = &list.views;
         if views.is_empty() {
             return;
         }
-        let current = selected.read().clone();
+        let current = selection.read().clone();
         let still_valid = match current {
             Some(ref key) => views.iter().any(|view| view.key() == key),
             None => false,
@@ -558,7 +558,7 @@ where
         if !still_valid {
             let first_key = views.first().map(|view| view.key().to_owned());
             if let Some(key) = first_key {
-                selected.set(Some(key));
+                selection.set(Some(key));
             }
         }
     });

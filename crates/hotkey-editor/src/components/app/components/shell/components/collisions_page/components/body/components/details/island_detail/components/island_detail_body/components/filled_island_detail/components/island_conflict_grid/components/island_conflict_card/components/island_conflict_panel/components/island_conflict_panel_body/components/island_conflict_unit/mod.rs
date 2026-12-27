@@ -6,10 +6,10 @@ mod view;
 pub use view::IslandConflictUnitView;
 mod style;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::shared::conflict_object_id::ConflictObjectId;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::conflict_object_id::ConflictObjectId;
 use components::conflict_unit_icon_host::ConflictUnitIconHost;
 use components::island_conflict_unit_name::IslandConflictUnitName;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_island_conflict_unit;
 use model::IslandConflictUnitModel;
 use style::CLASS;

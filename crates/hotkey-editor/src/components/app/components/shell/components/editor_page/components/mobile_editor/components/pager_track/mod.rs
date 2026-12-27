@@ -6,7 +6,7 @@ pub use view::PagerTrackView;
 mod style;
 
 use components::pager_page::PagerPage;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PagerTrackModel;
 use style::CLASS;
 use tw_macro::assert_component;

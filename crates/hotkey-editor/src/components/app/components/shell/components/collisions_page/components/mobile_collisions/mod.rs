@@ -7,7 +7,7 @@ mod style;
 
 use components::collision_kind_nav::CollisionKindNav;
 use components::collision_pager::CollisionPager;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MobileCollisionsModel;
 use style::CLASS;
 use tw_macro::assert_component;

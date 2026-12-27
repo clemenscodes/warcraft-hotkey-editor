@@ -8,7 +8,7 @@ mod style;
 
 use components::collision_kind_tab_count::CollisionKindTabCount;
 use components::collision_kind_tab_label::CollisionKindTabLabel;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::CollisionKindTabModel;
 use presentation::CollisionKindTabPresentation;
 use style::CLASS;

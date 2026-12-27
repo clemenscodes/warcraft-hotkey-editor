@@ -59,17 +59,17 @@ impl SlotBindingQuery {
 
     pub fn answer(&self, custom_keys: Option<&CustomKeys>) -> SlotBindingView {
         let map = SystemBindingMap::build(custom_keys);
-        let Some(resolved) = map.binding_for(self.section_id) else {
+        let Some(icon) = map.binding_for(self.section_id) else {
             return SlotBindingView::empty();
         };
-        let effective = resolved.effective();
+        let effective = icon.effective();
         let current_code = effective.key();
         let modifier = effective.modifier();
         let collisions = map.collisions_for(self.section_id, current_code, modifier);
         let is_conflict = !collisions.is_empty();
         let colliding_names: Vec<String> = collisions
             .iter()
-            .map(|colliding| colliding.section_comment().to_string())
+            .map(|collision| collision.section_comment().to_string())
             .collect();
         let picker_conflicts = map.picker_conflicts(self.section_id, modifier);
         let effective_label = effective.label();

@@ -8,7 +8,7 @@ use domain_driven_design_core::view::View;
 #[derive(Clone, PartialEq)]
 pub struct ResolvePagerView {
     pub section: Option<MoveSection>,
-    pub unresolved: Vec<UnresolvedView>,
+    pub obstacles: Vec<UnresolvedView>,
 }
 
 impl Layer for ResolvePagerView {

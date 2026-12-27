@@ -10,7 +10,7 @@ use components::neutral_pager_card_theme::NeutralPagerCardTheme;
 use components::nightelf_pager_card_theme::NightelfPagerCardTheme;
 use components::orc_pager_card_theme::OrcPagerCardTheme;
 use components::undead_pager_card_theme::UndeadPagerCardTheme;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::PagerCardRaceThemeModel;
 use presentation::use_pager_card_race_theme;
 use warcraft_api::Race;

@@ -39,16 +39,10 @@ impl Default for UnitOverrideTargetView {
 pub struct UnitOverrideTargetRequest {
     pub(crate) unit_id: WarcraftObjectId,
     pub(crate) selected_slot: Option<GridSlotId>,
-    pub(crate) from_uprooted: bool,
+    pub(crate) uproot_state: bool,
     pub(crate) from_research: bool,
 }
 
-/// Answers "what does the hotkey override panel show for this unit?".
-///
-/// The selection it reads is app-wide, but a mobile pager mounts several unit
-/// cards at once, so the query only reports a detail when the selected slot
-/// actually belongs to the requested unit. That guard is what stops a card
-/// building an override against a host unit that does not own the slot.
 pub struct UnitOverrideTargetQuery {
     request: UnitOverrideTargetRequest,
 }
@@ -72,8 +66,8 @@ impl UnitOverrideTargetQuery {
 
     fn owned_slot(&self, containers: &UnitSlotContainers) -> Option<GridSlotId> {
         let selected_slot = self.request.selected_slot?;
-        let is_owned = Self::contains_slot(containers, &selected_slot);
-        if is_owned {
+        let ownership = Self::contains_slot(containers, &selected_slot);
+        if ownership {
             return Some(selected_slot);
         }
         None
@@ -112,7 +106,7 @@ impl UnitOverrideTargetQuery {
     ) -> Rc<[GridSlotId]> {
         let empty_slots: Vec<GridSlotId> = Vec::new();
         let empty_slot_list: Rc<[GridSlotId]> = Rc::from(empty_slots);
-        if self.request.from_uprooted {
+        if self.request.uproot_state {
             let uprooted_menu_slots = containers.uprooted();
             return uprooted_menu_slots.unwrap_or(empty_slot_list);
         }
@@ -140,13 +134,13 @@ impl UnitOverrideTargetQuery {
         let slot = owned_slot.as_ref()?;
         let upgrade_unit_id = Self::upgrade_unit_id(containers, slot);
         let host_unit_id = self.request.unit_id;
-        let from_uprooted = self.request.from_uprooted;
+        let uproot_state = self.request.uproot_state;
         let from_research = self.request.from_research;
         let detail = InspectorDetail::build(
             slot,
             custom_keys,
             host_unit_id,
-            from_uprooted,
+            uproot_state,
             from_research,
             upgrade_unit_id,
         );
@@ -206,7 +200,7 @@ mod tests {
         let request = UnitOverrideTargetRequest {
             unit_id,
             selected_slot: None,
-            from_uprooted: false,
+            uproot_state: false,
             from_research: false,
         };
         let query = UnitOverrideTargetQuery::new(request);
@@ -223,7 +217,7 @@ mod tests {
         let request = UnitOverrideTargetRequest {
             unit_id,
             selected_slot: Some(owned_slot),
-            from_uprooted: false,
+            uproot_state: false,
             from_research: false,
         };
         let query = UnitOverrideTargetQuery::new(request);
@@ -251,7 +245,7 @@ mod tests {
         let request = UnitOverrideTargetRequest {
             unit_id: host_unit_id,
             selected_slot: Some(foreign_slot),
-            from_uprooted: false,
+            uproot_state: false,
             from_research: false,
         };
         let query = UnitOverrideTargetQuery::new(request);

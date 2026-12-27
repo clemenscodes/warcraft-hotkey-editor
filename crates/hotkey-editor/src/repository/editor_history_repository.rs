@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal, WritableExt, spawn};
 use stack_domain_driven_design_core::adapter::Adapter;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -16,9 +16,6 @@ use warcraft_keybinds::EditorHistoryIdentity;
 
 use crate::persistence::editor_history_persistence::EditorHistoryPersistence;
 
-/// The undo timeline: the signal the renderer reads holds it, and its
-/// compressed text reaches localStorage a second after the last change, so a
-/// burst of edits deflates the whole history once rather than once per edit.
 #[derive(Clone, Copy)]
 pub struct EditorHistoryRepository {
     history: Signal<EditorHistory>,
@@ -78,14 +75,14 @@ impl SynchronousRepository<EditorHistory> for EditorHistoryRepository {
         &self,
         identities: &Identities<EditorHistoryIdentity>,
     ) -> Result<Aggregates<EditorHistory>, Infallible> {
-        let mut found_histories = Vec::new();
+        let mut history_list = Vec::new();
         for identity in identities {
-            let read = self.try_read_aggregate(identity);
-            if let Ok(history) = read {
-                found_histories.push(history);
+            let outcome = self.try_read_aggregate(identity);
+            if let Ok(history) = outcome {
+                history_list.push(history);
             }
         }
-        let aggregates = Aggregates::from_iter(found_histories);
+        let aggregates = Aggregates::from_iter(history_list);
         Ok(aggregates)
     }
 
@@ -99,8 +96,8 @@ impl SynchronousRepository<EditorHistory> for EditorHistoryRepository {
     }
 
     fn try_save_aggregate(&self, aggregate: &EditorHistory) -> Result<(), Infallible> {
-        let unchanged = *self.history.peek() == *aggregate;
-        if unchanged {
+        let equality = *self.history.peek() == *aggregate;
+        if equality {
             return Ok(());
         }
         let mut history_signal = self.history;

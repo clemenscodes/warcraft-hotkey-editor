@@ -76,28 +76,28 @@ mod app_view_tests {
     #[test]
     fn collisions_with_positions_kind_parses_correctly() {
         let view = AppView::from_query_params(Some("collisions"), Some("positions"));
-        let expected = AppView::Collisions {
+        let expectation = AppView::Collisions {
             kind: CollisionKind::Positions,
         };
-        assert_eq!(view, expected);
+        assert_eq!(view, expectation);
     }
 
     #[test]
     fn collisions_with_hotkeys_kind_parses_correctly() {
         let view = AppView::from_query_params(Some("collisions"), Some("hotkeys"));
-        let expected = AppView::Collisions {
+        let expectation = AppView::Collisions {
             kind: CollisionKind::Hotkeys,
         };
-        assert_eq!(view, expected);
+        assert_eq!(view, expectation);
     }
 
     #[test]
     fn collisions_without_kind_defaults_to_positions() {
         let view = AppView::from_query_params(Some("collisions"), None);
-        let expected = AppView::Collisions {
+        let expectation = AppView::Collisions {
             kind: CollisionKind::Positions,
         };
-        assert_eq!(view, expected);
+        assert_eq!(view, expectation);
     }
 
     #[test]
@@ -115,10 +115,10 @@ mod app_view_tests {
     #[test]
     fn unknown_kind_falls_back_to_positions() {
         let view = AppView::from_query_params(Some("collisions"), Some("nonsense"));
-        let expected = AppView::Collisions {
+        let expectation = AppView::Collisions {
             kind: CollisionKind::Positions,
         };
-        assert_eq!(view, expected);
+        assert_eq!(view, expectation);
     }
 
     #[test]
@@ -130,14 +130,14 @@ mod app_view_tests {
         let collisions_hotkeys = AppView::Collisions {
             kind: CollisionKind::Hotkeys,
         };
-        let resolve = AppView::Resolve;
+        let expectation = AppView::Resolve;
         assert_eq!(editor.view_param(), "editor");
         assert_eq!(collisions_positions.view_param(), "collisions");
         assert_eq!(collisions_hotkeys.view_param(), "collisions");
-        assert_eq!(resolve.view_param(), "resolve");
+        assert_eq!(expectation.view_param(), "resolve");
         assert_eq!(editor.kind_param(), None);
         assert_eq!(collisions_positions.kind_param(), Some("positions"));
         assert_eq!(collisions_hotkeys.kind_param(), Some("hotkeys"));
-        assert_eq!(resolve.kind_param(), None);
+        assert_eq!(expectation.kind_param(), None);
     }
 }

@@ -4,7 +4,7 @@ mod view;
 pub use view::FooterLinkIconView;
 mod style;
 
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FooterLinkIconModel;
 use style::CLASS;
 use tw_macro::assert_component;

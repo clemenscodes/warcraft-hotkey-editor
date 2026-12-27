@@ -7,7 +7,7 @@ pub use view::IslandConflictCardView;
 mod style;
 
 use components::island_conflict_panel::IslandConflictPanel;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictCardModel;
 use presentation::IslandConflictCardPresentation;
 use style::CLASS;

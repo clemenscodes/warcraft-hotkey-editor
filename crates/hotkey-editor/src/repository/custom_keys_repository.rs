@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal, WritableExt};
 use stack_domain_driven_design_core::adapter::Adapter;
 use stack_domain_driven_design_core::command::Command;
 use stack_domain_driven_design_core::dispatch::Dispatch;
@@ -15,10 +15,6 @@ use warcraft_keybinds::CustomKeysIdentity;
 
 use crate::persistence::custom_keys_persistence::CustomKeysPersistence;
 
-/// The `CustomKeys.txt` text in localStorage, which is the source of truth
-/// (R1), and the signal the renderer reads, which is only its read cache: every
-/// save writes the text first and then rebuilds the cache from the very
-/// aggregate that was written, in the same tick.
 #[derive(Clone, Copy)]
 pub struct CustomKeysRepository {
     keys: Signal<Option<CustomKeys>>,
@@ -60,21 +56,21 @@ impl SynchronousRepository<CustomKeys> for CustomKeysRepository {
         &self,
         identities: &Identities<CustomKeysIdentity>,
     ) -> Result<Aggregates<CustomKeys>, Infallible> {
-        let mut found_keys = Vec::new();
+        let mut key_list = Vec::new();
         for identity in identities {
-            let read = self.try_read_aggregate(identity);
-            if let Ok(keys) = read {
-                found_keys.push(keys);
+            let outcome = self.try_read_aggregate(identity);
+            if let Ok(keys) = outcome {
+                key_list.push(keys);
             }
         }
-        let aggregates = Aggregates::from_iter(found_keys);
+        let aggregates = Aggregates::from_iter(key_list);
         Ok(aggregates)
     }
 
     fn try_add_aggregate(&self, aggregate: &CustomKeys) -> Result<Addition, Infallible> {
         let identity = CustomKeysIdentity;
-        let read = self.try_read_aggregate(&identity);
-        if read.is_ok() {
+        let outcome = self.try_read_aggregate(&identity);
+        if outcome.is_ok() {
             return Ok(Addition::Collision);
         }
         let Ok(()) = self.try_save_aggregate(aggregate);

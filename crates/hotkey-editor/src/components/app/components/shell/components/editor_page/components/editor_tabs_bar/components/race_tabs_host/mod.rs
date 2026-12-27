@@ -3,7 +3,7 @@ mod presentation;
 mod style;
 
 use components::race_tabs::RaceTabs;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{RaceTabsHostPresentation, use_race_tabs_host};
 use style::CLASS;
 use tw_macro::assert_component;

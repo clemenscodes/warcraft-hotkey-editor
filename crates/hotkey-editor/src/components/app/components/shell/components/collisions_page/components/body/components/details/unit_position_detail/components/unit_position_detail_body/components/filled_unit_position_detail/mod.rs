@@ -7,8 +7,8 @@ pub use view::FilledUnitPositionDetailView;
 mod style;
 
 use components::unit_position_conflict_grid::UnitPositionConflictGrid;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::unit_conflict_detail_header::UnitConflictDetailHeader;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::unit_conflict_detail_header::UnitConflictDetailHeader;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FilledUnitPositionDetailModel;
 use presentation::FilledUnitPositionDetailPresentation;
 use style::CLASS;

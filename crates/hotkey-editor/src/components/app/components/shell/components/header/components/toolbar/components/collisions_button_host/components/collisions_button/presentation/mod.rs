@@ -1,9 +1,9 @@
 use super::model::CollisionsButtonModel;
-use crate::components::app::components::shell::components::header::components::toolbar::components::shared::toolbar_button_surface::SurfaceState;
-use crate::components::app::components::shell::components::shared::icons::{
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::SurfaceState;
+use crate::components::app::components::shell::components::icons::{
     ICON_COLLISIONS, ICON_COLLISIONS_CLEAR,
 };
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::presentation::Presentation;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;

@@ -6,7 +6,7 @@ pub use view::ToastListItemView;
 mod style;
 
 use components::toast::Toast;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ToastListItemModel;
 use style::CLASS;
 use tw_macro::assert_component;

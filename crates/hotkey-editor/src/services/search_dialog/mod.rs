@@ -1,13 +1,7 @@
-use dioxus::prelude::*;
+use dioxus::prelude::Callback;
 
 pub mod context;
 
-/// Presentation state that lets a picked search result close the search dialog.
-///
-/// The dialog owns its own open flag and hands this dismiss down through
-/// context, so the shared unit card closes the overlay on a pick without ever
-/// naming the flag. Outside the dialog the context is absent, so the same card
-/// renders unchanged in the desktop unit list.
 #[derive(Clone, Copy, PartialEq)]
 pub struct SearchDialogDismiss {
     on_open_change: Callback<bool>,

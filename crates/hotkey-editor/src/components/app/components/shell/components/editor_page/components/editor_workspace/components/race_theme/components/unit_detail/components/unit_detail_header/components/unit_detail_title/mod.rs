@@ -7,7 +7,7 @@ mod style;
 
 use components::unit_id::UnitId;
 use components::unit_name_row::UnitNameRow;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnitDetailTitleModel;
 use style::CLASS;
 use tw_macro::assert_component;

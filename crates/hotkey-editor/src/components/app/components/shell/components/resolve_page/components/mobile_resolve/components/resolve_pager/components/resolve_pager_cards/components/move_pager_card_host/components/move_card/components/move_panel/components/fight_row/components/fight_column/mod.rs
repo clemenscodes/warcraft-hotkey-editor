@@ -6,9 +6,9 @@ mod view;
 pub use view::FightColumnView;
 mod style;
 
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::shared::ability_icon_host::AbilityIconHost;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::ability_icon_host::AbilityIconHost;
 use components::fight_name_button::FightNameButton;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{FightColumnPresentation, use_fight_column};
 use model::FightColumnModel;
 use style::CLASS;
@@ -23,8 +23,8 @@ pub fn FightColumn(props: FightColumnModel) -> Element {
         onclick,
         icon_url,
         carrier_count,
-        disabled,
-        inspected,
+        lock_state,
+        inspection,
     } = use_fight_column(&props);
     let button_name = name.clone();
     rsx! {
@@ -41,8 +41,8 @@ pub fn FightColumn(props: FightColumnModel) -> Element {
                 icon_url,
                 carrier_count,
                 is_winner: false,
-                disabled,
-                inspected,
+                lock_state,
+                inspection,
             }
         }
     }

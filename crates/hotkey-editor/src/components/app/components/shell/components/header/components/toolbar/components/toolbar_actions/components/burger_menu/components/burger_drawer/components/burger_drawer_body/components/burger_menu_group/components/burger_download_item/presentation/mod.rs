@@ -1,8 +1,8 @@
 use super::data::LABEL;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerItemState;
-use crate::components::app::components::shell::components::shared::icons::ICON_DOWNLOAD;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerItemState;
+use crate::components::app::components::shell::components::icons::ICON_DOWNLOAD;
 use crate::services::customkeys::context::use_custom_keys_service;
-use dioxus::prelude::*;
+use dioxus::prelude::{Callback, EventHandler, MouseEvent, ReadableExt, WritableExt, use_memo, use_signal};
 
 pub(super) struct BurgerDownloadItemPresentation {
     pub(super) hidden: bool,

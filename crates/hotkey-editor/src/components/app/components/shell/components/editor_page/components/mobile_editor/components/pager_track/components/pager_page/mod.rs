@@ -6,7 +6,7 @@ pub use view::PagerPageView;
 mod style;
 
 use components::pager_card_host::PagerCardHost;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PagerPageModel;
 use style::CLASS;
 use tw_macro::assert_component;

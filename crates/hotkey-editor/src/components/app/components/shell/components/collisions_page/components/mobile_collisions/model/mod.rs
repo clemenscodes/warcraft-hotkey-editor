@@ -1,7 +1,7 @@
 use super::view::MobileCollisionsView;
+use crate::components::app::components::shell::components::breadcrumbs::BreadcrumbView;
 use crate::components::app::components::shell::components::collisions_page::components::body::ContentModel;
-use crate::components::app::components::shell::components::shared::breadcrumbs::BreadcrumbView;
-use dioxus::prelude::*;
+use dioxus::prelude::Props;
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::model::Model;

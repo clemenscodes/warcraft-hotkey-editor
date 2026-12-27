@@ -1,9 +1,6 @@
 use tw_macro::tw;
 
 classes! {
-    // The bottom divider is drawn by a pseudo element inset by the same px-4 as
-    // the padding, so it stops short of the outer edges exactly like the app
-    // header divider rather than running to the viewport edge.
     base: tw![
         "relative",
         "flex",

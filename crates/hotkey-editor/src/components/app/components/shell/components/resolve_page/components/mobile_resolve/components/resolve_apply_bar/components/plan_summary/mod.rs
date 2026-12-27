@@ -6,7 +6,7 @@ pub use view::PlanSummaryView;
 mod style;
 use components::plan_counts::PlanCounts;
 use components::plan_title::PlanTitle;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::PlanSummaryModel;
 use style::CLASS;
 use tw_macro::assert_component;

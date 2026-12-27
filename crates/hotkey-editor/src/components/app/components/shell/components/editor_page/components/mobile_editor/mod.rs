@@ -3,7 +3,7 @@ mod presentation;
 mod style;
 
 use components::pager_track::PagerTrack;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{MobileEditorPresentation, use_mobile_editor};
 use style::CLASS;
 use tw_macro::assert_component;
@@ -12,7 +12,7 @@ use tw_macro::assert_component;
 pub fn MobileEditor() -> Element {
     let presentation = use_mobile_editor();
     let MobileEditorPresentation {
-        onmounted,
+        on_mount,
         window_pages,
     } = presentation;
     rsx! {
@@ -20,7 +20,7 @@ pub fn MobileEditor() -> Element {
             class: CLASS,
             aria_label: "Mobile editor",
             tabindex: "-1",
-            onmounted: move |event| onmounted.call(event),
+            onmounted: move |event| on_mount.call(event),
             PagerTrack {
                 pages: window_pages,
             }

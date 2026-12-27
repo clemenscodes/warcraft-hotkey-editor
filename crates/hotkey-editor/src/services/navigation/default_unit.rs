@@ -2,7 +2,6 @@ use warcraft_api::{CatalogVisibility, SearchField, UnitModeSelection};
 use warcraft_api::{Race, WarcraftObjectId};
 use warcraft_api::{UnitListing, UnitListingRequest};
 
-/// The inputs to "which unit should a fresh browse of this race land on?".
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct DefaultUnitRequest {
     race: Race,
@@ -15,11 +14,6 @@ impl DefaultUnitRequest {
     }
 }
 
-/// The unit a race/mode switch lands on: the first result of a curated browse.
-///
-/// It deliberately asks under [`CatalogVisibility::default`] rather than the
-/// user's own toggles, so switching race always lands somewhere sensible instead
-/// of on whatever a widened catalog happens to sort first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
 pub struct DefaultUnit {
     unit_id: Option<WarcraftObjectId>,

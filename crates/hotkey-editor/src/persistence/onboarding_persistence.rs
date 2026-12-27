@@ -8,22 +8,21 @@ const ONBOARDING_SEEN_STORAGE: BrowserEntry = BrowserEntry::new(
 
 const ONBOARDING_SEEN_VALUE: &str = "true";
 
-/// Whether the first visit guide has been seen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct OnboardingPersistence;
 
 impl OnboardingPersistence {
     pub(crate) fn has_been_seen() -> bool {
-        let stored = ONBOARDING_SEEN_STORAGE.load();
-        Self::seen_from_stored(stored)
+        let entry = ONBOARDING_SEEN_STORAGE.load();
+        Self::seen_from_stored(entry)
     }
 
     pub(crate) fn mark_seen() {
         ONBOARDING_SEEN_STORAGE.save(ONBOARDING_SEEN_VALUE);
     }
 
-    fn seen_from_stored(stored: Option<String>) -> bool {
-        let stored_value = stored.as_deref();
+    fn seen_from_stored(entry: Option<String>) -> bool {
+        let stored_value = entry.as_deref();
         stored_value == Some(ONBOARDING_SEEN_VALUE)
     }
 }
@@ -34,22 +33,22 @@ mod onboarding_tests {
 
     #[test]
     fn absent_value_is_not_seen() {
-        let stored = None;
-        let result = OnboardingPersistence::seen_from_stored(stored);
+        let entry = None;
+        let result = OnboardingPersistence::seen_from_stored(entry);
         assert!(!result);
     }
 
     #[test]
     fn exact_true_value_is_seen() {
-        let stored = Some(String::from("true"));
-        let result = OnboardingPersistence::seen_from_stored(stored);
+        let entry = Some(String::from("true"));
+        let result = OnboardingPersistence::seen_from_stored(entry);
         assert!(result);
     }
 
     #[test]
     fn other_values_are_not_seen() {
-        let stored = Some(String::from("false"));
-        let result = OnboardingPersistence::seen_from_stored(stored);
+        let entry = Some(String::from("false"));
+        let result = OnboardingPersistence::seen_from_stored(entry);
         assert!(!result);
     }
 }

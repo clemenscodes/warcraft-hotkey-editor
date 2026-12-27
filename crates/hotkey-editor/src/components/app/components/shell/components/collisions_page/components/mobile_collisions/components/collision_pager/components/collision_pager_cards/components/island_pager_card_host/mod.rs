@@ -6,7 +6,7 @@ pub use view::IslandPagerCardHostView;
 mod style;
 
 use components::island_pager_card::IslandPagerCard;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandPagerCardHostModel;
 use style::CLASS;
 use tw_macro::assert_component;

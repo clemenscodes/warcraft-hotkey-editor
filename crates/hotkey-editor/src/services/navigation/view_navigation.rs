@@ -7,7 +7,7 @@ use crate::services::navigation::navigation_command::{NavigationCommand, Navigat
 use crate::services::navigation::navigation_snapshot::NavigationSnapshot;
 use crate::services::navigation::search_session::SearchSession;
 use crate::services::resolve_selection::ResolveSelection;
-use dioxus::prelude::*;
+use dioxus::prelude::{Callback, ReadableExt, Signal, WritableExt, spawn};
 use warcraft_api::UnitModeSelection;
 use warcraft_api::{Race, WarcraftObjectId, WarcraftObjectMeta};
 use warcraft_api::{UnitMode, WarcraftApi};
@@ -113,13 +113,13 @@ impl ViewNavigationContext {
                 NavigationSnapshot::Editor(navigation)
             }
             AppView::Collisions { kind } => {
-                let selected = self.collision_entry_signal(kind);
-                let entry = selected.peek().clone();
+                let selection = self.collision_entry_signal(kind);
+                let entry = selection.peek().clone();
                 NavigationSnapshot::Collisions { kind, entry }
             }
             AppView::Resolve => {
-                let selected = self.resolve_selection.selected_move_category();
-                let entry = selected.peek().clone();
+                let selection = self.resolve_selection.selected_move_category();
+                let entry = selection.peek().clone();
                 NavigationSnapshot::Resolve { entry }
             }
         }
@@ -145,10 +145,6 @@ impl ViewNavigationContext {
         self.dispatch.call(command);
     }
 
-    // The signals follow the route only once the page re-renders, so a second
-    // navigation in between would build its route from the one before and undo
-    // the first: a unit picked while a search was still settling snapped back.
-    // An editor navigation therefore takes effect on the signals at once.
     fn adopt(&self, snapshot: &NavigationSnapshot) {
         if let NavigationSnapshot::Editor(navigation) = snapshot {
             self.restore(AppView::Editor, navigation);
@@ -175,10 +171,6 @@ impl ViewNavigationContext {
         self.push(snapshot);
     }
 
-    /// Flip one mode on or off. The two are independent — a unit that exists in
-    /// either can be listed at the same time — so this toggles rather than
-    /// replaces. The domain refuses to turn the last one off, because clicking a
-    /// filter never means "list nothing".
     pub fn toggle_mode(self, mode: UnitMode, mut selected_slot: Signal<Option<GridSlotId>>) {
         selected_slot.set(None);
         let race = *self.active_race.peek();
@@ -187,9 +179,6 @@ impl ViewNavigationContext {
         if next_modes == current_modes {
             return;
         }
-        // The unit on screen may have just been filtered out from under us, so
-        // land on the narrowed listing's own first entry rather than a unit the
-        // new selection no longer admits.
         let default_unit_request = DefaultUnitRequest::new(race, next_modes);
         let default_unit = DefaultUnit::from(&default_unit_request);
         let next_unit = default_unit.unit_id();
@@ -199,12 +188,6 @@ impl ViewNavigationContext {
         self.push(snapshot);
     }
 
-    /// Set both modes at once to a computed selection. The three way mode choice
-    /// in the search filter panel is exclusive, Melee or Campaign or Both, so it
-    /// hands the target selection here rather than toggling one axis. The push is
-    /// the same as `toggle_mode`, it lands on the narrowed listing's own first
-    /// entry so the unit on screen is never one the new selection stopped
-    /// admitting.
     pub fn set_unit_modes(
         self,
         next_modes: UnitModeSelection,
@@ -234,10 +217,6 @@ impl ViewNavigationContext {
             if let Some(object_race) = object.race() {
                 race = object_race;
             }
-            // A hit may be a campaign unit while the browse shows melee, so the
-            // unit's own mode has to be admitted or it would vanish the moment it
-            // is opened. It is added, never swapped in: the modes are independent,
-            // and opening a campaign unit is no reason to stop listing melee.
             if let WarcraftObjectMeta::Unit(unit_meta) = object.meta() {
                 let unit_mode = if unit_meta.is_campaign() {
                     UnitMode::Campaign

@@ -1,10 +1,5 @@
 use tw_macro::tw;
 
-// Both ability columns get the same fixed share of the row, so the icon each
-// draws, 64.3% of its column, has a height the separator can match exactly.
-// The row is as wide as a pair row's two 31cqi ability columns plus this
-// separator and its gaps, so a cross collision's icons are the same size as
-// those of an intra or hotkey collision.
 classes! {
     base: tw![
         "grid",

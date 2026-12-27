@@ -16,6 +16,9 @@ name = "warcraft-hotkey-editor"
 
 [workspace.dependencies]
 dioxus = { version = "=0.7.10" }
+dioxus-core = { version = "=0.7.10" }
+dioxus-router = { version = "=0.7.10" }
+dioxus-signals = { version = "=0.7.10" }
 browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
 browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
 browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }

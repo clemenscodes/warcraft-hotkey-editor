@@ -20,7 +20,10 @@ browser_infrastructure_entry_store_deflate = { workspace = true }
 browser_infrastructure_entry_store_local_storage = { workspace = true }
 browser_infrastructure_file_picker_input_element = { workspace = true }
 dioxus = { workspace = true, features = ["web", "router", "launch", "macro"] }
+dioxus-core = { workspace = true }
 dioxus-primitives = { workspace = true }
+dioxus-router = { workspace = true }
+dioxus-signals = { workspace = true }
 dioxus-cli-config = { version = "0.7.10", features = ["web"] }
 wasm-bindgen = "=0.2.130"
 web-sys = { version = "0.3", features = [

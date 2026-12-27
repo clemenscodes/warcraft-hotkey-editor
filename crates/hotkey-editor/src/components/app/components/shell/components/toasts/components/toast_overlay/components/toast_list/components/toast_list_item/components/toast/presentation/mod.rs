@@ -1,5 +1,5 @@
 use super::model::ToastModel;
-use dioxus::prelude::*;
+use dioxus::prelude::{spawn, use_effect};
 use toast_application::announcement::lifetime::Lifetime;
 
 pub fn use_toast_auto_dismiss(props: &ToastModel) {

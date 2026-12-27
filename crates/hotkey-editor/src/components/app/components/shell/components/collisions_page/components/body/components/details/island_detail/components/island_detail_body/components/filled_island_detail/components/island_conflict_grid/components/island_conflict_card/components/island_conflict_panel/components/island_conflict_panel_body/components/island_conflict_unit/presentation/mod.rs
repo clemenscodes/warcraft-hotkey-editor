@@ -1,6 +1,6 @@
 use super::model::IslandConflictUnitModel;
 use crate::services::navigation::context::use_view_navigation;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent};
 use warcraft_api::WarcraftObjectId;
 
 pub(super) struct IslandConflictUnitPresentation {

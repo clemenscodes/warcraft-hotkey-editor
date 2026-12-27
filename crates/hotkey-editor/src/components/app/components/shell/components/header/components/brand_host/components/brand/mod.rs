@@ -6,7 +6,7 @@ mod style;
 use components::brand_decoration_leading::BrandDecorationLeading;
 use components::brand_decoration_trailing::BrandDecorationTrailing;
 use components::brand_title::BrandTitle;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_brand;
 use style::CLASS;
 use tw_macro::assert_component;

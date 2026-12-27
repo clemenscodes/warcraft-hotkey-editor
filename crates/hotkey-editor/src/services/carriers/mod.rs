@@ -1,4 +1,4 @@
-use crate::components::app::components::shell::components::shared::icons::ResolvedIcon;
+use crate::components::app::components::shell::components::icons::ResolvedIcon;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -33,9 +33,9 @@ pub struct CarrierUnitView {
 
 impl From<WarcraftObjectId> for CarrierUnitView {
     fn from(unit_id: WarcraftObjectId) -> Self {
-        let resolved = ResolvedIcon::lookup(unit_id);
-        let icon_url = resolved.icon_url().map(str::to_owned);
-        let name = resolved.name_or(unit_id);
+        let icon = ResolvedIcon::lookup(unit_id);
+        let icon_url = icon.icon_url().map(str::to_owned);
+        let name = icon.name_or(unit_id);
         Self {
             unit_id,
             name,

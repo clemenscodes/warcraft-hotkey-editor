@@ -15,8 +15,8 @@ impl Command<EditorHistory> for RedoEditCommand {
     type Outcome = Option<EditorSnapshot>;
 
     fn change_aggregate(self, mut history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
-        let restored = history.redo();
-        Change::from((history, restored))
+        let snapshot = history.redo();
+        Change::from((history, snapshot))
     }
 }
 

@@ -9,17 +9,13 @@ use components::footer_link::FooterLink;
 use components::footer_scroll_tuck::FooterScrollTuck;
 use components::footer_separator::FooterSeparator;
 use components::supported_warcraft_version::SupportedWarcraftVersion;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::use_footer_scrolled_away;
 use style::CLASS;
 use tw_macro::assert_component;
 
 #[component]
 pub fn Footer() -> Element {
-    // On mobile the footer tucks away for good once the cards are scrolled down;
-    // scrolling back up leaves it tucked. Mounting FooterScrollTuck flips the
-    // `has-[.footer-scroll-tuck]` collapse in this component's own style, so the footer element stays mounted and
-    // its opacity transition runs. Desktop never mounts it.
     let scrolled_away = use_footer_scrolled_away();
     let credit = data::CREDIT;
     let lead = credit.lead;

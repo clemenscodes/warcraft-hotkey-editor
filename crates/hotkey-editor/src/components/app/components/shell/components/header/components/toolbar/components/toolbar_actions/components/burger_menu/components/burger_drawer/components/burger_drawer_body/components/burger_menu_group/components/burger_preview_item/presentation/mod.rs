@@ -1,15 +1,15 @@
 use super::data::HIDE_LABEL;
 use super::data::LABEL;
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::shared::burger_menu_item::BurgerItemState;
-use crate::components::app::components::shell::components::shared::icons::ICON_PREVIEW;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::burger_menu::components::burger_drawer::components::burger_drawer_body::components::burger_menu_item::BurgerItemState;
+use crate::components::app::components::shell::components::icons::ICON_PREVIEW;
+use dioxus::prelude::{Callback, EventHandler, MouseEvent, ReadableExt, WritableExt, use_signal};
 
 pub(super) struct BurgerPreviewItemPresentation {
     pub(super) icon: &'static str,
     pub(super) label: String,
     pub(super) state: BurgerItemState,
     pub(super) role: Option<&'static str>,
-    pub(super) aria_pressed: Option<&'static str>,
+    pub(super) press_state: Option<&'static str>,
     pub(super) open: bool,
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) on_open_change: Callback<bool>,
@@ -26,13 +26,13 @@ pub(super) fn use_burger_preview_item() -> BurgerPreviewItemPresentation {
         open_signal.set(is_open);
     });
     let label = if open { HIDE_LABEL } else { LABEL };
-    let aria_pressed = if open { Some("true") } else { Some("false") };
+    let press_state = if open { Some("true") } else { Some("false") };
     BurgerPreviewItemPresentation {
         icon: ICON_PREVIEW,
         label: String::from(label),
         state: BurgerItemState::Idle,
         role: Some("menuitem"),
-        aria_pressed,
+        press_state,
         open,
         onclick,
         on_open_change,

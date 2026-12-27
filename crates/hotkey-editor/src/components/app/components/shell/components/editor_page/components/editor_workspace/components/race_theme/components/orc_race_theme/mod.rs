@@ -1,12 +1,9 @@
 mod style;
 
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 
-/// An invisible marker the race theme mounts while Orc is the active race. It
-/// renders nothing the user sees; it carries the `.orc-race-theme` identity so the
-/// theme's own style can publish the race colour with `has-[.orc-race-theme]`.
 #[component]
 pub fn OrcRaceTheme() -> Element {
     rsx! {

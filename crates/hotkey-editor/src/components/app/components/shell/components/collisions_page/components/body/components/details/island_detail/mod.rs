@@ -4,9 +4,9 @@ mod view;
 
 pub use view::IslandDetailView;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::detail_card::DetailCard;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::detail_card::DetailCard;
 use components::island_detail_body::IslandDetailBodyView;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::IslandDetailModel;
 use tw_macro::assert_component;
 

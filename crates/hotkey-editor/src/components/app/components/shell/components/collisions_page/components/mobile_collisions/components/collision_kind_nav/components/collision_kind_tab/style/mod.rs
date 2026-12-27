@@ -1,7 +1,5 @@
 use tw_macro::tw;
 
-// One button whichever kind is active, so its look moves between the idle and
-// the current state on a transition instead of the button being rebuilt.
 classes! {
     base: tw![
         "flex",

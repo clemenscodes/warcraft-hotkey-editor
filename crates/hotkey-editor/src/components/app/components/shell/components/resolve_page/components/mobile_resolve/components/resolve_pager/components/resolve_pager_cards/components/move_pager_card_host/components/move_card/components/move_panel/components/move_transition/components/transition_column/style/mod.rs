@@ -6,16 +6,11 @@ classes! {
         "justify-center",
         "min-w-0",
     ],
-    // Stacked on a phone, each grid is capped to a readable size and centred,
-    // so the before and after grids plus the arrow all fit the card height
-    // without overflowing. The cap never exceeds the card width on tiny screens.
     mobile: tw![
         "mobile:flex-none",
         "mobile:w-[15em]",
         "mobile:max-w-full",
     ],
-    // On a tablet and up the grids sit side by side; each takes 38% of
-    // the panel so the arrow between them has room on both sides.
     tablet: tw![
         "tablet:flex-none",
         "tablet:w-[38%]",

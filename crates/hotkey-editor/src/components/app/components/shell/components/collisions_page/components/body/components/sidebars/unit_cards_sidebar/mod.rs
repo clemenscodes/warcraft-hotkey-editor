@@ -3,8 +3,8 @@ mod presentation;
 mod view;
 pub use view::UnitCardsSidebarView;
 
-use super::shared::collision_sidebar::CollisionSidebar;
-use dioxus::prelude::*;
+use super::collision_sidebar::CollisionSidebar;
+use dioxus::prelude::{Element, component, rsx};
 use model::UnitCardsSidebarModel;
 use presentation::{
     SelectedCollisionUnit, UnitCardsSidebarPresentation, use_unit_cards_sidebar_presentation,

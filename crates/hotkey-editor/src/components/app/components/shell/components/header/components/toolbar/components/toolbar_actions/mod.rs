@@ -3,7 +3,7 @@ mod style;
 
 use components::burger_menu::BurgerMenu;
 use components::inline_actions::InlineActions;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

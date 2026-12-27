@@ -6,9 +6,9 @@ mod view;
 pub use view::WarningToastCardView;
 mod style;
 
-use crate::components::app::components::shell::components::toasts::components::toast_overlay::components::toast_list::components::toast_list_item::components::toast::components::shared::toast_card::ToastCard;
+use crate::components::app::components::shell::components::toasts::components::toast_overlay::components::toast_list::components::toast_list_item::components::toast::components::toast_card::ToastCard;
 use data::ICON;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::WarningToastCardModel;
 use presentation::WarningToastCardPresentation;
 use style::CLASS;

@@ -10,7 +10,7 @@ use components::fight_section_tab::FightSectionTab;
 use components::gap_pull_section_tab::GapPullSectionTab;
 use components::spill_section_tab::SpillSectionTab;
 use components::swap_section_tab::SwapSectionTab;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::ResolveSectionTabModel;
 use presentation::use_resolve_section_tab;
 use tw_macro::assert_component;

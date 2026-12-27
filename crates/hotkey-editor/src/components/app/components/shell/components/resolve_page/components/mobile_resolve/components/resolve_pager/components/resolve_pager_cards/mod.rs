@@ -7,10 +7,10 @@ mod view;
 pub use view::ResolvePagerCardsView;
 mod style;
 
-use crate::components::app::components::shell::components::shared::clear_state::ClearState;
+use crate::components::app::components::shell::components::clear_state::ClearState;
 use components::move_pager_card_host::MovePagerCardHost;
 use components::unresolved_pager_card_host::UnresolvedPagerCardHost;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ResolvePagerCardsModel;
 use presentation::ResolvePagerCardsPresentation;
 use style::CLASS;
@@ -20,7 +20,7 @@ use tw_macro::assert_component;
 pub fn ResolvePagerCards(props: ResolvePagerCardsModel) -> Element {
     let ResolvePagerCardsPresentation {
         moves,
-        unresolved,
+        obstacles,
         is_clear,
     } = ResolvePagerCardsPresentation::from(&props);
     if is_clear {
@@ -42,7 +42,7 @@ pub fn ResolvePagerCards(props: ResolvePagerCardsModel) -> Element {
                     move_view,
                 }
             }
-            for unresolved_view in unresolved {
+            for unresolved_view in obstacles {
                 UnresolvedPagerCardHost {
                     key: "unresolved-{unresolved_view.ability().object_id()}",
                     unresolved_view,

@@ -15,8 +15,8 @@ impl Command<EditorHistory> for UndoEditCommand {
     type Outcome = Option<EditorSnapshot>;
 
     fn change_aggregate(self, mut history: EditorHistory) -> Change<EditorHistory, Self::Outcome> {
-        let restored = history.undo();
-        Change::from((history, restored))
+        let snapshot = history.undo();
+        Change::from((history, snapshot))
     }
 }
 

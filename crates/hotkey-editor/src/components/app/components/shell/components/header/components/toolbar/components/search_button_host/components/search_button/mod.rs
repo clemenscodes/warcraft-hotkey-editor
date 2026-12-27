@@ -6,8 +6,8 @@ mod view;
 
 pub use view::SearchButtonView;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::shared::toolbar_button_surface::ToolbarButtonSurface;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_button_surface::ToolbarButtonSurface;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::SearchButtonModel;
 use presentation::SearchButtonPresentation;
 use style::CLASS;
@@ -19,7 +19,7 @@ pub fn SearchButton(props: SearchButtonModel) -> Element {
         icon,
         aria_label,
         aria_haspopup,
-        aria_expanded,
+        expansion_state,
         onclick,
     } = SearchButtonPresentation::from(&props);
     rsx! {
@@ -29,7 +29,7 @@ pub fn SearchButton(props: SearchButtonModel) -> Element {
                 icon,
                 aria_label,
                 aria_haspopup,
-                aria_expanded,
+                expansion_state,
                 onclick,
             }
         }

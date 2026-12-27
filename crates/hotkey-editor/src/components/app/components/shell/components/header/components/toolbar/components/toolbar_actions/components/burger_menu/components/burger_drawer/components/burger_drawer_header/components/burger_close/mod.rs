@@ -4,8 +4,8 @@ mod view;
 pub use view::BurgerCloseView;
 mod style;
 
-use crate::components::app::components::shell::components::shared::icons::ICON_CLOSE;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::icons::ICON_CLOSE;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::BurgerCloseModel;
 use style::CLASS;
 use tw_macro::assert_component;

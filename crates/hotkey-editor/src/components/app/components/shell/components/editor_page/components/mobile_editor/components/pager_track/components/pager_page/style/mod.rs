@@ -1,7 +1,4 @@
 use tw_macro::tw;
-// One page of the pager, the box its motion measures and moves. A laptop shows
-// two units side by side; a page with a single unit left over centres it at
-// the width it would have beside a second one.
 classes! {
     base: tw![
         "grid",

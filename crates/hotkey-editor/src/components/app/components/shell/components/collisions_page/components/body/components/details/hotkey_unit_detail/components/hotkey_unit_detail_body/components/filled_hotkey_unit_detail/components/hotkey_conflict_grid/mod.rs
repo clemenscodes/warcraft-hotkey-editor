@@ -6,7 +6,7 @@ pub use view::HotkeyConflictGridView;
 mod style;
 
 use components::hotkey_conflict_card::HotkeyConflictCard;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::HotkeyConflictGridModel;
 use style::CLASS;
 use tw_macro::assert_component;

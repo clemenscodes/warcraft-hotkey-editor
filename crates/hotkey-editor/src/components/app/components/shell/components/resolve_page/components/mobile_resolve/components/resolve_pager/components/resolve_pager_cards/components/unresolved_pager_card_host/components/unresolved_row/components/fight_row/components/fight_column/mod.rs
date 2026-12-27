@@ -5,9 +5,9 @@ mod view;
 pub use view::FightColumnView;
 mod style;
 
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::shared::ability_icon_host::AbilityIconHost;
-use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::shared::fight_name_plate::FightNamePlate;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::ability_icon_host::AbilityIconHost;
+use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::fight_name_plate::FightNamePlate;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::FightColumnPresentation;
 use model::FightColumnModel;
 use style::CLASS;
@@ -22,8 +22,8 @@ pub fn FightColumn(props: FightColumnModel) -> Element {
         object_id,
         icon_url,
         carrier_count,
-        disabled,
-        inspected,
+        lock_state,
+        inspection,
     } = model;
     let plate_name = name.clone();
     rsx! {
@@ -38,8 +38,8 @@ pub fn FightColumn(props: FightColumnModel) -> Element {
                 icon_url,
                 carrier_count,
                 is_winner: false,
-                disabled,
-                inspected,
+                lock_state,
+                inspection,
             }
         }
     }

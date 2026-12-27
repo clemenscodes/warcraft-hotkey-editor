@@ -8,7 +8,7 @@ use domain_driven_design_core::presentation::Presentation;
 
 pub(super) struct ResolvePagerCardsPresentation {
     pub(super) moves: Vec<MoveView>,
-    pub(super) unresolved: Vec<UnresolvedView>,
+    pub(super) obstacles: Vec<UnresolvedView>,
     pub(super) is_clear: bool,
 }
 
@@ -18,11 +18,11 @@ impl From<&ResolvePagerCardsModel> for ResolvePagerCardsPresentation {
             Some(section) => section.moves().to_vec(),
             None => Vec::new(),
         };
-        let unresolved = props.unresolved.clone();
-        let is_clear = moves.is_empty() && unresolved.is_empty();
+        let obstacles = props.obstacles.clone();
+        let is_clear = moves.is_empty() && obstacles.is_empty();
         Self {
             moves,
-            unresolved,
+            obstacles,
             is_clear,
         }
     }

@@ -7,7 +7,7 @@ mod style;
 
 use components::island_conflict_meta::IslandConflictMeta;
 use components::island_detail_mini_grid_slot::IslandDetailMiniGridSlot;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandDetailHeaderModel;
 use style::CLASS;
 use tw_macro::assert_component;

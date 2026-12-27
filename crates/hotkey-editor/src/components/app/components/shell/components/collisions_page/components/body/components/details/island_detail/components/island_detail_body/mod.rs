@@ -6,9 +6,9 @@ mod view;
 pub use view::IslandDetailBodyView;
 
 use crate::services::collision_selection::context::use_collision_selection;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::details::shared::empty_detail::EmptyDetail;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::details::empty_detail::EmptyDetail;
 use components::filled_island_detail::FilledIslandDetail;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, rsx};
 use model::IslandDetailBodyModel;
 use tw_macro::assert_component;
 

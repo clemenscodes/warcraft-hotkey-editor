@@ -1,7 +1,7 @@
 mod style;
 
-use crate::components::app::components::shell::components::shared::icons::ICON_GRID;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::icons::ICON_GRID;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

@@ -6,7 +6,7 @@ pub use view::UnresolvedPagerCardHostView;
 mod style;
 
 use crate::components::app::components::shell::components::resolve_page::components::mobile_resolve::components::resolve_pager::components::resolve_pager_cards::components::unresolved_pager_card_host::components::unresolved_row::UnresolvedRow;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::UnresolvedPagerCardHostModel;
 use style::CLASS;
 use tw_macro::assert_component;

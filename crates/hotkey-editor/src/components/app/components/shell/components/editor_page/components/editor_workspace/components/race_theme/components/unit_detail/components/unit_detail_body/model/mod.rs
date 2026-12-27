@@ -1,7 +1,7 @@
 use super::view::UnitDetailBodyView;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::unit_detail::presentation::UnitCommandGridSlots;
 use crate::services::customkeys::queries::unit_override_target_query::UnitOverrideTargetView;
-use dioxus::prelude::*;
+use dioxus::prelude::{Props};
 use domain_driven_design_core::model::Model;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::layer::Layer;

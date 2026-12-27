@@ -7,7 +7,7 @@ mod style;
 
 use components::move_arrow::MoveArrow;
 use components::transition_column::TransitionColumn;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::MoveTransitionModel;
 use style::CLASS;
 use tw_macro::assert_component;
@@ -20,11 +20,11 @@ pub fn MoveTransition(props: MoveTransitionModel) -> Element {
         div {
             class: CLASS,
             TransitionColumn {
-                placements: from_placements,
+                tooltip_positions: from_placements,
             }
             MoveArrow {}
             TransitionColumn {
-                placements: to_placements,
+                tooltip_positions: to_placements,
             }
         }
     }

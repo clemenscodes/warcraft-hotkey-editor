@@ -1,0 +1,50 @@
+use super::state::GridTileState;
+use super::view::GridTileView;
+use dioxus::prelude::Props;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use warcraft_keybinds::{ColumnIndex, GridCoordinate, RowIndex};
+
+#[derive(Props, Clone, PartialEq)]
+pub struct GridTileModel {
+    #[props(default = GridCoordinate::new(ColumnIndex::Zero, RowIndex::Zero))]
+    pub coordinate: GridCoordinate,
+    #[props(default)]
+    pub icon: Option<String>,
+    #[props(default)]
+    pub label: String,
+    #[props(default)]
+    pub state: GridTileState,
+    #[props(default)]
+    pub is_dragging_source: bool,
+    #[props(default)]
+    pub drag_hover: bool,
+}
+
+impl From<&GridTileView> for GridTileModel {
+    fn from(view: &GridTileView) -> Self {
+        let coordinate = view.coordinate;
+        let icon = view.icon.clone();
+        let label = view.label.clone();
+        let state = view.state;
+        let is_dragging_source = view.is_dragging_source;
+        let drag_hover = view.drag_hover;
+        Self {
+            coordinate,
+            icon,
+            label,
+            state,
+            is_dragging_source,
+            drag_hover,
+        }
+    }
+}
+
+impl Layer for GridTileModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for GridTileModel {
+    type View = GridTileView;
+}

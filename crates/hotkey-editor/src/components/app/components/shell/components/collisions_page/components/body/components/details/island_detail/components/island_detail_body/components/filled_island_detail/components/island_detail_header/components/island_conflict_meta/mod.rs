@@ -3,9 +3,9 @@ mod view;
 
 mod style;
 
-use crate::components::app::components::shell::components::collisions_page::components::body::components::shared::collision_count::CollisionCount;
-use crate::components::app::components::shell::components::collisions_page::components::body::components::shared::coordinate::Coordinate;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::collision_count::CollisionCount;
+use crate::components::app::components::shell::components::collisions_page::components::body::components::coordinate::Coordinate;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::IslandConflictMetaModel;
 use style::CLASS;
 use tw_macro::assert_component;

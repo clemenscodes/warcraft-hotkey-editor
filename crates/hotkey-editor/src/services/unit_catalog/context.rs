@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, use_context, use_context_provider, use_memo};
 use warcraft_api::CatalogVisibility;
 
 use crate::services::editor_state::context::use_editor_state;
@@ -33,16 +33,10 @@ pub(crate) fn use_unit_catalog_provider() -> UnitCatalogService {
         let scope = search_race_scope.read().clone();
         UnitFilterQuery::new(race, modes, query, field, visibility, scope)
     });
-    // The database pass is the expensive part, so it hangs off the filter rather
-    // than off the individual signals: an edit that leaves the filter equal (a
-    // keystroke the debounce has not committed yet) must not re-scan.
     let listing = use_memo(move || {
         let current_filter = filter.read().clone();
         current_filter.answer()
     });
-    // The roster is the whole game in canonical order, narrowed by nothing but
-    // the visibility toggles, so it does not re-scan when the race or mode
-    // changes — only when a visibility toggle does. The mobile pager walks it.
     let roster = use_memo(move || {
         let visibility = CatalogVisibility {
             include_abilityless: *show_abilityless_units.read(),

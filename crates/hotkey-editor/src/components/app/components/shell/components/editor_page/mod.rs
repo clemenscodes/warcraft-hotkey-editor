@@ -12,7 +12,7 @@ use components::editor_tabs_bar::EditorTabsBarView;
 use components::editor_workspace::EditorWorkspaceView;
 use components::mobile_editor::MobileEditor;
 use components::mobile_race_nav::MobileRaceNav;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, GlobalAttributesExtension, component, rsx};
 use frame::EditorPageFrame;
 use frame_infrastructure_container_dioxus::page::Page;
 use model::EditorPageModel;

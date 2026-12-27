@@ -9,17 +9,6 @@ use warcraft_api::UnitCatalogListing;
 use warcraft_api::UnitListingRequest;
 use warcraft_api::UnitModeSelection;
 
-/// Every axis the unit list can be narrowed by, in one value.
-///
-/// Each filter control in the navigation contributes exactly one field, so the
-/// question "what is currently being listed?" has a single answer rather than
-/// five signals a caller has to remember to read together. It is the query, not
-/// a bag handed to one: [`answer`](Self::answer) turns it into the listing.
-///
-/// The renderer does not decide what the axes mean. Whether a search drops the
-/// race and the mode, how fuzzy matches are suppressed, how the results sort —
-/// all of that stays behind [`UnitCatalogListing`] in the domain (ARCHITECTURE
-/// R3). This type only carries the inputs across the wall.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UnitFilterQuery {
     race: Race,
@@ -49,16 +38,11 @@ impl UnitFilterQuery {
         }
     }
 
-    /// The catalog this filter describes: every category with its units, and the
-    /// first result, from one database pass.
     pub fn answer(&self) -> UnitCatalogListing {
         let request = UnitListingRequest::from(self);
         UnitCatalogListing::from(&request)
     }
 
-    /// Whether a search is narrowing the list. While one is, the domain ignores
-    /// the race and the mode — a hit may belong to any of either — so the
-    /// controls for those axes have nothing to act on and say so.
     pub fn is_searching(&self) -> bool {
         !self.search_query.trim().is_empty()
     }

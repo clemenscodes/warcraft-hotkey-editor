@@ -1,0 +1,19 @@
+use super::super::super::GridTileState;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
+
+#[derive(Clone, PartialEq)]
+pub struct FilledTileView {
+    pub state: GridTileState,
+    pub icon: Option<String>,
+    pub label: String,
+    pub is_dragging_source: bool,
+    pub drag_hover: bool,
+}
+
+impl Layer for FilledTileView {
+    type Layer = PresentationLayer;
+}
+
+impl View for FilledTileView {}

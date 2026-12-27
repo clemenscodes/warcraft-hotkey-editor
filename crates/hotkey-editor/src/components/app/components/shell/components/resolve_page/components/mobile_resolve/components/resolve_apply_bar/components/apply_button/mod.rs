@@ -4,23 +4,23 @@ mod view;
 
 pub use view::ApplyButtonView;
 mod style;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::ApplyButtonModel;
 use style::CLASS;
 use tw_macro::assert_component;
 
 #[component]
 pub fn ApplyButton(props: ApplyButtonModel) -> Element {
-    let running = props.running;
+    let run_state = props.run_state;
     let onclick = props.onclick;
     rsx! {
         button {
             class: CLASS,
             r#type: "button",
-            disabled: running,
+            disabled: run_state,
             onclick,
-            if running {
-                {data::APPLYING}
+            if run_state {
+                {data::PROGRESS_LABEL}
             } else {
                 {data::APPLY}
             }

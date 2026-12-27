@@ -2,7 +2,7 @@ use crate::components::app::components::shell::Shell;
 use crate::components::app::components::shell::components::collisions_page::CollisionsPage;
 use crate::components::app::components::shell::components::editor_page::EditorPage;
 use crate::components::app::components::shell::components::resolve_page::ResolvePage;
-use dioxus::prelude::*;
+use dioxus::prelude::{Routable, VNode, dioxus_router, rsx};
 
 #[derive(Routable, Clone, PartialEq)]
 pub enum Route {

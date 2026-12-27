@@ -1,6 +1,6 @@
 use super::model::UnitPositionDetailBodyModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionUnitView;
-use dioxus::prelude::*;
+use dioxus::prelude::{ReadableExt, Signal};
 
 pub(super) const EMPTY_PROMPT: &str = "Select a unit to inspect.";
 

@@ -1,6 +1,4 @@
 use tw_macro::tw;
-// From a desktop up the page is the editor's grid: the collision list down the
-// first column, the kind tabs over the detail in the second.
 classes! {
     base: tw![
         "flex",

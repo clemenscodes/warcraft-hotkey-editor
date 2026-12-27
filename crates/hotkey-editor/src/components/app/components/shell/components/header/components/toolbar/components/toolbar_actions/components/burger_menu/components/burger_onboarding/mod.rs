@@ -1,8 +1,8 @@
 mod presentation;
 mod style;
 
-use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::shared::dialogs::help_dialog::HelpDialog;
-use dioxus::prelude::*;
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::help_dialog::HelpDialog;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use presentation::{BurgerOnboardingPresentation, use_burger_onboarding};
 use style::CLASS;
 use tw_macro::assert_component;

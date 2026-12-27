@@ -1,7 +1,7 @@
 use super::model::FightColumnModel;
 use crate::services::carriers::InspectedAbility;
 use crate::services::navigation::context::use_view_navigation;
-use dioxus::prelude::*;
+use dioxus::prelude::{EventHandler, MouseEvent};
 use domain_driven_design_core::layer::Layer;
 use domain_driven_design_core::layer::PresentationLayer;
 use domain_driven_design_core::presentation::Presentation;
@@ -14,8 +14,8 @@ pub(super) struct FightColumnPresentation {
     pub(super) onclick: EventHandler<MouseEvent>,
     pub(super) icon_url: Option<String>,
     pub(super) carrier_count: usize,
-    pub(super) disabled: bool,
-    pub(super) inspected: InspectedAbility,
+    pub(super) lock_state: bool,
+    pub(super) inspection: InspectedAbility,
 }
 
 pub(super) fn use_fight_column(props: &FightColumnModel) -> FightColumnPresentation {
@@ -30,9 +30,9 @@ pub(super) fn use_fight_column(props: &FightColumnModel) -> FightColumnPresentat
     let carrier_count = move_view.mover_carriers();
     let carrier_unit_ids_ref = move_view.mover_carrier_unit_ids();
     let carrier_unit_ids = carrier_unit_ids_ref.to_vec();
-    let disabled = carrier_unit_ids.is_empty();
-    let name_for_inspected = name.clone();
-    let inspected = InspectedAbility::new(name_for_inspected, carrier_unit_ids);
+    let lock_state = carrier_unit_ids.is_empty();
+    let inspection_name = name.clone();
+    let inspection = InspectedAbility::new(inspection_name, carrier_unit_ids);
     let open_unit_id = mover_unit_id;
     let onclick = EventHandler::new(move |_event: MouseEvent| {
         if let Some(unit_id) = open_unit_id {
@@ -46,8 +46,8 @@ pub(super) fn use_fight_column(props: &FightColumnModel) -> FightColumnPresentat
         onclick,
         icon_url,
         carrier_count,
-        disabled,
-        inspected,
+        lock_state,
+        inspection,
     }
 }
 

@@ -4,7 +4,7 @@ mod style;
 use components::collisions_button_host::CollisionsButtonHost;
 use components::search_button_host::SearchButtonHost;
 use components::toolbar_actions::ToolbarActions;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use style::CLASS;
 use tw_macro::assert_component;
 

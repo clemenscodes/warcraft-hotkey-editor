@@ -7,7 +7,7 @@ mod style;
 
 use components::anchor_column::AnchorColumn;
 use components::fight_column::FightColumn;
-use dioxus::prelude::*;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
 use model::FightRowModel;
 use style::CLASS;
 use tw_macro::assert_component;

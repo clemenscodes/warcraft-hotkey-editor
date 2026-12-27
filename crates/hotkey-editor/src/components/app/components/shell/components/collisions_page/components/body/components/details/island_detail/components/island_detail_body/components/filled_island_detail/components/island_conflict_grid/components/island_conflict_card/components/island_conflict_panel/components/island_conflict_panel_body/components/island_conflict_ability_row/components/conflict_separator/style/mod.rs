@@ -11,8 +11,6 @@ classes! {
         "text-shadow-drop",
         "[&_svg]:size-[1em]",
     ],
-    // The icons are 64.3% of a 31cqi column (the 75.76cqi row less this 8cqi
-    // separator and two 2.88cqi gaps, halved), so the cross centres on them.
     mobile: tw![
         "mobile:w-[8cqi]",
         "mobile:h-[19.93cqi]",
