@@ -30,7 +30,7 @@ impl CollisionSummaryQuery {
     pub fn answer(
         &self,
         game_reference: &GameReference,
-        custom_keys: Option<&CustomKeys>,
+        custom_keys: &CustomKeys,
     ) -> CollisionSummary {
         let cross_unit_report = CrossUnitCollisionQuery.answer(game_reference, custom_keys);
         let unit_query = UnitCollisionQuery::from(self.grid_layout);
@@ -46,8 +46,8 @@ mod tests {
     #[test]
     fn an_empty_document_has_an_empty_summary() {
         let game_reference = GameReference::default();
-        let answer =
-            CollisionSummaryQuery::from(GridLayout::default()).answer(&game_reference, None);
+        let answer = CollisionSummaryQuery::from(GridLayout::default())
+            .answer(&game_reference, &CustomKeys::default());
         assert!(!answer.has_collision());
     }
 }

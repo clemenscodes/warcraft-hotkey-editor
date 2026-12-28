@@ -1,0 +1,15 @@
+[application]
+name = "hotkey_editor_website"
+public_dir = "public"
+
+[web.app]
+title = "Warcraft III Hotkey Editor"
+base_path = "warcraft-hotkey-editor"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "public"]
+
+[web.wasm_opt]
+level = "z"
+debug = false

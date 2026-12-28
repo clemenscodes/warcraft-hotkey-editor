@@ -95,3 +95,66 @@ impl Command<CustomKeys> for SlotMove {
         Change::from((custom_keys, ()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
+
+    mod fixture {
+        use super::*;
+
+        pub(super) fn game_reference_factory() -> GameReference {
+            GameReference::from((catalog_factory(), ""))
+        }
+
+        pub(super) fn slot_identities_factory(
+            game_reference: &GameReference,
+        ) -> Arc<[SlotIdentity]> {
+            let units = game_reference.catalog_grids().units().iter();
+            let mut command_cards = units.filter_map(|unit_grids| {
+                let command_grid = unit_grids.command_grids().first()?;
+                let slot_identities: Arc<[SlotIdentity]> = command_grid.slot_identities().collect();
+                let has_ability = matches!(
+                    slot_identities.first(),
+                    Some(SlotIdentity::Ability { .. })
+                );
+                has_ability.then_some(slot_identities)
+            });
+            command_cards
+                .next()
+                .expect("a unit has a command card that begins with an ability")
+        }
+    }
+
+    #[test]
+    fn a_move_changes_the_slot_of_its_ability() {
+        let game_reference = fixture::game_reference_factory();
+        let slot_identities = fixture::slot_identities_factory(&game_reference);
+        let source_slot = *slot_identities
+            .first()
+            .expect("the command card has a slot");
+        let grid_behavior = GridBehavior::default();
+        let card_context = grid_behavior.card_context();
+        let custom_keys = game_reference.parse_keys("");
+        let source = custom_keys.maybe_position(source_slot, card_context);
+        let mut coordinates = GridLayout::coordinates();
+        let target = coordinates.find(|coordinate| Some(*coordinate) != source);
+        let target = target.expect("the command card has a second slot");
+        let slot_move = SlotMove::from((
+            game_reference,
+            GridLayout::default(),
+            slot_identities,
+            source_slot,
+            target,
+            grid_behavior,
+        ));
+        let slot_move = slot_move.set_displacement_policy(DisplacementPolicy::Swap);
+        let slot_move = slot_move.set_hotkey_policy(HotkeyPolicy::Constancy);
+
+        let change = slot_move.change_aggregate(custom_keys);
+
+        let position = change.aggregate().maybe_position(source_slot, card_context);
+        assert_eq!(position, Some(target));
+    }
+}

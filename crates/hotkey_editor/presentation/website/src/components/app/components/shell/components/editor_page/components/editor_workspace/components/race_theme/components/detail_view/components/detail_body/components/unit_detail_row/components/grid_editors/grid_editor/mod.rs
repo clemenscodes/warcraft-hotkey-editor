@@ -1,0 +1,42 @@
+pub mod components;
+mod model;
+mod presentation;
+mod style;
+mod view;
+
+pub use view::GridEditorView;
+
+use model::GridEditorModel;
+
+use components::captioned_editor_grid::CaptionedEditorGrid;
+use components::drag_follower_overlay::DragFollowerOverlay;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
+use presentation::{GridEditorPresentation, use_grid_editor};
+use style::CLASS;
+use tw_macro::assert_component;
+
+#[component]
+pub(crate) fn GridEditor(props: GridEditorView) -> Element {
+    let model = GridEditorModel::from(&props);
+    let GridEditorPresentation {
+        tiles,
+        visibility,
+        heading,
+        drag_follower,
+    } = use_grid_editor(&model);
+    rsx! {
+        div {
+            class: CLASS,
+            CaptionedEditorGrid {
+                heading,
+                tiles,
+            }
+            DragFollowerOverlay {
+                drag_follower,
+                visibility,
+            }
+        }
+    }
+}
+
+assert_component!(GridEditor);

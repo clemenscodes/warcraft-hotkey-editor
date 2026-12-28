@@ -1,0 +1,16 @@
+# The outputs
+
+Every output of the flake is a row of this table, and the gate `outputs` refuses a flake and a table
+that do not state the same thing. A row whose name contains `<crate>` is a row for every crate under
+`crates`.
+
+| Output | Kind | What it is |
+|---|---|---|
+| `<crate>` | check | the crate, built and tested |
+| `coverage-<crate>` | check | the regions of the crate its tests reach |
+| `compilation-browser-hotkey_editor_infrastructure_repository_local_storage` | check | the stored keys and layouts, compiled for the browser |
+| `compilation-browser-hotkey_editor_presentation_website` | check | the website, compiled for the browser |
+| `gates` | check | every gate that judges the tree |
+| `hotkey_editor_website` | package | the website as a directory of static files, ready for GitHub Pages |
+| `default` | shell | the dev shell `warcraft_hotkey_editor` |
+| `formatter` | formatter | the formatter of `nix fmt` |

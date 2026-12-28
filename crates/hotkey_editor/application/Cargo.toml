@@ -1,9 +1,13 @@
 [package]
 name = "hotkey_editor_application"
 version.workspace = true
+publish.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "The commands and queries of the hotkey editor over the aggregates of Warcraft III."
+
+[lints]
+workspace = true
 
 [lib]
 path = "src/lib.rs"

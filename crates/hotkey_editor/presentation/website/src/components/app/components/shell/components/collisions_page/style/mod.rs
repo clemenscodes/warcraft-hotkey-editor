@@ -1,0 +1,43 @@
+use tw_macro::tw;
+classes! {
+    base: tw![
+        "flex",
+        "flex-col",
+        "gap-6",
+        "flex-[1_1_0]",
+        "min-h-0",
+    ],
+    desktop: tw![
+        "desktop:p-4",
+        "desktop:grid",
+        "desktop:grid-cols-[43rem_minmax(0,1fr)]",
+        "desktop:grid-rows-[auto_minmax(0,1fr)]",
+        "desktop:gap-x-5",
+        "desktop:gap-y-4",
+        "desktop:*:first:col-start-2",
+        "desktop:*:first:row-start-1",
+        "desktop:*:nth-2:col-span-full",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:p-4",
+        "wide_desktop:grid",
+        "wide_desktop:grid-cols-[64.5rem_minmax(0,1fr)]",
+        "wide_desktop:grid-rows-[auto_minmax(0,1fr)]",
+        "wide_desktop:gap-x-5",
+        "wide_desktop:gap-y-4",
+        "wide_desktop:*:first:col-start-2",
+        "wide_desktop:*:first:row-start-1",
+        "wide_desktop:*:nth-2:col-span-full",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:p-4",
+        "widest_desktop:grid",
+        "widest_desktop:grid-cols-[86rem_minmax(0,1fr)]",
+        "widest_desktop:grid-rows-[auto_minmax(0,1fr)]",
+        "widest_desktop:gap-x-5",
+        "widest_desktop:gap-y-4",
+        "widest_desktop:*:first:col-start-2",
+        "widest_desktop:*:first:row-start-1",
+        "widest_desktop:*:nth-2:col-span-full",
+    ],
+}

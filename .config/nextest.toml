@@ -1,0 +1,19 @@
+[profile.default]
+default-filter = """
+not (
+  package(=hotkey_editor_infrastructure_repository_local_storage)
+  | package(=hotkey_editor_presentation_website)
+)
+"""
+
+[profile.debug]
+fail-fast = true
+failure-output = "immediate"
+status-level = "pass"
+slow-timeout = { period = "20s", terminate-after = 1 }
+
+[profile.release]
+fail-fast = false
+failure-output = "immediate-final"
+status-level = "all"
+slow-timeout = { period = "20s", terminate-after = 1 }

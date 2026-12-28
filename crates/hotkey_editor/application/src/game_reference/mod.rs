@@ -57,3 +57,40 @@ impl GameReference {
         self.normal_form.import_text(&self.catalog, text)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
+
+    #[test]
+    fn a_unit_the_catalog_lacks_has_no_grids() {
+        let game_reference = GameReference::from((catalog_factory(), ""));
+        let unit = ObjectIdentity::new("zzzz");
+
+        let unit_grids = game_reference.resolve_unit_grids(unit);
+
+        assert_eq!(unit_grids, UnitGrids::from(unit));
+    }
+
+    #[test]
+    fn a_parse_is_in_its_normal_form() {
+        let game_reference = GameReference::from((catalog_factory(), ""));
+
+        let custom_keys = game_reference.parse_keys("");
+
+        assert_eq!(
+            game_reference.normalize_keys(custom_keys.clone()),
+            custom_keys
+        );
+    }
+
+    #[test]
+    fn an_empty_import_yields_the_default_keys() {
+        let game_reference = GameReference::from((catalog_factory(), ""));
+
+        let import = game_reference.import_text("");
+
+        assert_eq!(import.custom_keys(), &game_reference.parse_keys(""));
+    }
+}

@@ -20,3 +20,21 @@ impl Command<EditorHistory> for Undo {
         Change::from((history, snapshot))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_step_answers_the_snapshot_it_restores() {
+        let first_snapshot = EditorSnapshot::from(("first keys", "first layout"));
+        let second_snapshot = EditorSnapshot::from(("second keys", "second layout"));
+        let history = EditorHistory::from(first_snapshot.clone());
+        let history = history.record_snapshot(second_snapshot.clone());
+
+        let change = Undo.change_aggregate(history);
+
+        assert_eq!(change.aggregate().present_snapshot(), &first_snapshot);
+        assert_eq!(change.outcome(), Some(first_snapshot));
+    }
+}

@@ -1,0 +1,37 @@
+use super::view::KeyPickerBodyView;
+use crate::components::app::components::shell::components::key_picker_board::KeyColumn;
+use dioxus::prelude::EventHandler;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use warcraft_core_key::KeyCode;
+
+#[derive(Clone, PartialEq)]
+pub struct KeyPickerBodyModel {
+    pub columns: Vec<KeyColumn>,
+    pub pick_handler: EventHandler<KeyCode>,
+    pub close_handler: EventHandler<()>,
+}
+
+impl From<&KeyPickerBodyView> for KeyPickerBodyModel {
+    fn from(view: &KeyPickerBodyView) -> Self {
+        let KeyPickerBodyView {
+            columns,
+            pick_handler,
+            close_handler,
+        } = view.clone();
+        Self {
+            columns,
+            pick_handler,
+            close_handler,
+        }
+    }
+}
+
+impl Layer for KeyPickerBodyModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for KeyPickerBodyModel {
+    type View = KeyPickerBodyView;
+}

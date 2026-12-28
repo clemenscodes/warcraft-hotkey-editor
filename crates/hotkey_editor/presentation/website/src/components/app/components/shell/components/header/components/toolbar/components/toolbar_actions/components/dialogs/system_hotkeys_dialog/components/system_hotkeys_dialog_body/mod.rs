@@ -1,0 +1,36 @@
+pub mod components;
+mod presentation;
+mod style;
+mod view;
+
+pub use view::SystemHotkeysDialogBodyView;
+
+use components::category_breadcrumbs::CategoryBreadcrumbs;
+use components::inventory_drag_overlay::InventoryDragOverlay;
+use components::system_hotkeys_body::SystemHotkeysBody;
+use dioxus::prelude::{Element, component, dioxus_elements, rsx};
+use presentation::{SystemHotkeysDialogBodyParts, use_system_hotkeys_dialog_body};
+use style::CLASS;
+use tw_macro::assert_component;
+
+#[component]
+pub fn SystemHotkeysDialogBody() -> Element {
+    let SystemHotkeysDialogBodyParts {
+        active_category,
+        drag_follower,
+    } = use_system_hotkeys_dialog_body();
+    rsx! {
+        div {
+            class: CLASS,
+            CategoryBreadcrumbs {
+                active_category,
+            }
+            SystemHotkeysBody {}
+            InventoryDragOverlay {
+                drag_follower,
+            }
+        }
+    }
+}
+
+assert_component!(SystemHotkeysDialogBody);

@@ -1,0 +1,21 @@
+use crate::components::app::components::shell::components::editable_keycap::EditableKeycapState;
+use dioxus::prelude::{EventHandler, Props};
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::view::View;
+
+#[derive(Props, Clone, PartialEq)]
+pub struct NormalOverrideKeyView {
+    #[props(into)]
+    pub label: String,
+    pub state: EditableKeycapState,
+    #[props(into)]
+    pub title: String,
+    pub activate_handler: EventHandler<()>,
+}
+
+impl Layer for NormalOverrideKeyView {
+    type Layer = PresentationLayer;
+}
+
+impl View for NormalOverrideKeyView {}

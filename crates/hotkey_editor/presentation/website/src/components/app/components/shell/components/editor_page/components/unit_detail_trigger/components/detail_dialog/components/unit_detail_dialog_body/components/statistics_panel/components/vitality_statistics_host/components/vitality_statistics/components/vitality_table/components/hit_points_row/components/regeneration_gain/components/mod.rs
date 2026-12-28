@@ -1,0 +1,2 @@
+pub mod active_hit_points_regeneration_gain;
+pub mod muted_hit_points_regeneration_gain;

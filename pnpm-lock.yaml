@@ -12,7 +12,7 @@ importers:
         specifier: 4.3.3
         version: 4.3.3
 
-  crates/hotkey-editor/e2e:
+  crates/hotkey_editor/presentation/website/e2e:
     devDependencies:
       '@types/node':
         specifier: 24.19.2

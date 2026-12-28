@@ -1,22 +1,24 @@
-$schema: ./cache/schemas/workspace.json
-telemetry: false
-defaultProject: hotkey-editor
-versionConstraint: ">=2.0.3"
+$schema: './cache/schemas/workspace.json'
 
-pipeline:
-  inheritColorsForPipedTasks: true
-  syncWorkspace: true
+telemetry: false
 
 vcs:
-  defaultBranch: main
-  client: git
-  provider: github
-  remoteCandidates:
-    - origin
-  sync: true
-  hookFormat: native
+  defaultBranch: 'main'
+  client: 'git'
 
 projects:
-  - moon.yml
-  - crates/*/moon.yml
-  - crates/hotkey-editor/e2e/moon.yml
+  - 'moon.yml'
+  - 'crates/**/moon.yml'
+
+pipeline:
+  syncProjects: false
+  syncWorkspace: false
+
+constraints:
+  enforceLayerRelationships: true
+  tagRelationships:
+    domain: ['domain']
+    application: ['application', 'domain']
+    infrastructure: ['infrastructure', 'application', 'domain']
+    presentation: ['presentation', 'application', 'infrastructure']
+    hotkey_editor: ['hotkey_editor']

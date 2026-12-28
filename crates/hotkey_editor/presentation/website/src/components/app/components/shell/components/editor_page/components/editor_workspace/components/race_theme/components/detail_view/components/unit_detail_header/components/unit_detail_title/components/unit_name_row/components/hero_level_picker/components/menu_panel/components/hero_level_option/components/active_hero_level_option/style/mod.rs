@@ -1,0 +1,57 @@
+use tw_macro::tw;
+classes! {
+    base: tw![
+        "block",
+        "w-full",
+        "py-1.5",
+        "px-3",
+        "border-none",
+        "rounded-tile",
+        "text-lg",
+        "leading-title",
+        "text-left",
+        "cursor-pointer",
+        "whitespace-nowrap",
+        "transition-[background,color]",
+        "duration-fast",
+        "kb-focus:outline-none",
+        "kb-focus:text-white",
+        "kb-focus:[--focus-color:var(--color-warcraft-highlight)]",
+        "kb-focus:shadow-focus",
+        "[background:linear-gradient(135deg,color-mix(in_oklab,var(--color-warcraft-gold)_25%,transparent)_0%,color-mix(in_oklab,var(--color-warcraft-gold-dark)_70%,transparent)_100%)]",
+        "text-warcraft-gold",
+    ],
+    phone: tw![
+        "phone:px-2.5",
+        "phone:py-1",
+        "phone:min-h-6",
+        "phone:text-base",
+    ],
+    tablet: tw![
+        "tablet:px-2.5",
+        "tablet:py-1",
+        "tablet:min-h-6",
+        "tablet:text-base",
+    ],
+    laptop: tw![
+        "laptop:px-2.5",
+        "laptop:py-1",
+        "laptop:min-h-6",
+        "laptop:text-base",
+    ],
+    desktop: tw![
+        "desktop:px-2",
+        "desktop:py-1",
+        "desktop:text-base",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:px-2",
+        "wide_desktop:py-1",
+        "wide_desktop:text-base",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:px-2",
+        "widest_desktop:py-1",
+        "widest_desktop:text-base",
+    ],
+}

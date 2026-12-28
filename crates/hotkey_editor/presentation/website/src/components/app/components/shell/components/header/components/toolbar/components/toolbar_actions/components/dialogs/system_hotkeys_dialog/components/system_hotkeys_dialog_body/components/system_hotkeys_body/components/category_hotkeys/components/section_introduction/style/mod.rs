@@ -1,0 +1,55 @@
+use tw_macro::tw;
+classes! {
+    base: tw![
+        "max-w-360",
+        "text-center",
+        "uppercase",
+        "tracking-heading",
+        "text-2xl",
+        "leading-body",
+        "text-warcraft-gold/75",
+        "text-shadow-drop",
+    ],
+    phone: tw![
+        "phone:max-w-full",
+        "phone:px-1",
+        "phone:text-sm",
+        "phone:tracking-label",
+        "phone:leading-heading",
+    ],
+    tablet: tw![
+        "tablet:max-w-full",
+        "tablet:px-1",
+        "tablet:text-base",
+        "tablet:tracking-label",
+        "tablet:leading-heading",
+    ],
+    laptop: tw![
+        "laptop:max-w-full",
+        "laptop:px-1",
+        "laptop:text-md",
+        "laptop:tracking-label",
+        "laptop:leading-heading",
+    ],
+    desktop: tw![
+        "desktop:max-w-full",
+        "desktop:px-1",
+        "desktop:text-md",
+        "desktop:tracking-label",
+        "desktop:leading-heading",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:max-w-full",
+        "wide_desktop:px-1.5",
+        "wide_desktop:text-xl",
+        "wide_desktop:tracking-label",
+        "wide_desktop:leading-heading",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:max-w-full",
+        "widest_desktop:px-1.75",
+        "widest_desktop:text-2xl",
+        "widest_desktop:tracking-label",
+        "widest_desktop:leading-heading",
+    ],
+}

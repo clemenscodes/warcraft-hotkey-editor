@@ -1,0 +1,10 @@
+pub mod attributes_statistics_host;
+pub mod combat_statistics_host;
+pub mod defense_statistics_host;
+pub mod figure_row;
+pub mod gain_figure;
+pub mod icon_frame_host;
+pub mod matchup;
+pub mod statistic_label;
+pub mod value_figure;
+pub mod vitality_statistics_host;

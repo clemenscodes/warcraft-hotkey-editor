@@ -25,3 +25,21 @@ impl Command<GridLayout> for GridLayoutSelection {
         Change::from((self.grid_layout, ()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_selection_replaces_the_present_layout() {
+        let mut coordinates = GridLayout::coordinates();
+        let source = coordinates.next().expect("the grid has a slot");
+        let target = coordinates.next().expect("the grid has a second slot");
+        let grid_layout = GridLayout::default().swap_letters(source, target);
+
+        let selection = GridLayoutSelection::from(grid_layout);
+        let change = selection.change_aggregate(GridLayout::default());
+
+        assert_eq!(change.aggregate(), &grid_layout);
+    }
+}

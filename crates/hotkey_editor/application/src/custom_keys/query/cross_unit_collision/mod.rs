@@ -19,10 +19,8 @@ impl CrossUnitCollisionQuery {
     pub fn answer(
         &self,
         game_reference: &GameReference,
-        custom_keys: Option<&CustomKeys>,
+        custom_keys: &CustomKeys,
     ) -> CrossUnitCollisionReport {
-        let default_keys = CustomKeys::default();
-        let custom_keys = custom_keys.unwrap_or(&default_keys);
         let catalog = game_reference.catalog();
         let catalog_grids = game_reference.catalog_grids();
         CrossUnitCollisionReport::from((catalog, catalog_grids, custom_keys))
@@ -36,7 +34,7 @@ mod tests {
     #[test]
     fn an_empty_document_has_no_cross_unit_collisions() {
         let game_reference = GameReference::default();
-        let answer = CrossUnitCollisionQuery.answer(&game_reference, None);
+        let answer = CrossUnitCollisionQuery.answer(&game_reference, &CustomKeys::default());
         assert!(!answer.has_collision());
     }
 }

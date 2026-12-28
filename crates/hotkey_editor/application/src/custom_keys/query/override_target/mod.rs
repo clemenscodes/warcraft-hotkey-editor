@@ -51,10 +51,8 @@ impl OverrideTargetQuery {
     pub fn answer(
         &self,
         game_reference: &GameReference,
-        custom_keys: Option<&CustomKeys>,
+        custom_keys: &CustomKeys,
     ) -> OverrideTargetView {
-        let default_keys = CustomKeys::default();
-        let custom_keys = custom_keys.unwrap_or(&default_keys);
         let unit_grids = game_reference.resolve_unit_grids(self.unit);
         let owned_slot = self.maybe_owned_slot(&unit_grids);
         let grid_role = self.resolve_grid_role(&unit_grids, owned_slot);
@@ -86,11 +84,12 @@ impl OverrideTargetQuery {
         owned_slot: Option<SlotIdentity>,
     ) -> GridRole {
         let build_menu = unit_grids.maybe_command_card(GridRole::BuildMenu);
-        let mut build_slots = build_menu
+        let mut construction_slots = build_menu
             .into_iter()
             .flat_map(|command_card| command_card.slot_identities());
-        let has_build_slot = build_slots.any(|slot_identity| Some(slot_identity) == owned_slot);
-        if self.grid_role == GridRole::MainCommand && has_build_slot {
+        let has_construction_slot = construction_slots
+            .any(|slot_identity| Some(slot_identity) == owned_slot);
+        if self.grid_role == GridRole::MainCommand && has_construction_slot {
             GridRole::BuildMenu
         } else {
             self.grid_role
@@ -158,7 +157,7 @@ mod tests {
         let (unit, _) = fixture::unit_slot_factory(&game_reference);
         let query = OverrideTargetQuery::from((unit, None, GridRole::MainCommand));
 
-        let view = query.answer(&game_reference, None);
+        let view = query.answer(&game_reference, &CustomKeys::default());
 
         assert_eq!(view.maybe_detail(), None);
         assert!(!view.active_slots().is_empty());
@@ -170,24 +169,58 @@ mod tests {
         let (unit, slot_identity) = fixture::unit_slot_factory(&game_reference);
         let query = OverrideTargetQuery::from((unit, Some(slot_identity), GridRole::MainCommand));
 
-        let view = query.answer(&game_reference, None);
+        let view = query.answer(&game_reference, &CustomKeys::default());
 
         let detail = view.maybe_detail().map(|detail| detail.slot_identity());
         assert_eq!(detail, Some(slot_identity));
     }
 
     #[test]
-    fn a_slot_of_a_foreign_unit_has_no_detail() {
+    fn a_slot_of_a_command_identity_has_no_detail() {
         let game_reference = fixture::game_reference_factory();
         let (unit, _) = fixture::unit_slot_factory(&game_reference);
-        let foreign_unit = ObjectIdentity::new("zzzz");
-        let foreign_slot = SlotIdentity::Command {
-            command_identity: foreign_unit,
-        };
-        let query = OverrideTargetQuery::from((unit, Some(foreign_slot), GridRole::MainCommand));
+        let command_identity = ObjectIdentity::new("zzzz");
+        let command_slot = SlotIdentity::Command { command_identity };
+        let query = OverrideTargetQuery::from((unit, Some(command_slot), GridRole::MainCommand));
 
-        let view = query.answer(&game_reference, None);
+        let view = query.answer(&game_reference, &CustomKeys::default());
 
         assert_eq!(view.maybe_detail(), None);
+    }
+
+    #[test]
+    fn a_slot_of_the_build_menu_shows_the_slots_of_that_menu() {
+        let game_reference = fixture::game_reference_factory();
+        let unit = ObjectIdentity::new("hpea");
+        let unit_grids = game_reference.resolve_unit_grids(unit);
+        let build_menu = unit_grids.maybe_command_card(GridRole::BuildMenu);
+        let slot_identities = build_menu.map(|command_card| command_card.slot_identities());
+        let active_slots: Vec<SlotIdentity> = slot_identities.into_iter().flatten().collect();
+        let construction_slot = active_slots.first().copied();
+        let query = OverrideTargetQuery::from((unit, construction_slot, GridRole::MainCommand));
+
+        let view = query.answer(&game_reference, &CustomKeys::default());
+
+        assert!(view.maybe_detail().is_some());
+        assert_eq!(view.active_slots().as_ref(), active_slots);
+    }
+
+    #[test]
+    fn an_ability_of_the_unit_has_a_detail() {
+        let game_reference = fixture::game_reference_factory();
+        let unit = ObjectIdentity::new("hpea");
+        let unit_grids = game_reference.resolve_unit_grids(unit);
+        let main_command = unit_grids.maybe_command_card(GridRole::MainCommand);
+        let slot_identities = main_command.map(|command_card| command_card.slot_identities());
+        let mut slot_identities = slot_identities.into_iter().flatten();
+        let ability_slot = slot_identities
+            .find(|slot| matches!(slot, SlotIdentity::Ability { .. }));
+        let query = OverrideTargetQuery::from((unit, ability_slot, GridRole::MainCommand));
+
+        let view = query.answer(&game_reference, &CustomKeys::default());
+
+        let detail_slot = view.maybe_detail().map(|detail| detail.slot_identity());
+        assert!(ability_slot.is_some());
+        assert_eq!(detail_slot, ability_slot);
     }
 }

@@ -1,0 +1,60 @@
+use tw_macro::tw;
+
+classes! {
+    base: tw![
+        "absolute",
+        "left-0",
+        "right-0",
+        "top-full",
+        "translate-y-2",
+        "z-60",
+        "py-2.5",
+        "px-3",
+        "bg-warcraft-bg-base",
+        "border",
+        "border-warcraft-gold/42",
+        "rounded-card",
+        "shadow-overlay",
+        "text-warcraft-text-secondary",
+        "text-xs",
+        "leading-normal",
+        "text-left",
+        "font-normal",
+        "normal-case",
+        "tracking-normal",
+        "origin-top",
+        "motion-safe:animate-dialog-in",
+        "motion-safe:aria-hidden:animate-dialog-out",
+        "aria-hidden:pointer-events-none",
+    ],
+    phone: tw![
+        "phone:text-sm",
+    ],
+    tablet: tw![
+        "tablet:text-base",
+    ],
+    laptop: tw![
+        "laptop:text-md",
+    ],
+    desktop: tw![
+        "desktop:top-full",
+        "desktop:translate-y-2.5",
+        "desktop:py-3",
+        "desktop:px-3.5",
+        "desktop:text-base",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:top-full",
+        "wide_desktop:translate-y-3.5",
+        "wide_desktop:py-4.25",
+        "wide_desktop:px-5.25",
+        "wide_desktop:text-md",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:top-full",
+        "widest_desktop:translate-y-3.75",
+        "widest_desktop:py-4.75",
+        "widest_desktop:px-5.5",
+        "widest_desktop:text-lg",
+    ],
+}

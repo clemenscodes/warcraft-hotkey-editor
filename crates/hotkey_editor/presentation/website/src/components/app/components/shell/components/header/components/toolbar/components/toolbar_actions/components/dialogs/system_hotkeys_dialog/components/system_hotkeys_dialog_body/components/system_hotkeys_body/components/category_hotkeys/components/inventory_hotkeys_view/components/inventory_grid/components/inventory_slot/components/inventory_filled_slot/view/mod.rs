@@ -1,0 +1,23 @@
+use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::{
+    InventoryDragFollower, InventoryDragSource,
+};
+use dioxus::prelude::{Signal, Props};
+use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_core::view::View;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::layer::Layer;
+
+#[derive(Props, Clone, PartialEq)]
+pub struct InventoryFilledSlotView {
+    pub slot_index: usize,
+    pub section_identity: ObjectIdentity,
+    pub dragging_source: Signal<Option<InventoryDragSource>>,
+    pub drop_target: Signal<Option<ObjectIdentity>>,
+    pub drag_follower: Signal<Option<InventoryDragFollower>>,
+}
+
+impl Layer for InventoryFilledSlotView {
+    type Layer = PresentationLayer;
+}
+
+impl View for InventoryFilledSlotView {}

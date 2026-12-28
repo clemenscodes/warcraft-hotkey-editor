@@ -1,0 +1,25 @@
+use super::view::IslandRowMiniGridSlotView;
+use domain_driven_design_core::layer::Layer;
+use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_core::model::Model;
+use warcraft_core_grid::Coordinate;
+
+#[derive(Clone, PartialEq)]
+pub struct IslandRowMiniGridSlotModel {
+    pub coordinate: Coordinate,
+}
+
+impl From<&IslandRowMiniGridSlotView> for IslandRowMiniGridSlotModel {
+    fn from(view: &IslandRowMiniGridSlotView) -> Self {
+        let IslandRowMiniGridSlotView { coordinate } = view.clone();
+        Self { coordinate }
+    }
+}
+
+impl Layer for IslandRowMiniGridSlotModel {
+    type Layer = PresentationLayer;
+}
+
+impl Model for IslandRowMiniGridSlotModel {
+    type View = IslandRowMiniGridSlotView;
+}

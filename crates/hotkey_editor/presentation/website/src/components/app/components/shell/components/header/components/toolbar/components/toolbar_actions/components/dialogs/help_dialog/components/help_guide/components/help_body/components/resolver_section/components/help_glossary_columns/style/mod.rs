@@ -1,0 +1,56 @@
+use tw_macro::tw;
+classes! {
+    base: tw![
+        "flex",
+        "flex-row",
+        "items-start",
+        "gap-13",
+    ],
+    phone: tw![
+        "phone:grid",
+        "phone:gap-x-[2em]",
+        "phone:items-start",
+        "phone:grid-cols-1",
+        "phone:gap-y-[1em]",
+    ],
+    tablet: tw![
+        "tablet:grid",
+        "tablet:grid-cols-2",
+        "tablet:gap-x-[2em]",
+        "tablet:items-start",
+        "tablet:portrait:grid-cols-1",
+        "tablet:portrait:gap-y-[1em]",
+    ],
+    laptop: tw![
+        "laptop:grid",
+        "laptop:grid-cols-2",
+        "laptop:gap-x-[2em]",
+        "laptop:items-start",
+        "laptop:portrait:grid-cols-1",
+        "laptop:portrait:gap-y-[1em]",
+    ],
+    desktop: tw![
+        "desktop:grid",
+        "desktop:grid-cols-2",
+        "desktop:gap-x-[2em]",
+        "desktop:items-start",
+        "desktop:portrait:grid-cols-1",
+        "desktop:portrait:gap-y-[1em]",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:grid",
+        "wide_desktop:grid-cols-2",
+        "wide_desktop:gap-x-[2em]",
+        "wide_desktop:items-start",
+        "wide_desktop:portrait:grid-cols-1",
+        "wide_desktop:portrait:gap-y-[1em]",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:grid",
+        "widest_desktop:grid-cols-2",
+        "widest_desktop:gap-x-[2em]",
+        "widest_desktop:items-start",
+        "widest_desktop:portrait:grid-cols-1",
+        "widest_desktop:portrait:gap-y-[1em]",
+    ],
+}

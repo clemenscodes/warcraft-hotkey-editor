@@ -66,10 +66,8 @@ impl SlotBindingQuery {
     pub fn answer(
         &self,
         game_reference: &GameReference,
-        custom_keys: Option<&CustomKeys>,
+        custom_keys: &CustomKeys,
     ) -> SlotBindingView {
-        let default_keys = CustomKeys::default();
-        let custom_keys = custom_keys.unwrap_or(&default_keys);
         let hotkey_query = SystemHotkeyQuery::from(custom_keys);
         let overview = SystemHotkeyOverview::from((game_reference.catalog(), hotkey_query));
         let Some(view) = overview.maybe_view(self.section) else {
@@ -107,7 +105,8 @@ mod tests {
         let sections = system_hotkeys.iter().map(|hotkey| hotkey.section());
 
         for section in sections {
-            let view = SlotBindingQuery::from(section).answer(&game_reference, None);
+            let view = SlotBindingQuery::from(section)
+                .answer(&game_reference, &CustomKeys::default());
 
             assert!(!view.effective_label().is_empty());
         }
@@ -118,9 +117,24 @@ mod tests {
         let game_reference = GameReference::default();
         let section = ObjectIdentity::new("itm3");
 
-        let view = SlotBindingQuery::from(section).answer(&game_reference, None);
+        let view = SlotBindingQuery::from(section).answer(&game_reference, &CustomKeys::default());
 
         assert_eq!(view, SlotBindingView::default());
         assert!(!view.has_conflict());
+    }
+
+    #[test]
+    fn two_sections_of_one_key_collide() {
+        let game_reference = GameReference::from((catalog_factory(), ""));
+        let custom_keys = game_reference.parse_keys("[Ctr1]\nHotkey=9\n[Ctr2]\nHotkey=9");
+        let section = ObjectIdentity::new("Ctr1");
+
+        let view = SlotBindingQuery::from(section).answer(&game_reference, &custom_keys);
+
+        let conflict_names = view.key_conflicts().comments(view.key_code());
+        assert!(view.has_conflict());
+        assert_eq!(view.key_code(), KeyCode::TabKey);
+        assert_eq!(view.colliding_names(), ["Ctrl group 2"]);
+        assert_eq!(conflict_names, ["Ctrl group 2"]);
     }
 }

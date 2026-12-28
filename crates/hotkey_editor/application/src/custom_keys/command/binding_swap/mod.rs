@@ -28,3 +28,21 @@ impl Command<CustomKeys> for BindingSwap {
         Change::from((custom_keys, ()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
+
+    #[test]
+    fn a_swap_exchanges_the_keys_of_two_sections() {
+        let catalog = catalog_factory();
+        let custom_keys = CustomKeys::from((&catalog, "[Ctr1]\nHotkey=9\n[Ctr2]\nHotkey=49"));
+        let [source, target] = ["Ctr1", "Ctr2"].map(ObjectIdentity::new);
+
+        let change = BindingSwap::from((source, target)).change_aggregate(custom_keys);
+
+        let text = "[Ctr1]\nHotkey=49\nCtrlGroupCommand=1\n\n[Ctr2]\nHotkey=9\nCtrlGroupCommand=1\n\n";
+        assert_eq!(change.aggregate().to_string(), text);
+    }
+}

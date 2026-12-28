@@ -1,0 +1,61 @@
+use tw_macro::tw;
+
+classes! {
+    base: tw![
+        "group",
+        "flex",
+        "flex-col",
+        "gap-2",
+        "overflow-hidden",
+        "min-w-0",
+        "min-h-0",
+    ],
+    phone: tw![
+        "phone:static",
+        "phone:w-full",
+        "phone:max-h-none",
+        "phone:overflow-visible",
+        "phone:gap-4",
+        "phone:p-0",
+        "phone:bg-transparent",
+        "phone:border-0",
+        "phone:contain-[layout]",
+    ],
+    tablet: tw![
+        "tablet:static",
+        "tablet:w-full",
+        "tablet:max-h-none",
+        "tablet:overflow-visible",
+        "tablet:gap-4",
+        "tablet:p-0",
+        "tablet:bg-transparent",
+        "tablet:border-0",
+        "tablet:contain-[layout]",
+    ],
+    laptop: tw![
+        "laptop:static",
+        "laptop:w-full",
+        "laptop:max-h-none",
+        "laptop:overflow-visible",
+        "laptop:gap-4",
+        "laptop:p-0",
+        "laptop:bg-transparent",
+        "laptop:border-0",
+        "laptop:contain-[layout]",
+    ],
+    desktop: tw![
+        "desktop:col-start-1",
+        "desktop:row-start-1",
+        "desktop:row-span-2",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:col-start-1",
+        "wide_desktop:row-start-1",
+        "wide_desktop:row-span-2",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:col-start-1",
+        "widest_desktop:row-start-1",
+        "widest_desktop:row-span-2",
+    ],
+}

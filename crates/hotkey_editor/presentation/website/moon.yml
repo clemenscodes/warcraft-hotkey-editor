@@ -1,0 +1,271 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'hotkey_editor_presentation_website'
+language: 'rust'
+stack: 'systems'
+layer: 'application'
+tags: ['crate', 'hotkey_editor', 'presentation', 'browser_test']
+
+dependsOn:
+  - 'hotkey_editor_application'
+  - 'hotkey_editor_infrastructure_repository_local_storage'
+
+tasks:
+  cargo/crate:
+    command: 'cargo test --release --locked --tests --package $project'
+    options:
+      mergeArgs: 'replace'
+
+  cargo/compilation/browser:
+    toolchain: 'system'
+    command: 'cargo check --release --locked --target wasm32-unknown-unknown --package $project'
+    env:
+      CARGO_TARGET_DIR: '$workspaceRoot/target/moon/compilation'
+    options:
+      envOverride: true
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Cargo.toml'
+      - '*.rs'
+      - 'src/**/*'
+
+  nix/build/compilation/browser:
+    toolchain: 'system'
+    command: 'nix build --no-link --print-build-logs .#checks.x86_64-linux.compilation-browser-$project'
+    options:
+      runInCI: false
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:flake'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Cargo.toml'
+      - '*.rs'
+      - 'src/**/*'
+
+  tailwind/build:
+    toolchain: 'system'
+    command: 'tailwindcss'
+    args:
+      - '--input'
+      - 'crates/hotkey_editor/presentation/website/tailwind.css'
+      - '--output'
+      - 'crates/hotkey_editor/presentation/website/assets/tailwind.css'
+      - '--minify'
+    deps:
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'src/**/*.rs'
+      - 'tailwind.css'
+    outputs:
+      - 'assets/tailwind.css'
+
+  tailwind/watch:
+    toolchain: 'system'
+    command: 'tailwindcss'
+    args:
+      - '--input'
+      - 'crates/hotkey_editor/presentation/website/tailwind.css'
+      - '--output'
+      - 'crates/hotkey_editor/presentation/website/assets/tailwind.css'
+      - '--watch'
+    options:
+      runInCI: false
+      persistent: true
+      cache: false
+
+  tailwind/lint:
+    toolchain: 'system'
+    command: 'tw-lint'
+    args:
+      - '--root'
+      - 'crates/hotkey_editor/presentation/website'
+      - '--css'
+      - 'tailwind.css'
+      - '--source'
+      - 'src/**/*.rs'
+      - '--include-lang'
+      - 'rust=html'
+      - '--class-container'
+      - 'tw!\s*\['
+      - '--class-regex'
+      - '"([^"]*)"'
+    deps:
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'src/**/*.rs'
+      - 'tailwind.css'
+    options:
+      shell: false
+
+  tw-lint/fix:
+    toolchain: 'system'
+    command: 'tw-lint'
+    args:
+      - '--root'
+      - 'crates/hotkey_editor/presentation/website'
+      - '--css'
+      - 'tailwind.css'
+      - '--source'
+      - 'src/**/*.rs'
+      - '--include-lang'
+      - 'rust=html'
+      - '--class-container'
+      - 'tw!\s*\['
+      - '--class-regex'
+      - '"([^"]*)"'
+      - '--fix'
+    options:
+      shell: false
+      runInCI: false
+      cache: false
+
+  tailwind/lint/fix:
+    toolchain: 'system'
+    command: 'cargo fmt --all'
+    deps:
+      - '~:tw-lint/fix'
+    options:
+      runInCI: false
+      cache: false
+
+  tw-lint/resolve:
+    toolchain: 'system'
+    command: 'tw-lint'
+    args:
+      - '--root'
+      - 'crates/hotkey_editor/presentation/website'
+      - '--css'
+      - 'tailwind.css'
+      - '--source'
+      - 'src/**/*.rs'
+      - '--include-lang'
+      - 'rust=html'
+      - '--class-container'
+      - 'tw!\s*\['
+      - '--class-regex'
+      - '"([^"]*)"'
+      - '--resolve'
+    options:
+      shell: false
+      runInCI: false
+      interactive: true
+      cache: false
+
+  tailwind/resolve:
+    toolchain: 'system'
+    command: 'cargo fmt --all'
+    deps:
+      - '~:tw-lint/resolve'
+    options:
+      runInCI: false
+      cache: false
+
+  dx/bundle:
+    toolchain: 'system'
+    command: 'dx build --release --platform web --package $project'
+    deps:
+      - '~:tailwind/build'
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    options:
+      cache: false
+
+  dx/serve:
+    toolchain: 'system'
+    command: 'dx serve --platform web --package $project --port 8123'
+    deps:
+      - '~:tailwind/build'
+    options:
+      runInCI: false
+      interactive: true
+      cache: false
+
+  dx/container:
+    toolchain: 'system'
+    command: 'dx serve --platform web --package $project --port 8123 --addr 0.0.0.0'
+    deps:
+      - '~:tailwind/build'
+    options:
+      runInCI: false
+      cache: false
+
+  playwright/test:
+    toolchain: 'system'
+    command: 'playwright test --config crates/hotkey_editor/presentation/website/e2e/playwright.config.ts'
+    env:
+      NODE_NO_WARNINGS: '1'
+      STATIC_BASE_PATH: '/warcraft-hotkey-editor'
+      STATIC_DIR: '$workspaceRoot/target/dx/hotkey_editor_website/release/web/public'
+    deps:
+      - '~:dx/bundle'
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Dioxus.toml'
+      - 'assets/**/*'
+      - 'e2e/global-setup.ts'
+      - 'e2e/playwright.config.ts'
+      - 'e2e/server.mjs'
+      - 'e2e/tests/**/*'
+      - 'e2e/tsconfig.json'
+      - 'public/**/*'
+      - 'src/**/*'
+      - 'tailwind.css'
+
+  playwright/report:
+    toolchain: 'system'
+    command: 'playwright show-report crates/hotkey_editor/presentation/website/e2e/playwright-report'
+    options:
+      runInCI: false
+      interactive: true
+      cache: false
+
+  nix/build/website:
+    toolchain: 'system'
+    command: 'nix build --no-link --print-build-logs .#hotkey_editor_website'
+    options:
+      runInCI: false
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:flake'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Dioxus.toml'
+      - 'assets/**/*'
+      - 'public/**/*'
+      - 'src/**/*'
+      - 'tailwind.css'
+
+  ci:
+    deps:
+      - '~:cargo/compilation/browser'
+      - '~:tailwind/lint'
+      - '~:playwright/test'
+
+  pure:
+    deps:
+      - '~:nix/build/compilation/browser'
+      - '~:nix/build/website'

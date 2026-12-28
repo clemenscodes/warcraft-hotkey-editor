@@ -4,12 +4,11 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
-    command: "moon run hotkey-editor:dx/serve-container"
+    command: "moon run hotkey_editor_presentation_website:dx/container"
     stdin_open: true
     tty: true
     environment:
       FORCE_COLOR: "1"
-      RUSTUP_TOOLCHAIN: "1.99.1-x86_64-unknown-linux-gnu"
     volumes:
       - .:/app
       - cargo-registry:/root/.cargo/registry
@@ -17,10 +16,24 @@ services:
       - target:/app/target
       - moon-cache:/app/.moon/cache
       - root-node-modules:/app/node_modules
-      - e2e-node-modules:/app/crates/hotkey-editor/e2e/node_modules
+      - e2e-node-modules:/app/crates/hotkey_editor/presentation/website/e2e/node_modules
       - moon-home:/root/.moon
     ports:
       - "8123:8123"
+
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "8123:80"
+
+  e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: e2e
 
 volumes:
   cargo-registry:

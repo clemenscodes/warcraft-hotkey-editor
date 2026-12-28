@@ -1,0 +1,73 @@
+[admissions]
+word = ["LICENSE"]
+
+[foreign_names]
+"crates/hotkey_editor/presentation/website/e2e/tests/desktop/balance-overlay-regression.spec.ts" = ["Keep"]
+
+[languages]
+dioxus = [
+  "a", "aria_controls", "aria_current", "aria_expanded", "aria_haspopup", "aria_hidden",
+  "aria_label", "aria_pressed", "aria_selected", "aside", "call", "checked", "Config",
+  "crossorigin", "css", "dangerous_inner_html", "decoding", "dioxus", "dioxus_elements", "disabled",
+  "draggable", "FormEvent", "h1", "h2", "h3", "href", "html", "img", "in_scope", "launch", "launch_virtual_dom",
+  "LaunchBuilder", "li", "loading", "logger", "manganis", "Meta", "nav", "ol", "onchange",
+  "onclick", "ondoubleclick", "ondragend", "ondragover", "ondragstart", "ondrop", "oninput",
+  "onkeydown", "onlostpointercapture", "onmounted", "onpointercancel", "onpointerdown",
+  "onpointermove", "onpointerup", "onscroll", "option_asset", "Outlet", "p", "prelude",
+  "prevent_default", "Primary", "read_string", "ReadableExt", "readonly", "rel", "ROOT", "rootelement", "Routable",
+  "Router", "rsx", "ScopeId", "set", "spellcheck", "src", "stop_propagation", "Stylesheet",
+  "tabindex", "to", "tracing", "ul", "use_reactive", "VirtualDom", "VNode",
+  "wait_for_work", "web", "WebEventExt", "with_context", "with_static_head", "WritableExt",
+  "as_web_event",
+]
+dioxus-cli-config = ["base_path", "dioxus_cli_config"]
+dioxus-router = ["dioxus_router"]
+gloo-timers = ["gloo_timers", "TimeoutFuture"]
+js-sys = ["eval", "js_sys"]
+rust = [
+  "abs", "all", "and_then", "Any", "Arc", "array", "as", "as_deref", "as_mut", "as_ref", "as_slice",
+  "as_str", "assert", "assert_eq", "assert_ne", "Borrow", "borrow_mut", "Box", "BTreeSet", "cfg",
+  "Chars", "checked_sub", "clamp", "Clone", "Cloned", "cmp", "collect", "contains", "Context",
+  "convert", "Copied", "Copy", "Debug", "Default", "derive", "Display", "dyn", "else", "Empty",
+  "Entry", "entry", "Enumerate", "Eq", "eq_ignore_ascii_case", "Err", "expect", "f32", "f64",
+  "filter_map", "find", "first", "flat_map", "Flatten", "fmt", "for_each", "Fn", "FnMut", "format", "From",
+  "from_fn", "from_iter", "from_millis", "from_str", "Hash", "hash_map", "hash_set", "in",
+  "Infallible", "insert", "Into", "into_iter", "is_err", "is_none", "is_none_or", "is_ok",
+  "is_some", "is_some_and", "isize", "Iter", "join", "Keys", "keys", "len", "Map", "map_err",
+  "matches", "MAX", "MIN", "new", "next", "None", "Not", "null", "Ok", "ok_or", "Once", "ops",
+  "Option", "Ord", "PartialEq", "PartialOrd", "peek", "push", "RefCell", "Repeat", "replace",
+  "retain", "Reverse", "saturating_add", "saturating_mul", "saturating_sub", "self", "send", "set",
+  "Skip", "Some", "sort_by", "spawn", "split_whitespace", "static", "std", "str", "String", "Sum",
+  "sync", "Take", "test", "then_some", "to_ascii_lowercase", "to_ascii_uppercase", "to_owned",
+  "to_string", "to_vec", "try_from", "try_into", "u32", "u8", "unwrap_or", "unwrap_or_default",
+  "unwrap_or_else", "usize", "Vec", "with", "with_capacity", "Write", "write_str",
+  "last", "is_ok_and", "to_lowercase", "clone_from", "inspect", "map_or_else", "max_by_key", "or", "rev",
+  "zip",
+]
+std = [
+  "checked_div", "checked_rem_euclid", "Div", "exp", "Future", "hypot", "id", "INFINITY", "is_ascii_alphabetic",
+  "is_ascii_digit", "Layout", "lock", "Mutex", "NEG_INFINITY", "now", "nth", "PhantomData", "Rc", "rem_euclid",
+  "round", "rposition", "sleep", "sort_by_key", "target_arch", "thread_local", "unsigned_abs",
+  "wrapping_add",
+]
+tw_macro = [
+  "assert_component", "bands", "base", "classes", "define_styling", "desktop", "laptop", "phone",
+  "tablet", "tw", "tw_macro", "wide_desktop", "widest_desktop",
+]
+wasm-bindgen = [
+  "dyn_into", "dyn_ref", "forget", "JsCast", "JsValue", "unchecked_into", "unchecked_ref", "wasm_bindgen",
+]
+wasm-bindgen-futures = ["spawn_local", "wasm_bindgen_futures"]
+wasm-bindgen-test = ["run_in_browser", "wasm_bindgen_test", "wasm_bindgen_test_configure"]
+web-sys = [
+  "add_event_listener_with_callback",
+  "add_event_listener_with_callback_and_add_event_listener_options",
+  "add_event_listener_with_callback_and_bool", "append_child", "clear_timeout_with_handle",
+  "client_x", "client_y", "closest", "create_element", "ctrl_key", "disconnect",
+  "get_bounding_client_rect", "HtmlElement", "is_content_editable", "left", "pointer_id",
+  "previous_element_sibling", "query_selector_all", "remove_event_listener_with_callback",
+  "remove_event_listener_with_callback_and_bool", "scroll_left", "scroll_to_with_x_and_y",
+  "set_once", "set_passive", "set_timeout_with_callback_and_timeout_and_arguments_0", "Url",
+  "web_sys",
+  "DragEventInit", "EventInit", "KeyboardEventInit", "MouseEventInit", "PointerEventInit", "location", "new_with_event_init_dict", "new_with_keyboard_event_init_dict", "new_with_mouse_event_init_dict", "set_cancelable",
+]

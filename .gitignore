@@ -1,24 +1,16 @@
 /target
-**/target/
-**/.dioxus/
-Cargo.lock.bak
-*.swp
-.DS_Store
-
-# Nix build symlink
-/result
-.direnv
-
-# Moon cache & runtime state
+/result*
+/.direnv
 /.moon/cache
-/.moon/docker
-.claude/
-
-# dx build output and Playwright e2e artifacts
-/crates/hotkey-editor/dist/
-/crates/hotkey-editor/e2e/test-results/
-/crates/hotkey-editor/e2e/playwright-report/
-
-# Node / pnpm
+/.claude/*
+!/.claude/settings.json
+!/.claude/hooks
+/.claude/hooks/*
+!/.claude/hooks/moon-cache-rule.sh
+!/.claude/hooks/moon-ci-relation-rule.sh
+!/.claude/hooks/test-time-bound-rule.sh
+!/.claude/hooks/vocabulary-noun-rule.sh
+/crates/hotkey_editor/presentation/website/assets/tailwind.css
 node_modules/
-.claude/goal-active
+playwright-report/
+test-results/

@@ -1,85 +1,83 @@
-# Project rules
+# Warcraft hotkey editor
 
-> ## ⛔ RULE ZERO — READ ALL DOCS IN THE DEEPEST DETAIL, BY DEFAULT, FOR ANY TASK ⛔
->
-> **No change will EVER be approved unless you have first studied ALL of the project
-> docs in the deepest possible detail.** This is not scoped to "non-trivial" changes,
-> not to changes that "touch state", not to anything — it is **every task, always, by
-> default, no exceptions.** A one-line edit and a full subsystem rewrite carry the
-> exact same prerequisite.
->
-> Before your FIRST action on any task, Read — in full, no offset, no limit, top to
-> bottom, every single line, in the deepest grit and detail, not skimmed and not from
-> memory:
->
-> - `docs/ARCHITECTURE.md`, `docs/COMPONENTS.md`, `docs/RUST_STYLE.md`, `docs/AGENTS.md`,
->   `docs/DOMAIN.md`, `docs/PRODUCT.md`
-> - and any task-specific handoff in `docs/` (e.g. `docs/CQI_CASCADE_HANDOFF.md`), plus
->   the reference component trees they name (`shell/header`, `shell/footer`,
->   `grid_editors/*`) **in full**.
->
-> **Why this is Rule Zero:** every hard-won rule that keeps this codebase coherent lives
-> in those docs. An agent that skimmed them mass-converted ~150 files, shipped
-> completely broken layout (the whole `cqi` model depends on a rule stated plainly in
-> `COMPONENTS.md`), had everything reverted, and was fired. **Skimming the docs is the
-> single most expensive mistake you can make here.** The `full-spec-gate.sh` hook enforces
-> a floor by blocking the first edit/write/bash of a session and reproducing all six docs
-> in full in your context, treat that as the minimum, not the goal. Reading everything
-> deeply first is mandatory and always worth it.
+## The first rule, above every other
 
-This project edits **`CustomKeys.txt`** for Warcraft III: Reforged. It is a
-pure-frontend web app — no server, no database, no cloud.
+**Every identifier says WHAT it is, never HOW it came to be.** This is by far the most important
+rule of this repository, and it is not negotiable.
 
-## The six documents that define this project
+- Every identifier and every term of a vocabulary contains a noun, the thing it names.
+- A participle, an adjective or an adverb comes only in front of the noun it qualifies, never
+  alone. A word that only reports an act or a state names nothing.
+- It is strictly forbidden to enter a term without a noun into the `vocabulary.toml` of a crate, such
+  as `Whole`, `Written` or `Own`.
+- Where no noun fits, the name in the code is wrong: rename the code, and never admit the word.
 
-Per **Rule Zero**, all six are mandatory reading — in full, in the deepest detail —
-before **any** task. The rules themselves live in these docs; this file carries only
-the meta-layer they do not cover, so **do not re-derive or restate one of their rules
-here.**
+Before you add or change a term or an identifier, read "The first rule" and the rules of naming in
+`docs/STYLE.md`. The hook `.claude/hooks/vocabulary-noun-rule.sh` repeats this rule whenever an
+agent touches the vocabulary.
 
-- `docs/ARCHITECTURE.md` — _where_ code lives: the wall between renderer and domain
-  crate, the localStorage source-of-truth model, and the hard rules **R1–R10**.
-- `docs/RUST_STYLE.md` — _how_ Rust is written (full semantic names, no tuples, private
-  fields, no `as` casts, idiomatic standard traits, derive everything).
-- `docs/COMPONENTS.md` — _how_ renderer components are named, laid out on disk, and
-  written (directory == component == class, pure-RSX bodies, render-tree ==
-  directory-tree, compose a look rather than share styles). The `shell/header` /
-  `shell/footer` subsystems are the worked example.
-- `docs/AGENTS.md` — _how you work_: the exact commands (`moon run :ci` / `:check` /
-  `:dev`), the dev URL and its base path, the dev/e2e loop and its traps, and the
-  hard-won gotchas (pointer-capture click-vs-drag, snapshot `peek`, coupled e2e selectors).
-- `docs/DOMAIN.md` — _how_ the domain crate `warcraft-keybinds` is structured: its
-  DDD/CQRS conventions, module layout, and the three aggregate roots.
-- `docs/PRODUCT.md` — _why_ the product exists and _for whom_, plus the game and domain
-  primer: the command card, the `CustomKeys.txt` format, grid layouts, and how the five
-  races are modeled.
+## Design for the finished product, never for today
 
-If you skip these and "just patch the bug", you will almost certainly violate one of
-their rules and reintroduce a bug we already fixed. Do not do this.
+**Every port, every structure and every API is designed as if the product were complete, with
+every feature it will ever have.** A milestone is never a reason for a shortcut. Code that only
+serves today is wrong, however little it is.
 
-## Improvising is strictly forbidden
+- Before you write code, ask whether its design still works when the product is finished. Where it
+  does not, it is not written.
+- Where a plan describes a shortcut for its milestone, design the version for the finished product
+  and propose it to the owner before any code.
+- Separate what the configuration or content defines from what the program creates. Read-only
+  definitions are named by their key; the state the program creates lives in repositories.
+- Never add one method or one field for every kind of a thing whose kinds grow. A new kind changes
+  no port and no carrier.
 
-This repo is a deliberate system of conventions and specs. **Never invent,
-guess, or "try" a new pattern.** Every recurring shape already has exactly one
-canonical form — find it and mirror it exactly:
+## Permanent rules for every agent
 
-- Read-side domain data → a `ddd::Query` in `services/customkeys/queries/` +
-  `impl QueryHandler` on the service + a service method + a `use_*_service()`
-  accessor. **Never** an ad-hoc struct reaching for domain data (that is a wall
-  violation).
-- Before writing anything, grep a sibling (an existing query, component, or
-  command) and copy its structure line-for-line.
-- **A local `[patch]` is never an option** — it can never ship (CI breaks on
-  it). A change that "needs" patching an external pinned dep
-  (`warcraft-data`, `ddd`, …) is a follow-up in _that_ repo (edit → publish →
-  retag), not a local workaround here.
-- If the spec is genuinely silent, or a rule would have to break, **stop and
-  surface it** with a recommendation. Do not decide unilaterally.
-
-## Working here
-
-- If you notice a violation while doing unrelated work, **say so**. Do not expand scope
-  to "fix it while you're there" without asking.
-- Verification is `moon run :ci` green, and for any UI change actually opening the app in
-  the browser and using the feature (see `docs/AGENTS.md`). Type checks and tests verify
-  code correctness, not feature correctness.
+- **Only the documents directly in `docs` bind**, never a file in one of its subdirectories. Every
+  agent reads `CLAUDE.md`, every file directly in `docs`, and the README and the book under `docs`
+  of every crate it touches, before it touches a single file. Whatever these documents answer is
+  never asked of the owner. A design or a plan under `docs/designs` or `docs/plans` is a working
+  note: it decides nothing, and where it claims a decision the documents in `docs` do not contain, the
+  claim is void.
+- **`moon ci --downstream deep --include-relations` is the gate, and nothing else counts.** Every
+  text names the command with both flags, and every run passes both; without them moon skips the
+  tests of every crate a change reaches, and the hook `.claude/hooks/moon-ci-relation-rule.sh`
+  stops it. Only its exit code says whether the tree is green. No single crate, no single gate and
+  no run of tests replaces it.
+- **Never run moon with `--force`.** A cached result is a result. The hook
+  `.claude/hooks/moon-cache-rule.sh` stops it. Do not run a gate again without a change since its
+  last run.
+- **Never run `cargo test`.** It has no time bound. Run tests with
+  `cargo nextest run --profile debug` or through moon: `.config/nextest.toml` ends every test after
+  20 seconds. The hook `.claude/hooks/test-time-bound-rule.sh` stops `cargo test`.
+- **`nextest` runs pure unit tests and nothing else.** A unit test starts no program and touches no
+  infrastructure. A test against a browser, a display server, a GPU, a database or any real service
+  is an end-to-end test: the default filter of `.config/nextest.toml` leaves its crate out.
+- **Tests need full coverage.** A test may be as verbose as it likes; an audit reads production
+  code. A fast suite beats a complete one: where full coverage would need a slow test, leave the
+  gap and say so.
+- **Exactly one `moon ci --downstream deep --include-relations`, at the end, over the finished
+  merged tree, and only the lead starts it.** An agent checks its own work with `cargo nextest run --profile debug -p <crate>` for the
+  crates it changed, `cargo fmt`, and, where it changed a term, `gates book`. Then it runs
+  `gates check`, which judges the tree in about a second, and nothing else, then hands over.
+- **A fix counts only once it has lived the real path.** The real path is the website in a browser: the bundle under
+  `http://localhost:8123/warcraft-hotkey-editor/`, on a phone as well as on a desktop. An agent
+  writes the test that shows the defect, fixes it, runs the real program there, and proves that the
+  defect is gone before it hands over. The owner is never the one who finds out that a fix does not
+  work.
+- **Agents work in one checkout under strict scope.** Every brief names the files or crates an
+  agent may change. An agent runs no git command but read-only ones and `git add` of its own files,
+  reports to the lead after each milestone, and never resets or throws away work; it backs work up
+  under `refs/backup` and finishes it. Agents are ordered by the crate graph: whoever makes a broken
+  base crate compile goes first.
+- **The gates live in `rust-harness-gates`, never here.** `flake.lock` pins them. A gate that is wrong
+  is changed there, and `gates.toml` contains only what the owner admits for this repository.
+- **Only a gate refuses.** In the code a failure is an error. The gate `word` enforces this.
+- **Every text a person reads is natural English** that sounds the way people speak.
+- **No document counts anything**: no number of tests, lines, crates, files or
+  gates. A count drifts with every commit and tells nobody anything. A limit of a rule is no count.
+- **No document is a diary.** A document states what is true, and `docs/ROADMAP.md` states the finished
+  product. No document contains a date, a history, a report of progress or a state that was. Whoever
+  changes the code changes the document with it, so they never differ. git has the history.
+- **A decision of the owner remains valid.** It lives in the document in `docs` that states the rule.
+  A brief or a test never overturns one; a finding against one goes to the owner as a proposal.

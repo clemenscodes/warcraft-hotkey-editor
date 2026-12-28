@@ -1,0 +1,28 @@
+$schema: '../cache/schemas/tasks.json'
+
+inheritedBy:
+  tags: ['browser_test']
+
+tasks:
+  cargo/build/crate:
+    env: &browser_environment
+      CARGO_BUILD_TARGET: 'wasm32-unknown-unknown'
+      CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: '${BROWSER_TEST_RUNNER}'
+      CHROMEDRIVER: '${BROWSER_DRIVER}'
+      FONTCONFIG_FILE: '${BROWSER_FONT_CONFIGURATION}'
+      HOME: '$workspaceRoot/target/moon/home'
+      WASM_BINDGEN_TEST_TIMEOUT: '300'
+      WASM_BINDGEN_TEST_WEBDRIVER_JSON: '${BROWSER_CAPABILITIES}'
+      WASM_BINDGEN_USE_BROWSER: '1'
+
+  cargo/crate:
+    env: *browser_environment
+
+  cargo/coverage:
+    env:
+      <<: *browser_environment
+      AR_wasm32_unknown_unknown: '${BROWSER_COVERAGE_ARCHIVER}'
+      CARGO_PROFILE_DEV_DEBUG: 'false'
+      CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS: '-Cinstrument-coverage -Zno-profiler-runtime -Clink-args=--no-gc-sections -Clink-args=--unresolved-symbols=ignore-all --cfg=wasm_bindgen_unstable_test_coverage'
+      CFLAGS_wasm32_unknown_unknown: '${BROWSER_COVERAGE_COMPILER_FLAGS}'
+      RUSTC_BOOTSTRAP: '1'

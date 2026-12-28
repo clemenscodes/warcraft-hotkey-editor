@@ -1,0 +1,21 @@
+use tw_macro::tw;
+classes! {
+    base: tw![
+        "@container",
+        "flex",
+        "flex-col",
+        "py-[2.55cqi]",
+        "bg-warcraft-bg-mid/45",
+        "border",
+        "rounded-panel",
+        "gap-[2.13cqi]",
+        "px-[2.55cqi]",
+        "box-border",
+        "border-warcraft-blue-deep",
+    ],
+    phone: tw![
+        "phone:h-full",
+        "phone:min-h-0",
+        "phone:overflow-hidden",
+    ],
+}

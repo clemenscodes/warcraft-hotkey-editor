@@ -37,3 +37,24 @@ impl Command<CustomKeys> for LayoutAdoption {
         Change::from((custom_keys, change_count))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
+
+    #[test]
+    fn an_adoption_counts_the_hotkeys_it_changes() {
+        let game_reference = GameReference::from((catalog_factory(), ""));
+        let custom_keys = game_reference.parse_keys("");
+        let grid_layout = GridLayout::default();
+        let assignment = LayoutAssignment::from(grid_layout);
+        let layout_change = assignment.change_keys(game_reference.catalog(), custom_keys.clone());
+
+        let adoption = LayoutAdoption::from((game_reference, grid_layout));
+        let change = adoption.change_aggregate(custom_keys);
+
+        assert_eq!(change.aggregate(), layout_change.custom_keys());
+        assert_eq!(change.outcome(), layout_change.change_count());
+    }
+}

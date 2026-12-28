@@ -17,13 +17,8 @@ impl Query for ResolutionPreviewQuery {
 }
 
 impl ResolutionPreviewQuery {
-    pub fn answer(
-        &self,
-        game_reference: &GameReference,
-        custom_keys: Option<&CustomKeys>,
-    ) -> CascadePlan {
-        let default_keys = CustomKeys::default();
-        let custom_keys = custom_keys.unwrap_or(&default_keys).clone();
+    pub fn answer(&self, game_reference: &GameReference, custom_keys: &CustomKeys) -> CascadePlan {
+        let custom_keys = custom_keys.clone();
         let catalog = game_reference.catalog();
         let catalog_grids = game_reference.catalog_grids();
         let resolution = ConflictResolution::from((catalog, catalog_grids, custom_keys));
@@ -38,7 +33,7 @@ mod tests {
     #[test]
     fn an_empty_document_previews_an_empty_plan() {
         let game_reference = GameReference::default();
-        let answer = ResolutionPreviewQuery.answer(&game_reference, None);
+        let answer = ResolutionPreviewQuery.answer(&game_reference, &CustomKeys::default());
         assert!(answer.moves().is_empty());
     }
 }

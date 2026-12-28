@@ -11,10 +11,10 @@ The following content shipped with this repository is the property of
 Blizzard Entertainment and is **not** covered by the AGPL-3.0 license that
 applies to the source code:
 
-- Every image under `crates/hotkey-editor/assets/webui/` and
-  `crates/hotkey-editor/public/` (UI textures, command-button icons,
+- Every image under `crates/hotkey_editor/presentation/website/assets/webui/` and
+  `crates/hotkey_editor/presentation/website/public/` (UI textures, command-button icons,
   race banners, decorative frames).
-- The font file `crates/hotkey-editor/public/fonts/frizqt.ttf`
+- The font file `crates/hotkey_editor/presentation/website/public/fonts/frizqt.ttf`
   (Friz Quadrata).
 - The data tables compiled into the app from the `warcraft-database`
   dependency (`github.com/clemenscodes/warcraft-data`): unit / hero /

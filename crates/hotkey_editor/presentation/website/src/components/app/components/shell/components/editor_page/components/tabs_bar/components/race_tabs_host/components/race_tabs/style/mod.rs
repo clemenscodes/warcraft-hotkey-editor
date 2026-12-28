@@ -1,0 +1,60 @@
+use tw_macro::tw;
+
+classes! {
+    base: tw![
+        "@container",
+        "flex",
+        "gap-4",
+        "flex-nowrap",
+        "w-full",
+        "min-w-0",
+        "grow",
+        "self-stretch",
+        "text-xl",
+    ],
+    phone: tw![
+        "phone:h-40",
+        "phone:gap-1.5",
+        "phone:overflow-visible",
+        "phone:pt-0.5",
+        "phone:px-0",
+        "phone:pb-1.5",
+    ],
+    tablet: tw![
+        "tablet:h-40",
+        "tablet:gap-1.5",
+        "tablet:overflow-visible",
+        "tablet:pt-0.5",
+        "tablet:px-0",
+        "tablet:pb-1.5",
+    ],
+    laptop: tw![
+        "laptop:h-40",
+        "laptop:gap-1.5",
+        "laptop:overflow-visible",
+        "laptop:pt-0.5",
+        "laptop:px-0",
+        "laptop:pb-1.5",
+    ],
+    desktop: tw![
+        "desktop:gap-1",
+        "desktop:[--race-tab-align:flex-end]",
+        "desktop:[--race-tab-label-inset:0.6em]",
+        "desktop:[--race-tab-banner-size:auto_78%]",
+        "desktop:[--race-tab-banner-position:center_top_0.4em]",
+    ],
+    wide_desktop: tw![
+        "wide_desktop:gap-1",
+        "wide_desktop:[--race-tab-align:flex-end]",
+        "wide_desktop:[--race-tab-label-inset:0.6em]",
+        "wide_desktop:[--race-tab-banner-size:auto_78%]",
+        "wide_desktop:[--race-tab-banner-position:center_top_0.4em]",
+    ],
+    widest_desktop: tw![
+        "widest_desktop:gap-1",
+        "widest_desktop:[--race-tab-align:flex-end]",
+        "widest_desktop:[--race-tab-label-inset:0.6em]",
+        "widest_desktop:[--race-tab-banner-size:auto_78%]",
+        "widest_desktop:[--race-tab-banner-position:center_top_0.4em]",
+    ],
+}

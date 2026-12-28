@@ -29,3 +29,22 @@ impl Command<CustomKeys> for SystemHotkeyAssignment {
         Change::from((custom_keys, ()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use warcraft_core_catalog::tests::fixture::catalog_factory;
+
+    #[test]
+    fn an_assignment_changes_the_key_of_its_section() {
+        let catalog = catalog_factory();
+        let custom_keys = CustomKeys::from((&catalog, "[Ctr1]\nHotkey=9"));
+        let section = ObjectIdentity::new("Ctr1");
+        let assignment = SystemHotkeyAssignment::from((section, KeyCode::SpaceKey));
+
+        let change = assignment.change_aggregate(custom_keys);
+
+        let text = "[Ctr1]\nHotkey=32\nCtrlGroupCommand=1\n\n";
+        assert_eq!(change.aggregate().to_string(), text);
+    }
+}

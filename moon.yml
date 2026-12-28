@@ -1,33 +1,79 @@
-id: workspace
-stack: unknown
-layer: unknown
-tags:
-  - repo
-
-dependsOn:
-  - hotkey-editor
-
+$schema: './.moon/cache/schemas/project.json'
+id: 'workspace'
+taskOptions:
+  outputStyle: 'stream'
+  runFromWorkspaceRoot: true
 tasks:
-  docker/up:
-    toolchain: system
-    command: docker compose --ansi always up --remove-orphans hotkey-editor
-    env:
-      COMPOSE_MENU: "false"
-      FORCE_COLOR: "1"
-    options:
-      outputStyle: stream
-      interactive: true
-      runFromWorkspaceRoot: true
-      cache: false
-
-  docker/down:
-    toolchain: system
-    command: docker compose --ansi always down
-    env:
-      FORCE_COLOR: "1"
-    options:
-      outputStyle: stream
-      runFromWorkspaceRoot: true
-      cache: false
-
-
+  toolchain:
+    toolchain: 'system'
+    command: 'noop'
+    inputs:
+      - '/flake.nix'
+      - '/flake.lock'
+      - '/rust-toolchain.toml'
+      - '/nix/flake/default.nix'
+      - '/nix/flake/overlays/**/*'
+      - '/nix/flake/devShells/warcraft_hotkey_editor/**/*'
+      - '/nix/flake/packages/**/*'
+  cargo_setting:
+    toolchain: 'system'
+    command: 'noop'
+    inputs:
+      - '/Cargo.toml'
+      - '/Cargo.lock'
+      - '/.config/nextest.toml'
+  gates_setting:
+    toolchain: 'system'
+    command: 'noop'
+    inputs:
+      - '/gates.toml'
+  flake:
+    toolchain: 'system'
+    command: 'noop'
+    deps:
+      - target: '#crate:documents'
+        cacheStrategy: 'hash'
+    inputs:
+      - '/flake.nix'
+      - '/flake.lock'
+      - '/nix/**/*.nix'
+  nix/build/gates:
+    toolchain: 'system'
+    command: 'nix build --no-link --print-build-logs .#checks.x86_64-linux.gates'
+    inputs:
+      - '/.claude/**/*'
+      - '/.config/**/*'
+      - '/.envrc'
+      - '/.dockerignore'
+      - '/.github/**/*'
+      - '/.gitignore'
+      - '/.npmrc'
+      - '/.moon/**/*'
+      - '!/.moon/cache/**'
+      - '/.taplo/**/*'
+      - '/.taplo.toml'
+      - '/.vscode/**/*'
+      - '/CLAUDE.md'
+      - '/Cargo.lock'
+      - '/Cargo.toml'
+      - '/DISCLAIMER.md'
+      - '/Dockerfile'
+      - '/LICENSE'
+      - '/README.md'
+      - '/crates/**/*'
+      - '/docker-compose.yml'
+      - '/docs/**/*'
+      - '/flake.lock'
+      - '/flake.nix'
+      - '/gates.toml'
+      - '/moon.yml'
+      - '/nix/**/*'
+      - '/package.json'
+      - '/pnpm-lock.yaml'
+      - '/pnpm-workspace.yaml'
+      - '/rust-toolchain.toml'
+      - '/rustfmt.toml'
+  ci:
+    inputs: []
+    deps:
+      - 'nix/build/gates'

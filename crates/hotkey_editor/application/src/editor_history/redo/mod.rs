@@ -20,3 +20,23 @@ impl Command<EditorHistory> for Redo {
         Change::from((history, snapshot))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_step_answers_the_snapshot_it_restores() {
+        let first_snapshot = EditorSnapshot::from(("first keys", "first layout"));
+        let second_snapshot = EditorSnapshot::from(("second keys", "second layout"));
+        let history = EditorHistory::from(first_snapshot.clone());
+        let history = history
+            .record_snapshot(second_snapshot.clone())
+            .undo_change();
+
+        let change = Redo.change_aggregate(history);
+
+        assert_eq!(change.aggregate().present_snapshot(), &second_snapshot);
+        assert_eq!(change.outcome(), Some(second_snapshot));
+    }
+}
