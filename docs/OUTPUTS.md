@@ -7,6 +7,7 @@ that do not state the same thing. A row whose name contains `<crate>` is a row f
 | Output | Kind | What it is |
 |---|---|---|
 | `<crate>` | check | the crate, built and tested |
+| `clippy-<crate>` | check | the lints of clippy over the crate and its tests |
 | `coverage-<crate>` | check | the regions of the crate its tests reach |
 | `compilation-web_assembly-<core>` | check | the core, compiled for a target without the standard library |
 | `compilation-browser-hotkey_editor_infrastructure_repository_local_storage` | check | the stored keys and layouts, compiled for the browser |

@@ -6,6 +6,7 @@ The checks of the flake. `docs/GATES.md` states what each refuses.
 |---|---|
 | `<crate>` | builds a crate and runs its tests |
 | `coverage-<crate>` | runs `gates coverage` for a crate |
+| `clippy-<crate>` | runs `cargo clippy` for a crate and its tests |
 | `compilation-<target>-<crate>` | compiles a crate whose `nix/default.nix` names `compilationTargets` for each of them, as `compilation/README.md` states |
 | `gates` | runs `gates check` over the tree |
 

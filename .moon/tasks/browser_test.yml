@@ -22,6 +22,10 @@ tasks:
     deps: *environment_dependency
     env: *browser_environment
 
+  cargo/clippy:
+    deps: *environment_dependency
+    env: *browser_environment
+
   cargo/coverage:
     deps: *environment_dependency
     env:

@@ -43,7 +43,8 @@ crate, no member and no directory of this repository belongs to the gates:
 
 `.claude/settings.json` calls `gates hook` through `direnv exec`, so the hook binds a session that was
 not started in the dev shell as well. direnv has to be allowed in the repository once, with
-`direnv allow`.
+`direnv allow`. Where the dev shell does not evaluate, the hook cannot start and lets every call
+pass: a hook that refused then would also block the repair of `flake.nix`.
 
 `nix flake update rust-harness-gates` takes the newest gates. A rule that is wrong is changed
 in `rust-harness-gates`, for every project at once, and never circumvented here.
@@ -88,10 +89,20 @@ its gates from `.moon/tasks/crate.yml`:
 |---|---|
 | `sources` | lists what compiling the crate reads, `Cargo.toml`, `build.rs` and `src`, and reaches the `sources` of its production dependencies |
 | `documents` | lists everything else of the crate, its README, `book.toml`, `docs`, `moon.yml`, `nix`, `tests` and `assets`, for the gates of the root |
+| `package_definition` | lists `Cargo.toml` and `nix` of the crate and reaches those of its dependencies |
 | `cargo/build/crate`, `cargo/crate` | build with the profile `release` and run the tests through nextest, in `target/moon/crate` |
 | `cargo/coverage` | runs `gates coverage`, which measures the region coverage and judges it, in `target/moon/coverage` |
-| `ci` | the two above, in `moon ci --downstream deep --include-relations` |
-| `nix/build/crate`, `nix/build/coverage` | the same gates pure, over a copy of the tree, outside `moon ci --downstream deep --include-relations`; `<crate>:pure` runs them |
+| `cargo/clippy` | runs `cargo clippy` over the crate and its tests, in `target/moon/clippy`; the root `Cargo.toml` denies every warning, so a finding fails it |
+| `ci` | the three above, in `moon ci --downstream deep --include-relations` |
+| `nix/build/crate`, `nix/build/coverage`, `nix/build/clippy` | the same gates pure, over a copy of the tree, outside `moon ci --downstream deep --include-relations`; `<crate>:pure` runs them |
+
+A crate of the layer `presentation` inherits `.moon/tasks/presentation.yml` too. Its task
+`nix/build/presentation` is part of its `ci` and builds the check `<crate>`, and with it everything
+the program is compiled from. It runs when the `package_definition` of the program, the toolchain,
+the setting of Cargo or a check of the flake changes, and not when a source changes, so a file or a
+tool that a `nix/default.nix` does not name is found where the manifest changes. A source that starts
+to need such a file while every manifest stays as it is shows only in `nix flake check`, which runs
+before the commit that ends a larger piece of work.
 
 A task lists only the files of its own project as its inputs, and every one of them it reads, so the
 gate never does any work twice: every task that compiles a crate lists its `Cargo.toml`, `*.rs` and
@@ -238,6 +249,7 @@ The tasks of a crate refuse the rest:
 | Task | What it refuses |
 |---|---|
 | `<crate>:cargo/crate` | a crate that does not build, and a test of it that fails |
+| `<crate>:cargo/clippy` | what `cargo clippy` reports for the crate, its tests included |
 | `<crate>:cargo/coverage` | a region of production code under the `src` of the crate that no test reaches; `src/main.rs`, the `src/lib.rs` of a `cdylib` and the test module are not judged |
 | `<crate>:cargo/compilation/<target>` | for a crate whose `nix/default.nix` names the attribute `compilationTargets`, a crate that does not compile for that target |
 
@@ -252,3 +264,6 @@ nix develop --command gates check
 nix develop --command gates coverage <crate>
 nix build --print-build-logs .#checks.x86_64-linux.gates
 ```
+
+Only the last of them knows the outputs of the flake. Whoever changes a check of the flake or
+`docs/OUTPUTS.md` runs it before the full gate.
