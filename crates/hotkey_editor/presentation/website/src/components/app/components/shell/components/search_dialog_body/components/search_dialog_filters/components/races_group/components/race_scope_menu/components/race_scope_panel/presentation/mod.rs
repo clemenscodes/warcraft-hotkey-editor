@@ -1,9 +1,9 @@
 use std::collections::BTreeSet;
 
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, ReadableExt, WritableExt};
-use warcraft_application::unit::filter::RaceSelection;
-use warcraft_core_race::Race;
+use hotkey_editor_application::race::Race;
+use hotkey_editor_application::unit::RaceSelection;
 
 pub(super) struct RaceBannerChoice {
     pub(super) key: String,

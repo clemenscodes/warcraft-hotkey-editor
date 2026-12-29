@@ -1,18 +1,18 @@
 use super::presentation::{ResolvedUnit, UnitCommandGridSlots};
 use super::state::DetailViewModel;
-use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTarget;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 pub(super) struct UnitDetailInputs {
     pub(super) unit_identity: ObjectIdentity,
     pub(super) resolved_unit: ResolvedUnit,
-    pub(super) command_card_slots: Rc<[SlotIdentity]>,
-    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) override_target: OverrideTargetView,
+    pub(super) command_card_slots: Arc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) override_target: OverrideTarget,
 }
 
 impl From<UnitDetailInputs> for DetailViewModel {
@@ -29,9 +29,8 @@ impl From<UnitDetailInputs> for DetailViewModel {
         let ResolvedUnit {
             unit_name,
             portrait_address,
-            hero_attributes,
+            has_hero_attributes,
         } = resolved_unit;
-        let has_hero_attributes = hero_attributes.is_some();
         let grid_slots = UnitCommandGridSlots {
             unit_identity,
             command_card_slots,

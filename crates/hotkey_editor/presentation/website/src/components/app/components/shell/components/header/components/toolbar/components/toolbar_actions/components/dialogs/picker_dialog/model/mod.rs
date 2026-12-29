@@ -1,16 +1,16 @@
 use super::view::PickerDialogView;
 use dioxus::prelude::EventHandler;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_application::system_hotkey::KeyConflicts;
-use warcraft_core_key::KeyCode;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::key::KeyCode;
+use std::collections::BTreeMap;
 
 #[derive(Clone, PartialEq)]
 pub struct PickerDialogModel {
     pub title: String,
     pub current_code: KeyCode,
-    pub conflicts: KeyConflicts,
+    pub conflicts: BTreeMap<KeyCode, Vec<String>>,
     pub open_state: bool,
     pub pick_handler: EventHandler<KeyCode>,
     pub close_handler: EventHandler<()>,

@@ -2,25 +2,21 @@ use super::model::{OverrideEdit, PositionPickers, HotkeyOverrideInputs, HotkeyOv
 use super::state::OverrideEditTarget;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::key_picker_dialog::{KeyPickerCell, KeyPickerCellState};
 use crate::services::custom_keys::context::use_custom_keys_service;
-use crate::services::custom_keys::context::use_loaded_keys;
 use crate::services::custom_keys::hotkey_override;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use dioxus::prelude::{EventHandler, ReadableExt, Signal, WritableExt, use_effect, use_signal};
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::SlotIdentity;
-use keybind_core_hotkey::{AbilityIdentity, ButtonRole, HotkeyTarget};
-use keybind_core_hotkey::HotkeyToken;
-use hotkey_editor_application::game_reference::GameReference;
-use keybind_application::grid::TierSelection;
-use keybind_application::slot::detail::{DetailMark, SlotDetail};
-use warcraft_core_key::letter::Letter;
-use warcraft_core_key::mouse::MouseButton;
-use warcraft_core_text::description::Description;
-use warcraft_core_text::line::TextLines;
+use std::sync::Arc;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::slot::SlotIdentity;
+use hotkey_editor_application::hotkey::{AbilityIdentity, ButtonRole, HotkeyTarget};
+use hotkey_editor_application::hotkey::HotkeyToken;
+use crate::services::custom_keys::service::CustomKeysService;
+use hotkey_editor_application::grid::TierSelection;
+use hotkey_editor_application::slot::detail::{DetailMark, SlotDetail};
+use hotkey_editor_application::key::letter::Letter;
+use hotkey_editor_application::key::mouse::MouseButton;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(super) struct OverrideTokens {
@@ -41,11 +37,13 @@ impl From<OverrideTokensInputs<'_>> for OverrideTokens {
         let hotkey = detail.maybe_effective_token(&layout);
         let research = detail.maybe_effective_research_token(&layout);
         let alternative = detail
-            .maybe_off_state()
-            .and_then(|off_state| off_state.maybe_hotkey_token());
+            .off_state
+            .as_ref()
+            .and_then(|off_state| off_state.hotkey_token);
         let upgrade = detail
-            .maybe_replacement()
-            .and_then(|replacement| replacement.maybe_hotkey_token());
+            .replacement
+            .as_ref()
+            .and_then(|replacement| replacement.hotkey_token);
         Self {
             hotkey,
             research,
@@ -63,19 +61,10 @@ pub(super) struct AlternativeContent {
 
 impl From<&SlotDetail> for AlternativeContent {
     fn from(detail: &SlotDetail) -> Self {
-        let off_state = detail.maybe_off_state();
-        let name_text = off_state.and_then(|off_state| off_state.maybe_name().map(str::to_owned));
-        let ubertip = off_state.and_then(|off_state| off_state.maybe_ubertip());
-        let description_lines = ubertip
-            .map(|ubertip| {
-                TextLines::from(&Description::from(ubertip))
-                    .into_iter()
-                    .collect()
-            })
-            .unwrap_or_default();
+        let off_state = detail.off_state.clone().unwrap_or_default();
         Self {
-            name_text,
-            description_lines,
+            name_text: off_state.name,
+            description_lines: off_state.description_lines,
         }
     }
 }
@@ -112,11 +101,7 @@ impl From<FieldVisibilityInputs<'_>> for FieldVisibility {
         let alternative_control_visibility = has_alternative_state
             && !is_research_context
             && !detail.has_command();
-        let upgrade_visibility = detail
-            .maybe_replacement()
-            .map(|replacement| replacement.unit())
-            .is_some()
-            && !is_research_context;
+        let upgrade_visibility = detail.replacement.is_some() && !is_research_context;
         let information_state = detail.has_mark(DetailMark::InformationPurpose);
         Self {
             hotkey_field_visibility,
@@ -158,14 +143,14 @@ impl From<TierStepInputs> for TierStep {
         let mut previous_overrides = tier_overrides;
         let previous_tier_handler = EventHandler::new(move |()| {
             let overrides = previous_overrides.peek().clone();
-            let present_index = overrides.tier_index(object_identity);
+            let present_index = overrides.resolve_tier_index(object_identity);
             let previous_index = (present_index + tier_count - 1) % tier_count;
             previous_overrides.set(overrides.set_tier_index(object_identity, previous_index));
         });
         let mut next_overrides = tier_overrides;
         let next_tier_handler = EventHandler::new(move |()| {
             let overrides = next_overrides.peek().clone();
-            let present_index = overrides.tier_index(object_identity);
+            let present_index = overrides.resolve_tier_index(object_identity);
             let next_index = (present_index + 1) % tier_count;
             next_overrides.set(overrides.set_tier_index(object_identity, next_index));
         });
@@ -187,9 +172,9 @@ impl From<TierResolutionInputs<'_>> for TierResolution {
             detail,
             stored_tier_index,
         } = inputs;
-        let ubertip_count = detail.levels().ubertips().len();
-        let name_count = detail.levels().names().len();
-        let icon_count = detail.levels().icon_count();
+        let ubertip_count = detail.levels.ubertips.len();
+        let name_count = detail.levels.names.len();
+        let icon_count = detail.levels.icon_count;
         let total_tier_count = ubertip_count.max(name_count).max(icon_count);
         let active_tier_index = if total_tier_count <= 1 {
             0
@@ -199,13 +184,13 @@ impl From<TierResolutionInputs<'_>> for TierResolution {
         let has_tier_choice = total_tier_count > 1;
         let active_tier_name = if has_tier_choice {
             detail
-                .levels()
-                .names()
+                .levels
+                .names
                 .get(active_tier_index)
                 .cloned()
-                .unwrap_or_else(|| detail.name().to_string())
+                .unwrap_or_else(|| detail.name.to_string())
         } else {
-            detail.name().to_string()
+            detail.name.to_string()
         };
         let level_text = active_tier_index + 1;
         let tier_label = format!("Level {level_text} of {total_tier_count}");
@@ -300,7 +285,7 @@ impl From<PickerTargetInputs<'_>> for PickerTarget {
 #[derive(Clone, PartialEq, Debug)]
 pub(super) struct PickerContext {
     pub(super) layout: GridLayout,
-    pub(super) container_slots: Rc<[SlotIdentity]>,
+    pub(super) container_slots: Arc<[SlotIdentity]>,
     pub(super) target_object_identity: ObjectIdentity,
     pub(super) current_token: Option<HotkeyToken>,
     pub(super) is_research_context: bool,
@@ -313,9 +298,8 @@ pub(super) struct PickerBoard {
 
 impl PickerBoard {
     pub(super) fn compose(
-        game_reference: &GameReference,
+        custom_keys_service: &CustomKeysService,
         context: &PickerContext,
-        custom_keys: &CustomKeys,
     ) -> Self {
         let container = &context.container_slots;
         let layout = context.layout;
@@ -329,16 +313,14 @@ impl PickerBoard {
                         let token_value = *token;
                         let state = if Some(token_value) == context.current_token {
                             KeyPickerCellState::CurrentKey
-                        } else if let Some(conflict) = hotkey_override::detect_conflict(
-                            game_reference,
-                            container,
+                        } else if let Some(display_name) = hotkey_override::detect_conflict(
+                            custom_keys_service,
+                            container.clone(),
                             target,
                             token_value,
-                            custom_keys,
                             layout,
                             is_research_context,
                         ) {
-                            let display_name = conflict.slot_name().text().to_owned();
                             KeyPickerCellState::Conflict { display_name }
                         } else {
                             KeyPickerCellState::Availability
@@ -358,7 +340,7 @@ impl PickerBoard {
 
 #[derive(Clone, PartialEq, Debug, Default)]
 pub(super) struct OverridePickerSlots {
-    pub(super) slots: Rc<[SlotIdentity]>,
+    pub(super) slots: Arc<[SlotIdentity]>,
 }
 
 impl OverridePickerSlots {
@@ -376,7 +358,7 @@ impl OverridePickerSlots {
             }
             slot_identities.push(*slot);
         }
-        let slots = Rc::from(slot_identities);
+        let slots = Arc::from(slot_identities);
         Self { slots }
     }
 
@@ -398,11 +380,11 @@ impl OverridePickerSlots {
             }
             slot_identities.push(*slot);
         }
-        let slots = Rc::from(slot_identities);
+        let slots = Arc::from(slot_identities);
         Self { slots }
     }
 
-    pub(super) fn slots(self) -> Rc<[SlotIdentity]> {
+    pub(super) fn slots(self) -> Arc<[SlotIdentity]> {
         self.slots
     }
 }
@@ -448,8 +430,9 @@ fn use_override_edit(
     let snapshot = *editing_target.read();
     let object_identity = detail.object_identity();
     let upgrade_unit_identity = detail
-        .maybe_replacement()
-        .map(|replacement| replacement.unit());
+        .replacement
+        .as_ref()
+        .map(|replacement| replacement.unit);
     let off_state = detail.has_off_slot();
     let command_state = detail.has_command();
     let picker_inputs = PickerTargetInputs {
@@ -538,7 +521,6 @@ fn use_position_pickers() -> PositionPickers {
 pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverridePresentation {
     let detail = props.detail.clone();
     let custom_keys_service = use_custom_keys_service();
-    let loaded_keys = use_loaded_keys();
     let grid_layout = use_grid_layout();
     let editor = use_editor_state();
     let tier_overrides = editor.tier_overrides();
@@ -546,8 +528,9 @@ pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverride
     let layout_snapshot = *grid_layout.read();
     let object_identity = detail.object_identity();
     let upgrade_unit_identity = detail
-        .maybe_replacement()
-        .map(|replacement| replacement.unit());
+        .replacement
+        .as_ref()
+        .map(|replacement| replacement.unit);
 
     let tokens_inputs = OverrideTokensInputs {
         detail: &detail,
@@ -561,7 +544,7 @@ pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverride
         alternative_content: &alternative_content,
     };
     let visibility = FieldVisibility::from(visibility_inputs);
-    let stored_tier_index = tier_overrides.read().tier_index(object_identity);
+    let stored_tier_index = tier_overrides.read().resolve_tier_index(object_identity);
     let tier_inputs = TierResolutionInputs {
         detail: &detail,
         stored_tier_index,
@@ -596,12 +579,7 @@ pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverride
             current_token: override_edit.picker.current_token,
             is_research_context: override_edit.picker.is_research_context,
         };
-        let read_guard = loaded_keys.read();
-        let board = PickerBoard::compose(
-            &custom_keys_service.game_reference(),
-            &picker_context,
-            &read_guard,
-        );
+        let board = PickerBoard::compose(&custom_keys_service, &picker_context);
         board.rows()
     } else {
         Vec::new()
@@ -610,14 +588,14 @@ pub(super) fn use_hotkey_override(props: &HotkeyOverrideModel) -> HotkeyOverride
     let alternative_picker_visibility = *pickers.alternative_open_state.read();
     let upgrade_picker_visibility = *pickers.upgrade_open_state.read();
     let alternative_display_name = detail
-        .maybe_off_state()
-        .and_then(|off_state| off_state.maybe_name())
-        .map(str::to_owned)
-        .unwrap_or_else(|| detail.name().to_string());
+        .off_state
+        .as_ref()
+        .and_then(|off_state| off_state.name.clone())
+        .unwrap_or_else(|| detail.name.to_string());
     let upgrade_display_name = detail
-        .maybe_replacement()
-        .and_then(|replacement| replacement.maybe_name())
-        .map(str::to_owned)
+        .replacement
+        .as_ref()
+        .and_then(|replacement| replacement.name.clone())
         .unwrap_or_else(|| String::from("Upgraded form"));
     let alternative_picker_slots = if alternative_picker_visibility {
         let picker_slots = OverridePickerSlots::alternative(

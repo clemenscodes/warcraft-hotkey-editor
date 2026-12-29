@@ -1,8 +1,8 @@
 use super::view::ErrorToastCardView;
 use dioxus::prelude::Callback;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
 use toast_application::toast::Toast;
 use toast_application::toast::identifier::Identifier;
 

@@ -1,8 +1,8 @@
 use super::components::layout_tile::LayoutTileView;
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LayoutGridView {

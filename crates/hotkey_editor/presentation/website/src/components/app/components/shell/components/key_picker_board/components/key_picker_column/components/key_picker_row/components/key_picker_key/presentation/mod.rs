@@ -7,9 +7,9 @@ use crate::components::app::components::shell::components::tooltip::{
     TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, Debug, PartialEq, Default)]
 struct ConflictTooltip {

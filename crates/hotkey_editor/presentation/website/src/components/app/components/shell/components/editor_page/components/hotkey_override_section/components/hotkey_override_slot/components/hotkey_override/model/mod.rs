@@ -1,22 +1,22 @@
 use super::view::HotkeyOverrideView;
 use dioxus::prelude::{Callback, EventHandler, ReadableExt, Signal, WritableExt};
-use keybind_application::slot::detail::SlotDetail;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use hotkey_editor_application::slot::detail::SlotDetail;
+use std::sync::Arc;
 
 use super::presentation::{AlternativeContent, FieldVisibility, HotkeyFieldView, PickerTarget, TierResolution, TierStep};
 use super::state::OverrideEditTarget;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::key_picker_dialog::KeyPickerCell;
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::model::Model;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct HotkeyOverrideModel {
     pub detail: SlotDetail,
-    pub active_container_slots: Rc<[SlotIdentity]>,
+    pub active_container_slots: Arc<[SlotIdentity]>,
 }
 
 pub(super) struct HotkeyOverridePresentation {
@@ -56,12 +56,12 @@ pub(super) struct HotkeyOverridePresentation {
     pub(super) pick_handler: EventHandler<HotkeyToken>,
     pub(super) close_handler: EventHandler<()>,
     pub(super) alternative_display_name: String,
-    pub(super) alternative_picker_slots: Rc<[SlotIdentity]>,
+    pub(super) alternative_picker_slots: Arc<[SlotIdentity]>,
     pub(super) alternative_open_state: bool,
     pub(super) alternative_open_change_handler: Callback<bool>,
     pub(super) upgrade_unit_identity: Option<ObjectIdentity>,
     pub(super) upgrade_display_name: String,
-    pub(super) upgrade_picker_slots: Rc<[SlotIdentity]>,
+    pub(super) upgrade_picker_slots: Arc<[SlotIdentity]>,
     pub(super) upgrade_open_state: bool,
     pub(super) upgrade_open_change_handler: Callback<bool>,
 }
@@ -100,8 +100,8 @@ pub(super) struct HotkeyOverrideInputs {
     pub(super) picker_rows: Vec<Vec<KeyPickerCell>>,
     pub(super) alternative_display_name: String,
     pub(super) upgrade_display_name: String,
-    pub(super) alternative_picker_slots: Rc<[SlotIdentity]>,
-    pub(super) upgrade_picker_slots: Rc<[SlotIdentity]>,
+    pub(super) alternative_picker_slots: Arc<[SlotIdentity]>,
+    pub(super) upgrade_picker_slots: Arc<[SlotIdentity]>,
 }
 
 impl From<HotkeyOverrideInputs> for HotkeyOverridePresentation {

@@ -1,13 +1,12 @@
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use warcraft_core_version::Version;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct SupportedWarcraftVersionView {
     pub label: &'static str,
-    pub version: Version,
+    pub version: String,
 }
 
 impl Layer for SupportedWarcraftVersionView {

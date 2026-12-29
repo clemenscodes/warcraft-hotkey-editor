@@ -1,7 +1,7 @@
 use super::model::IslandConflictUnitModel;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct IslandConflictUnitPresentation {
     pub(super) icon_source: Option<String>,

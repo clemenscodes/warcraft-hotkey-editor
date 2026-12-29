@@ -25,7 +25,6 @@
   statix,
   stdenv,
   tailwindcss_4,
-  test-processes,
   twLint,
   typescript,
   wasm-bindgen-cli,
@@ -73,7 +72,7 @@ mkShellNoCC {
   BROWSER_COVERAGE_ARCHIVER = browserTest.coverageEnvironment.AR_wasm32_unknown_unknown;
   BROWSER_COVERAGE_COMPILER_FLAGS = browserTest.coverageEnvironment.CFLAGS_wasm32_unknown_unknown;
 
-  NATIVE_TEST_RUNNER = "${test-processes}/bin/test-processes";
+  NATIVE_TEST_RUNNER = "${gates}/bin/gates test";
 
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
   PLAYWRIGHT_BROWSERS_PATH = "${playwright-driver.browsers}";

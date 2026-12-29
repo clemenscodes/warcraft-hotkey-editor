@@ -1,13 +1,13 @@
 use super::model::UnitCardModel;
 use crate::components::app::components::shell::components::icons::IconAddress;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::search_dialog::context::use_search_dialog_dismiss;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, ReadableExt, WritableExt};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct UnitCardPresentation {
     pub(super) icon_path: Option<IconAddress>,

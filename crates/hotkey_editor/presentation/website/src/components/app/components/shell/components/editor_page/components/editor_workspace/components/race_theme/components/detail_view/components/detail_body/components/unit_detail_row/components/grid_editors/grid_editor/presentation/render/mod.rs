@@ -3,9 +3,9 @@ use crate::services::custom_keys::service::CustomKeysService;
 use dioxus::prelude::{Callback, EventHandler, ReadableExt, consume_context};
 use std::ops::Range;
 
-use keybind_application::grid::tile::{Tile, TileMark};
-use keybind_core_layout::GridLayout;
-use warcraft_core_grid::Coordinate;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::grid::tile::{Tile, TileMark};
 
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::captioned_editor_grid::components::editor_grid::components::grid_editor_tile::EditorTile;
@@ -29,7 +29,7 @@ impl EditorTile {
         let configuration = &props.configuration;
         let announcer = consume_announcer();
         let grid_identity = configuration.heading;
-        let loaded_keys = configuration.loaded_keys;
+        let custom_keys_service = consume_context::<CustomKeysService>();
         let grid_layout = configuration.grid_layout;
         let selected_slot = configuration.selected_slot;
         let selected_unit = configuration.selected_unit;
@@ -45,7 +45,7 @@ impl EditorTile {
         let drag_follower = configuration.drag_follower;
         let select_arguments = SelectHandlerArguments {
             behavior,
-            loaded_keys,
+            custom_keys_service,
             selected_slot,
             selected_unit,
             host_unit_identity,
@@ -56,7 +56,7 @@ impl EditorTile {
         let select_handler = select_handler(select_arguments);
         let activate_arguments = ActivateHandlerArguments {
             behavior,
-            loaded_keys,
+            custom_keys_service,
             selected_slot,
             selected_unit,
             host_unit_identity,
@@ -68,8 +68,7 @@ impl EditorTile {
         let activate_handler = activate_handler(activate_arguments);
         let move_arguments = MoveHandlerArguments {
             behavior,
-            loaded_keys,
-            custom_keys_service: consume_context::<CustomKeysService>(),
+            custom_keys_service,
             grid_layout,
             selected_slot,
             selected_unit,
@@ -81,9 +80,8 @@ impl EditorTile {
         };
         let move_handler = compose_move_handler(move_arguments);
         let obstruction_handler = compose_drop_obstruction_callback(
-            consume_context::<CustomKeysService>(),
+            custom_keys_service,
             behavior,
-            loaded_keys,
             slot_identities.clone(),
         );
         let dragging_value = *dragging_slot.read();

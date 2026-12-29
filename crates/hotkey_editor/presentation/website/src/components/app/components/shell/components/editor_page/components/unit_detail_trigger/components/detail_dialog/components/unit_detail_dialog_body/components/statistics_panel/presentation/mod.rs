@@ -1,22 +1,22 @@
 use super::model::StatisticsPanelModel;
-use crate::services::editor_state::context::use_editor_state;
-use crate::services::game_reference::use_game_reference;
+use crate::services::editor::model::use_editor_model;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::ReadableExt;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_combat::DefenseType;
-use warcraft_core_statistics::ArmorFigure;
-use warcraft_core_statistics::AttackStatistics;
-use warcraft_core_statistics::EffectiveHitPoints;
-use warcraft_core_statistics::Evasion;
-use warcraft_core_statistics::HeroStatistics;
-use warcraft_core_statistics::HitPointRegeneration;
-use warcraft_core_statistics::HitPoints;
-use warcraft_core_statistics::Mana;
-use warcraft_core_statistics::ManaRegeneration;
-use warcraft_core_statistics::UnitStatistics;
-use warcraft_core_statistics::UnitStatisticsBlueprint;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use hotkey_editor_application::combat::DefenseType;
+use hotkey_editor_application::game::query::unit::UnitStatisticsQuery;
+use hotkey_editor_application::statistics::ArmorFigure;
+use hotkey_editor_application::statistics::EffectiveHitPoints;
+use hotkey_editor_application::statistics::Evasion;
+use hotkey_editor_application::statistics::HitPoints;
+use hotkey_editor_application::statistics::Mana;
+use hotkey_editor_application::statistics::attack::AttackStatistics;
+use hotkey_editor_application::statistics::hero::HeroStatistics;
+use hotkey_editor_application::statistics::regeneration::HitPointRegeneration;
+use hotkey_editor_application::statistics::regeneration::ManaRegeneration;
 
 pub(super) struct StatisticsPanelPresentation {
     pub(super) hit_points: HitPoints,
@@ -32,45 +32,29 @@ pub(super) struct StatisticsPanelPresentation {
 }
 
 pub(super) fn use_statistics_panel(props: &StatisticsPanelModel) -> StatisticsPanelPresentation {
-    let unit_combat = props.combat;
-    let hero_attributes = props.hero_attributes;
     let selected_hero_level = use_editor_state().selected_hero_level();
-    let evasion = props.evasion;
-    let current_level = if hero_attributes.is_some() {
+    let hero_level = if props.has_hero_attributes {
         selected_hero_level()
     } else {
         1
     };
-    let game_reference = use_game_reference();
-    let gameplay_constants = *game_reference.read().catalog().gameplay_constants();
-    let statistics = UnitStatistics::from(UnitStatisticsBlueprint {
-        combat: unit_combat,
-        hero_attributes,
-        hero_level: current_level,
-        evasion,
-        gameplay_constants,
+    let game_guide = use_editor_model().read().game_guide();
+    let statistics = game_guide.resolve_query(UnitStatisticsQuery {
+        unit_identity: props.unit_identity,
+        hero_level,
     });
-    let hit_points = statistics.hit_points();
-    let hit_points_regeneration = statistics.hit_point_regeneration();
-    let mana = statistics.mana();
-    let mana_regeneration = statistics.mana_regeneration();
-    let armor = statistics.armor();
-    let defense_type = statistics.defense_type();
-    let effective_hit_points = statistics.effective_hit_points();
-    let resolved_evasion = statistics.evasion();
-    let attack = statistics.maybe_attack();
-    let hero = statistics.maybe_hero();
+    let statistics = statistics.expect("the panel belongs to a unit of the catalog");
     StatisticsPanelPresentation {
-        hit_points,
-        hit_points_regeneration,
-        mana,
-        mana_regeneration,
-        attack,
-        armor,
-        defense_type,
-        effective_hit_points,
-        evasion: resolved_evasion,
-        hero,
+        hit_points: statistics.hit_points,
+        hit_points_regeneration: statistics.hit_point_regeneration,
+        mana: statistics.mana,
+        mana_regeneration: statistics.mana_regeneration,
+        attack: statistics.attack,
+        armor: statistics.armor,
+        defense_type: statistics.defense_type,
+        effective_hit_points: statistics.effective_hit_points,
+        evasion: statistics.evasion,
+        hero: statistics.hero,
     }
 }
 

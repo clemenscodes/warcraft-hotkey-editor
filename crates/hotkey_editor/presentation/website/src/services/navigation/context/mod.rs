@@ -1,8 +1,8 @@
+use crate::services::editor::model::EditorModel;
 use dioxus::prelude::{Callback, Signal, use_context, use_context_provider, use_signal};
-use hotkey_editor_application::game_reference::GameReference;
-use warcraft_application::unit::filter::mode_selection::ModeSelection;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_race::Race;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::race::Race;
+use hotkey_editor_application::unit::mode::selection::ModeSelection;
 
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::navigation::app_view::AppView;
@@ -24,7 +24,7 @@ pub(crate) fn use_view_navigation_provider(
     collision_selection: CollisionSelection,
     resolve_selection: ResolveSelection,
     dispatch: Callback<NavigationCommand>,
-    game_reference: Signal<GameReference>,
+    editor_model: Signal<EditorModel>,
 ) -> ViewNavigationContext {
     let initial_race = navigation.race();
     let initial_modes = navigation.unit_modes();
@@ -53,7 +53,7 @@ pub(crate) fn use_view_navigation_provider(
         resolve_selection,
         search_session,
         dispatch,
-        game_reference,
+        editor_model,
     ));
     use_context_provider(|| view_navigation);
     view_navigation

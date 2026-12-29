@@ -17,9 +17,8 @@ pub fn UnitDetailDialogBody(props: UnitDetailDialogBodyView) -> Element {
     let model = UnitDetailDialogBodyModel::from(&props);
     let portrait_address = model.portrait_address;
     let description_text = model.description_text;
-    let combat = model.combat;
-    let hero_attributes = model.hero_attributes;
-    let evasion = model.evasion;
+    let unit_identity = model.unit_identity;
+    let has_hero_attributes = model.has_hero_attributes;
     rsx! {
         div {
             class: CLASS,
@@ -28,9 +27,8 @@ pub fn UnitDetailDialogBody(props: UnitDetailDialogBodyView) -> Element {
                 description_text,
             }
             StatisticsPanel {
-                combat,
-                hero_attributes,
-                evasion,
+                unit_identity,
+                has_hero_attributes,
             }
         }
     }

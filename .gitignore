@@ -4,12 +4,6 @@
 /.moon/cache
 /.claude/*
 !/.claude/settings.json
-!/.claude/hooks
-/.claude/hooks/*
-!/.claude/hooks/moon-cache-rule.sh
-!/.claude/hooks/moon-ci-relation-rule.sh
-!/.claude/hooks/test-time-bound-rule.sh
-!/.claude/hooks/vocabulary-noun-rule.sh
 /crates/hotkey_editor/presentation/website/assets/tailwind.css
 node_modules/
 playwright-report/

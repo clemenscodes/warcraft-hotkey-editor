@@ -1,18 +1,18 @@
-use keybind_application::grid::GridBehavior;
+use hotkey_editor_application::grid::GridBehavior;
 use super::data;
 use super::model::CommandGridsModel;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::GridEditorView;
 use crate::services::custom_keys::context::use_loaded_keys;
 use crate::services::drag_state::DragState;
 use crate::services::drag_state::context::use_drag_state;
-use crate::services::editor_state::EditorState;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::EditorState;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use dioxus::prelude::Signal;
-use std::rc::Rc;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::SlotIdentity;
+use std::sync::Arc;
+use hotkey_editor_application::custom_keys::KeysText;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::slot::SlotIdentity;
 
 pub(super) struct CommandGridsPresentation {
     pub(super) command_card: GridEditorView,
@@ -24,7 +24,7 @@ pub(super) struct CommandGridsPresentation {
 impl CommandGridsPresentation {
     pub(super) fn compose(
         props: &CommandGridsModel,
-        loaded_keys: Signal<CustomKeys>,
+        loaded_keys: Signal<KeysText>,
         grid_layout: Signal<GridLayout>,
         editor: EditorState,
         drag_state: DragState,
@@ -82,12 +82,12 @@ impl CommandGridsPresentation {
 
     fn compose_configuration(
         props: &CommandGridsModel,
-        loaded_keys: Signal<CustomKeys>,
+        loaded_keys: Signal<KeysText>,
         grid_layout: Signal<GridLayout>,
         editor: EditorState,
         drag_state: DragState,
         heading: &'static str,
-        slot_identities: Rc<[SlotIdentity]>,
+        slot_identities: Arc<[SlotIdentity]>,
     ) -> GridEditorView {
         let host_unit_identity = props.unit_identity;
         GridEditorView {

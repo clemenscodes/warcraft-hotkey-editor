@@ -1,9 +1,9 @@
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::tile_face::TileFaceView;
-use warcraft_core_grid::Coordinate;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_application::grid::tile::Tile;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use hotkey_editor_application::grid::tile::Tile;
 
 pub(super) struct PreviewTile {
     pub(super) coordinate: Coordinate,

@@ -1,11 +1,11 @@
 use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::components::detail_dialog::components::unit_detail_dialog_body::components::statistics_panel::statistic::icon::StatisticIcon;
 use dioxus::prelude::{Asset};
-use warcraft_core_combat::AttackType;
-use warcraft_core_statistics::AttackRange;
-use warcraft_core_statistics::AttackSpeed;
-use warcraft_core_statistics::AttackStatistics;
-use warcraft_core_statistics::DamageRate;
-use warcraft_core_statistics::DamageRange;
+use hotkey_editor_application::combat::AttackType;
+use hotkey_editor_application::statistics::attack::AttackRange;
+use hotkey_editor_application::statistics::attack::AttackSpeed;
+use hotkey_editor_application::statistics::attack::AttackStatistics;
+use hotkey_editor_application::statistics::damage::DamageRate;
+use hotkey_editor_application::statistics::damage::DamageRange;
 
 pub(super) struct CombatFigures {
     pub(super) icon_source: Asset,

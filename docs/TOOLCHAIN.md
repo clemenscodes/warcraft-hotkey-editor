@@ -27,6 +27,14 @@ with `cargo check`.
 small. `tailwindcss` builds the stylesheet, and `tw-lint` judges the classes. Playwright drives the
 page in the browsers of the flake input `playwright`.
 
+The profile `dev` optimizes every dependency fully except `dioxus-core`. Dioxus compares two templates
+by address when the compiler merges equal functions, but this profile merges the functions of the
+dependencies and not the templates of the website. The layout would then count as a new one on
+every change of the page, and the page would forget the race, the mode and the unit. At
+`opt-level = 1` no function of `dioxus-core` is merged, so Dioxus compares the templates by value. The
+profile `release` merges both. Dioxus 0.8 compares templates by a hash of their content, so the setting
+belongs to Dioxus 0.7 alone (issue 5274 of Dioxus).
+
 ## rustfmt
 
 The rustfmt of the repository is the package `nix/flake/packages/rustfmt`: the rustfmt of the same

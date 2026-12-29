@@ -4,9 +4,9 @@ use crate::components::app::components::shell::components::icons::{
     ICON_COLLISIONS, ICON_COLLISIONS_CLEAR,
 };
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub struct CollisionsButtonPresentation {
     pub(super) surface_state: SurfaceState,
@@ -22,7 +22,7 @@ impl From<&CollisionsButtonModel> for CollisionsButtonPresentation {
         let summary = props.summary;
         let click_handler = props.click_handler;
         let collision_count = summary.count_collisions();
-        let has_collisions = summary.has_collision();
+        let has_collisions = collision_count > 0;
         let surface_state = if has_collisions {
             SurfaceState::Attention
         } else {

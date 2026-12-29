@@ -1,6 +1,6 @@
 use super::model::RaceTabsModel;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent};
-use warcraft_core_race::Race;
+use hotkey_editor_application::race::Race;
 
 pub(super) struct RaceTabsPresentation {
     pub(super) tabs: Vec<RaceTabItem>,

@@ -2,7 +2,7 @@
 pub(crate) fn start_transfer(filename: &str, contents: &str) {
     use browser_application::download::{DownloadRequest, DownloadService};
     use browser_infrastructure_downloader_blob::Downloader;
-    use domain_driven_design_core::command::SynchronousCommandHandler;
+    use domain_driven_design_application::command::SynchronousCommandHandler;
     let filename = String::from(filename);
     let contents = String::from(contents);
     let request = DownloadRequest::from((filename, contents));

@@ -1,6 +1,6 @@
 use crate::components::app::components::shell::components::icons::ResolvedIcon;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
+use crate::services::editor::model::EditorModel;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct InspectedAbility {
@@ -34,9 +34,9 @@ pub struct CarrierUnitView {
     icon_address: Option<String>,
 }
 
-impl From<(&Catalog, ObjectIdentity)> for CarrierUnitView {
-    fn from((catalog, unit_identity): (&Catalog, ObjectIdentity)) -> Self {
-        let icon = ResolvedIcon::from((catalog, unit_identity));
+impl From<(&EditorModel, ObjectIdentity)> for CarrierUnitView {
+    fn from((editor_model, unit_identity): (&EditorModel, ObjectIdentity)) -> Self {
+        let icon = ResolvedIcon::from((editor_model, unit_identity));
         let icon_address = icon.icon_address().map(str::to_owned);
         let name = icon.resolve_name(unit_identity);
         Self {
@@ -62,11 +62,11 @@ impl CarrierUnitView {
 }
 
 pub(crate) fn resolve_carriers(
-    catalog: &Catalog,
+    editor_model: &EditorModel,
     carrier_unit_identities: &[ObjectIdentity],
 ) -> Vec<CarrierUnitView> {
     let units = carrier_unit_identities.iter();
     units
-        .map(|unit| CarrierUnitView::from((catalog, *unit)))
+        .map(|unit| CarrierUnitView::from((editor_model, *unit)))
         .collect()
 }

@@ -1,9 +1,9 @@
 use super::view::UnitPositionConflictCardView;
 use crate::components::app::components::shell::components::collisions_page::presentation::UnitPositionConflictView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitPositionConflictCardModel {

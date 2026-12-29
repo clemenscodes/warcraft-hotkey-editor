@@ -1,8 +1,8 @@
 use super::view::CategoryTrackView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_application::unit::listing::UnitGroup;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::unit::listing::UnitGroup;
 
 #[derive(Clone, PartialEq)]
 pub struct CategoryTrackModel {

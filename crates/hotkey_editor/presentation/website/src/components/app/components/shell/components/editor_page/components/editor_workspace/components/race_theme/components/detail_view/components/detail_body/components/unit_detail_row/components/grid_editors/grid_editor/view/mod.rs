@@ -1,23 +1,23 @@
 use crate::services::drag_state::{DragFollower, DraggingSlot, DropTargetTile};
 use dioxus::prelude::{Props, Signal};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use keybind_application::grid::GridBehavior;
-use keybind_application::grid::TierSelection;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::custom_keys::KeysText;
+use hotkey_editor_application::grid::GridBehavior;
+use hotkey_editor_application::grid::TierSelection;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct GridEditorView {
     #[props(default)]
     pub behavior: GridBehavior,
     pub heading: &'static str,
-    pub slot_identities: Rc<[SlotIdentity]>,
-    pub loaded_keys: Signal<CustomKeys>,
+    pub slot_identities: Arc<[SlotIdentity]>,
+    pub loaded_keys: Signal<KeysText>,
     pub selected_slot: Signal<Option<SlotIdentity>>,
     pub selected_unit: Signal<Option<ObjectIdentity>>,
     pub research_selection: Signal<bool>,

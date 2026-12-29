@@ -2,13 +2,13 @@ use crate::components::app::components::shell::components::editor_page::componen
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::icons::IconAddress;
 use dioxus::prelude::{Props};
-use warcraft_core_grid::Coordinate;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_application::grid::tile::Tile;
-use keybind_application::grid::tile::TileMark;
-use domain_driven_design_core::view::View;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use hotkey_editor_application::grid::tile::Tile;
+use hotkey_editor_application::grid::tile::TileMark;
+use domain_driven_design_application::view::View;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct TileFaceView {
@@ -36,13 +36,14 @@ pub struct TileFaceView {
 
 impl From<&Tile> for TileFaceView {
     fn from(tile: &Tile) -> Self {
-        let coordinate = tile.coordinate();
+        let coordinate = tile.coordinate;
         let icon = tile
-            .maybe_icon()
+            .icon
+            .as_ref()
             .map(IconAddress::parse_icon_path)
             .map(|address| address.to_string());
-        let label = tile.name().to_string();
-        let hotkey = tile.hotkey_token();
+        let label = tile.name.to_string();
+        let hotkey = tile.hotkey_token;
         let badge_state = if tile.has_mark(TileMark::HotkeyConflict) {
             HotkeyBadgeState::Conflict
         } else if tile.has_mark(TileMark::PassiveBadge) {
@@ -50,7 +51,7 @@ impl From<&Tile> for TileFaceView {
         } else {
             HotkeyBadgeState::Standard
         };
-        let state = if tile.maybe_slot().is_none() {
+        let state = if tile.slot_identity.is_none() {
             GridTileState::Vacancy
         } else if tile.has_mark(TileMark::Selection) {
             GridTileState::Selection

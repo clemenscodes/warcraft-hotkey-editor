@@ -7,11 +7,11 @@ use crate::components::app::components::shell::components::tooltip::{
     TooltipAnchor, TooltipPosition,
 };
 use dioxus::prelude::{Callback, EventHandler};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use keybind_core_hotkey::HotkeyToken;
-use warcraft_core_key::KeyCode;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use hotkey_editor_application::key::KeyCode;
 
 pub(super) struct LetterColumnInputs {
     pub(super) rows: Vec<Vec<KeyPickerCell>>,

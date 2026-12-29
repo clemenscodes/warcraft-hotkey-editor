@@ -1,9 +1,9 @@
 use super::state::LayoutTileState;
 use dioxus::prelude::{DragData, Event, EventHandler, MouseEvent, Props};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use warcraft_core_grid::Coordinate;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::coordinate::Coordinate;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct LayoutTileView {

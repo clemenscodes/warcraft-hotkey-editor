@@ -15,8 +15,8 @@ mod tests {
         use super::*;
         use crate::services::announcer::context::use_announcer_provider;
         use components::toast_overlay::ToastOverlay;
-        use domain_driven_design_core::command::SynchronousCommandHandler;
-        use domain_driven_design_core::query::SynchronousQueryHandler;
+        use domain_driven_design_application::command::SynchronousCommandHandler;
+        use domain_driven_design_application::query::SynchronousQueryHandler;
         use std::time::Duration;
         use toast_application::announcement::Announcement;
         use toast_application::announcement::lifetime::Lifetime;

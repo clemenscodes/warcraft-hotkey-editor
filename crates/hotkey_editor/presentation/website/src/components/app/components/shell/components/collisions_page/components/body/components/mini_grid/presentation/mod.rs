@@ -2,7 +2,7 @@ use super::model::MiniGridModel;
 use crate::components::app::components::shell::components::board_tile::{
     BoardTileView, GridTileState,
 };
-use keybind_core_layout::GridLayout;
+use hotkey_editor_application::grid::layout::GridLayout;
 
 pub(super) fn grid(props: &MiniGridModel) -> [BoardTileView; GridLayout::CELL_COUNT] {
     let coordinate = props.coordinate;

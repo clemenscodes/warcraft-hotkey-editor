@@ -1,17 +1,16 @@
-use crate::services::game_reference::use_game_reference;
+use crate::services::editor::model::use_editor_model;
 use dioxus::prelude::ReadableExt;
 use dioxus::prelude::use_memo;
-use warcraft_core_race::Race;
+use hotkey_editor_application::race::Race;
 
 use super::model::PagerCardRaceThemeModel;
 
 pub(super) fn use_pager_card_race_theme(props: &PagerCardRaceThemeModel) -> Race {
-    let game_reference = use_game_reference();
+    let editor_model = use_editor_model();
     let unit_identity = props.unit_identity;
     let race_memo = use_memo(move || {
-        let reference_guard = game_reference.read();
-        let object = reference_guard.catalog().maybe_object(unit_identity);
-        let resolved_race = object.and_then(|object| object.maybe_race());
+        let object = editor_model.read().maybe_object(unit_identity);
+        let resolved_race = object.and_then(|object| object.race);
         resolved_race.unwrap_or(Race::Neutral)
     });
     race_memo()

@@ -10,10 +10,10 @@ use crate::components::app::components::shell::components::drag_scroll::{
 };
 use components::category_track::CategoryTrack;
 use dioxus::prelude::{Element, component, dioxus_elements, rsx};
+use hotkey_editor_application::unit::UnitKind;
 use model::CategoryScrollModel;
 use style::CLASS;
 use tw_macro::assert_component;
-use warcraft_core_unit::UnitKind;
 
 pub fn unit_kind_key(kind: UnitKind) -> &'static str {
     match kind {

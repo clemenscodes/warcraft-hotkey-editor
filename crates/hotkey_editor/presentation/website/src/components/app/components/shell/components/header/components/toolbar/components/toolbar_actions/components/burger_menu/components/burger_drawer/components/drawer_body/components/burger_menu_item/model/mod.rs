@@ -1,9 +1,9 @@
 use super::state::BurgerItemState;
 use super::view::BurgerMenuItemView;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
 
 #[derive(Clone, PartialEq)]
 pub struct BurgerMenuItemModel {

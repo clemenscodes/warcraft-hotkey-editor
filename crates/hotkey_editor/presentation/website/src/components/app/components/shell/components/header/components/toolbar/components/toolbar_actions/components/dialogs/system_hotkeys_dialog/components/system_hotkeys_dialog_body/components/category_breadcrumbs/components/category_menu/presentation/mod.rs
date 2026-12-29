@@ -1,6 +1,6 @@
 use super::model::CategoryMenuModel;
 use dioxus::prelude::{ReadableExt, Signal};
-use warcraft_core_hotkey::SystemHotkeyCategory;
+use hotkey_editor_application::system_hotkey::SystemHotkeyCategory;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct SystemHotkeysCategoryTabDescriptor {

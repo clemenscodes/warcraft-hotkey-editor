@@ -1,4 +1,4 @@
-use warcraft_core_hotkey::SystemHotkeyCategory;
+use hotkey_editor_application::system_hotkey::SystemHotkeyCategory;
 
 pub(super) struct InventoryHotkeysViewModel {
     pub(super) caption: &'static str,

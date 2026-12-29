@@ -372,14 +372,12 @@
 | Idleness | The state of an element nobody works with. |
 | Image | An image of the page. |
 | Import | The transfer of a CustomKeys file into the editor. |
-| Imported Key | The key from the file of the person. |
 | Inactive Carousel | The carousel that is not active. |
 | Inactive Category | The category that is not active. |
 | Inclusion | Whether a selection contains its companion. |
 | Index | The position of an entry in a list. |
 | Information | A text that informs and asks for nothing. |
 | Infrastructure | The layer that stores the values. |
-| Initial File | The file at the start. |
 | Initial Hotkey | The hotkey at the start. |
 | Initial Island | The island at the start. |
 | Initial Layout | The layout at the start. |
@@ -456,7 +454,6 @@
 | Listener | The registration of a function for an event of the browser. |
 | Loaded History | The history after it was loaded. |
 | Loaded Key | The key after it was loaded. |
-| Loaded Reference | The reference after it was loaded. |
 | Lock | The state in which the page behind a dialog cannot scroll. |
 | Long Press | The press that lasts longer than a click. |
 | Lookup | The function that resolves an element from a point. |
@@ -609,6 +606,7 @@
 | Passive State | The state of an ability that no key starts. |
 | Passivity | The state of an ability that no key starts. |
 | Path | The location of an image in the files of the game. |
+| Peek Query | To answer a query without a subscription to its values. |
 | Pending Anchor | The anchor that waits for the next event. |
 | Pending Drag | The drag that waits for the next event. |
 | Pending Inventory | The inventory that waits for the next event. |
@@ -664,7 +662,6 @@
 | Progress | The position of a person in a list of cards. |
 | Prompt | The request for a file where no file is loaded. |
 | Property | A property of a style or of a component. |
-| Proposed Token | The token a person is about to choose. |
 | Provider | The hook that provides a shared value to the components below. |
 | Pull | The reason of a move that closes a gap. |
 | Push | To add a value to the end of a series. |
@@ -697,7 +694,6 @@
 | Resize | To change the size of an element, and this change itself. |
 | Resolution | The choice that ends a conflict. |
 | Resolved Dialog | The dialog after the lookup in the catalog. |
-| Resolved Evasion | The evasion after the lookup in the catalog. |
 | Resolved Icon | The icon after the lookup in the catalog. |
 | Resolved Identity | The identity after the lookup in the catalog. |
 | Resolved Memo | The memo after the lookup in the catalog. |
@@ -713,8 +709,6 @@
 | Resting Card | The card without a contact of the pointer. |
 | Resting Category | The category without a contact of the pointer. |
 | Restore | To return to a stored value. |
-| Restored Key | The key after a return to the stored state. |
-| Restored Layout | The layout after a return to the stored state. |
 | Restriction | A condition an action is limited by. |
 | Right | The right edge of an element, or the right side of a pair. |
 | Ring | The ring around a tile. |
@@ -810,7 +804,6 @@
 | Stuck State | The state of a conflict without a free slot. |
 | Style | The module of a component with its classes, or the style of an element. |
 | Subject | The unit or the ability a card is about. |
-| Subscribe | To register a component as reader of a value. |
 | Summary | The short form of a view. |
 | Supported Warcraft | The warcraft the editor works with. |
 | Suppression | The state in which the click after a drag has no effect. |

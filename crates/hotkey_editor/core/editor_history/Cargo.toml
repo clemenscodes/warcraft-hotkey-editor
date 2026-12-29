@@ -1,0 +1,16 @@
+[package]
+name = "hotkey_editor_core_editor_history"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The history of an editor, with its undo and redo."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true

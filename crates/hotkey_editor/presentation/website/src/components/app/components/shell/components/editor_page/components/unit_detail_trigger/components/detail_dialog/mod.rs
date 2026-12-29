@@ -25,16 +25,14 @@ pub fn DetailDialog(props: DetailDialogView) -> Element {
         unit_name,
         portrait_address,
         description_text,
-        combat,
-        hero_attributes,
-        evasion,
+        unit_identity,
+        has_hero_attributes,
     } = icon;
     let body = UnitDetailDialogBodyView {
         portrait_address,
         description_text,
-        combat,
-        hero_attributes,
-        evasion,
+        unit_identity,
+        has_hero_attributes,
     };
     rsx! {
         WarcraftDialog::<UnitDetailDialogBodyView, EmptyRegion> {

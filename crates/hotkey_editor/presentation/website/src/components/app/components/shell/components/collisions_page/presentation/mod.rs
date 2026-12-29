@@ -12,24 +12,23 @@ use crate::components::app::components::shell::components::icons::ResolvedIcon;
 use crate::services::collision_selection::CollisionSelection;
 use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::custom_keys::context::use_custom_keys_service;
+use crate::services::editor::model::EditorModel;
 use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
 use dioxus::prelude::{Memo, ReadableExt, Signal, WritableExt, use_effect, use_memo, use_reactive};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use keybind_core_collision::cross_unit_report::{
-    CrossUnitCollisionReport, PositionGroup, SharedSlot,
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::collision::cross_unit::{
+    CrossUnitReport, PositionGroup, SharedSlot,
 };
-use keybind_core_collision::unit_report::{UnitCollisionReport, UnitCollisions};
-use keybind_core_command_card::SlotName;
-use keybind_core_slot::SlotIdentity;
+use hotkey_editor_application::collision::unit::{UnitConflict, UnitReport};
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
 use std::collections::{HashMap, HashSet};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub struct AbilityIconView {
@@ -38,9 +37,9 @@ pub struct AbilityIconView {
     name: String,
 }
 
-impl From<(&Catalog, SlotIdentity)> for AbilityIconView {
-    fn from((catalog, slot_identity): (&Catalog, SlotIdentity)) -> Self {
-        let resolution = AbilityResolution::from((catalog, slot_identity));
+impl From<(&EditorModel, SlotIdentity)> for AbilityIconView {
+    fn from((editor_model, slot_identity): (&EditorModel, SlotIdentity)) -> Self {
+        let resolution = AbilityResolution::from((editor_model, slot_identity));
         let object_identity = slot_identity.object_identity();
         Self {
             object_identity,
@@ -71,9 +70,9 @@ pub struct UnitIconView {
     icon_address: Option<String>,
 }
 
-impl From<(&Catalog, ObjectIdentity)> for UnitIconView {
-    fn from((catalog, unit_identity): (&Catalog, ObjectIdentity)) -> Self {
-        let icon = ResolvedIcon::from((catalog, unit_identity));
+impl From<(&EditorModel, ObjectIdentity)> for UnitIconView {
+    fn from((editor_model, unit_identity): (&EditorModel, ObjectIdentity)) -> Self {
+        let icon = ResolvedIcon::from((editor_model, unit_identity));
         let icon_address = icon.icon_address().map(str::to_owned);
         let name = icon.resolve_name(unit_identity);
         Self {
@@ -154,26 +153,23 @@ pub struct IslandView {
     collision_count: usize,
 }
 
-impl From<(&Catalog, &PositionGroup)> for IslandView {
-    fn from((catalog, group): (&Catalog, &PositionGroup)) -> Self {
-        let coordinate = group.coordinate();
+impl From<(&EditorModel, &PositionGroup)> for IslandView {
+    fn from((editor_model, group): (&EditorModel, &PositionGroup)) -> Self {
+        let coordinate = group.coordinate;
         let key_column = u8::from(coordinate.column());
         let key_row = u8::from(coordinate.row());
-        let shared_entries = group.shared_slots();
+        let shared_entries = &group.shared_slots;
         let mut shared_map: HashMap<&'static str, &SharedSlot> = HashMap::with_capacity(
             shared_entries.len(),
         );
         for partner in shared_entries {
-            let slot_key = partner.slot_identity().text();
+            let slot_key = partner.slot_identity.text();
             shared_map.insert(slot_key, partner);
         }
-        let affected_entries = group.affected_units();
+        let affected_entries = &group.affected_units;
         let mut conflicts: Vec<ConflictView> = Vec::with_capacity(affected_entries.len());
         for affected_entry in affected_entries {
-            let colliding_slots = affected_entry.colliding_slots().iter();
-            let colliding_slot_identities: Vec<SlotIdentity> = colliding_slots
-                .map(|colliding_slot| colliding_slot.slot_identity())
-                .collect();
+            let colliding_slot_identities = &affected_entry.slot_identities;
             let shared_slots = colliding_slot_identities
                 .iter()
                 .rev()
@@ -182,25 +178,25 @@ impl From<(&Catalog, &PositionGroup)> for IslandView {
                     shared_entry.map(|shared_entry| (*slot_identity, shared_entry))
                 });
             let (shared_slot, shared_entry) = shared_slots
-                .max_by_key(|(_, shared_entry)| shared_entry.unit_identities().len())
+                .max_by_key(|(_, shared_entry)| shared_entry.unit_identities.len())
                 .expect("a unit of a collision has a shared slot");
             let own_slot = colliding_slot_identities
                 .iter()
                 .copied()
                 .find(|slot_identity| *slot_identity != shared_slot)
                 .unwrap_or(shared_slot);
-            let own_ability_icon = AbilityIconView::from((catalog, own_slot));
-            let shared_ability_icon = AbilityIconView::from((catalog, shared_slot));
-            let affected_unit_object_identity = affected_entry.unit_identity();
-            let affected_unit = UnitIconView::from((catalog, affected_unit_object_identity));
+            let own_ability_icon = AbilityIconView::from((editor_model, own_slot));
+            let shared_ability_icon = AbilityIconView::from((editor_model, shared_slot));
+            let affected_unit_object_identity = affected_entry.unit_identity;
+            let affected_unit = UnitIconView::from((editor_model, affected_unit_object_identity));
             let mut shared_carrier_unit_identities: Vec<ObjectIdentity> = Vec::with_capacity(
-                shared_entry.unit_identities().len(),
+                shared_entry.unit_identities.len(),
             );
-            for carrier_object in shared_entry.unit_identities() {
+            for carrier_object in &shared_entry.unit_identities {
                 let carrier_value = *carrier_object;
                 shared_carrier_unit_identities.push(carrier_value);
             }
-            let shared_carrier_count = shared_entry.unit_identities().len();
+            let shared_carrier_count = shared_entry.unit_identities.len();
             let shared_ability = RivalAbilityView {
                 ability: shared_ability_icon,
                 carrier_unit_identities: shared_carrier_unit_identities,
@@ -209,14 +205,14 @@ impl From<(&Catalog, &PositionGroup)> for IslandView {
             let own_slot_key = own_slot.text();
             let own_shared_entry_option = shared_map.get(own_slot_key).copied();
             let own_carrier_unit_identities: Vec<ObjectIdentity> = match own_shared_entry_option {
-                Some(entry) => entry.unit_identities().to_vec(),
+                Some(entry) => entry.unit_identities.to_vec(),
                 None => {
                     let affected_unit = affected_unit_object_identity;
                     vec![affected_unit]
                 }
             };
             let own_carrier_count = match own_shared_entry_option {
-                Some(entry) => entry.unit_identities().len(),
+                Some(entry) => entry.unit_identities.len(),
                 None => 1,
             };
             let own_ability = RivalAbilityView {
@@ -250,7 +246,7 @@ impl From<(&Catalog, &PositionGroup)> for IslandView {
         let collision_count = conflicts.len();
         let first_shared_text = shared_entries
             .first()
-            .map(|partner| partner.slot_identity().text())
+            .map(|partner| partner.slot_identity.text())
             .unwrap_or("");
         let key = format!("{key_column}:{key_row}:{first_shared_text}");
         Self {
@@ -285,24 +281,24 @@ struct AbilityResolution {
     name: String,
 }
 
-impl From<(&Catalog, SlotIdentity)> for AbilityResolution {
-    fn from((catalog, slot_identity): (&Catalog, SlotIdentity)) -> Self {
-        let icon = ResolvedIcon::from((catalog, slot_identity.object_identity()));
+impl From<(&EditorModel, SlotIdentity)> for AbilityResolution {
+    fn from((editor_model, slot_identity): (&EditorModel, SlotIdentity)) -> Self {
+        let icon = ResolvedIcon::from((editor_model, slot_identity.object_identity()));
         let icon_address = icon.icon_address().map(str::to_owned);
         let name = match icon.name() {
             Some(name) => name.to_owned(),
-            None => String::from(SlotName::from((catalog, slot_identity)).text()),
+            None => editor_model.resolve_slot_name(slot_identity),
         };
         Self { icon_address, name }
     }
 }
 
-impl From<(&Catalog, &CrossUnitCollisionReport)> for CollisionList<IslandView> {
-    fn from((catalog, report): (&Catalog, &CrossUnitCollisionReport)) -> Self {
-        let groups = report.position_groups();
+impl From<(&EditorModel, &CrossUnitReport)> for CollisionList<IslandView> {
+    fn from((editor_model, report): (&EditorModel, &CrossUnitReport)) -> Self {
+        let groups = &report.position_groups;
         let mut islands: Vec<IslandView> = Vec::with_capacity(groups.len());
         for group in groups {
-            let island = IslandView::from((catalog, group));
+            let island = IslandView::from((editor_model, group));
             islands.push(island);
         }
         islands.sort_by_key(|island| std::cmp::Reverse(island.collision_count));
@@ -366,17 +362,17 @@ struct HotkeyConflicts {
     conflicts: Vec<HotkeyConflictView>,
 }
 
-impl From<(&Catalog, &UnitCollisions)> for HotkeyConflicts {
-    fn from((catalog, entry): (&Catalog, &UnitCollisions)) -> Self {
-        let collisions = entry.hotkey_collisions().iter();
+impl From<(&EditorModel, &UnitConflict)> for HotkeyConflicts {
+    fn from((editor_model, entry): (&EditorModel, &UnitConflict)) -> Self {
+        let collisions = entry.hotkey_collisions.iter();
         let mut conflicts: Vec<HotkeyConflictView> = collisions
             .map(|collision| {
-                let slot_identities = collision.slot_identities().iter();
+                let slot_identities = collision.slot_identities.iter();
                 let abilities = slot_identities
-                    .map(|slot_identity| AbilityIconView::from((catalog, *slot_identity)));
+                    .map(|slot_identity| AbilityIconView::from((editor_model, *slot_identity)));
                 HotkeyConflictView {
-                    hotkey_label: collision.letter().to_string(),
-                    role_label: collision.grid_role().to_string(),
+                    hotkey_label: collision.letter.to_string(),
+                    role_label: collision.grid_role.to_string(),
                     abilities: abilities.collect(),
                 }
             })
@@ -386,20 +382,20 @@ impl From<(&Catalog, &UnitCollisions)> for HotkeyConflicts {
     }
 }
 
-impl From<(&Catalog, &UnitCollisionReport)> for CollisionList<HotkeyUnitView> {
-    fn from((catalog, report): (&Catalog, &UnitCollisionReport)) -> Self {
-        let entries = report.units();
+impl From<(&EditorModel, &UnitReport)> for CollisionList<HotkeyUnitView> {
+    fn from((editor_model, report): (&EditorModel, &UnitReport)) -> Self {
+        let entries = &report.conflicts;
         let mut units: Vec<HotkeyUnitView> = Vec::with_capacity(entries.len());
         for entry in entries {
-            let hotkey_conflicts = HotkeyConflicts::from((catalog, entry));
+            let hotkey_conflicts = HotkeyConflicts::from((editor_model, entry));
             let conflicts = hotkey_conflicts.conflicts;
             if conflicts.is_empty() {
                 continue;
             }
             let collision_count = conflicts.len();
-            let unit_object_identity = entry.unit_identity();
+            let unit_object_identity = entry.unit_identity;
             let unit_identity_value = unit_object_identity.text();
-            let unit = UnitIconView::from((catalog, unit_object_identity));
+            let unit = UnitIconView::from((editor_model, unit_object_identity));
             let key = unit_identity_value.to_owned();
             let unit_view = HotkeyUnitView {
                 key,
@@ -440,17 +436,17 @@ struct UnitPositionConflicts {
     conflicts: Vec<UnitPositionConflictView>,
 }
 
-impl From<(&Catalog, &UnitCollisions)> for UnitPositionConflicts {
-    fn from((catalog, entry): (&Catalog, &UnitCollisions)) -> Self {
-        let collisions = entry.position_collisions().iter();
+impl From<(&EditorModel, &UnitConflict)> for UnitPositionConflicts {
+    fn from((editor_model, entry): (&EditorModel, &UnitConflict)) -> Self {
+        let collisions = entry.position_collisions.iter();
         let mut conflicts: Vec<UnitPositionConflictView> = collisions
             .map(|collision| {
-                let slot_identities = collision.slot_identities().iter();
+                let slot_identities = collision.slot_identities.iter();
                 let abilities = slot_identities
-                    .map(|slot_identity| AbilityIconView::from((catalog, *slot_identity)));
+                    .map(|slot_identity| AbilityIconView::from((editor_model, *slot_identity)));
                 UnitPositionConflictView {
-                    coordinate: collision.coordinate(),
-                    role_label: collision.grid_role().to_string(),
+                    coordinate: collision.coordinate,
+                    role_label: collision.grid_role.to_string(),
                     abilities: abilities.collect(),
                 }
             })
@@ -460,20 +456,20 @@ impl From<(&Catalog, &UnitCollisions)> for UnitPositionConflicts {
     }
 }
 
-impl From<(&Catalog, &UnitCollisionReport)> for CollisionList<UnitPositionUnitView> {
-    fn from((catalog, report): (&Catalog, &UnitCollisionReport)) -> Self {
-        let entries = report.units();
+impl From<(&EditorModel, &UnitReport)> for CollisionList<UnitPositionUnitView> {
+    fn from((editor_model, report): (&EditorModel, &UnitReport)) -> Self {
+        let entries = &report.conflicts;
         let mut units: Vec<UnitPositionUnitView> = Vec::with_capacity(entries.len());
         for entry in entries {
-            let position_conflicts = UnitPositionConflicts::from((catalog, entry));
+            let position_conflicts = UnitPositionConflicts::from((editor_model, entry));
             let conflicts = position_conflicts.conflicts;
             if conflicts.is_empty() {
                 continue;
             }
             let collision_count = conflicts.len();
-            let unit_object_identity = entry.unit_identity();
+            let unit_object_identity = entry.unit_identity;
             let unit_identity_value = unit_object_identity.text();
-            let unit = UnitIconView::from((catalog, unit_object_identity));
+            let unit = UnitIconView::from((editor_model, unit_object_identity));
             let key = unit_identity_value.to_owned();
             let unit_view = UnitPositionUnitView {
                 key,
@@ -542,23 +538,17 @@ pub(super) fn use_collisions_page(props: &CollisionsPageModel) -> CollisionsPage
 
     let island_memo = use_memo(move || {
         let report = custom_keys_service.cross_unit_collisions();
-        CollisionList::<IslandView>::from((custom_keys_service.game_reference().catalog(), &report))
+        CollisionList::<IslandView>::from((&custom_keys_service.editor_model(), &report))
     });
     let hotkey_units_memo = use_memo(move || {
         let layout = *grid_layout.read();
         let report = custom_keys_service.unit_collisions(layout);
-        CollisionList::<HotkeyUnitView>::from((
-            custom_keys_service.game_reference().catalog(),
-            &report,
-        ))
+        CollisionList::<HotkeyUnitView>::from((&custom_keys_service.editor_model(), &report))
     });
     let unit_positions_memo = use_memo(move || {
         let layout = *grid_layout.read();
         let report = custom_keys_service.unit_collisions(layout);
-        CollisionList::<UnitPositionUnitView>::from((
-            custom_keys_service.game_reference().catalog(),
-            &report,
-        ))
+        CollisionList::<UnitPositionUnitView>::from((&custom_keys_service.editor_model(), &report))
     });
 
     let selected_island = selection.selected_island();
@@ -618,18 +608,17 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn an_ability_without_a_name_has_the_name_of_its_slot() {
-        let reference = identity_reference();
-        let catalog = reference.catalog();
-        let ability = catalog
-            .maybe_identity("Adef")
-            .expect("the catalog has the ability");
+        let editor_model = identity_reference();
+        let object_identity = ObjectIdentity::from("Adef");
         let slot_identity = SlotIdentity::Ability {
-            ability_identity: ability.into(),
+            ability_identity: object_identity.into(),
         };
 
-        let resolution = AbilityResolution::from((catalog, slot_identity));
+        let resolution = AbilityResolution::from((&editor_model, slot_identity));
 
-        let slot_name = SlotName::from((catalog, slot_identity));
-        assert_eq!(resolution.name, slot_name.text());
+        assert_eq!(
+            resolution.name,
+            editor_model.resolve_slot_name(slot_identity)
+        );
     }
 }

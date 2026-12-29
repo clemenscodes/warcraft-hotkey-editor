@@ -1,10 +1,10 @@
 use super::view::UnitCardView;
 use crate::components::app::components::shell::components::icons::IconAddress;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::unit::UnitKind;
 
 #[derive(Clone, PartialEq)]
 pub struct UnitCardModel {

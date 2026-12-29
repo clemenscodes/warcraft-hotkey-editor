@@ -4,7 +4,7 @@ version.workspace = true
 publish.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "The commands and queries of the hotkey editor over the aggregates of Warcraft III."
+description = "The commands and queries of the hotkey editor, and the ports to its keys and its game."
 
 [lints]
 workspace = true
@@ -13,21 +13,6 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core = { workspace = true }
-keybind_application = { workspace = true }
-keybind_core_collision = { workspace = true }
-keybind_core_command_card = { workspace = true }
-keybind_core_conflict = { workspace = true }
-keybind_core_custom_keys = { workspace = true }
-keybind_core_editor_history = { workspace = true }
-keybind_core_hotkey = { workspace = true }
-keybind_core_layout = { workspace = true }
-keybind_core_modification = { workspace = true }
-keybind_core_slot = { workspace = true }
-warcraft_core_catalog = { workspace = true }
-warcraft_core_grid = { workspace = true }
-warcraft_core_identity = { workspace = true }
-warcraft_core_key = { workspace = true }
-
-[dev-dependencies]
-warcraft_core_catalog = { workspace = true, features = ["fixture"] }
+domain_driven_design_application = { workspace = true }
+hotkey_editor_core_editor_history = { workspace = true }
+hotkey_editor_core_grid_layout = { workspace = true }

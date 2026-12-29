@@ -3,10 +3,10 @@ use crate::components::app::components::shell::components::header::components::t
     InventoryDragFollower, InventoryDragSource,
 };
 use dioxus::prelude::Signal;
-use warcraft_core_identity::ObjectIdentity;
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::identity::ObjectIdentity;
+use domain_driven_design_application::model::Model;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct InventoryFilledSlotModel {

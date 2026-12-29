@@ -1,4 +1,4 @@
-use warcraft_core_key::KeyCode;
+use hotkey_editor_application::key::KeyCode;
 
 pub(crate) struct BrowserKeyEvent<'frame> {
     key: &'frame str,

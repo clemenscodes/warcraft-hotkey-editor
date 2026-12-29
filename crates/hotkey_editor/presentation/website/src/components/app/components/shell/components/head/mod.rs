@@ -1,6 +1,4 @@
-use dioxus::prelude::{
-    Asset, AssetOptions, Element, asset, component, document, manganis, option_asset, rsx,
-};
+use dioxus::prelude::{Asset, Element, asset, component, document, manganis, option_asset, rsx};
 use tw_macro::assert_component;
 
 const OPEN_GRAPH_DESCRIPTION: &str = "Visual command-card editor for Warcraft III: Reforged. Drag keys, export CustomKeys.txt — runs entirely in your browser.";
@@ -8,7 +6,7 @@ const OPEN_GRAPH_IMAGE: &str = "https://clemenscodes.github.io/warcraft-hotkey-e
 const OPEN_GRAPH_ADDRESS: &str = "https://clemenscodes.github.io/warcraft-hotkey-editor/";
 const TAILWIND_STYLES: Option<Asset> = option_asset!(
     "/assets/tailwind.css",
-    AssetOptions::css().with_static_head(true)
+    manganis::AssetOptions::css().with_static_head(true)
 );
 const KEYBOARD_NAVIGATION_SCRIPT: Asset = asset!("/assets/keyboard-navigation.js");
 const FAVICON: Asset = asset!("/assets/favicon.svg");

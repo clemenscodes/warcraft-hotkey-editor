@@ -1,142 +1,152 @@
+use crate::services::editor::model::EditorModel;
 use dioxus::prelude::{ReadableExt, Signal};
-use domain_driven_design_core::command::Command;
-use domain_driven_design_core::dispatch::Dispatch;
-use domain_driven_design_core::repository::SynchronousRepository;
-use domain_driven_design_core::service::SynchronousService;
-use hotkey_editor_application::aggregate_service::AggregateService;
-use hotkey_editor_application::game_reference::GameReference;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_custom_keys::CustomKeysIdentity;
-use keybind_core_hotkey::HotkeyTarget;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_core_layout::GridLayout;
-use keybind_core_modification::normal_form::KeysImport;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_key::KeyCode;
-
-use hotkey_editor_application::custom_keys::command::binding_swap::BindingSwap;
-use hotkey_editor_application::custom_keys::command::conflict_resolution::ConflictResolution;
-use hotkey_editor_application::custom_keys::command::hotkey_assignment::HotkeyAssignment;
-use hotkey_editor_application::custom_keys::command::layout_adoption::LayoutAdoption;
-use hotkey_editor_application::custom_keys::command::slot_move::SlotMove;
-use hotkey_editor_application::custom_keys::command::system_hotkey_assignment::SystemHotkeyAssignment;
-use hotkey_editor_application::custom_keys::query::collision_summary::CollisionSummaryQuery;
-use hotkey_editor_application::custom_keys::query::cross_unit_collision::CrossUnitCollisionQuery;
-use hotkey_editor_application::custom_keys::query::resolution_preview::ResolutionPreviewQuery;
-use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingQuery;
-use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingView;
-use hotkey_editor_application::custom_keys::query::unit_collision::UnitCollisionQuery;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::query::{Query, SynchronousQueryHandler};
+use hotkey_editor_application::collision::CollisionSummary;
+use hotkey_editor_application::collision::cross_unit::CrossUnitReport;
+use hotkey_editor_application::collision::unit::UnitReport;
+use hotkey_editor_application::custom_keys::KeysText;
+use hotkey_editor_application::custom_keys::command::keys_import::BindingCount;
+use hotkey_editor_application::custom_keys::command::{
+    BindingSwap, ConflictResolution, HotkeyAssignment, KeysCommand, KeysImport, LayoutAdoption,
+    SlotMove, SystemHotkeyAssignment,
+};
+use hotkey_editor_application::custom_keys::model::{KeyChangeModel, KeyQueryModel};
+use hotkey_editor_application::custom_keys::query::slot_binding::SlotBinding;
+use hotkey_editor_application::custom_keys::query::{
+    CollisionSummaryQuery, CrossUnitCollisionQuery, ResolutionPreviewQuery, SlotBindingQuery,
+    TemplateGalleryQuery, TextQuery, UnitCollisionQuery,
+};
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::hotkey::{HotkeyTarget, HotkeyToken};
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::key::KeyCode;
+use hotkey_editor_application::resolution::ResolutionPlan;
+use hotkey_editor_application::template::TemplatePreview;
+use hotkey_editor_infrastructure_key_model_keybind::KeyModel;
 use hotkey_editor_infrastructure_repository_local_storage::custom_keys::CustomKeysRepository;
-use hotkey_editor_infrastructure_repository_local_storage::custom_keys::persistence::CustomKeysPersistence;
-use keybind_core_collision::CollisionSummary;
-use keybind_core_collision::cross_unit_report::CrossUnitCollisionReport;
-use keybind_core_collision::unit_report::UnitCollisionReport;
-use keybind_core_conflict::plan::CascadePlan;
 
 #[derive(Clone, Copy)]
 pub struct CustomKeysService {
-    keys: Signal<CustomKeys>,
-    game_reference: Signal<GameReference>,
-    aggregate_service: AggregateService<CustomKeysRepository>,
+    keys: Signal<KeysText>,
+    editor_model: Signal<EditorModel>,
 }
 
-impl From<(Signal<CustomKeys>, Signal<GameReference>)> for CustomKeysService {
-    fn from((keys, game_reference): (Signal<CustomKeys>, Signal<GameReference>)) -> Self {
-        let repository = CustomKeysRepository::from(keys);
-        let aggregate_service = AggregateService::from(repository);
-        Self {
-            keys,
-            game_reference,
-            aggregate_service,
-        }
+impl From<(Signal<KeysText>, Signal<EditorModel>)> for CustomKeysService {
+    fn from((keys, editor_model): (Signal<KeysText>, Signal<EditorModel>)) -> Self {
+        Self { keys, editor_model }
     }
 }
 
 impl CustomKeysService {
     fn dispatch<CommandType>(&self, command: CommandType) -> CommandType::Outcome
     where
-        CommandType: Command<CustomKeys> + Send + 'static,
-        CommandType::Outcome: Default + Send + 'static,
+        CommandType: KeysCommand,
+        KeyModel: KeyChangeModel<CommandType>,
     {
-        let identity = CustomKeysIdentity;
-        let dispatch = Dispatch::from((identity, command));
-        let dispatch_outcome = self.aggregate_service.try_dispatch_command(dispatch);
-        dispatch_outcome.unwrap_or_default()
+        let repository = CustomKeysRepository::from(self.keys);
+        let keys_editor = self.editor_model.peek().keys_editor(repository);
+        let Ok(outcome) = keys_editor.dispatch_command(command);
+        outcome
     }
 
-    pub fn adopt_grid_layout(&self, layout: GridLayout) -> usize {
-        let command = LayoutAdoption::from((self.game_reference(), layout));
-        self.dispatch(command)
+    fn answer_query<QueryType>(&self, keys_text: KeysText, query: QueryType) -> QueryType::Output
+    where
+        QueryType: Query,
+        KeyModel: KeyQueryModel<QueryType>,
+    {
+        let repository = CustomKeysRepository::from(self.keys);
+        let keys_editor = self.editor_model.peek().keys_editor(repository);
+        keys_editor.resolve_query(TextQuery { keys_text, query })
     }
 
-    pub fn override_hotkey(&self, target: HotkeyTarget, token: Option<HotkeyToken>) {
-        let command = HotkeyAssignment::from((self.game_reference(), target, token));
-        self.dispatch(command);
+    pub(crate) fn resolve_query<QueryType>(&self, query: QueryType) -> QueryType::Output
+    where
+        QueryType: Query,
+        KeyModel: KeyQueryModel<QueryType>,
+    {
+        let keys_text = self.keys.read().clone();
+        self.answer_query(keys_text, query)
     }
 
-    pub fn game_reference(&self) -> GameReference {
-        self.game_reference.read().clone()
+    pub(crate) fn peek_query<QueryType>(&self, query: QueryType) -> QueryType::Output
+    where
+        QueryType: Query,
+        KeyModel: KeyQueryModel<QueryType>,
+    {
+        let keys_text = self.keys.peek().clone();
+        self.answer_query(keys_text, query)
+    }
+
+    pub(crate) fn resolve_template_previews(
+        &self,
+        gallery_query: TemplateGalleryQuery,
+    ) -> Vec<TemplatePreview> {
+        self.answer_query(KeysText::default(), gallery_query)
+    }
+
+    pub(crate) fn resolve_normal_form(&self, keys_text: KeysText) -> KeysText {
+        self.editor_model.peek().resolve_normal_form(keys_text)
+    }
+
+    pub fn editor_model(&self) -> EditorModel {
+        self.editor_model.read().clone()
+    }
+
+    pub fn adopt_grid_layout(&self, grid_layout: GridLayout) -> usize {
+        self.dispatch(LayoutAdoption { grid_layout })
+    }
+
+    pub fn override_hotkey(&self, target: HotkeyTarget, hotkey_token: Option<HotkeyToken>) {
+        self.dispatch(HotkeyAssignment {
+            target,
+            hotkey_token,
+        });
     }
 
     pub fn move_slot(&self, slot_move: SlotMove) {
         self.dispatch(slot_move);
     }
 
-    pub fn set_system_hotkey(&self, section_identity: ObjectIdentity, code: KeyCode) {
-        let command = SystemHotkeyAssignment::from((section_identity, code));
-        self.dispatch(command);
+    pub fn set_system_hotkey(&self, section: ObjectIdentity, key_code: KeyCode) {
+        self.dispatch(SystemHotkeyAssignment { section, key_code });
     }
 
-    pub fn swap_system_bindings(
-        &self,
-        source_identity: ObjectIdentity,
-        target_identity: ObjectIdentity,
-    ) {
-        let command = BindingSwap::from((source_identity, target_identity));
-        self.dispatch(command);
+    pub fn swap_system_bindings(&self, source: ObjectIdentity, target: ObjectIdentity) {
+        self.dispatch(BindingSwap { source, target });
     }
 
-    pub fn resolve_conflicts(&self) -> CascadePlan {
-        let command = ConflictResolution::from(self.game_reference());
-        self.dispatch(command)
+    pub fn resolve_conflicts(&self) -> ResolutionPlan {
+        self.dispatch(ConflictResolution)
     }
 
-    pub fn slot_binding(&self, section_identity: ObjectIdentity) -> SlotBindingView {
-        let query = SlotBindingQuery::from(section_identity);
-        query.answer(&self.game_reference.read(), &self.keys.read())
+    pub fn slot_binding(&self, section: ObjectIdentity) -> SlotBinding {
+        let slot_binding = self.resolve_query(SlotBindingQuery { section });
+        slot_binding.expect("every section of the dialog has a hotkey")
     }
 
-    pub fn cross_unit_collisions(&self) -> CrossUnitCollisionReport {
-        let query = CrossUnitCollisionQuery;
-        query.answer(&self.game_reference.read(), &self.keys.read())
+    pub fn cross_unit_collisions(&self) -> CrossUnitReport {
+        self.resolve_query(CrossUnitCollisionQuery)
     }
 
-    pub fn unit_collisions(&self, layout: GridLayout) -> UnitCollisionReport {
-        let query = UnitCollisionQuery::from(layout);
-        query.answer(&self.game_reference.read(), &self.keys.read())
+    pub fn unit_collisions(&self, grid_layout: GridLayout) -> UnitReport {
+        self.resolve_query(UnitCollisionQuery { grid_layout })
     }
 
-    pub fn resolve_preview(&self) -> CascadePlan {
-        let query = ResolutionPreviewQuery;
-        query.answer(&self.game_reference.read(), &self.keys.read())
+    pub fn resolve_preview(&self) -> ResolutionPlan {
+        self.resolve_query(ResolutionPreviewQuery)
     }
 
-    pub fn collision_summary(&self, layout: GridLayout) -> CollisionSummary {
-        let query = CollisionSummaryQuery::from(layout);
-        query.answer(&self.game_reference.read(), &self.keys.read())
+    pub fn collision_summary(&self, grid_layout: GridLayout) -> CollisionSummary {
+        self.resolve_query(CollisionSummaryQuery { grid_layout })
     }
 
     pub fn exported_text(&self) -> String {
-        let _subscribe = self.keys.read();
-        let stored_text = CustomKeysPersistence::load();
-        stored_text.unwrap_or_default()
+        self.keys.read().to_string()
     }
 
-    pub fn adopt_overlay(&self, overlay_text: &str) -> KeysImport {
-        let keys_import = self.game_reference.peek().import_text(overlay_text);
-        let imported_keys = keys_import.custom_keys().clone();
-        let repository = self.aggregate_service.repository();
-        let Ok(()) = repository.try_save_aggregate(&imported_keys);
-        keys_import
+    pub fn adopt_overlay(&self, overlay_text: &str) -> BindingCount {
+        let text = String::from(overlay_text);
+        self.dispatch(KeysImport { text })
     }
 }

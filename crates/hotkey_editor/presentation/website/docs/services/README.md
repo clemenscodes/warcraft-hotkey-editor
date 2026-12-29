@@ -2,7 +2,10 @@
 
 A service is what the components share: a signal of the page with the operations on it, handed down
 through a context. The services of the hotkeys, the grid layout and the history dispatch the commands
-of the application through its `AggregateService` and answer its queries.
+of the application and answer its queries.
+
+`EditorModel` composes the two adapters that know the game, over a single catalog. It is the only module
+that names `warcraft-data`, and every other one speaks the types of `hotkey_editor_application`.
 
 - A command writes the storage and the signal, so a component only dispatches and never saves.
 - Before every change the history records a snapshot, so each change can be undone.

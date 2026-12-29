@@ -10,9 +10,9 @@ use components::orc_race_theme::OrcRaceTheme;
 use components::undead_race_theme::UndeadRaceTheme;
 use components::unit_list::UnitList;
 use dioxus::prelude::{Element, ReadableExt, component, dioxus_elements, rsx};
+use hotkey_editor_application::race::Race;
 use style::CLASS;
 use tw_macro::assert_component;
-use warcraft_core_race::Race;
 
 #[component]
 pub fn RaceTheme() -> Element {

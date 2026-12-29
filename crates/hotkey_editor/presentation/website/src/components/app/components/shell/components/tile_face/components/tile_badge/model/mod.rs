@@ -1,9 +1,9 @@
 use super::view::TileBadgeView;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
-use keybind_core_hotkey::HotkeyToken;
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use domain_driven_design_application::model::Model;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct TileBadgeModel {

@@ -3,8 +3,8 @@ use crate::components::app::components::shell::components::key_picker_board::Bro
 use crate::services::browser_page::document;
 use crate::services::rejection::report_rejection;
 use dioxus::prelude::{WritableExt, use_drop, use_effect, use_hook, use_signal};
+use hotkey_editor_application::key::KeyCode;
 use std::rc::Rc;
-use warcraft_core_key::KeyCode;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 

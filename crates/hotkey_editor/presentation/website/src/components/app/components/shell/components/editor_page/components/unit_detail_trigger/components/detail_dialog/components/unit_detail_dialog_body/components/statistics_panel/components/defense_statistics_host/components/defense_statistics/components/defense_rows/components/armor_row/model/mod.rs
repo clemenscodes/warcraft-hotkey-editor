@@ -1,8 +1,8 @@
 use super::view::ArmorRowView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_core_statistics::ArmorFigure as Armor;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::statistics::ArmorFigure as Armor;
 
 #[derive(Clone, PartialEq)]
 pub struct ArmorRowModel {

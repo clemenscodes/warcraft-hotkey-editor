@@ -1,13 +1,13 @@
-use warcraft_core_statistics::ArmorFigure;
+use hotkey_editor_application::statistics::ArmorFigure;
 use super::model::DefenseStatisticsModel;
 use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::components::detail_dialog::components::unit_detail_dialog_body::components::statistics_panel::statistic::icon::StatisticIcon;
 use dioxus::prelude::{Asset};
-use warcraft_core_combat::DefenseType;
-use warcraft_core_statistics::EffectiveHitPoints;
-use warcraft_core_statistics::Evasion;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::combat::DefenseType;
+use hotkey_editor_application::statistics::EffectiveHitPoints;
+use hotkey_editor_application::statistics::Evasion;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub(super) struct DefenseFigures {
     pub(super) icon_source: Asset,

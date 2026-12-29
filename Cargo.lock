@@ -9,6 +9,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "adler32furious"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc"
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -176,56 +182,28 @@ dependencies = [
 
 [[package]]
 name = "browser_application"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
- "browser_core_entry",
- "browser_core_file",
  "browser_core_focus_ring",
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_entry"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_exception"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_file"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
-dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "browser_infrastructure_downloader_blob"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "browser_application",
- "browser_core_exception",
- "browser_core_file",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "js-sys",
  "wasm-bindgen",
  "web-sys",
@@ -233,36 +211,33 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_entry_store_deflate"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "base64 0.23.1",
  "browser_application",
- "browser_core_entry",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "flate2",
 ]
 
 [[package]]
 name = "browser_infrastructure_entry_store_local_storage"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "browser_application",
- "browser_core_entry",
- "browser_core_exception",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "wasm-bindgen",
  "web-sys",
 ]
 
 [[package]]
 name = "browser_infrastructure_file_picker_input_element"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "browser_application",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -558,9 +533,9 @@ dependencies = [
 
 [[package]]
 name = "crc32fast"
-version = "1.5.2"
+version = "1.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01a7799fd6b852db0e61728dde9a204c423b44d689dbd432522543614b490e78"
+checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
 dependencies = [
  "cfg-if",
 ]
@@ -1193,9 +1168,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "domain_driven_design_core"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/ddd#41c0aa2c884363eff33aede405b8322a3dd67767"
+name = "domain_driven_design_application"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/ddd#1a4b6417288a24ff3619f5c4e35027a26b27c392"
 
 [[package]]
 name = "dunce"
@@ -1271,12 +1246,13 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 
 [[package]]
 name = "flate2"
-version = "1.1.11"
+version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
+checksum = "975a0ab832310b6b56696e262b2e54af2f39ef6bdf51a5b82a2f559d5e3986c7"
 dependencies = [
  "crc32fast",
  "miniz_oxide",
+ "sirocco",
  "zlib-rs",
 ]
 
@@ -1297,18 +1273,20 @@ dependencies = [
 
 [[package]]
 name = "frame_infrastructure_container_dioxus"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
  "browser_application",
  "dioxus",
+ "dioxus-core",
  "dioxus-primitives",
+ "dioxus-signals",
 ]
 
 [[package]]
 name = "frame_infrastructure_region_dioxus"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -1564,21 +1542,46 @@ dependencies = [
 name = "hotkey_editor_application"
 version = "0.0.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "hotkey_editor_core_editor_history",
+ "hotkey_editor_core_grid_layout",
+]
+
+[[package]]
+name = "hotkey_editor_core_editor_history"
+version = "0.0.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "hotkey_editor_core_grid_layout"
+version = "0.0.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "hotkey_editor_infrastructure_game_model_warcraft"
+version = "0.0.0"
+dependencies = [
+ "domain_driven_design_application",
+ "hotkey_editor_application",
+ "warcraft_application",
+ "warcraft_infrastructure_catalog_source_json",
+]
+
+[[package]]
+name = "hotkey_editor_infrastructure_key_model_keybind"
+version = "0.0.0"
+dependencies = [
+ "domain_driven_design_application",
+ "hotkey_editor_application",
  "keybind_application",
- "keybind_core_collision",
- "keybind_core_command_card",
- "keybind_core_conflict",
- "keybind_core_custom_keys",
- "keybind_core_editor_history",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_modification",
- "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_key",
+ "keybind_infrastructure_game_source_warcraft",
+ "keybind_infrastructure_template_catalog_memory",
+ "warcraft_application",
+ "warcraft_infrastructure_catalog_source_json",
 ]
 
 [[package]]
@@ -1589,15 +1592,9 @@ dependencies = [
  "browser_infrastructure_entry_store_deflate",
  "browser_infrastructure_entry_store_local_storage",
  "dioxus",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "gloo-timers 0.4.0",
  "hotkey_editor_application",
- "keybind_core_custom_keys",
- "keybind_core_editor_history",
- "keybind_core_layout",
- "warcraft_core_catalog",
- "warcraft_core_identity",
- "warcraft_core_key",
  "wasm-bindgen-futures",
  "wasm-bindgen-test",
 ]
@@ -1616,40 +1613,22 @@ dependencies = [
  "dioxus-primitives",
  "dioxus-router",
  "dioxus-signals",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "frame_infrastructure_container_dioxus",
  "frame_infrastructure_region_dioxus",
  "gloo-timers 0.4.0",
  "hotkey_editor_application",
+ "hotkey_editor_infrastructure_game_model_warcraft",
+ "hotkey_editor_infrastructure_key_model_keybind",
  "hotkey_editor_infrastructure_repository_local_storage",
  "js-sys",
  "keybind_application",
- "keybind_core_collision",
- "keybind_core_command_card",
- "keybind_core_conflict",
- "keybind_core_custom_keys",
- "keybind_core_editor_history",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_modification",
- "keybind_core_slot",
+ "keybind_infrastructure_game_source_warcraft",
  "keybind_infrastructure_template_catalog_memory",
  "toast_application",
  "toast_infrastructure_queue_store_dioxus",
  "tw_macro",
  "warcraft_application",
- "warcraft_core_catalog",
- "warcraft_core_combat",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_race",
- "warcraft_core_statistics",
- "warcraft_core_text",
- "warcraft_core_unit",
- "warcraft_core_version",
  "warcraft_infrastructure_catalog_source_json",
  "wasm-bindgen",
  "wasm-bindgen-test",
@@ -1967,180 +1946,280 @@ dependencies = [
 
 [[package]]
 name = "keybind_application"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_ability",
  "keybind_core_binding",
+ "keybind_core_catalog",
+ "keybind_core_collision",
  "keybind_core_command_card",
+ "keybind_core_conflict",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
  "keybind_core_layout",
  "keybind_core_modification",
+ "keybind_core_object",
  "keybind_core_slot",
- "warcraft_application",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_text",
+ "keybind_core_system_hotkey",
+ "keybind_core_text",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_ability"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_identity",
 ]
 
 [[package]]
 name = "keybind_core_binding"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_grid",
  "keybind_core_hotkey",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
+ "keybind_core_identity",
+ "keybind_core_system_hotkey",
+]
+
+[[package]]
+name = "keybind_core_catalog"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_identity",
+ "keybind_core_object",
+ "keybind_core_system_hotkey",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
 ]
 
 [[package]]
 name = "keybind_core_collision"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_catalog",
  "keybind_core_command_card",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
  "keybind_core_layout",
+ "keybind_core_object",
  "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
 ]
 
 [[package]]
 name = "keybind_core_command_card"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_ability",
  "keybind_core_binding",
+ "keybind_core_catalog",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_object",
  "keybind_core_slot",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_object",
- "warcraft_core_text",
- "warcraft_core_unit",
+ "keybind_core_text",
+ "keybind_core_unit",
 ]
 
 [[package]]
 name = "keybind_core_conflict"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_catalog",
  "keybind_core_command_card",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
+ "keybind_core_identity",
  "keybind_core_layout",
  "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_unit",
+ "keybind_core_unit",
 ]
 
 [[package]]
 name = "keybind_core_custom_keys"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "keybind_core_binding",
+ "keybind_core_catalog",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
  "keybind_core_layout",
+ "keybind_core_object",
  "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
 ]
 
 [[package]]
-name = "keybind_core_editor_history"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+name = "keybind_core_grid"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "keybind_core_hotkey"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
- "warcraft_core_key",
+ "domain_driven_design_application",
+ "keybind_core_identity",
+ "keybind_core_key",
+]
+
+[[package]]
+name = "keybind_core_identity"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_key"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "keybind_core_layout"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
- "warcraft_core_grid",
- "warcraft_core_key",
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_key",
 ]
 
 [[package]]
 name = "keybind_core_modification"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_ability",
  "keybind_core_binding",
+ "keybind_core_catalog",
  "keybind_core_command_card",
  "keybind_core_conflict",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
  "keybind_core_layout",
+ "keybind_core_object",
  "keybind_core_slot",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
+ "keybind_core_system_hotkey",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_object"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_grid",
+ "keybind_core_identity",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
 ]
 
 [[package]]
 name = "keybind_core_slot"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_grid",
  "keybind_core_hotkey",
- "warcraft_core_grid",
- "warcraft_core_identity",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_system_hotkey"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_text"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_unit"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_upgrade"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_infrastructure_game_source_warcraft"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_application",
+ "warcraft_application",
 ]
 
 [[package]]
 name = "keybind_infrastructure_template_catalog_memory"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "keybind_application",
 ]
 
@@ -3183,6 +3262,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
 
 [[package]]
+name = "sirocco"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe0bb60b4d32f2b470fe03345e9595395ea33f6ae1e41d2b2d83a8d7efe03fab"
+dependencies = [
+ "adler32furious",
+ "crc32fast",
+]
+
+[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3430,40 +3519,39 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "toast_application"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_core_announcement",
  "toast_core_queue",
 ]
 
 [[package]]
 name = "toast_core_announcement"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "toast_core_queue"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_core_announcement",
 ]
 
 [[package]]
 name = "toast_infrastructure_queue_store_dioxus"
-version = "0.6.1"
-source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.6.1#4b9d27ae0eb63bf4e420d8fad837f06ee44a8b37"
+version = "0.7.1"
+source = "git+https://github.com/clemenscodes/dioxus-kit?tag=v0.7.1#162bb09ab4a7096269aa75bb1829beeb34ce5b2f"
 dependencies = [
  "dioxus",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_application",
- "toast_core_queue",
 ]
 
 [[package]]
@@ -3680,11 +3768,11 @@ dependencies = [
 
 [[package]]
 name = "tw_macro"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/tw-macro?tag=v0.4.0#2e404171ad8e95a263513f8ab8ab0924f65f5b3e"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/tw-macro?tag=v0.5.1#41f873d0470265902faf7c77ac2bfdd7da3ab749"
 dependencies = [
  "dioxus-core",
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
@@ -3784,28 +3872,30 @@ dependencies = [
 
 [[package]]
 name = "warcraft_application"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
+ "warcraft_core_balance",
  "warcraft_core_catalog",
  "warcraft_core_combat",
- "warcraft_core_command",
  "warcraft_core_grid",
  "warcraft_core_identity",
  "warcraft_core_object",
+ "warcraft_core_quantity",
  "warcraft_core_race",
  "warcraft_core_statistics",
  "warcraft_core_unit",
+ "warcraft_core_upgrade",
 ]
 
 [[package]]
 name = "warcraft_core_ability"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_grid",
  "warcraft_core_identity",
  "warcraft_core_quantity",
@@ -3813,28 +3903,24 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_balance"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_combat",
  "warcraft_core_quantity",
 ]
 
 [[package]]
 name = "warcraft_core_catalog"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
  "warcraft_core_balance",
- "warcraft_core_combat",
- "warcraft_core_command",
  "warcraft_core_grid",
- "warcraft_core_hotkey",
  "warcraft_core_identity",
- "warcraft_core_item",
  "warcraft_core_object",
  "warcraft_core_quantity",
  "warcraft_core_race",
@@ -3844,75 +3930,37 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_combat"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_command"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_grid",
- "warcraft_core_identity",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_grid"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_hotkey"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_identity"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_item"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
-]
-
-[[package]]
-name = "warcraft_core_key"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_object"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
- "warcraft_core_command",
  "warcraft_core_grid",
  "warcraft_core_identity",
- "warcraft_core_item",
  "warcraft_core_race",
  "warcraft_core_unit",
  "warcraft_core_upgrade",
@@ -3920,26 +3968,26 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_quantity"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_race"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_statistics"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_balance",
  "warcraft_core_combat",
  "warcraft_core_quantity",
@@ -3947,19 +3995,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "warcraft_core_text"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
 name = "warcraft_core_unit"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_combat",
  "warcraft_core_identity",
  "warcraft_core_quantity",
@@ -3967,45 +4007,22 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_upgrade"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_identity",
-]
-
-[[package]]
-name = "warcraft_core_version"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
-dependencies = [
- "domain_driven_design_core",
- "serde",
 ]
 
 [[package]]
 name = "warcraft_infrastructure_catalog_source_json"
-version = "0.12.0"
-source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.12.0#99be46cd32739478f07aa21aee3660c96530c7c1"
+version = "0.14.2"
+source = "git+https://github.com/clemenscodes/warcraft-data?tag=v0.14.2#5780390dc659f333635c3c0d52a03890e8d8ca13"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "serde",
  "serde_json",
  "warcraft_application",
- "warcraft_core_ability",
- "warcraft_core_balance",
- "warcraft_core_catalog",
- "warcraft_core_combat",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_item",
- "warcraft_core_object",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
 ]
 
 [[package]]

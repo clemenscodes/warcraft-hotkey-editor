@@ -15,6 +15,11 @@ tasks:
       - '/nix/flake/overlays/**/*'
       - '/nix/flake/devShells/warcraft_hotkey_editor/**/*'
       - '/nix/flake/packages/**/*'
+  browser_environment:
+    toolchain: 'system'
+    command: 'noop'
+    inputs:
+      - '/nix/lib/browser_test/**/*'
   cargo_setting:
     toolchain: 'system'
     command: 'noop'

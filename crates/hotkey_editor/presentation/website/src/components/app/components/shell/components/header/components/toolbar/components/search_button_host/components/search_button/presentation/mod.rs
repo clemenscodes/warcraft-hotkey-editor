@@ -2,9 +2,9 @@ use super::data::ACCESSIBLE_LABEL;
 use super::model::SearchButtonModel;
 use crate::components::app::components::shell::components::icons::ICON_SEARCH;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 pub struct SearchButtonPresentation {
     pub(super) icon: &'static str,

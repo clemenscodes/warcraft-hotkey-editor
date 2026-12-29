@@ -1,6 +1,6 @@
 use super::data::{HELP_CONTENT, HelpContent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
 
 pub(super) struct HelpGuidePresentation {
     pub(super) content: HelpContent,

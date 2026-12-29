@@ -1,18 +1,18 @@
-use warcraft_core_combat::AttackType;
-use warcraft_core_combat::DefenseType;
-use warcraft_core_statistics::ArmorFigure;
-use warcraft_core_statistics::AttackRange;
-use warcraft_core_statistics::AttackSpeed;
-use warcraft_core_statistics::AttributeStatistic;
-use warcraft_core_statistics::DamageRange;
-use warcraft_core_statistics::DamageRate;
-use warcraft_core_statistics::EffectiveHitPoints;
-use warcraft_core_statistics::Evasion;
-use warcraft_core_statistics::Gain;
-use warcraft_core_statistics::HitPointRegeneration;
-use warcraft_core_statistics::HitPoints;
-use warcraft_core_statistics::Mana;
-use warcraft_core_statistics::ManaRegeneration;
+use hotkey_editor_application::combat::AttackType;
+use hotkey_editor_application::combat::DefenseType;
+use hotkey_editor_application::statistics::ArmorFigure;
+use hotkey_editor_application::statistics::EffectiveHitPoints;
+use hotkey_editor_application::statistics::Evasion;
+use hotkey_editor_application::statistics::Gain;
+use hotkey_editor_application::statistics::HitPoints;
+use hotkey_editor_application::statistics::Mana;
+use hotkey_editor_application::statistics::attack::AttackRange;
+use hotkey_editor_application::statistics::attack::AttackSpeed;
+use hotkey_editor_application::statistics::damage::DamageRange;
+use hotkey_editor_application::statistics::damage::DamageRate;
+use hotkey_editor_application::statistics::hero::AttributeStatistic;
+use hotkey_editor_application::statistics::regeneration::HitPointRegeneration;
+use hotkey_editor_application::statistics::regeneration::ManaRegeneration;
 
 pub trait StatisticFigure: Copy + PartialEq + 'static {
     fn compose_figure_text(&self) -> String;

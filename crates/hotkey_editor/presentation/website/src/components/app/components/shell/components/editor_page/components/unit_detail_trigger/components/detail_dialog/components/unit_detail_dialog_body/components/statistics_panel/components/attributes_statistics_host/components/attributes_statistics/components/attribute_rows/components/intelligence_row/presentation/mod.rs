@@ -1,10 +1,10 @@
 use super::model::IntelligenceRowModel;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_statistics::AttributeStatistic;
-use warcraft_core_statistics::Gain;
-use warcraft_core_unit::PrimaryAttribute;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::statistics::Gain;
+use hotkey_editor_application::statistics::hero::AttributeStatistic;
+use hotkey_editor_application::statistics::hero::PrimaryAttribute;
 
 pub(super) struct IntelligenceRowPresentation {
     pub(super) statistic: AttributeStatistic,

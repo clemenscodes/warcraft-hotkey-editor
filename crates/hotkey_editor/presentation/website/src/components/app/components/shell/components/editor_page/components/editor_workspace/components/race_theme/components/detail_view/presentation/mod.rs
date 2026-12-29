@@ -1,56 +1,53 @@
 use super::model::UnitDetailInputs;
 use super::state::{DetailViewModel, DetailViewView};
 use crate::components::app::components::shell::components::icons::IconAddress;
-use crate::services::custom_keys::context::use_loaded_keys;
-use crate::services::editor_state::context::use_editor_state;
-use crate::services::editor_state::resolve_slots;
-use crate::services::game_reference::use_game_reference;
+use crate::services::custom_keys::context::use_custom_keys_service;
+use crate::services::editor::model::EditorModel;
+use crate::services::editor::model::use_editor_model;
+use crate::services::editor::state::context::use_editor_state;
+use crate::services::editor::state::resolve_slots;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{ReadableExt, Signal, WritableExt, use_effect, use_memo};
-use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetQuery;
-use keybind_core_command_card::GridRole;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_application::unit::UnitView;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::HeroAttributes;
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use hotkey_editor_application::command_card::GridRole;
+use hotkey_editor_application::custom_keys::query::OverrideTargetQuery;
+use hotkey_editor_application::game::query::unit::UnitGridsQuery;
+use hotkey_editor_application::game::query::unit::UnitProfileQuery;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct UnitCommandGridSlots {
     pub(super) unit_identity: ObjectIdentity,
-    pub(super) command_card_slots: Rc<[SlotIdentity]>,
-    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) command_card_slots: Arc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Arc<[SlotIdentity]>>,
 }
 
 #[derive(Clone, PartialEq)]
 pub(super) struct ResolvedUnit {
     pub(super) unit_name: String,
     pub(super) portrait_address: Option<String>,
-    pub(super) hero_attributes: Option<HeroAttributes>,
+    pub(super) has_hero_attributes: bool,
 }
 
-impl TryFrom<(&Catalog, ObjectIdentity)> for ResolvedUnit {
+impl TryFrom<(&EditorModel, ObjectIdentity)> for ResolvedUnit {
     type Error = &'static str;
 
-    fn try_from((catalog, unit_identity): (&Catalog, ObjectIdentity)) -> Result<Self, Self::Error> {
-        let unit_object = catalog.maybe_object(unit_identity);
-        let definition = unit_object.and_then(|object| object.definition().maybe_unit());
-        let (unit_object, definition) = unit_object
-            .zip(definition)
-            .ok_or("Selected object is not a unit.")?;
-        let unit_view = UnitView::from((unit_object, definition));
-        let unit_name = unit_view.maybe_name().unwrap_or("(unnamed)").to_owned();
-        let portrait_address = unit_view
-            .maybe_icon()
-            .map(|icon| IconAddress::parse_database_path(icon).to_string());
-        let hero_attributes = definition.maybe_hero_attributes();
+    fn try_from(
+        (editor_model, unit_identity): (&EditorModel, ObjectIdentity),
+    ) -> Result<Self, Self::Error> {
+        let unit_query = UnitProfileQuery { unit_identity };
+        let unit_profile = editor_model.game_guide().resolve_query(unit_query);
+        let unit_profile = unit_profile.ok_or("Selected object is not a unit.")?;
+        let icon = unit_profile.icon.as_ref();
+        let portrait_address = icon.map(|icon| IconAddress::parse_icon_path(icon).to_string());
         Ok(Self {
-            unit_name,
+            unit_name: unit_profile.name,
             portrait_address,
-            hero_attributes,
+            has_hero_attributes: unit_profile.has_hero_attributes,
         })
     }
 }
@@ -64,27 +61,25 @@ fn use_hero_level_reset(selected_unit_identity: Signal<Option<ObjectIdentity>>) 
 }
 
 pub(super) fn use_unit_detail_panel() -> DetailViewView {
-    let game_reference = use_game_reference();
+    let editor_model = use_editor_model();
     let navigation = use_view_navigation();
     let selected_unit_identity = navigation.selected_unit_identity();
     let editor = use_editor_state();
     let selected_slot = editor.selected_slot();
     let selected_unit = editor.selected_unit();
-    let loaded_keys = use_loaded_keys();
+    let custom_keys_service = use_custom_keys_service();
     use_hero_level_reset(selected_unit_identity);
     let slot_data_memo = use_memo(move || {
         let unit_identity_option = *selected_unit_identity.read();
         let unit_identity = unit_identity_option.unwrap_or_default();
-        game_reference.read().resolve_unit_grids(unit_identity)
+        let key_guide = editor_model.read().key_guide();
+        key_guide.resolve_query(UnitGridsQuery { unit_identity })
     });
     let unit_identity_option = *selected_unit_identity.read();
     let Some(unit_identity) = unit_identity_option else {
         return DetailViewView::Vacancy("Select a unit to view its command card.");
     };
-    let resolved_unit = match ResolvedUnit::try_from((
-        game_reference.read().catalog(),
-        unit_identity,
-    )) {
+    let resolved_unit = match ResolvedUnit::try_from((&*editor_model.read(), unit_identity)) {
         Ok(icon) => icon,
         Err(message) => return DetailViewView::Vacancy(message),
     };
@@ -100,10 +95,11 @@ pub(super) fn use_unit_detail_panel() -> DetailViewView {
         None
     };
     let grid_role = editor.selected_grid_role();
-    let keys_guard = loaded_keys.read();
-    let override_query = OverrideTargetQuery::from((unit_identity, inspector_slot, grid_role));
-    let override_target = override_query.answer(&game_reference.read(), &keys_guard);
-    drop(keys_guard);
+    let override_target = custom_keys_service.resolve_query(OverrideTargetQuery {
+        unit_identity,
+        selected_slot: inspector_slot,
+        grid_role,
+    });
     let inputs = UnitDetailInputs {
         unit_identity,
         resolved_unit,

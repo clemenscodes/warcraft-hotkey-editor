@@ -3,6 +3,7 @@ use crate::components::app::components::shell::components::breadcrumbs::Breadcru
 use crate::components::app::components::shell::components::icons::ResolvedIcon;
 use crate::services::announcer::context::use_announcer;
 use crate::services::custom_keys::context::use_custom_keys_service;
+use crate::services::editor::model::EditorModel;
 use crate::services::navigation::app_view::AppView;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
@@ -12,19 +13,17 @@ use dioxus::prelude::{
     EventHandler, MouseEvent, ReadableExt, WritableExt, spawn, use_effect, use_memo, use_reactive,
     use_signal,
 };
-use domain_driven_design_core::command::SynchronousCommandHandler;
+use domain_driven_design_application::command::SynchronousCommandHandler;
 use gloo_timers::future::TimeoutFuture;
-use keybind_core_command_card::SlotName;
-use keybind_core_conflict::plan::CascadePlan;
-use keybind_core_conflict::plan::MoveReason;
-use keybind_core_slot::SlotIdentity;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::resolution::MoveReason;
+use hotkey_editor_application::resolution::ResolutionPlan;
+use hotkey_editor_application::slot::SlotIdentity;
 use std::collections::{HashMap, HashSet};
 use toast_application::announcement::Announcement;
 use toast_application::announcement::lifetime::Lifetime;
 use toast_application::announcement::status::Status;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct AbilityDisplay {
@@ -33,13 +32,13 @@ pub struct AbilityDisplay {
     icon_address: Option<String>,
 }
 
-impl From<(&Catalog, SlotIdentity)> for AbilityDisplay {
-    fn from((catalog, slot_identity): (&Catalog, SlotIdentity)) -> Self {
+impl From<(&EditorModel, SlotIdentity)> for AbilityDisplay {
+    fn from((editor_model, slot_identity): (&EditorModel, SlotIdentity)) -> Self {
         let object_identity = slot_identity.object_identity();
-        let icon = ResolvedIcon::from((catalog, object_identity));
+        let icon = ResolvedIcon::from((editor_model, object_identity));
         let icon_address = icon.icon_address().map(str::to_owned);
         let name = icon.name().map_or_else(
-            || SlotName::from((catalog, slot_identity)).to_string(),
+            || editor_model.resolve_slot_name(slot_identity),
             str::to_owned,
         );
         Self {
@@ -122,12 +121,12 @@ pub struct ReasonParts {
     category: MoveCategory,
 }
 
-impl From<(&Catalog, &MoveReason)> for ReasonParts {
-    fn from((catalog, reason): (&Catalog, &MoveReason)) -> Self {
+impl From<(&EditorModel, &MoveReason)> for ReasonParts {
+    fn from((editor_model, reason): (&EditorModel, &MoveReason)) -> Self {
         match reason {
             MoveReason::Fight { anchor, carriers } => {
-                let anchor = AbilityDisplay::from((catalog, *anchor));
-                let carrier_unit_identities: Vec<ObjectIdentity> = carriers.identities().to_vec();
+                let anchor = AbilityDisplay::from((editor_model, *anchor));
+                let carrier_unit_identities: Vec<ObjectIdentity> = carriers.clone();
                 let anchor_carrier_count = carrier_unit_identities.len();
                 Self {
                     label: "Fight",
@@ -139,7 +138,7 @@ impl From<(&Catalog, &MoveReason)> for ReasonParts {
                 }
             }
             MoveReason::Swap { counterpart } => {
-                let partner = AbilityDisplay::from((catalog, *counterpart));
+                let partner = AbilityDisplay::from((editor_model, *counterpart));
                 Self {
                     label: "Swap",
                     partner_ability: Some(partner),
@@ -217,45 +216,35 @@ impl PlanView {
         total
     }
 
-    pub fn compose(catalog: &Catalog, plan: &CascadePlan) -> Self {
-        let plan_moves = plan.moves();
+    pub fn compose(editor_model: &EditorModel, plan: &ResolutionPlan) -> Self {
+        let plan_moves = &plan.moves;
         let mut slot_moves = HashMap::new();
         for planned_move in plan_moves {
-            let slot_key = planned_move
-                .node_identity()
-                .slot_identity()
-                .object_identity();
+            let slot_key = planned_move.slot_identity.object_identity();
             slot_moves.insert(slot_key, planned_move);
         }
         let mut consumed_swap_slots: HashSet<ObjectIdentity> = HashSet::new();
-        let mut moves: Vec<MoveView> = Vec::with_capacity(plan.moves().len());
+        let mut moves: Vec<MoveView> = Vec::with_capacity(plan.moves.len());
         for planned_move in plan_moves {
-            let mover_slot_key = planned_move
-                .node_identity()
-                .slot_identity()
-                .object_identity();
+            let mover_slot_key = planned_move.slot_identity.object_identity();
             if consumed_swap_slots.contains(&mover_slot_key) {
                 continue;
             }
-            let mover = AbilityDisplay::from((
-                catalog,
-                planned_move.node_identity().slot_identity(),
-            ));
-            let mover_carrier_count = planned_move.carriers().count();
-            let carrier_objects = planned_move.carriers().identities();
-            let mover_carrier_unit_identities: Vec<ObjectIdentity> = carrier_objects.to_vec();
+            let mover = AbilityDisplay::from((editor_model, planned_move.slot_identity));
+            let mover_carrier_count = planned_move.carriers.len();
+            let mover_carrier_unit_identities = planned_move.carriers.clone();
             let mover_unit_identity = mover_carrier_unit_identities.first().copied();
-            let origin_coordinate = planned_move.source();
-            let target_coordinate = planned_move.target();
-            let mut reason = ReasonParts::from((catalog, planned_move.reason()));
-            if let MoveReason::Swap { counterpart } = planned_move.reason() {
+            let origin_coordinate = planned_move.source;
+            let target_coordinate = planned_move.target;
+            let mut reason = ReasonParts::from((editor_model, &planned_move.reason));
+            if let MoveReason::Swap { counterpart } = &planned_move.reason {
                 let partner_key = counterpart.object_identity();
                 consumed_swap_slots.insert(partner_key);
                 let partner_move = slot_moves.get(&partner_key);
-                let partner_carriers = partner_move.map(|partner_move| partner_move.carriers());
-                reason.carrier_count = partner_carriers.map(|carriers| carriers.count());
-                let partner_units = partner_carriers.map(|carriers| carriers.identities().to_vec());
-                reason.carrier_unit_identities = partner_units.unwrap_or_default();
+                let partner_carriers = partner_move
+                    .map(|partner_move| partner_move.carriers.clone());
+                reason.carrier_count = partner_carriers.as_ref().map(Vec::len);
+                reason.carrier_unit_identities = partner_carriers.unwrap_or_default();
             }
             let move_view = MoveView {
                 mover,
@@ -268,16 +257,12 @@ impl PlanView {
             };
             moves.push(move_view);
         }
-        let mut obstacles: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_slots().len());
-        for stuck_state in plan.unresolved_slots() {
-            let ability = AbilityDisplay::from((
-                catalog,
-                stuck_state.node_identity().slot_identity(),
-            ));
-            let position = stuck_state.coordinate();
-            let carrier_count = stuck_state.carriers().count();
-            let carrier_objects = stuck_state.carriers().identities();
-            let carrier_unit_identities: Vec<ObjectIdentity> = carrier_objects.to_vec();
+        let mut obstacles: Vec<UnresolvedView> = Vec::with_capacity(plan.unresolved_slots.len());
+        for stuck_state in &plan.unresolved_slots {
+            let ability = AbilityDisplay::from((editor_model, stuck_state.slot_identity));
+            let position = stuck_state.coordinate;
+            let carrier_count = stuck_state.carriers.len();
+            let carrier_unit_identities = stuck_state.carriers.clone();
             let unresolved_view = UnresolvedView {
                 ability,
                 carrier_count,
@@ -421,7 +406,7 @@ impl From<ActivePlanInputs<'_>> for ActivePlanView {
             let breadcrumb = Breadcrumb {
                 label,
                 count,
-                activity: activity,
+                activity,
                 click_handler,
             };
             breadcrumb_list.push(breadcrumb);
@@ -567,8 +552,8 @@ fn use_plan_adoption() -> PlanAdoption {
         spawn(async move {
             TimeoutFuture::new(0).await;
             let plan = custom_keys_service.resolve_conflicts();
-            let move_count = plan.moves().len();
-            let unresolved_count = plan.unresolved_slots().len();
+            let move_count = plan.moves.len();
+            let unresolved_count = plan.unresolved_slots.len();
             adoption_signal.set(false);
             let summary = if unresolved_count == 0 {
                 format!("Moved {move_count} ability slot(s). No remaining conflicts.")
@@ -602,7 +587,7 @@ pub(super) fn use_resolve_page(props: &ResolvePageModel) -> ResolvePagePresentat
     use_route_reconcile(entry, view_navigation, resolve_selection);
     let plan_memo = use_memo(move || {
         let plan = custom_keys_service.resolve_preview();
-        PlanView::compose(custom_keys_service.game_reference().catalog(), &plan)
+        PlanView::compose(&custom_keys_service.editor_model(), &plan)
     });
     let plan_adoption = use_plan_adoption();
     let plan = plan_memo();
@@ -648,18 +633,14 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn an_ability_without_a_name_has_the_name_of_its_slot() {
-        let reference = identity_reference();
-        let catalog = reference.catalog();
-        let ability = catalog
-            .maybe_identity("Adef")
-            .expect("the catalog has the ability");
+        let editor_model = identity_reference();
+        let object_identity = ObjectIdentity::from("Adef");
         let slot_identity = SlotIdentity::Ability {
-            ability_identity: ability.into(),
+            ability_identity: object_identity.into(),
         };
 
-        let display = AbilityDisplay::from((catalog, slot_identity));
+        let display = AbilityDisplay::from((&editor_model, slot_identity));
 
-        let slot_name = SlotName::from((catalog, slot_identity));
-        assert_eq!(display.name, slot_name.text());
+        assert_eq!(display.name, editor_model.resolve_slot_name(slot_identity));
     }
 }

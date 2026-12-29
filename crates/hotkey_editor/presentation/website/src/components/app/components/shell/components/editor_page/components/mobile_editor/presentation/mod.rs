@@ -3,8 +3,8 @@ use crate::components::app::components::shell::components::scroll_intent::Footer
 use crate::components::app::components::shell::components::snap_pager::{
     PagerAnchor, PagerCallbacks, PagerEdge, PagerWindow, RosterSlot, SnapPager,
 };
-use crate::services::editor_state::context::use_editor_state;
-use crate::services::game_reference::use_game_reference;
+use crate::services::editor::model::use_editor_model;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::unit_catalog::context::use_unit_catalog;
 use crate::services::viewport::use_laptop_viewport;
@@ -13,12 +13,12 @@ use dioxus::prelude::{
     use_signal,
 };
 use dioxus::web::WebEventExt;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::race::Race;
 use pager_movement::PagerMovement;
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_race::Race;
 
 mod pager_movement;
 
@@ -34,26 +34,21 @@ pub(super) struct MobileEditorPresentation {
 }
 
 pub(super) fn use_mobile_editor() -> MobileEditorPresentation {
-    let game_reference = use_game_reference();
+    let editor_model = use_editor_model();
     let unit_catalog = use_unit_catalog();
     let unit_identities_memo = use_memo(move || {
         let roster = unit_catalog.roster();
-        let identities: Rc<[ObjectIdentity]> = roster
-            .entries()
-            .iter()
-            .map(|entry| entry.identity())
-            .collect();
+        let identities: Rc<[ObjectIdentity]> = roster.iter().map(|entry| entry.identity).collect();
         identities
     });
     let unit_races_memo = use_memo(move || {
-        let reference_guard = game_reference.read();
-        let catalog = reference_guard.catalog();
+        let editor_model = editor_model.read();
         let races: Rc<[Race]> = unit_identities_memo()
             .iter()
             .map(|unit_identity| {
-                catalog
+                editor_model
                     .maybe_object(*unit_identity)
-                    .and_then(|object| object.maybe_race())
+                    .and_then(|object| object.race)
                     .unwrap_or(Race::Neutral)
             })
             .collect();

@@ -1,6 +1,6 @@
 use dioxus::prelude::{EventHandler, MouseEvent};
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub enum CollisionCardContent {

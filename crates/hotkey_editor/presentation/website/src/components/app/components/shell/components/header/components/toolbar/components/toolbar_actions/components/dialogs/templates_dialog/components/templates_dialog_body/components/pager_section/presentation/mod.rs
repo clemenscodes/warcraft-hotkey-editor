@@ -5,9 +5,9 @@ use dioxus::prelude::{EventHandler, MountedEvent, use_drop, use_hook};
 use dioxus::web::WebEventExt;
 use std::cell::RefCell;
 use std::rc::Rc;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 const CARD_SELECTOR: &str = ".template-pager-card-host";
 

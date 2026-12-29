@@ -7,13 +7,13 @@ use super::components::captioned_editor_grid::components::editor_grid::component
 use super::model::GridEditorModel;
 use crate::services::drag_state::DragFollower;
 use dioxus::prelude::{ReadableExt, Signal, use_memo, use_reactive};
-use crate::services::game_reference::use_game_reference;
-use keybind_application::grid::{Grid, SlotSelection};
-use keybind_core_slot::CardContext;
-use std::rc::Rc;
-use keybind_core_layout::GridLayout;
-use keybind_application::grid::GridQuery;
-use keybind_core_slot::SlotIdentity;
+use crate::services::custom_keys::context::use_custom_keys_service;
+use hotkey_editor_application::grid::SlotSelection;
+use hotkey_editor_application::slot::CardContext;
+use std::sync::Arc;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::custom_keys::query::GridQuery;
+use hotkey_editor_application::slot::SlotIdentity;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct GridEditorPresentation {
@@ -24,9 +24,8 @@ pub(crate) struct GridEditorPresentation {
 }
 
 pub(crate) fn use_grid_editor(props: &GridEditorModel) -> GridEditorPresentation {
-    let game_reference = use_game_reference();
+    let custom_keys_service = use_custom_keys_service();
     let configuration = &props.configuration;
-    let loaded_keys = configuration.loaded_keys;
     let tier_overrides = configuration.tier_overrides;
     let grid_layout = configuration.grid_layout;
     let selected_slot = configuration.selected_slot;
@@ -34,13 +33,11 @@ pub(crate) fn use_grid_editor(props: &GridEditorModel) -> GridEditorPresentation
     let host_unit_identity = configuration.host_unit_identity;
     let research_selection = configuration.research_selection;
     let slot_identities = configuration.slot_identities.clone();
-    let draggable_restriction: Rc<[SlotIdentity]> = Rc::from(
+    let draggable_restriction: Arc<[SlotIdentity]> = Arc::from(
         configuration.draggable_restriction.as_slice(),
     );
     let behavior = props.behavior;
     let rendered_tiles = use_memo(use_reactive!(|slot_identities| {
-        let file = loaded_keys.read();
-        let tier_guard = tier_overrides.read();
         let layout_snapshot = *grid_layout.read();
         let selected_snapshot = if *selected_unit.read() == Some(host_unit_identity) {
             *selected_slot.read()
@@ -55,14 +52,14 @@ pub(crate) fn use_grid_editor(props: &GridEditorModel) -> GridEditorPresentation
         };
         let selection = selected_snapshot
             .map(|slot_identity| SlotSelection::from((slot_identity, card_context)));
-        let grid_query = GridQuery::from((&*file, &*slot_identities, layout_snapshot))
-            .set_grid_behavior(behavior)
-            .set_selection(selection)
-            .set_tier_selection(tier_guard.clone())
-            .set_draggable_slots(&draggable_restriction);
-        Grid::from((game_reference.read().catalog(), grid_query))
-            .tiles()
-            .to_vec()
+        custom_keys_service.resolve_query(GridQuery {
+            slot_identities,
+            grid_layout: layout_snapshot,
+            grid_behavior: behavior,
+            selection,
+            tier_selection: tier_overrides.read().clone(),
+            draggable_slots: draggable_restriction.clone(),
+        })
     }));
     let heading = configuration.heading;
     let drag_follower = configuration.drag_follower;

@@ -1,7 +1,7 @@
 use super::model::IslandConflictAbilityModel;
 use crate::services::carriers::InspectedAbility;
 use dioxus::prelude::{EventHandler, MouseEvent, Signal, WritableExt, use_signal};
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct IslandConflictAbilityPresentation {
     pub(super) open_state: Signal<Option<InspectedAbility>>,

@@ -1,5 +1,5 @@
-use keybind_core_hotkey::HotkeyToken;
-use warcraft_core_grid::Coordinate;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::hotkey::HotkeyToken;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DraggingSlot {

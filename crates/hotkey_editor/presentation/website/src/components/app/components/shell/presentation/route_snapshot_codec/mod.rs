@@ -1,11 +1,11 @@
 use crate::components::app::route::Route;
+use crate::services::editor::model::EditorModel;
 use crate::services::navigation::app_view::CollisionKind;
 use crate::services::navigation::editor_navigation::DecodedEditorNavigation;
 use crate::services::navigation::snapshot::NavigationSnapshot;
-use hotkey_editor_application::game_reference::GameReference;
 
-impl From<(&GameReference, &Route)> for NavigationSnapshot {
-    fn from((game_reference, route): (&GameReference, &Route)) -> Self {
+impl From<(&EditorModel, &Route)> for NavigationSnapshot {
+    fn from((editor_model, route): (&EditorModel, &Route)) -> Self {
         match route {
             Route::Editor {
                 race,
@@ -14,7 +14,7 @@ impl From<(&GameReference, &Route)> for NavigationSnapshot {
                 search_query,
             } => {
                 let navigation = DecodedEditorNavigation::decode(
-                    game_reference,
+                    editor_model,
                     race.as_deref(),
                     mode.as_deref(),
                     unit.as_deref(),

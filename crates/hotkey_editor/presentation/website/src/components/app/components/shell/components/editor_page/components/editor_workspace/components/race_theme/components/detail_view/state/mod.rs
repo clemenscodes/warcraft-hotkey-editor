@@ -1,6 +1,6 @@
 use super::presentation::UnitCommandGridSlots;
-use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTarget;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) enum DetailViewView {
     Vacancy(&'static str),
@@ -13,5 +13,5 @@ pub(super) struct DetailViewModel {
     pub(super) portrait_address: Option<String>,
     pub(super) has_hero_attributes: bool,
     pub(super) grid_slots: UnitCommandGridSlots,
-    pub(super) override_target: OverrideTargetView,
+    pub(super) override_target: OverrideTarget,
 }

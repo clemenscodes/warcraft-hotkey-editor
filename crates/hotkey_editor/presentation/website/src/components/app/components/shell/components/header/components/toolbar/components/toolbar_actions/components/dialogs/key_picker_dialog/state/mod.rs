@@ -1,4 +1,4 @@
-use keybind_core_hotkey::HotkeyToken;
+use hotkey_editor_application::hotkey::HotkeyToken;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum KeyPickerCellState {

@@ -5,7 +5,7 @@ pub(crate) fn start_transfer() {
     use browser_application::file_picker::request::FilePickerRequest;
     use browser_application::file_picker::service::FilePickerService;
     use browser_infrastructure_file_picker_input_element::FilePicker;
-    use domain_driven_design_core::command::SynchronousCommandHandler;
+    use domain_driven_design_application::command::SynchronousCommandHandler;
     let element_identifier = String::from(UPLOAD_INPUT_ELEMENT_IDENTITY);
     let request = FilePickerRequest::from(element_identifier);
     let picker = FilePicker::try_from(())

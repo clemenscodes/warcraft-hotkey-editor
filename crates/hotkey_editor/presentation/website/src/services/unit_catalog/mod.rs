@@ -1,30 +1,19 @@
 pub mod context;
 
 use dioxus::prelude::{Memo, ReadableExt};
-use warcraft_application::unit::filter::UnitFilterBlueprint;
-use warcraft_application::unit::listing::UnitListing;
-use warcraft_application::unit::roster::UnitRoster;
+use hotkey_editor_application::unit::UnitFilter;
+use hotkey_editor_application::unit::listing::{UnitEntry, UnitListing};
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct UnitCatalogService {
-    filter: Memo<UnitFilterBlueprint>,
+    filter: Memo<UnitFilter>,
     listing: Memo<UnitListing>,
-    roster: Memo<UnitRoster>,
+    roster: Memo<Vec<UnitEntry>>,
 }
 
-impl
-    From<(
-        Memo<UnitFilterBlueprint>,
-        Memo<UnitListing>,
-        Memo<UnitRoster>,
-    )> for UnitCatalogService
-{
+impl From<(Memo<UnitFilter>, Memo<UnitListing>, Memo<Vec<UnitEntry>>)> for UnitCatalogService {
     fn from(
-        (filter, listing, roster): (
-            Memo<UnitFilterBlueprint>,
-            Memo<UnitListing>,
-            Memo<UnitRoster>,
-        ),
+        (filter, listing, roster): (Memo<UnitFilter>, Memo<UnitListing>, Memo<Vec<UnitEntry>>),
     ) -> Self {
         Self {
             filter,
@@ -39,7 +28,7 @@ impl UnitCatalogService {
         self.listing.read().clone()
     }
 
-    pub fn roster(&self) -> UnitRoster {
+    pub fn roster(&self) -> Vec<UnitEntry> {
         self.roster.read().clone()
     }
 }

@@ -28,3 +28,6 @@ and load, the `environment` they run in, the Cargo `features` they are built wit
 its build and its tests run, such as
 `{ postgresql }: { inputs = [ postgresql ]; environment = { DATABASE_PROGRAM = "${postgresql}/bin/postgres"; }; }`,
 which starts a real PostgreSQL for the tests of an adapter.
+
+Where the tests of a crate need a device of the kernel, the same function yields `kernelModules`, and
+both checks of the crate run in a virtual machine, as `virtual_machine/README.md` states.

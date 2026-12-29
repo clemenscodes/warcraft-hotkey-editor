@@ -1,8 +1,8 @@
 use crate::components::app::components::shell::components::editor_page::components::unit_detail_trigger::components::detail_dialog::components::unit_detail_dialog_body::components::statistics_panel::statistic::icon::StatisticIcon;
 use dioxus::prelude::{Asset};
-use warcraft_core_unit::PrimaryAttribute;
-use warcraft_core_statistics::AttributeStatistic;
-use warcraft_core_statistics::HeroStatistics;
+use hotkey_editor_application::statistics::hero::PrimaryAttribute;
+use hotkey_editor_application::statistics::hero::AttributeStatistic;
+use hotkey_editor_application::statistics::hero::HeroStatistics;
 
 pub(super) struct AttributeFigures {
     pub(super) icon_source: Asset,

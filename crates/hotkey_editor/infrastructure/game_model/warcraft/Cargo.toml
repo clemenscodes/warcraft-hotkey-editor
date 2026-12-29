@@ -1,0 +1,21 @@
+[package]
+name = "hotkey_editor_infrastructure_game_model_warcraft"
+version.workspace = true
+publish.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The game model of the hotkey editor over the application of Warcraft III."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application = { workspace = true }
+hotkey_editor_application = { workspace = true }
+warcraft_application = { workspace = true }
+
+[dev-dependencies]
+warcraft_infrastructure_catalog_source_json = { workspace = true }

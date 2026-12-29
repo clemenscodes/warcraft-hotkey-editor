@@ -5,6 +5,9 @@ inheritedBy:
 
 tasks:
   cargo/build/crate:
+    deps: &environment_dependency
+      - target: 'workspace:browser_environment'
+        cacheStrategy: 'hash'
     env: &browser_environment
       CARGO_BUILD_TARGET: 'wasm32-unknown-unknown'
       CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: '${BROWSER_TEST_RUNNER}'
@@ -16,9 +19,11 @@ tasks:
       WASM_BINDGEN_USE_BROWSER: '1'
 
   cargo/crate:
+    deps: *environment_dependency
     env: *browser_environment
 
   cargo/coverage:
+    deps: *environment_dependency
     env:
       <<: *browser_environment
       AR_wasm32_unknown_unknown: '${BROWSER_COVERAGE_ARCHIVER}'

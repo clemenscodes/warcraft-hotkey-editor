@@ -22,7 +22,7 @@ pub(crate) struct DragMovePoint {
 }
 
 use crate::services::drag_state::DragFollowerVisual;
-use warcraft_core_grid::Coordinate;
+use hotkey_editor_application::coordinate::Coordinate;
 
 pub(crate) struct PendingDragData {
     pub(crate) origin: DragOrigin,

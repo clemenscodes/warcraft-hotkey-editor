@@ -1,9 +1,9 @@
 use super::components::editor_grid::components::grid_editor_tile::EditorTile;
 use super::view::CaptionedEditorGridView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_core_layout::GridLayout;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::grid::layout::GridLayout;
 
 #[derive(Clone, PartialEq)]
 pub struct CaptionedEditorGridModel {

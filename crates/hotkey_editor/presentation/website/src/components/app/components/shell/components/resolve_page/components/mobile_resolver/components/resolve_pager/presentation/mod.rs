@@ -3,15 +3,15 @@ use crate::components::app::components::shell::components::scroll_intent::Footer
 use crate::components::app::components::shell::components::snap_pager::{
     PagerCallbacks, SnapPager,
 };
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::{
     EventHandler, MountedEvent, ReadableExt, WritableExt, use_drop, use_effect, use_hook,
     use_reactive,
 };
 use dioxus::web::WebEventExt;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::rc::Rc;

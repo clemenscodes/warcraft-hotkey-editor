@@ -1,5 +1,5 @@
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_race::Race;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::race::Race;
 
 const LAPTOP_PAGE_UNIT_COUNT: usize = 2;
 const NARROW_PAGE_UNIT_COUNT: usize = 1;

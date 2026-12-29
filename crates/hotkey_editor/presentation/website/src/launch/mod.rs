@@ -1,10 +1,10 @@
 use crate::components::app::App;
-use crate::services::game_reference::load_reference;
+use crate::services::editor::model::load_model;
 use dioxus::prelude::LaunchBuilder;
 
 pub fn launch_editor() {
     LaunchBuilder::new()
-        .with_context(load_reference())
+        .with_context_provider(|| Box::new(load_model()))
         .launch(App);
 }
 

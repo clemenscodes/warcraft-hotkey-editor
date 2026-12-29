@@ -1,6 +1,6 @@
 use super::clash_marker::ClashMarker;
 use super::pair_row::AbilityPair;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct ConflictAbilityData {

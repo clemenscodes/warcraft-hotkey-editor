@@ -9,7 +9,7 @@ nix develop --command moon ci --downstream deep --include-relations
 ```
 
 The gate is this command with both flags and nothing less. Every page names it with both flags, and
-the hook `.claude/hooks/moon-ci-relation-rule.sh` stops a run without them, because without them
+the hook `gates hook` stops a run without them, because without them
 the gate passes without the tests of the crates a change reaches.
 
 The gate runs a task only where a changed file affects it. A task is affected by a file its own
@@ -38,6 +38,12 @@ crate, no member and no directory of this repository belongs to the gates:
 | `gates book` | prints the book of terms of every crate |
 | `gates coverage <crate>` | runs the tests of the crate and judges the regions they reach, with every further argument passed to cargo |
 | `gates commit <file>` | judges the message of a commit |
+| `gates hook` | judges the call of a tool an agent is about to make: it refuses a command that breaks a rule and repeats the rule of the nouns on every change of a vocabulary |
+| `gates test <program>` | runs every test of a program of tests in a process of its own, each within a bound of time |
+
+`.claude/settings.json` calls `gates hook` through `direnv exec`, so the hook binds a session that was
+not started in the dev shell as well. direnv has to be allowed in the repository once, with
+`direnv allow`.
 
 `nix flake update rust-harness-gates` takes the newest gates. A rule that is wrong is changed
 in `rust-harness-gates`, for every project at once, and never circumvented here.
@@ -123,6 +129,13 @@ tasks:
       mergeArgs: 'replace'
 ```
 
+Every crate built without the standard library, so every core, has the tag `nostd`. With the tag it
+inherits `.moon/tasks/nostd.yml`. The task `cargo/compilation/web_assembly` is part of its `ci` and
+runs `cargo check --release --locked --target wasm32v1-none --package <crate>` with the target
+directory `target/moon/compilation`. The task `nix/build/compilation/web_assembly` is part of its
+`pure` and builds the check `compilation-web_assembly-<crate>`, which the attribute
+`compilationTargets` of its `nix/default.nix` names. A check links nothing.
+
 A crate that reaches the browser names the target `browser` in the attribute `compilationTargets` of its
 `nix/default.nix`. Its `moon.yml` names the task `cargo/compilation/browser` in its `ci`, which runs
 `cargo check --release --locked --target wasm32-unknown-unknown --package <crate>` with the target
@@ -131,12 +144,16 @@ the check `compilation-browser-<crate>`. A check links nothing.
 
 A crate whose tests run in the browser has the tag `browser_test`, which gives its tasks the environment of
 `.moon/tasks/browser_test.yml`: the target `wasm32-unknown-unknown`, the runner of wasm-bindgen, Chromium and
-its driver. The runner ends the tests of a crate after `WASM_BINDGEN_TEST_TIMEOUT` seconds. Its `moon.yml`
+its driver. The runner ends the tests of a crate after `WASM_BINDGEN_TEST_TIMEOUT` seconds. These tasks depend on
+`workspace:browser_environment`, so a change of `nix/lib/browser_test` runs the tests in the browser again. Its `moon.yml`
 names the command of `cargo/crate`, as every end-to-end crate does, and its coverage is measured in the
 browser as well.
 
 The `ci` of the website runs `tailwind/lint`, which judges its classes with `tw-lint`, and
-`playwright/test`, which drives its bundle in Chromium, Firefox and WebKit.
+`playwright/test`, which drives its bundle in Chromium, Firefox and WebKit. Its task
+`cargo/crate/development` runs the test `the_brand_and_the_history_return_to_the_editor` with the profile
+`dev`. It guards the setting of `dioxus-core` that `docs/TOOLCHAIN.md` explains, which neither the tests in the
+profile `release` nor the coverage would miss.
 
 ## The commit message
 
@@ -163,6 +180,7 @@ and the tag of its family:
 |---|---|
 | `hotkey_editor` | every crate under `crates/hotkey_editor` |
 | `browser_test` | every crate whose tests run in the browser |
+| `nostd` | every crate built without the standard library, so every core |
 
 `.moon/workspace.yml` admits for a crate of each tag only the dependencies tagged as follows, and
 moon refuses to build its graph where a dependency breaks that. A dependency with the same tag is
@@ -171,17 +189,18 @@ always admitted:
 | A crate tagged | may depend only on a crate tagged |
 |---|---|
 | `domain` | `domain` |
-| `application` | `application`, `domain` |
-| `infrastructure` | `infrastructure`, `application`, `domain` |
+| `application` | `domain` |
+| `infrastructure` | `infrastructure`, `application` |
 | `presentation` | `presentation`, `application`, `infrastructure` |
+| `nostd` | `nostd`, so a crate built without the standard library never reaches a crate built with it |
 | `hotkey_editor` | `hotkey_editor` |
 
 The dependencies of the scopes
 `development` and `build` count as well, so a test of the domain names no adapter.
 
-A linked crate, such as those of domain driven design, is no project of moon. The gates `layer` and
-`adapter` read its layer from its name, so a crate that is neither an adapter nor a program cannot
-depend on `domain_driven_design_infrastructure_repository_memory`.
+A linked crate, such as `domain_driven_design_application`, is no project of moon. The gates `layer`
+and `adapter` read its layer from its name, so a linked core and a linked adapter are refused like
+those of this repository.
 
 ## What each gate refuses
 
@@ -192,6 +211,7 @@ depend on `domain_driven_design_infrastructure_repository_memory`.
 | `format`, `statix`, `deadnix`, `rustfmt`, `shell` | what `nixfmt`, `statix`, `deadnix`, `cargo fmt` and `shellcheck` report |
 | `comment` | a comment in Nix, shell, Python or Rust, the shebang excepted, test modules included |
 | `unsafe-code` | `unsafe`, the lint `unsafe_code` set in the manifest of a crate, and a workspace manifest that does not forbid it |
+| `lint` | a crate without `[lints]` with `workspace = true`, and a crate with an admitted `unsafe` whose own lints lack `warnings = "deny"` |
 | `language` | an identifier not made, without a gap, of whole terms of its languages: its own `vocabulary.toml`, those of the crates it depends on, linked crates included, the foreign crates its manifest names, and Rust; an identifier with letters outside ASCII. A name the code declares, a binding, a field or an item, passes only on terms; a name a foreign language lists may be used but not declared again, so a parameter `runtime` needs the term `Runtime` |
 | `ubiquitous-language` | a book `docs/UBIQUITOUS_LANGUAGE.md` that differs from what `gates book` prints from the `vocabulary.toml` |
 | `participle` | a term whose head, its last word, is a participle; a noun of a product that ends in -ing or -ed, such as `Posting`, joins `nouns` in `gates.toml` |
@@ -205,7 +225,7 @@ depend on `domain_driven_design_infrastructure_repository_memory`.
 | `interface` | a glob import, a `pub use` past its own child, a `pub use` of another crate's item, a second publication of what a child published |
 | `model` | a struct named `..Model` that derives `Props`, which a caller fills past its view; the view derives `Props`, and the component makes its model from it |
 | `test` | a source that starts a program or names a library behind infrastructure in a crate that is not end-to-end, a test attribute anywhere but in front of the module `tests` at the bottom, a file under `tests` outside `tests/assets` and the suites a profile of `.config/nextest.toml` selects by `binary(~<suite>)`, a decision inside the entry of a program, its `src/main.rs` or the `src/lib.rs` of a `cdylib`, a module that reaches the `tests` of the crate root, the feature `fixture` enabled outside `[dev-dependencies]` |
-| `layer` | a type whose `type Layer` is not the layer its path gives, a tag of moon that is not that layer, and a production dependency that points outward |
+| `layer` | a type whose `type Layer` is not the layer its path gives, a tag of moon that is not that layer, a production dependency that points outward, a core named by anyone but the application of its own family, a core or an application that names another crate than its core and `domain_driven_design_application`, and a core without `#![no_std]` |
 | `adapter` | a production dependency on an adapter from a crate that is neither an adapter nor a program |
 | `dependencies` | a member of the workspace that is no crate, a crate that is no member, a crate without a `moon.yml`, a `dependsOn` that does not name exactly the path dependencies of its `Cargo.toml` with their scope |
 | `crate-name` | a package name or a moon `id` that is not the path under `crates` with `/` replaced by `_` |

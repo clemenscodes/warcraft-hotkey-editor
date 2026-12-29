@@ -5,7 +5,7 @@ use crate::components::app::components::shell::components::snap_pager::{
     PagerCallbacks, SnapPager,
 };
 use crate::services::collision_selection::context::use_collision_selection;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::navigation::app_view::CollisionKind;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{

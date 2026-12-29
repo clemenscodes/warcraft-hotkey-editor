@@ -1,13 +1,13 @@
-use keybind_application::system_hotkey::KeyConflicts;
+use std::collections::BTreeMap;
 use super::model::KeyCaptureModel;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::state::use_system_hotkeys_dialog_state;
 use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use crate::services::custom_keys::context::use_custom_keys_service;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt};
-use warcraft_core_key::KeyCode;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::key::KeyCode;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub(super) struct KeyCapturePresentation {
     pub(super) conflict: bool,
@@ -17,7 +17,7 @@ pub(super) struct KeyCapturePresentation {
     pub(super) edit_state: bool,
     pub(super) title: String,
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: KeyConflicts,
+    pub(super) conflicts: BTreeMap<KeyCode, Vec<String>>,
     pub(super) open_state: bool,
     pub(super) click_handler: EventHandler<MouseEvent>,
     pub(super) pick_handler: EventHandler<KeyCode>,
@@ -31,17 +31,17 @@ pub(super) fn use_key_capture(props: &KeyCaptureModel) -> KeyCapturePresentation
     let lookup_identity = props.section_identity;
 
     let binding = custom_keys_service.slot_binding(lookup_identity);
-    let conflict_state = binding.has_conflict();
+    let conflict_state = !binding.colliding_names.is_empty();
     let conflict_title = if conflict_state {
-        let name_text = binding.colliding_names().join(", ");
+        let name_text = binding.colliding_names.join(", ");
         format!("Also used by {name_text}")
     } else {
         String::new()
     };
     let edit_state = *editing_section.read() == Some(lookup_identity);
-    let key_label = binding.effective_label().to_string();
-    let current_code = binding.key_code();
-    let picker_conflicts = binding.key_conflicts().clone();
+    let key_label = binding.label.to_string();
+    let current_code = binding.key_code;
+    let picker_conflicts = binding.key_conflicts.clone();
 
     let click_handler = EventHandler::new(move |_event: MouseEvent| {
         editing_section.set(Some(lookup_identity))

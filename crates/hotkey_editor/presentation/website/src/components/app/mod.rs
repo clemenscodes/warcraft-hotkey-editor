@@ -24,122 +24,95 @@ pub(crate) mod tests {
 
     pub(crate) mod fixture {
         use super::*;
-        use crate::services::game_reference::{compose_reference, load_reference};
+        use crate::services::editor::model::{EditorModel, load_record};
         use dioxus::prelude::{WritableExt, dioxus_elements, use_signal};
-        use domain_driven_design_core::entity::Entity;
-        use hotkey_editor_application::game_reference::GameReference;
-        use warcraft_core_catalog::{Catalog, CatalogBlueprint};
-        use warcraft_core_identity::ObjectIdentity;
-        use warcraft_core_object::{Object, ObjectBlueprint, ObjectDefinition};
-        use warcraft_core_unit::{
-            HeroAttributes, ManaPool, UnitAttack, UnitBlueprint, UnitCombat, UnitCombatBlueprint,
-            UnitDefinition,
-        };
+        use warcraft_application::ability::AbilityClass;
+        use warcraft_application::catalog::record::object::ObjectRecord;
+        use warcraft_application::catalog::record::object::definition::DefinitionRecord;
+        use warcraft_application::catalog::record::object::definition::unit::UnitRecord;
+        use warcraft_application::catalog::record::object::definition::unit::combat::CombatRecord;
+        use warcraft_application::catalog::record::object::definition::unit::combat::attack::AttackRecord;
+        use warcraft_application::catalog::record::object::definition::unit::hero::HeroRecord;
+        use warcraft_application::catalog::record::object::definition::unit::mana_pool::ManaPoolRecord;
 
         pub(crate) const DESKTOP_WIDTH: u32 = 1920;
         pub(crate) const LAPTOP_WIDTH: u32 = 1440;
         pub(crate) const PHONE_WIDTH: u32 = 390;
         pub(crate) const KEYS_ENTRY: &str = "warcraft-hotkey-editor.custom-keys";
 
-        fn object_blueprint(object: &Object) -> ObjectBlueprint {
-            ObjectBlueprint {
-                identity: *object.identity(),
-                names: object.names().to_vec(),
-                icons: object.icons().to_vec(),
-                race: object.maybe_race(),
-                definition: object.definition().clone(),
-                text: object.text().clone(),
-                default_button_position: object.maybe_default_button_position(),
-                default_research_button_position: object.maybe_default_research_button_position(),
+        fn reference_factory(change: impl Fn(&mut ObjectRecord<'static>)) -> EditorModel {
+            let mut catalog_record = load_record();
+            catalog_record.objects.iter_mut().for_each(change);
+            EditorModel::from(catalog_record)
+        }
+
+        fn unit_factory(text: &str) -> UnitRecord<'static> {
+            let mut objects = load_record().objects.into_iter();
+            let object = objects.find(|object| object.identity == text);
+            match object.expect("the catalog has the object").definition {
+                DefinitionRecord::Unit { unit } => *unit,
+                _ => panic!("the object is no unit"),
             }
         }
 
-        fn reference_factory(change: impl Fn(&Catalog, &mut ObjectBlueprint)) -> GameReference {
-            let reference = load_reference();
-            let catalog = reference.catalog();
-            let objects = catalog.objects().iter().map(|object| {
-                let mut blueprint = object_blueprint(object);
-                change(catalog, &mut blueprint);
-                Object::from(blueprint)
-            });
-            compose_reference(Catalog::from(CatalogBlueprint {
-                objects: objects.collect(),
-                default_hotkeys: catalog.default_hotkeys().to_vec(),
-                localized_hotkeys: catalog.localized_hotkeys().to_vec(),
-                system_hotkeys: catalog.system_hotkeys().to_vec(),
-                talent_variants: catalog.talent_variants().to_vec(),
-                unit_tiers: catalog.unit_tiers().to_vec(),
-                unit_swaps: catalog.unit_swaps().to_vec(),
-                gameplay_constants: catalog.gameplay_constants().clone(),
-            }))
-        }
-
-        pub(crate) fn identity_reference() -> GameReference {
-            reference_factory(|_, blueprint| {
-                if blueprint.definition.maybe_unit().is_none() {
-                    blueprint.names.clear();
-                    blueprint.icons.clear();
+        pub(crate) fn identity_reference() -> EditorModel {
+            reference_factory(|object| {
+                if !matches!(object.definition, DefinitionRecord::Unit { .. }) {
+                    object.names.clear();
+                    object.icons.clear();
                 }
             })
         }
 
-        pub(crate) fn unit_obstacle_reference() -> GameReference {
-            reference_factory(|catalog, blueprint| {
-                if blueprint.identity != identity(catalog, "hfoo") {
+        pub(crate) fn unit_obstacle_reference() -> EditorModel {
+            let hero_units = ["Hamg", "Hmkg", "Hblm", "Hpal", "Edem"].map(unit_factory);
+            let abilities = hero_units.into_iter().flat_map(|hero| hero.hero_abilities);
+            let abilities: Vec<&'static str> = abilities.collect();
+            let soldier = unit_factory("hfoo");
+            reference_factory(move |object| {
+                if object.identity != "hfoo" {
                     return;
                 }
-                let hero_identities = ["Hamg", "Hmkg", "Hblm", "Hpal", "Edem"]
-                    .map(|text| identity(catalog, text));
-                let abilities = hero_identities
-                    .into_iter()
-                    .flat_map(|hero| catalog.maybe_unit(hero))
-                    .flat_map(|hero| hero.hero_abilities().iter().copied());
-                let unit = blueprint.definition.maybe_unit();
-                let unit = unit.expect("the footman is a unit");
-                blueprint.definition = ObjectDefinition::Unit {
-                    unit: UnitDefinition::from(UnitBlueprint {
-                        kind: unit.kind(),
-                        abilities: abilities.collect(),
-                        mode: unit.mode(),
-                        editor_presence: unit.editor_presence(),
-                        editor_visibility: unit.editor_visibility(),
-                        specialty: unit.specialty(),
-                        combat: UnitCombat::from(UnitCombatBlueprint {
-                            attack: Some(UnitAttack::default()),
-                            mana_pool: Some(ManaPool::default()),
-                            ..UnitCombatBlueprint::default()
-                        }),
-                        hero_attributes: Some(HeroAttributes::default()),
-                        ..UnitBlueprint::default()
-                    }),
+                let unit = UnitRecord {
+                    kind: soldier.kind,
+                    abilities: abilities.clone(),
+                    mode: soldier.mode,
+                    editor_presence: soldier.editor_presence,
+                    editor_visibility: soldier.editor_visibility,
+                    specialty: soldier.specialty,
+                    combat: CombatRecord {
+                        attack: Some(AttackRecord::default()),
+                        mana_pool: Some(ManaPoolRecord::default()),
+                        ..CombatRecord::default()
+                    },
+                    hero_attributes: Some(HeroRecord::default()),
+                    ..UnitRecord::default()
+                };
+                object.definition = DefinitionRecord::Unit {
+                    unit: Box::new(unit),
                 };
             })
         }
 
-        pub(crate) fn unit_identity_reference() -> GameReference {
-            reference_factory(|catalog, blueprint| {
-                if blueprint.identity == identity(catalog, "hfoo") {
-                    blueprint.names.clear();
+        pub(crate) fn unit_identity_reference() -> EditorModel {
+            reference_factory(|object| {
+                if object.identity == "hfoo" {
+                    object.names.clear();
                 }
             })
         }
 
-        pub(crate) fn information_reference() -> GameReference {
-            reference_factory(|catalog, blueprint| {
-                let hero = catalog.maybe_unit(identity(catalog, "Hamg"));
-                let hero = hero.expect("the archmage is a unit");
-                if !hero.hero_abilities().contains(&blueprint.identity) {
+        pub(crate) fn information_reference() -> EditorModel {
+            let hero_abilities = unit_factory("Hamg").hero_abilities;
+            reference_factory(move |object| {
+                if !hero_abilities.contains(&object.identity) {
                     return;
                 }
-                let ability = catalog.maybe_object(identity(catalog, "Adef"));
-                let ability = ability.expect("the catalog has the ability");
-                blueprint.definition = ability.definition().clone();
+                if let DefinitionRecord::Ability { ability } = &mut object.definition {
+                    ability.maximum_level = 1;
+                    ability.class = AbilityClass::default();
+                }
             })
-        }
-
-        fn identity(catalog: &Catalog, text: &str) -> ObjectIdentity {
-            let identity = catalog.maybe_identity(text);
-            identity.expect("the catalog has the object")
         }
 
         #[component]
@@ -159,12 +132,12 @@ pub(crate) mod tests {
 
     pub(crate) mod helper {
         use super::*;
-        use crate::services::game_reference::load_reference;
+        use crate::services::editor::model::EditorModel;
+        use crate::services::editor::model::load_model;
         use dioxus::prelude::VirtualDom;
         use dioxus::web::Config;
         use dioxus::web::launch::launch_virtual_dom;
         use gloo_timers::future::TimeoutFuture;
-        use hotkey_editor_application::game_reference::GameReference;
         use std::collections::BTreeSet;
         use wasm_bindgen::JsCast;
         use web_sys::{
@@ -208,15 +181,15 @@ pub(crate) mod tests {
         }
 
         pub(crate) async fn launch_page(address: &str, width: u32) -> Result<(), JsValue> {
-            let game_reference = load_reference();
-            launch_reference(address, width, game_reference).await?;
+            let editor_model = load_model();
+            launch_reference(address, width, editor_model).await?;
             Ok(())
         }
 
         pub(crate) async fn launch_reference(
             address: &str,
             width: u32,
-            game_reference: GameReference,
+            editor_model: EditorModel,
         ) -> Result<(), JsValue> {
             close_page().await?;
             let storage = window().local_storage().ok().flatten();
@@ -224,20 +197,20 @@ pub(crate) mod tests {
                 .expect("the browser has a local storage")
                 .clear()
                 .expect("the local storage is writable");
-            show_reference(address, width, game_reference).await?;
+            show_reference(address, width, editor_model).await?;
             Ok(())
         }
 
         pub(crate) async fn show_page(address: &str, width: u32) -> Result<(), JsValue> {
-            let game_reference = load_reference();
-            show_reference(address, width, game_reference).await?;
+            let editor_model = load_model();
+            show_reference(address, width, editor_model).await?;
             Ok(())
         }
 
         async fn show_reference(
             address: &str,
             width: u32,
-            game_reference: GameReference,
+            editor_model: EditorModel,
         ) -> Result<(), JsValue> {
             let page = compose_page().await?;
             launch_script(&format!(
@@ -256,15 +229,6 @@ pub(crate) mod tests {
                         return list;
                     }};
                     Element.prototype.setPointerCapture = () => undefined;
-                    window.fetch = async (address, options) => {{
-                        const request = new XMLHttpRequest();
-                        request.open(options?.method ?? "GET", address, false);
-                        for (const [name, value] of new Headers(options?.headers)) {{
-                            request.setRequestHeader(name, value);
-                        }}
-                        request.send(options?.body);
-                        return new Response(request.response, {{ status: request.status }});
-                    }};
                     const style = document.createElement("style");
                     style.textContent = `
                         .editor-grid {{ display: grid; grid-template-columns: repeat(4, 40px); }}
@@ -274,7 +238,7 @@ pub(crate) mod tests {
                     history.replaceState(null, "", "{address}");
                 }}"#
             ));
-            let application = VirtualDom::new(fixture::AppHost).with_root_context(game_reference);
+            let application = VirtualDom::new(fixture::AppHost).with_root_context(editor_model);
             launch_virtual_dom(application, Config::new().rootelement(page));
             expect_element("#page main, #page section, #page button").await?;
             Ok(())

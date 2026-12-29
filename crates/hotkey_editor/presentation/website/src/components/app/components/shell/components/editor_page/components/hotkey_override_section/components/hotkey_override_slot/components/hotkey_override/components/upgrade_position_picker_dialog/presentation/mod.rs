@@ -1,13 +1,13 @@
 use super::model::UpgradePositionPickerDialogModel;
 use dioxus::prelude::Callback;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 pub(super) struct OpenHotkeyUpgradePositionPickerDialog {
     pub(super) title: String,
     pub(super) upgrade_unit_identity: ObjectIdentity,
-    pub(super) picker_slots: Rc<[SlotIdentity]>,
+    pub(super) picker_slots: Arc<[SlotIdentity]>,
     pub(super) open_change_handler: Callback<bool>,
 }
 

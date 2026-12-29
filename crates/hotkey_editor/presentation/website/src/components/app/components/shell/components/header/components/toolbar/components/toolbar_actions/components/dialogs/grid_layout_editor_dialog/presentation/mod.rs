@@ -1,4 +1,4 @@
-use warcraft_core_key::letter::Letter;
+use hotkey_editor_application::key::letter::Letter;
 use super::components::grid_layout_editor_dialog_body::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileState;
 use super::components::grid_layout_editor_dialog_body::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileView;
 use super::data::LETTER_ROWS;
@@ -6,9 +6,9 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::key_picker_dialog::KeyPickerCellState;
 use crate::services::grid_layout::service::GridLayoutService;
 use dioxus::prelude::{Callback, DragData, Event, EventHandler, FormEvent, MouseEvent, ReadableExt, Signal, WritableExt, use_signal};
-use keybind_core_layout::GridLayout;
-use warcraft_core_grid::Coordinate;
-use keybind_core_hotkey::HotkeyToken;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::hotkey::HotkeyToken;
 
 #[derive(Clone, Copy)]
 pub(super) struct GridCellContext {
@@ -84,7 +84,7 @@ pub(super) struct LayoutGridCells {
 
 impl LayoutGridCells {
     pub(super) fn compose(context: &GridCellContext) -> Self {
-        let cells = GridLayout::coordinates()
+        let cells = GridLayout::resolve_coordinates()
             .map(|coordinate| context.compose_cell(coordinate))
             .collect();
         Self { cells }
@@ -143,13 +143,13 @@ impl LayoutPickerBoard {
 use super::model::GridLayoutEditorDialogModel;
 use crate::services::announcer::context::use_announcer;
 use crate::services::custom_keys::context::use_custom_keys_service;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use crate::services::grid_layout::context::use_grid_layout_service;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 use toast_application::announcement::Announcement;
 use toast_application::announcement::lifetime::Lifetime;
 use toast_application::announcement::status::Status;

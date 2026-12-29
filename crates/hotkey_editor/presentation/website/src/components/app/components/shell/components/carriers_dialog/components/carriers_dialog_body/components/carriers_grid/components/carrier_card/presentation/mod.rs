@@ -1,7 +1,7 @@
 use crate::services::carriers::CarrierUnitView;
 use crate::services::navigation::view_navigation::ViewNavigationContext;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct CarrierCardInputs {
     pub(super) carrier: CarrierUnitView,
@@ -38,9 +38,9 @@ impl From<CarrierCardInputs> for CarrierCardPresentation {
 }
 use super::model::CarrierCardModel;
 use crate::services::navigation::context::use_view_navigation;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 pub(super) fn use_carrier_card(props: &CarrierCardModel) -> CarrierCardPresentation {
     let view_navigation = use_view_navigation();

@@ -1,9 +1,9 @@
 use super::model::FilledIslandDetailModel;
 use crate::components::app::components::shell::components::collisions_page::presentation::ConflictView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_grid::Coordinate;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::coordinate::Coordinate;
 
 pub struct FilledIslandDetailPresentation {
     pub(super) coordinate: Coordinate,

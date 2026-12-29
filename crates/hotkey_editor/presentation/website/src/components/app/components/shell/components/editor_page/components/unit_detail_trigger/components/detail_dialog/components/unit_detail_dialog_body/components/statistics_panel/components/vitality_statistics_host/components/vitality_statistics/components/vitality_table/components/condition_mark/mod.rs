@@ -1,5 +1,5 @@
 use crate::components::app::components::shell::components::icons::{ICON_MOON, ICON_SKULL};
-use warcraft_core_unit::RegenerationType;
+use hotkey_editor_application::statistics::regeneration::RegenerationType;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub(crate) struct RegenerationMark {

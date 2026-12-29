@@ -1,4 +1,4 @@
-use warcraft_core_combat::AttackType;
+use hotkey_editor_application::combat::AttackType;
 
 pub(super) const ALL_ATTACK_TYPES: [AttackType; 7] = [
     AttackType::NormalAttack,

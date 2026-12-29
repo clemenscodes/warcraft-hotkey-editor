@@ -2,10 +2,10 @@ use super::cell::KeyColumn;
 use super::key_event::BrowserKeyEvent;
 use super::model::KeyPickerBoardModel;
 use dioxus::prelude::{Event, EventHandler, KeyboardData};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_key::KeyCode;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::key::KeyCode;
 
 pub(super) struct KeyPickerBoardPresentation {
     pub(super) columns: Vec<KeyColumn>,

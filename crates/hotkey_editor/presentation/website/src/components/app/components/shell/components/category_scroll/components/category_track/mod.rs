@@ -20,7 +20,7 @@ pub fn CategoryTrack(props: CategoryTrackView) -> Element {
             class: CLASS,
             for group in model.groups {
                 UnitCategorySection {
-                    key: "{unit_kind_key(group.kind())}",
+                    key: "{unit_kind_key(group.kind)}",
                     group,
                 }
             }

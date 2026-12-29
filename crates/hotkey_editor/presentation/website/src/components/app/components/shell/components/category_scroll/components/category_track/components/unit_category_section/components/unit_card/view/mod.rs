@@ -1,10 +1,10 @@
 use crate::components::app::components::shell::components::icons::IconAddress;
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::unit::UnitKind;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct UnitCardView {

@@ -1,14 +1,14 @@
 use super::view::DetailBodyView;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::presentation::UnitCommandGridSlots;
-use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTarget;
+use domain_driven_design_application::model::Model;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct DetailBodyModel {
     pub(crate) grid_slots: UnitCommandGridSlots,
-    pub(crate) override_target: OverrideTargetView,
+    pub(crate) override_target: OverrideTarget,
 }
 
 impl From<&DetailBodyView> for DetailBodyModel {

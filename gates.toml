@@ -18,7 +18,7 @@ dioxus = [
   "Router", "rsx", "ScopeId", "set", "spellcheck", "src", "stop_propagation", "Stylesheet",
   "tabindex", "to", "tracing", "ul", "use_reactive", "VirtualDom", "VNode",
   "wait_for_work", "web", "WebEventExt", "with_context", "with_static_head", "WritableExt",
-  "as_web_event",
+  "as_web_event", "with_context_provider",
 ]
 dioxus-cli-config = ["base_path", "dioxus_cli_config"]
 dioxus-router = ["dioxus_router"]
@@ -42,7 +42,10 @@ rust = [
   "to_string", "to_vec", "try_from", "try_into", "u32", "u8", "unwrap_or", "unwrap_or_default",
   "unwrap_or_else", "usize", "Vec", "with", "with_capacity", "Write", "write_str",
   "last", "is_ok_and", "to_lowercase", "clone_from", "inspect", "map_or_else", "max_by_key", "or", "rev",
-  "zip",
+  "zip", "alloc", "binary_search_by", "BTreeMap", "collections", "concat", "core", "fold", "FromIterator", "get",
+  "Hasher", "is_empty", "IntoIterator", "iter_mut", "Iterator", "Less", "map_or", "no_std", "num", "or_else", "Ordering",
+  "ParseIntError", "partial_cmp", "pop", "Result", "split", "split_once", "swap", "trim", "unwrap", "unwrap_err",
+  "write_u8",
 ]
 std = [
   "checked_div", "checked_rem_euclid", "Div", "exp", "Future", "hypot", "id", "INFINITY", "is_ascii_alphabetic",

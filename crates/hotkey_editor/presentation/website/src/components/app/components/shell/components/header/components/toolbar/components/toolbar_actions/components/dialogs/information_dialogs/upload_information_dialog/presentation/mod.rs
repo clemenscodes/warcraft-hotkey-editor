@@ -2,9 +2,9 @@ use super::data::{INTRODUCTION, PRIMARY_LABEL, TITLE};
 use super::model::UploadInformationDialogModel;
 use crate::services::files::upload;
 use dioxus::prelude::{Callback, EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 pub(super) struct UploadInformationDialogPresentation {
     pub(super) open_state: bool,

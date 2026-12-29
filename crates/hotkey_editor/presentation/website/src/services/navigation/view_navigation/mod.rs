@@ -1,4 +1,5 @@
 use crate::services::collision_selection::CollisionSelection;
+use crate::services::editor::model::EditorModel;
 use crate::services::navigation::app_view::{AppView, CollisionKind};
 use crate::services::navigation::command::{NavigationCommand, NavigationHistoryMode};
 use crate::services::navigation::editor_navigation::DecodedEditorNavigation;
@@ -6,12 +7,12 @@ use crate::services::navigation::search_session::SearchSession;
 use crate::services::navigation::snapshot::NavigationSnapshot;
 use crate::services::resolve_selection::ResolveSelection;
 use dioxus::prelude::{Callback, ReadableExt, Signal, WritableExt, spawn};
-use hotkey_editor_application::game_reference::GameReference;
-use keybind_core_slot::SlotIdentity;
-use warcraft_application::unit::default_unit::{DefaultUnit, DefaultUnitQuery};
-use warcraft_application::unit::filter::mode_selection::ModeSelection;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_race::Race;
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use hotkey_editor_application::game::query::DefaultUnitQuery;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::race::Race;
+use hotkey_editor_application::slot::SlotIdentity;
+use hotkey_editor_application::unit::mode::selection::ModeSelection;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct EditorNavigationSignals {
@@ -61,7 +62,7 @@ pub struct ViewNavigationContext {
     resolve_selection: ResolveSelection,
     search_session: SearchSession,
     dispatch: Callback<NavigationCommand>,
-    game_reference: Signal<GameReference>,
+    editor_model: Signal<EditorModel>,
 }
 
 impl
@@ -71,17 +72,17 @@ impl
         ResolveSelection,
         SearchSession,
         Callback<NavigationCommand>,
-        Signal<GameReference>,
+        Signal<EditorModel>,
     )> for ViewNavigationContext
 {
     fn from(
-        (editor, collision_selection, resolve_selection, search_session, dispatch, game_reference): (
+        (editor, collision_selection, resolve_selection, search_session, dispatch, editor_model): (
             EditorNavigationSignals,
             CollisionSelection,
             ResolveSelection,
             SearchSession,
             Callback<NavigationCommand>,
-            Signal<GameReference>,
+            Signal<EditorModel>,
         ),
     ) -> Self {
         let EditorNavigationSignals {
@@ -101,7 +102,7 @@ impl
             resolve_selection,
             search_session,
             dispatch,
-            game_reference,
+            editor_model,
         }
     }
 }
@@ -186,10 +187,11 @@ impl ViewNavigationContext {
     }
 
     fn maybe_default_unit(&self, race: Race, unit_modes: ModeSelection) -> Option<ObjectIdentity> {
-        let game_reference = self.game_reference.peek();
-        let default_query = DefaultUnitQuery::from((race, unit_modes));
-        let default_unit = DefaultUnit::from((game_reference.catalog(), default_query));
-        default_unit.maybe_entry().map(|entry| entry.identity())
+        let game_guide = self.editor_model.peek().game_guide();
+        game_guide.resolve_query(DefaultUnitQuery {
+            race,
+            modes: unit_modes,
+        })
     }
 
     pub fn select_race(self, race: Race, mut selected_slot: Signal<Option<SlotIdentity>>) {
@@ -221,14 +223,12 @@ impl ViewNavigationContext {
     }
 
     pub fn open_unit(self, unit_identity: ObjectIdentity) {
-        let game_reference = self.game_reference.peek().clone();
-        let object = game_reference.catalog().maybe_object(unit_identity);
-        let object_race = object.and_then(|object| object.maybe_race());
+        let object = self.editor_model.peek().maybe_object(unit_identity);
+        let object_race = object.as_ref().and_then(|object| object.race);
         let race = object_race.unwrap_or(*self.active_race.peek());
         let present_modes = *self.unit_modes.peek();
-        let definition = object.and_then(|object| object.definition().maybe_unit());
-        let missing_mode = definition
-            .map(|definition| definition.mode())
+        let missing_mode = object
+            .and_then(|object| object.mode)
             .filter(|unit_mode| !present_modes.has_mode(*unit_mode));
         let unit_modes = match missing_mode {
             Some(unit_mode) => present_modes.toggle_mode(unit_mode),

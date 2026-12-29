@@ -1,6 +1,6 @@
+use hotkey_editor_application::combat::AttackType;
+use hotkey_editor_application::combat::DefenseType;
 use std::fmt;
-use warcraft_core_combat::AttackType;
-use warcraft_core_combat::DefenseType;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MatchupSubject {

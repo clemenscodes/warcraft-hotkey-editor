@@ -21,11 +21,11 @@ impl From<&SystemHotkeysDialogPresentation> for SystemHotkeysDialogShell {
 use super::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::InventoryDragFollower;
 use super::model::SystemHotkeysDialogModel;
 use super::state::SystemHotkeysDialogState;
-use warcraft_core_hotkey::SystemHotkeyCategory;
-use warcraft_core_identity::ObjectIdentity;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::system_hotkey::SystemHotkeyCategory;
+use hotkey_editor_application::identity::ObjectIdentity;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub(super) struct SystemHotkeysDialogPresentation {
     pub(super) open_state: bool,

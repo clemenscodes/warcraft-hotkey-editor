@@ -2,13 +2,13 @@ use dioxus::prelude::{
     EventHandler, FormEvent, KeyboardEvent, MouseEvent, ReadSignal, ReadableExt, Signal,
     WritableExt, spawn, use_effect, use_signal,
 };
+use hotkey_editor_application::unit::RaceSelection;
+use hotkey_editor_application::unit::listing::UnitGroup;
+use hotkey_editor_application::unit::mode::selection::ModeSelection;
 use std::time::Duration;
-use warcraft_application::unit::filter::RaceSelection;
-use warcraft_application::unit::filter::mode_selection::ModeSelection;
-use warcraft_application::unit::listing::UnitGroup;
 
 use crate::components::app::components::shell::components::exit_presence::use_exit_presence;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use crate::services::search_dialog::context::use_search_dialog_dismiss;
 use crate::services::unit_catalog::context::use_unit_catalog;
@@ -65,8 +65,8 @@ pub(super) fn use_search_dialog_body() -> SearchDialogBodyPresentation {
     let mut selected_slot = editor.selected_slot();
     let mut active_category = editor.active_category();
     let listing = catalog.listing();
-    let first_result = listing.maybe_first_entry();
-    let groups = listing.groups().to_vec();
+    let first_result = listing.entries.first().copied();
+    let groups = listing.groups;
     let dismiss = use_search_dialog_dismiss();
     let keydown_handler = EventHandler::new(move |event: KeyboardEvent| {
         let key_text = event.key().to_string();
@@ -76,9 +76,9 @@ pub(super) fn use_search_dialog_body() -> SearchDialogBodyPresentation {
             }
             "Enter" => {
                 if let Some(entry) = first_result.as_ref() {
-                    navigation.open_unit(entry.identity());
+                    navigation.open_unit(entry.identity);
                     selected_slot.set(None);
-                    active_category.set(entry.kind());
+                    active_category.set(entry.kind);
                     if let Some(dismiss) = dismiss {
                         dismiss.dismiss();
                     }

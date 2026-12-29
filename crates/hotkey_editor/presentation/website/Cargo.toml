@@ -61,37 +61,19 @@ web-sys = { version = "=0.3.107", features = [
 gloo-timers = { workspace = true }
 console_error_panic_hook = "=0.1.7"
 hotkey_editor_application = { workspace = true }
+hotkey_editor_infrastructure_game_model_warcraft = { workspace = true }
+hotkey_editor_infrastructure_key_model_keybind = { workspace = true }
 hotkey_editor_infrastructure_repository_local_storage = { workspace = true }
-domain_driven_design_core = { workspace = true }
+domain_driven_design_application = { workspace = true }
 frame_infrastructure_container_dioxus = { workspace = true }
 frame_infrastructure_region_dioxus = { workspace = true }
 toast_application = { workspace = true }
 toast_infrastructure_queue_store_dioxus = { workspace = true }
 tw_macro = { workspace = true }
 keybind_application = { workspace = true }
-keybind_core_collision = { workspace = true }
-keybind_core_command_card = { workspace = true }
-keybind_core_conflict = { workspace = true }
-keybind_core_custom_keys = { workspace = true }
-keybind_core_editor_history = { workspace = true }
-keybind_core_hotkey = { workspace = true }
-keybind_core_layout = { workspace = true }
-keybind_core_modification = { workspace = true }
-keybind_core_slot = { workspace = true }
+keybind_infrastructure_game_source_warcraft = { workspace = true }
 keybind_infrastructure_template_catalog_memory = { workspace = true }
 warcraft_application = { workspace = true }
-warcraft_core_catalog = { workspace = true }
-warcraft_core_combat = { workspace = true }
-warcraft_core_grid = { workspace = true }
-warcraft_core_hotkey = { workspace = true }
-warcraft_core_identity = { workspace = true }
-warcraft_core_key = { workspace = true }
-warcraft_core_object = { workspace = true }
-warcraft_core_race = { workspace = true }
-warcraft_core_statistics = { workspace = true }
-warcraft_core_text = { workspace = true }
-warcraft_core_unit = { workspace = true }
-warcraft_core_version = { workspace = true }
 warcraft_infrastructure_catalog_source_json = { workspace = true }
 
 [dev-dependencies]

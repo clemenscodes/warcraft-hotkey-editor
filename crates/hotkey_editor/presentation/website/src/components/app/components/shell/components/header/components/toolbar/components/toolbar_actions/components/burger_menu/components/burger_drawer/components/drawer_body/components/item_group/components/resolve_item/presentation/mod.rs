@@ -5,9 +5,9 @@ use crate::components::app::components::shell::components::icons::ICON_RESOLVE;
 use crate::services::navigation::app_view::AppView;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub struct ResolveItemPresentation {
     pub(super) icon: &'static str,

@@ -3,9 +3,9 @@
 The repositories of the hotkey editor over the local storage of the browser. The editor has no server,
 so the browser of a person is the only location of their hotkeys.
 
-`CustomKeysRepository`, `GridLayoutRepository` and `EditorHistoryRepository` fill the synchronous
-repository of `domain_driven_design_core` for the three aggregates. Each of them writes into the signal the
-components read and into the storage. The hotkeys and the layout are stored in the same step, the history
+`CustomKeysRepository`, `GridLayoutRepository` and `EditorHistoryRepository` fill the driven ports
+`KeysRepository`, `LayoutRepository` and `HistoryRepository` of `hotkey_editor_application`. Each of them
+writes into the signal the components read and into the storage. The hotkeys and the layout are stored in the same step, the history
 once it has been at rest for a second.
 
 | Entry of the storage | What it contains |

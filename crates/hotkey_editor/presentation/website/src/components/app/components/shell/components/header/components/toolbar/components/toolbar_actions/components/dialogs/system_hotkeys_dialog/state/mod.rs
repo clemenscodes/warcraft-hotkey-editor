@@ -1,7 +1,7 @@
 use super::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::InventoryDragFollower;
 use dioxus::prelude::{Signal, use_context};
-use warcraft_core_hotkey::SystemHotkeyCategory;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::system_hotkey::SystemHotkeyCategory;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, Copy, PartialEq)]
 pub struct SystemHotkeysDialogState {

@@ -1,19 +1,19 @@
 use super::model::UnitDetailRowModel;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use hotkey_editor_application::custom_keys::query::override_target::OverrideTargetView;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTarget;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 pub struct UnitDetailRowPresentation {
     pub(super) unit_identity: ObjectIdentity,
-    pub(super) command_card_slots: Rc<[SlotIdentity]>,
-    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) override_target: OverrideTargetView,
+    pub(super) command_card_slots: Arc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) override_target: OverrideTarget,
 }
 
 impl From<&UnitDetailRowModel> for UnitDetailRowPresentation {

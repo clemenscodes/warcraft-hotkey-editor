@@ -1,9 +1,9 @@
 use super::view::PreviewGridView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_application::grid::tile::Tile;
-use keybind_core_layout::GridLayout;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::grid::tile::Tile;
 
 #[derive(Clone, PartialEq)]
 pub struct PreviewGridModel {

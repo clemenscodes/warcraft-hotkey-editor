@@ -1,20 +1,21 @@
 use crate::components::app::components::shell::components::icons::IconAddress;
 use crate::services::browser_page::resolve_event_element;
-use crate::services::custom_keys::context::use_loaded_keys;
-use crate::services::editor_state::context::use_editor_state;
-use crate::services::editor_state::resolve_slots;
-use crate::services::game_reference::use_game_reference;
+use crate::services::custom_keys::context::use_custom_keys_service;
+use crate::services::editor::model::use_editor_model;
+use crate::services::editor::state::context::use_editor_state;
+use crate::services::editor::state::resolve_slots;
 use dioxus::prelude::{
     EventHandler, ReadableExt, ScrollEvent, WritableExt, use_hook, use_memo, use_signal,
 };
 use dioxus::web::WebEventExt;
-use hotkey_editor_application::custom_keys::query::override_target::{
-    OverrideTargetQuery, OverrideTargetView,
-};
-use keybind_core_command_card::GridRole;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use hotkey_editor_application::command_card::GridRole;
+use hotkey_editor_application::custom_keys::query::OverrideTargetQuery;
+use hotkey_editor_application::custom_keys::query::override_target::OverrideTarget;
+use hotkey_editor_application::game::query::unit::UnitGridsQuery;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 use super::model::PagerCardModel;
 
@@ -28,23 +29,23 @@ pub(super) struct PagerCardPresentation {
     pub(super) icon_address: Option<String>,
     pub(super) name: String,
     pub(super) unit_identity: ObjectIdentity,
-    pub(super) command_card_slots: Rc<[SlotIdentity]>,
-    pub(super) build_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) uprooted_menu_slots: Option<Rc<[SlotIdentity]>>,
-    pub(super) research_menu_slots: Option<Rc<[SlotIdentity]>>,
+    pub(super) command_card_slots: Arc<[SlotIdentity]>,
+    pub(super) build_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) uprooted_menu_slots: Option<Arc<[SlotIdentity]>>,
+    pub(super) research_menu_slots: Option<Arc<[SlotIdentity]>>,
     pub(super) grid_count: usize,
     pub(super) active_grid_index: usize,
     pub(super) scroll_handler: EventHandler<ScrollEvent>,
-    pub(super) override_target: OverrideTargetView,
+    pub(super) override_target: OverrideTarget,
 }
 
 pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
     let unit_identity = props.unit_identity;
-    let game_reference = use_game_reference();
+    let editor_model = use_editor_model();
     let editor = use_editor_state();
     let selected_slot = editor.selected_slot();
     let selected_unit = editor.selected_unit();
-    let loaded_keys = use_loaded_keys();
+    let custom_keys_service = use_custom_keys_service();
     let override_target_memo = use_memo(move || {
         let inspector_slot = if *selected_unit.read() == Some(unit_identity) {
             *selected_slot.read()
@@ -52,21 +53,23 @@ pub(super) fn use_pager_card(props: &PagerCardModel) -> PagerCardPresentation {
             None
         };
         let grid_role = editor.selected_grid_role();
-        let keys_guard = loaded_keys.read();
-        let override_query = OverrideTargetQuery::from((unit_identity, inspector_slot, grid_role));
-        override_query.answer(&game_reference.read(), &keys_guard)
+        custom_keys_service.resolve_query(OverrideTargetQuery {
+            unit_identity,
+            selected_slot: inspector_slot,
+            grid_role,
+        })
     });
-    let slot_data = use_memo(move || game_reference.read().resolve_unit_grids(unit_identity));
+    let slot_data = use_memo(move || {
+        let key_guide = editor_model.read().key_guide();
+        key_guide.resolve_query(UnitGridsQuery { unit_identity })
+    });
     let identity = use_memo(move || {
-        let reference_guard = game_reference.read();
-        let object = reference_guard.catalog().maybe_object(unit_identity);
-        let display_name = object.and_then(|object| object.names().first().cloned());
-        let display_name = display_name.unwrap_or_default();
-        let object_icon = object.and_then(|object| object.icons().first());
-        let icon_address = object_icon
-            .map(|icon| IconAddress::parse_database_path(icon).to_string());
+        let object = editor_model.read().maybe_object(unit_identity);
+        let object_icon = object.as_ref().and_then(|object| object.icon.as_ref());
+        let icon_address = object_icon.map(|icon| IconAddress::parse_icon_path(icon).to_string());
+        let display_name = object.and_then(|object| object.name);
         PagerCardIdentity {
-            name: display_name,
+            name: display_name.unwrap_or_default(),
             icon_address,
         }
     });

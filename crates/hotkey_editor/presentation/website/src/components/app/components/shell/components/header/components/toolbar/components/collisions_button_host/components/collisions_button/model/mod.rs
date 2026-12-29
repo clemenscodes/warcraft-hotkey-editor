@@ -1,9 +1,9 @@
 use super::view::CollisionsButtonView;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_core_collision::CollisionSummary;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::collision::CollisionSummary;
 
 #[derive(Clone, PartialEq)]
 pub struct CollisionsButtonModel {

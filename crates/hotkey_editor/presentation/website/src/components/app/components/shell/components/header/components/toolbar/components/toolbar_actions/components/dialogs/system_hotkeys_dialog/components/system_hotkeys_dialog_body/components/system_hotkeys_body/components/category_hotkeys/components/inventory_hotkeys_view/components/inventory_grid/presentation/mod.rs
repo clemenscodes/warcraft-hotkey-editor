@@ -4,9 +4,9 @@ use crate::components::app::components::shell::components::header::components::t
 use crate::services::drag_state::{CursorPoint, HitTestPoint};
 use dioxus::prelude::{Asset, ReadableExt, Signal, WritableExt, asset, manganis, use_signal};
 use std::cell::{Cell, RefCell};
-use warcraft_core_hotkey::SlotGroup;
-use warcraft_core_hotkey::SystemHotkeySlot;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::system_hotkey::slot::SlotGroup;
+use hotkey_editor_application::system_hotkey::SystemHotkeySlot;
+use hotkey_editor_application::identity::ObjectIdentity;
 use wasm_bindgen::closure::Closure;
 
 pub(crate) const DRAG_MOVEMENT_THRESHOLD_PIXELS: f64 = 4.0;

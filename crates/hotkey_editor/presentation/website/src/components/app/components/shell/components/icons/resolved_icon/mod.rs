@@ -1,6 +1,6 @@
 use super::IconAddress;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
+use crate::services::editor::model::EditorModel;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct ResolvedIcon {
@@ -8,12 +8,12 @@ pub struct ResolvedIcon {
     icon_address: Option<String>,
 }
 
-impl From<(&Catalog, ObjectIdentity)> for ResolvedIcon {
-    fn from((catalog, identity): (&Catalog, ObjectIdentity)) -> Self {
-        let object = catalog.maybe_object(identity);
-        let icon = object.and_then(|object| object.icons().first());
-        let icon_address = icon.map(|icon| IconAddress::parse_database_path(icon).to_string());
-        let name = object.and_then(|object| object.names().first().cloned());
+impl From<(&EditorModel, ObjectIdentity)> for ResolvedIcon {
+    fn from((editor_model, identity): (&EditorModel, ObjectIdentity)) -> Self {
+        let object = editor_model.maybe_object(identity);
+        let icon = object.as_ref().and_then(|object| object.icon.as_ref());
+        let icon_address = icon.map(|icon| IconAddress::parse_icon_path(icon).to_string());
+        let name = object.and_then(|object| object.name);
         Self { name, icon_address }
     }
 }

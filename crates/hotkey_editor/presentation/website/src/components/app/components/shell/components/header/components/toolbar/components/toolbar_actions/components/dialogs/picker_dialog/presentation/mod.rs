@@ -7,14 +7,14 @@ use crate::components::app::components::shell::components::key_picker_board::Key
 use crate::components::app::components::shell::components::tooltip::TooltipAnchor;
 use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use dioxus::prelude::{Callback, EventHandler, Signal, WritableExt, use_effect, use_signal};
-use keybind_application::system_hotkey::KeyConflicts;
-use warcraft_core_key::KeyCode;
+use hotkey_editor_application::key::KeyCode;
+use std::collections::BTreeMap;
 
 pub(super) struct ColumnInputs<'frame> {
     pub(super) section: BoardSection,
     pub(super) rows: &'static [&'static [BoardKey]],
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: &'frame KeyConflicts,
+    pub(super) conflicts: &'frame BTreeMap<KeyCode, Vec<String>>,
 }
 
 impl From<&ColumnInputs<'_>> for KeyColumn {
@@ -34,7 +34,7 @@ impl From<&ColumnInputs<'_>> for KeyColumn {
                 let code = KeyCode::try_from(entry.virtual_key);
                 let code = code.expect("every key of the board has a code");
                 let label = entry.label.to_string();
-                let conflict_names = inputs.conflicts.comments(code);
+                let conflict_names = inputs.conflicts.get(&code);
                 let width = match inputs.section {
                     BoardSection::Keyboard => {
                         let wide_state = matches!(
@@ -63,7 +63,7 @@ impl From<&ColumnInputs<'_>> for KeyColumn {
                 };
                 let state = if code == inputs.current_code {
                     KeyCellState::CurrentKey
-                } else if !conflict_names.is_empty() {
+                } else if let Some(conflict_names) = conflict_names {
                     let name_list = conflict_names.join(", ");
                     let tooltip = format!("Already used by {name_list}");
                     KeyCellState::Conflict {
@@ -115,9 +115,9 @@ impl From<&PickerDialogPresentation> for SystemKeyPickerDialogShell {
 use super::data::KEYBOARD_ROWS;
 use super::data::NUMPAD_ROWS;
 use super::model::PickerDialogModel;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 pub(super) struct PickerDialogPresentation {
     pub(super) open_state: Signal<bool>,

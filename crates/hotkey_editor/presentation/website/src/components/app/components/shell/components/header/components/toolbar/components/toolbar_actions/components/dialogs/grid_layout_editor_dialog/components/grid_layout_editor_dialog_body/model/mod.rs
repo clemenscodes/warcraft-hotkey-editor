@@ -1,9 +1,9 @@
 use super::components::grid_layout_editor_dialog_content::components::layout_workspace::components::layout_grid::components::layout_tile::LayoutTileView;
 use super::view::GridLayoutEditorDialogBodyView;
 use dioxus::prelude::{EventHandler, FormEvent};
-use domain_driven_design_core::model::Model;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::model::Model;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub struct GridLayoutEditorDialogBodyModel {

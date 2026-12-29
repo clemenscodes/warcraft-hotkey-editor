@@ -1,5 +1,5 @@
 use crate::components::app::components::shell::components::dialog_toggle::use_dialog_toggle;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::{Callback, EventHandler, MouseEvent, PointerEvent};
 
 pub(super) struct SearchButtonHostModel {

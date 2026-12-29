@@ -2,9 +2,9 @@ use super::super::super::super::super::presentation::{IslandAbilityData, IslandU
 use super::IslandConflictPanelBody;
 use browser_application::frame::Region;
 use dioxus::prelude::{Element, Props, rsx};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
 
 #[derive(Clone, PartialEq)]
 pub struct IslandConflictCardData {

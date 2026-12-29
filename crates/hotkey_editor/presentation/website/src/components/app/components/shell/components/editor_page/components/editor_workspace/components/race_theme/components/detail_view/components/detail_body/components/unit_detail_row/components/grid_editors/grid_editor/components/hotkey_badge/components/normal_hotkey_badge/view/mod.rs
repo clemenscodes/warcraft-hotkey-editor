@@ -1,8 +1,8 @@
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use keybind_core_hotkey::HotkeyToken;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::hotkey::HotkeyToken;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct NormalHotkeyBadgeView {

@@ -2,9 +2,9 @@ use super::view::ResolvePagerCardsView;
 use crate::components::app::components::shell::components::resolve_page::presentation::{
     MoveSection, UnresolvedView,
 };
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
 
 #[derive(Clone, PartialEq)]
 pub struct ResolvePagerCardsModel {

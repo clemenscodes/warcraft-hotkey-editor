@@ -1,0 +1,10 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'hotkey_editor_infrastructure_game_model_warcraft'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'hotkey_editor', 'infrastructure']
+
+dependsOn:
+  - 'hotkey_editor_application'

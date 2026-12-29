@@ -1,8 +1,8 @@
 use super::super::super::GridTileState;
 use super::model::FilledTileModel;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub(super) struct FilledTilePresentation {

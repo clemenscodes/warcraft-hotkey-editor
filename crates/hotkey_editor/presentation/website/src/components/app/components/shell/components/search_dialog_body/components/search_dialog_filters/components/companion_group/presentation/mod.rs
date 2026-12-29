@@ -1,5 +1,5 @@
 use super::data;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, WritableExt};
 
 pub(super) struct InclusionSwitch {

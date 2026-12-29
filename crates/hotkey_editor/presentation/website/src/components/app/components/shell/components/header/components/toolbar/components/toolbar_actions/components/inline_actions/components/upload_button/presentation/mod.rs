@@ -6,7 +6,7 @@ use crate::services::rejection::report_rejection;
 use dioxus::prelude::{
     Callback, EventHandler, FormEvent, MouseEvent, WritableExt, spawn, use_signal,
 };
-use domain_driven_design_core::command::SynchronousCommandHandler;
+use domain_driven_design_application::command::SynchronousCommandHandler;
 use toast_application::announcement::Announcement;
 use toast_application::announcement::lifetime::Lifetime;
 use toast_application::announcement::status::Status;
@@ -26,8 +26,8 @@ pub(super) fn use_upload_file_import() -> EventHandler<FormEvent> {
             match first_file.read_string().await {
                 Ok(contents) => {
                     let outcome = custom_keys_service.adopt_overlay(contents.as_str());
-                    let binding_count = outcome.ability_count();
-                    let command_count = outcome.command_count();
+                    let binding_count = outcome.ability_count;
+                    let command_count = outcome.command_count;
                     let description = format!(
                         "{binding_count} ability bindings, {command_count} command bindings imported",
                     );

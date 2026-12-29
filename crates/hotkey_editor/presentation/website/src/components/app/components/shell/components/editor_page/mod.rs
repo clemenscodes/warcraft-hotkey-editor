@@ -151,6 +151,19 @@ mod tests {
     }
 
     #[wasm_bindgen_test]
+    async fn a_blank_search_lists_the_units_of_the_selected_race() -> Result<(), JsValue> {
+        helper::launch_page("/?race=human&mode=melee&unit=hfoo", fixture::DESKTOP_WIDTH).await?;
+        helper::expect_element(".unit-card").await?;
+        let unit_count = helper::elements(".unit-card").len();
+
+        helper::fill(r#"input[type="search"]"#, "   ").await?;
+        helper::sleep(600).await;
+
+        assert_eq!(helper::elements(".unit-card").len(), unit_count);
+        Ok(())
+    }
+
+    #[wasm_bindgen_test]
     async fn the_details_of_a_unit_show_its_statistics() -> Result<(), JsValue> {
         for unit in ["hamg", "hfoo", "hbar", "hdhw", "hgtw"] {
             let address = format!("/?race=human&mode=melee&unit={unit}");

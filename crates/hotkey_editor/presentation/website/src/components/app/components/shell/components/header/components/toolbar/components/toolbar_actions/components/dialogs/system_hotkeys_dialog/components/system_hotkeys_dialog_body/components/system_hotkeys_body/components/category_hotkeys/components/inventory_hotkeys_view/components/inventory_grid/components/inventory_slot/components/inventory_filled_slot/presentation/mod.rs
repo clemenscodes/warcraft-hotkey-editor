@@ -1,25 +1,25 @@
 use crate::services::browser_page::{resolve_event_element, resolve_ancestor, request_animation_frame};
-use keybind_application::system_hotkey::KeyConflicts;
-use warcraft_core_hotkey::SlotGroup;
-use warcraft_core_hotkey::SystemHotkeySlot;
+use std::collections::BTreeMap;
+use hotkey_editor_application::system_hotkey::slot::SlotGroup;
+use hotkey_editor_application::system_hotkey::SystemHotkeySlot;
 use super::model::InventoryFilledSlotModel;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::inventory_hotkeys_view::components::inventory_grid::{DRAG_MOVEMENT, DRAG_MOVEMENT_THRESHOLD_PIXELS, DRAG_ANIMATION_FRAME_CLOSURE, DRAG_ANIMATION_FRAME_HANDLE, DragMovePoint, DragOrigin, DragAnimationFrameClosure, InventoryDragFollower, InventoryDragSource, LATEST_DRAG_MOVE, PENDING_INVENTORY_DRAG, PendingInventoryDrag, CLICK_SUPPRESSION_STATE, cancel_drag_animation_frame, flush_drag_move};
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::components::system_hotkeys_dialog_body::components::system_hotkeys_body::components::category_hotkeys::components::hotkey_slot::SystemSlotState;
 use crate::components::app::components::shell::components::header::components::toolbar::components::toolbar_actions::components::dialogs::system_hotkeys_dialog::state::use_system_hotkeys_dialog_state;
 use crate::components::app::components::shell::components::tooltip::TooltipPosition;
 use crate::services::custom_keys::context::use_custom_keys_service;
-use hotkey_editor_application::custom_keys::query::slot_binding::SlotBindingView;
+use hotkey_editor_application::custom_keys::query::slot_binding::SlotBinding;
 use dioxus::html::input_data::MouseButton;
 use dioxus::html::point_interaction::PointerInteraction;
 use dioxus::prelude::{Event, EventHandler, MouseEvent, PointerData, ReadableExt, Signal, WritableExt};
 use dioxus::web::WebEventExt;
 use std::cell::Cell;
-use warcraft_core_key::KeyCode;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::key::KeyCode;
+use hotkey_editor_application::identity::ObjectIdentity;
 use wasm_bindgen::closure::Closure;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub(super) struct InventoryFilledSlotView {
     pub(super) state: SystemSlotState,
@@ -30,12 +30,12 @@ pub(super) struct InventoryFilledSlotView {
     pub(super) conflict_state: bool,
     pub(super) edit_state: bool,
     pub(super) current_code: KeyCode,
-    pub(super) picker_conflicts: KeyConflicts,
+    pub(super) picker_conflicts: BTreeMap<KeyCode, Vec<String>>,
 }
 
 pub(super) struct InventoryFilledSlotInputs<'frame> {
     pub(super) props: &'frame InventoryFilledSlotModel,
-    pub(super) binding: &'frame SlotBindingView,
+    pub(super) binding: &'frame SlotBinding,
     pub(super) editing_section: Signal<Option<ObjectIdentity>>,
 }
 
@@ -50,14 +50,14 @@ impl From<InventoryFilledSlotInputs<'_>> for InventoryFilledSlotView {
         let drop_target = props.drop_target;
         let section_identity = props.section_identity;
         let slot_index = props.slot_index;
-        let conflict_state = binding.has_conflict();
+        let conflict_state = !binding.colliding_names.is_empty();
         let conflict_title = if conflict_state {
-            let name_text = binding.colliding_names().join(", ");
+            let name_text = binding.colliding_names.join(", ");
             format!("Also used by {name_text}")
         } else {
             String::new()
         };
-        let picker_conflicts = binding.key_conflicts().clone();
+        let picker_conflicts = binding.key_conflicts.clone();
         let edit_state = *editing_section.read() == Some(section_identity);
         let drag_state = dragging_source
             .read()
@@ -75,13 +75,13 @@ impl From<InventoryFilledSlotInputs<'_>> for InventoryFilledSlotView {
         let key_label = if edit_state {
             String::from("…")
         } else {
-            binding.effective_label().to_string()
+            binding.label.to_string()
         };
         let slot_label = SystemHotkeySlot::resolve_group(SlotGroup::Inventory)
             .get(slot_index)
             .map(|slot| slot.label().to_string())
             .unwrap_or_default();
-        let current_code = binding.key_code();
+        let current_code = binding.key_code;
         Self {
             state,
             drag_state,
@@ -107,7 +107,7 @@ pub(super) struct InventoryFilledSlotPresentation {
     pub(super) edit_state: bool,
     pub(super) title: String,
     pub(super) current_code: KeyCode,
-    pub(super) conflicts: KeyConflicts,
+    pub(super) conflicts: BTreeMap<KeyCode, Vec<String>>,
     pub(super) open_state: bool,
     pub(super) pointerdown_handler: EventHandler<Event<PointerData>>,
     pub(super) pointer_move_handler: EventHandler<Event<PointerData>>,

@@ -33,14 +33,14 @@ mod tests {
         helper::launch_page("/resolve", fixture::DESKTOP_WIDTH).await?;
         helper::click(".adoption-button").await?;
         helper::expect_text(r#"[role="alertdialog"]"#, "Cascade applied").await?;
-        let changed_keys = helper::stored_text(fixture::KEYS_ENTRY);
+        let key_change = helper::stored_text(fixture::KEYS_ENTRY);
 
         helper::click(".undo-button button").await?;
         let keys = helper::stored_text(fixture::KEYS_ENTRY);
         helper::click(".redo-button button").await?;
 
-        assert_ne!(keys, changed_keys);
-        assert_eq!(helper::stored_text(fixture::KEYS_ENTRY), changed_keys);
+        assert_ne!(keys, key_change);
+        assert_eq!(helper::stored_text(fixture::KEYS_ENTRY), key_change);
         Ok(())
     }
 
@@ -48,15 +48,15 @@ mod tests {
     async fn the_keyboard_undoes_and_redoes_a_change() -> Result<(), JsValue> {
         helper::launch_page("/resolve", fixture::DESKTOP_WIDTH).await?;
         helper::click(".adoption-button").await?;
-        let changed_keys = helper::stored_text(fixture::KEYS_ENTRY);
+        let key_change = helper::stored_text(fixture::KEYS_ENTRY);
         let brand = helper::expect_element(".brand").await?;
 
         helper::press_key(&brand, "z", true, false).await?;
         let keys = helper::stored_text(fixture::KEYS_ENTRY);
         helper::press_key(&brand, "z", true, true).await?;
 
-        assert_ne!(keys, changed_keys);
-        assert_eq!(helper::stored_text(fixture::KEYS_ENTRY), changed_keys);
+        assert_ne!(keys, key_change);
+        assert_eq!(helper::stored_text(fixture::KEYS_ENTRY), key_change);
         Ok(())
     }
 

@@ -2,10 +2,10 @@ use super::model::FightColumnModel;
 use crate::services::carriers::InspectedAbility;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct FightColumnPresentation {
     pub(super) name: String,

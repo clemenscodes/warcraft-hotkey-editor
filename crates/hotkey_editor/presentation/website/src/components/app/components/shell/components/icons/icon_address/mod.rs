@@ -1,4 +1,4 @@
-use keybind_application::slot::icon::IconPath;
+use hotkey_editor_application::slot::IconPath;
 use std::fmt;
 
 const REPLACEABLE_TEXTURES_PREFIX: &str = "replaceabletextures/";

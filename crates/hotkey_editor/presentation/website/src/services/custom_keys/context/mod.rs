@@ -1,9 +1,9 @@
 use dioxus::prelude::{Signal, use_context};
-use keybind_core_custom_keys::CustomKeys;
+use hotkey_editor_application::custom_keys::KeysText;
 
 use crate::services::custom_keys::service::CustomKeysService;
 
-pub(crate) fn use_loaded_keys() -> Signal<CustomKeys> {
+pub(crate) fn use_loaded_keys() -> Signal<KeysText> {
     use_context()
 }
 

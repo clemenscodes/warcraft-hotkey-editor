@@ -2,13 +2,13 @@ use super::model::MiniGridModel;
 use crate::components::app::components::shell::components::board_tile::{
     BoardTileView, GridTileState,
 };
-use keybind_core_layout::GridLayout;
-use warcraft_core_grid::Coordinate;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::grid::layout::GridLayout;
 
 pub(super) fn grid(props: &MiniGridModel) -> [BoardTileView; GridLayout::CELL_COUNT] {
     let coordinate = Coordinate::default();
     let mut tile_list: Vec<BoardTileView> = Vec::with_capacity(GridLayout::CELL_COUNT);
-    for grid_coordinate in GridLayout::coordinates() {
+    for grid_coordinate in GridLayout::resolve_coordinates() {
         let tooltip_position = props
             .tooltip_positions
             .iter()

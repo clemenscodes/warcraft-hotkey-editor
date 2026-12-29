@@ -1,7 +1,7 @@
-use crate::services::game_reference::use_game_reference;
+use crate::services::editor::model::use_editor_model;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt, Signal, WritableExt};
+use hotkey_editor_application::unit::UnitKind;
 use std::collections::HashSet;
-use warcraft_core_unit::UnitKind;
 
 pub(super) struct UnitCategoryHeadingInputs {
     pub(super) category_kind: UnitKind,
@@ -38,8 +38,8 @@ impl From<UnitCategoryHeadingInputs> for CategoryHeadingData {
 }
 use super::model::UnitCategorySectionModel;
 use crate::components::app::components::shell::components::icons::IconAddress;
-use crate::services::editor_state::context::use_editor_state;
-use warcraft_core_identity::ObjectIdentity;
+use crate::services::editor::state::context::use_editor_state;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct UnitCardEntry {
     pub(super) unit_identity: ObjectIdentity,
@@ -58,7 +58,7 @@ pub(super) fn use_unit_category_section(
     props: &UnitCategorySectionModel,
 ) -> UnitCategorySectionPresentation {
     let group = props.group.clone();
-    let category_kind = group.kind();
+    let category_kind = group.kind;
     let editor = use_editor_state();
     let collapsed_categories = editor.collapsed_categories();
     let collapse_state = collapsed_categories.read().contains(&category_kind);
@@ -68,20 +68,19 @@ pub(super) fn use_unit_category_section(
         collapsed_categories,
     };
     let heading = CategoryHeadingData::from(heading_inputs);
-    let game_reference = use_game_reference();
-    let reference_guard = game_reference.read();
-    let catalog = reference_guard.catalog();
+    let editor_model = use_editor_model();
+    let reference_guard = editor_model.read();
     let cards = group
-        .entries()
+        .entries
         .iter()
         .map(|entry| {
-            let unit_identity = entry.identity();
-            let object = catalog.maybe_object(unit_identity);
-            let display_name = object.and_then(|object| object.names().first().cloned());
+            let unit_identity = entry.identity;
+            let object = reference_guard.maybe_object(unit_identity);
+            let object_icon = object.as_ref().and_then(|object| object.icon.as_ref());
+            let icon_path = object_icon.map(IconAddress::parse_icon_path);
+            let display_name = object.and_then(|object| object.name);
             let display_name = display_name.unwrap_or_default();
-            let object_icon = object.and_then(|object| object.icons().first());
-            let icon_path = object_icon.map(|icon| IconAddress::parse_database_path(icon));
-            let unit_kind = entry.kind();
+            let unit_kind = entry.kind;
             UnitCardEntry {
                 unit_identity,
                 display_name,

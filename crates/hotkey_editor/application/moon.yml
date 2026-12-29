@@ -5,3 +5,7 @@ language: 'rust'
 stack: 'systems'
 layer: 'library'
 tags: ['crate', 'hotkey_editor', 'application']
+
+dependsOn:
+  - 'hotkey_editor_core_editor_history'
+  - 'hotkey_editor_core_grid_layout'

@@ -1,9 +1,9 @@
 use super::model::InformationPopoverModel;
 use crate::components::app::components::shell::components::exit_presence::use_exit_presence;
 use dioxus::prelude::{EventHandler, MouseEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::presentation::Presentation;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::presentation::Presentation;
 
 pub(super) struct InformationPopoverPresentation {
     pub(super) text: &'static str,

@@ -1,6 +1,6 @@
 use crate::components::app::components::shell::components::resolve_page::presentation::UnresolvedView;
 use crate::services::carriers::InspectedAbility;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
 
 pub(super) struct FightColumnPresentation {
     pub(super) name: String,

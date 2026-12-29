@@ -1,6 +1,6 @@
 use crate::entry::BrowserEntry;
 use crate::entry::EntryNotation;
-use keybind_core_layout::GridLayout;
+use hotkey_editor_application::grid::layout::GridLayout;
 
 const GRID_LAYOUT_STORAGE: BrowserEntry = BrowserEntry::new(
     "warcraft-hotkey-editor.grid-layout",
@@ -26,10 +26,6 @@ impl GridLayoutPersistence {
         let contents = layout.to_string();
         GRID_LAYOUT_STORAGE.save(&contents);
     }
-
-    pub fn remove() {
-        GRID_LAYOUT_STORAGE.remove();
-    }
 }
 
 #[cfg(test)]
@@ -42,6 +38,13 @@ mod tests {
     #[wasm_bindgen_test]
     fn a_text_that_is_no_layout_reads_as_absent() {
         GRID_LAYOUT_STORAGE.save("no layout");
+
+        assert_eq!(GridLayoutPersistence::load(), None);
+    }
+
+    #[wasm_bindgen_test]
+    fn an_absent_text_is_no_layout() {
+        GRID_LAYOUT_STORAGE.remove();
 
         assert_eq!(GridLayoutPersistence::load(), None);
     }

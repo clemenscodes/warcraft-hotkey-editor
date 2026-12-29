@@ -17,16 +17,10 @@ browser_application = { workspace = true }
 browser_infrastructure_entry_store_deflate = { workspace = true }
 browser_infrastructure_entry_store_local_storage = { workspace = true }
 dioxus = { workspace = true }
-domain_driven_design_core = { workspace = true }
+domain_driven_design_application = { workspace = true }
 gloo-timers = { workspace = true }
 hotkey_editor_application = { workspace = true }
-keybind_core_custom_keys = { workspace = true }
-keybind_core_editor_history = { workspace = true }
-keybind_core_layout = { workspace = true }
 
 [dev-dependencies]
-warcraft_core_catalog = { workspace = true, features = ["fixture"] }
-warcraft_core_identity = { workspace = true }
-warcraft_core_key = { workspace = true }
 wasm-bindgen-futures = { workspace = true }
 wasm-bindgen-test = { workspace = true }

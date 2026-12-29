@@ -1,12 +1,12 @@
 use super::view::CombatRowsView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_core_combat::AttackType;
-use warcraft_core_statistics::AttackRange;
-use warcraft_core_statistics::AttackSpeed;
-use warcraft_core_statistics::DamageRange;
-use warcraft_core_statistics::DamageRate;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::combat::AttackType;
+use hotkey_editor_application::statistics::attack::AttackRange;
+use hotkey_editor_application::statistics::attack::AttackSpeed;
+use hotkey_editor_application::statistics::damage::DamageRange;
+use hotkey_editor_application::statistics::damage::DamageRate;
 
 #[derive(Clone, PartialEq)]
 pub struct CombatRowsModel {

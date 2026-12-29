@@ -1,0 +1,24 @@
+[package]
+name = "hotkey_editor_infrastructure_key_model_keybind"
+version.workspace = true
+publish.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The key model of the hotkey editor over the application of the keybinds."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application = { workspace = true }
+hotkey_editor_application = { workspace = true }
+keybind_application = { workspace = true }
+
+[dev-dependencies]
+keybind_infrastructure_game_source_warcraft = { workspace = true }
+keybind_infrastructure_template_catalog_memory = { workspace = true }
+warcraft_application = { workspace = true }
+warcraft_infrastructure_catalog_source_json = { workspace = true }

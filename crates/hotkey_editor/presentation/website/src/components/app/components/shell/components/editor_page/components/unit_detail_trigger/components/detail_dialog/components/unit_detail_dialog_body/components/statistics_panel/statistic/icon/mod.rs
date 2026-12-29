@@ -1,7 +1,7 @@
 use dioxus::prelude::{Asset, asset, manganis};
-use warcraft_core_combat::AttackType;
-use warcraft_core_combat::DefenseType;
-use warcraft_core_unit::PrimaryAttribute;
+use hotkey_editor_application::combat::AttackType;
+use hotkey_editor_application::combat::DefenseType;
+use hotkey_editor_application::statistics::hero::PrimaryAttribute;
 
 const ICON_STRENGTH: Asset = asset!("/assets/webui/infocard/infocard-heroattributes-str.png");
 const ICON_AGILITY: Asset = asset!("/assets/webui/infocard/infocard-heroattributes-agi.png");

@@ -1,7 +1,7 @@
 use dioxus::prelude::{Asset, asset, manganis};
-use warcraft_core_hotkey::SlotGroup;
-use warcraft_core_hotkey::SystemHotkeySlot;
-use warcraft_core_identity::ObjectIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::system_hotkey::SystemHotkeySlot;
+use hotkey_editor_application::system_hotkey::slot::SlotGroup;
 
 const SLOT_FRAME_GOLD: Asset = asset!("/assets/webui/widgets/listitems/list-item-focus-border.png");
 

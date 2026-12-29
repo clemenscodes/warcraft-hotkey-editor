@@ -1,9 +1,10 @@
-use hotkey_editor_application::game_reference::GameReference;
+use crate::services::editor::model::EditorModel;
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use hotkey_editor_application::game::query::{DefaultUnitQuery, IdentityQuery};
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::race::Race;
+use hotkey_editor_application::unit::mode::selection::ModeSelection;
 use std::str::FromStr;
-use warcraft_application::unit::default_unit::{DefaultUnit, DefaultUnitQuery};
-use warcraft_application::unit::filter::mode_selection::ModeSelection;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_race::Race;
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct DecodedEditorNavigation {
@@ -49,24 +50,28 @@ impl DecodedEditorNavigation {
     }
 
     pub fn decode(
-        game_reference: &GameReference,
+        editor_model: &EditorModel,
         race: Option<&str>,
         mode: Option<&str>,
         unit: Option<&str>,
         query: Option<&str>,
     ) -> Self {
-        let catalog = game_reference.catalog();
+        let game_guide = editor_model.game_guide();
         let race_parameter = race.unwrap_or_default();
         let race = Race::try_from(race_parameter).unwrap_or(Race::Human);
         let mode_parameter = mode.unwrap_or_default();
         let unit_modes = ModeSelection::from_str(mode_parameter).unwrap_or_default();
         let unit_parameter = unit.unwrap_or_default();
         let selected_unit_identity = if unit_parameter.is_empty() {
-            let default_query = DefaultUnitQuery::from((race, unit_modes));
-            let default_unit = DefaultUnit::from((catalog, default_query));
-            default_unit.maybe_entry().map(|entry| entry.identity())
+            game_guide.resolve_query(DefaultUnitQuery {
+                race,
+                modes: unit_modes,
+            })
         } else {
-            catalog.maybe_identity(unit_parameter)
+            {
+                let text = String::from(unit_parameter);
+                game_guide.resolve_query(IdentityQuery { text })
+            }
         };
         let search_query = query.unwrap_or_default().to_string();
         Self {

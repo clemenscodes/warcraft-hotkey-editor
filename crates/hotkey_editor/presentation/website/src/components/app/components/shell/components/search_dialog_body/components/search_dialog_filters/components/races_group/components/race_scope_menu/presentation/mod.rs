@@ -1,8 +1,8 @@
 use crate::components::app::components::shell::components::exit_presence::use_exit_presence;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt};
-use warcraft_application::unit::filter::RaceSelection;
-use warcraft_core_race::Race;
+use hotkey_editor_application::race::Race;
+use hotkey_editor_application::unit::RaceSelection;
 
 pub(super) struct RaceScopeMenuPresentation {
     pub(super) summary: String,

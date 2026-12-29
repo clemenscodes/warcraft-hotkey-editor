@@ -1,7 +1,11 @@
 [workspace]
 resolver = "3"
 members = [
+  "crates/hotkey_editor/core/editor_history",
+  "crates/hotkey_editor/core/grid_layout",
   "crates/hotkey_editor/application",
+  "crates/hotkey_editor/infrastructure/game_model/warcraft",
+  "crates/hotkey_editor/infrastructure/key_model/keybind",
   "crates/hotkey_editor/infrastructure/repository/local_storage",
   "crates/hotkey_editor/presentation/website",
 ]
@@ -14,6 +18,7 @@ publish = false
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+warnings = "deny"
 
 [workspace.lints.clippy]
 
@@ -25,54 +30,41 @@ dioxus = { version = "=0.7.10" }
 dioxus-core = { version = "=0.7.10" }
 dioxus-router = { version = "=0.7.10" }
 dioxus-signals = { version = "=0.7.10" }
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
-browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
-browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
-browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
-browser_infrastructure_file_picker_input_element = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.1" }
+browser_infrastructure_downloader_blob = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.1" }
+browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.1" }
+browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.1" }
+browser_infrastructure_file_picker_input_element = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.1" }
+hotkey_editor_core_editor_history = { path = "crates/hotkey_editor/core/editor_history" }
+hotkey_editor_core_grid_layout = { path = "crates/hotkey_editor/core/grid_layout" }
 hotkey_editor_application = { path = "crates/hotkey_editor/application" }
+hotkey_editor_infrastructure_game_model_warcraft = { path = "crates/hotkey_editor/infrastructure/game_model/warcraft" }
+hotkey_editor_infrastructure_key_model_keybind = { path = "crates/hotkey_editor/infrastructure/key_model/keybind" }
 hotkey_editor_infrastructure_repository_local_storage = { path = "crates/hotkey_editor/infrastructure/repository/local_storage" }
 gloo-timers = { version = "=0.4.0", features = ["futures"] }
 wasm-bindgen-futures = "=0.4.80"
 wasm-bindgen-test = "=0.3.80"
-domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-frame_infrastructure_container_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
-frame_infrastructure_region_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
-toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
-toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
-tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.4.0" }
+domain_driven_design_application = { git = "https://github.com/clemenscodes/ddd" }
+keybind_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.14.2" }
+keybind_infrastructure_game_source_warcraft = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.14.2" }
+keybind_infrastructure_template_catalog_memory = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.14.2" }
+warcraft_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.14.2" }
+warcraft_infrastructure_catalog_source_json = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.14.2" }
+frame_infrastructure_container_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.1" }
+frame_infrastructure_region_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.1" }
+toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.1" }
+toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.1" }
+tw_macro = { git = "https://github.com/clemenscodes/tw-macro", tag = "v0.5.1" }
 dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "9a758255ea26e2b20c8cecf4c1c946feb9e71da7", default-features = false }
-keybind_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_collision = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_command_card = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_conflict = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_custom_keys = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_editor_history = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_hotkey = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_layout = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_modification = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_core_slot = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-keybind_infrastructure_template_catalog_memory = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_application = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_catalog = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_combat = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_grid = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_hotkey = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_identity = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_key = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_object = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_race = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_statistics = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_text = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_unit = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_core_version = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
-warcraft_infrastructure_catalog_source_json = { git = "https://github.com/clemenscodes/warcraft-data", tag = "v0.12.0" }
 
 [profile.dev]
 opt-level = 1
 
 [profile.dev.package."*"]
 opt-level = 3
+
+[profile.dev.package.dioxus-core]
+opt-level = 1
 
 [profile.release]
 codegen-units = 1

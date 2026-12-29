@@ -20,9 +20,9 @@ use dioxus::prelude::{
     Event, EventHandler, KeyboardData, MouseData, PointerData, ReadableExt, Signal, WritableExt,
 };
 use dioxus::web::WebEventExt;
-use keybind_core_layout::GridLayout;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::grid::layout::GridLayout;
 use std::ops::Range;
-use warcraft_core_grid::Coordinate;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 
@@ -271,7 +271,8 @@ fn maybe_target_coordinate(point: DragMovePoint) -> Option<Coordinate> {
     let target_tile = target_element
         .and_then(|element| resolve_ancestor(&element, ".grid-editor-tile"))
         .filter(|tile| resolve_ancestor(tile, ".editor-grid") == source_grid);
-    target_tile.and_then(|tile| GridLayout::coordinates().nth(compute_neighbor_count(&tile)))
+    target_tile
+        .and_then(|tile| GridLayout::resolve_coordinates().nth(compute_neighbor_count(&tile)))
 }
 
 pub(crate) struct PointerUpArguments {

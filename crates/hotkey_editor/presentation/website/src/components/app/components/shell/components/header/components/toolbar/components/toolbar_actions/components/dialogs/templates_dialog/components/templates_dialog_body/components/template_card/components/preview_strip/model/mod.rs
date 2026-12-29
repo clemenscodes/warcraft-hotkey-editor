@@ -1,11 +1,11 @@
 use super::view::PreviewStripView;
 use dioxus::prelude::{EventHandler, ScrollEvent};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_application::grid::tile::Tile;
-use keybind_application::template::TemplatePreview;
-use keybind_core_layout::GridLayout;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::grid::layout::GridLayout;
+use hotkey_editor_application::grid::tile::Tile;
+use hotkey_editor_application::template::TemplatePreview;
 
 #[derive(Clone, PartialEq)]
 pub struct PreviewStripModel {
@@ -19,14 +19,14 @@ pub(super) struct CardPreview {
 }
 
 pub(super) fn compose_command_preview(template: &TemplatePreview) -> CardPreview {
-    let source = template.command_grid().tiles();
+    let source = &template.command_tiles;
     let tiles = compose_preview_tiles(source);
     let heading = "Command card";
     CardPreview { heading, tiles }
 }
 
 pub(super) fn compose_research_preview(template: &TemplatePreview) -> CardPreview {
-    let source = template.research_grid().tiles();
+    let source = &template.research_tiles;
     let tiles = compose_preview_tiles(source);
     let heading = "Research menu";
     CardPreview { heading, tiles }

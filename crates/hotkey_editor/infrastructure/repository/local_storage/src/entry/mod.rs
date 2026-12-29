@@ -3,8 +3,8 @@ use browser_application::storage::{
 };
 use browser_infrastructure_entry_store_deflate as deflate;
 use browser_infrastructure_entry_store_local_storage as local_storage;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::query::SynchronousQueryHandler;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::query::SynchronousQueryHandler;
 use std::fmt::Display;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

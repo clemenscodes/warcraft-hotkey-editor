@@ -1,10 +1,10 @@
 use super::data;
 use crate::components::app::components::shell::components::search_dialog_body::components::search_dialog_filters::components::segmented_control::SegmentChoice;
-use crate::services::editor_state::context::use_editor_state;
+use crate::services::editor::state::context::use_editor_state;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt};
-use warcraft_core_unit::UnitMode;
-use warcraft_application::unit::filter::mode_selection::ModeSelection;
+use hotkey_editor_application::unit::UnitMode;
+use hotkey_editor_application::unit::mode::selection::ModeSelection;
 
 pub(super) fn use_mode_group() -> Vec<SegmentChoice> {
     let navigation = use_view_navigation();

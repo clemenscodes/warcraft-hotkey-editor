@@ -10,9 +10,9 @@ use components::nightelf_race_tab::NightelfRaceTab;
 use components::orc_race_tab::OrcRaceTab;
 use components::undead_race_tab::UndeadRaceTab;
 use dioxus::prelude::{Element, component, rsx};
+use hotkey_editor_application::race::Race;
 use model::RaceTabBannerModel;
 use tw_macro::assert_component;
-use warcraft_core_race::Race;
 
 #[component]
 pub fn RaceTabBanner(props: RaceTabBannerView) -> Element {

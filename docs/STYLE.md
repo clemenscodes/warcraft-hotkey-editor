@@ -166,7 +166,7 @@ need. There are never too many crates, only too few. A crate never contains anot
 that belong together are directories side by side below a directory that is no crate.
 
 A crate is named for its full path under `crates`, every segment joined by an underscore:
-`crates/domain_driven_design/core` is `domain_driven_design_core`. Its project of moon
+`crates/ledger/core/account` is `ledger_core_account`. Its project of moon
 has the same `id`. The gate `crate-name` refuses every other name.
 
 The root of a crate contains the directories `docs`, `assets`, `nix`, `src` and `tests` and no other,
@@ -428,9 +428,9 @@ body is allowed.
 ## Ports
 
 Every external dependency is reached through a port: the file system, the network, the database,
-the clock, randomness, the environment and processes. A port is a trait the domain declares, never
-a closure, and an adapter of the infrastructure implements it. A test of the domain hands it a value
-or a fixed implementation of the port and never touches the world.
+the clock, randomness, the environment and processes. A port is a trait the application declares,
+never a closure, and an adapter of the infrastructure implements it. A test of the application hands
+it a fixed implementation of the port and never touches the world.
 
 A type that needs many adapters takes one trait whose associated types name them, split into one
 trait for every concern, never one type parameter for every adapter.
@@ -630,9 +630,10 @@ No `#[allow(...)]` and no `#![allow(...)]` anywhere, for any lint. A lint that f
 pointing out that the code is wrong, so the code changes.
 
 The workspace forbids `unsafe_code` in every crate. Where the owner admits `unsafe` for one crate,
-its manifest names lints of its own, its `unsafe` is in one module that wraps every unsafe call
-in a safe function, no raw handle leaves that module, and the conditions that make each call sound
-are written in its book. The gate `unsafe-code` refuses `unsafe` anywhere else.
+its manifest names lints of its own with `warnings = "deny"`, its `unsafe` is in one module that
+wraps every unsafe call in a safe function, no raw handle leaves that module, and the conditions
+that make each call sound are written in its book. The gate `unsafe-code` refuses `unsafe` anywhere
+else.
 
 `clippy::module_inception` is fixed by not nesting. `clippy::too_many_arguments` is fixed by a named
 struct. `dead_code` is fixed by removing the item or wiring it in. If a lint genuinely cannot be

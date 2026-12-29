@@ -11,9 +11,9 @@ use components::nightelf_pager_card_theme::NightelfPagerCardTheme;
 use components::orc_pager_card_theme::OrcPagerCardTheme;
 use components::undead_pager_card_theme::UndeadPagerCardTheme;
 use dioxus::prelude::{Element, component, rsx};
+use hotkey_editor_application::race::Race;
 use model::PagerCardRaceThemeModel;
 use presentation::use_pager_card_race_theme;
-use warcraft_core_race::Race;
 
 #[component]
 pub fn PagerCardRaceTheme(props: PagerCardRaceThemeView) -> Element {

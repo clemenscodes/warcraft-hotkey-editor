@@ -1,4 +1,4 @@
-use warcraft_core_grid::Coordinate;
+use hotkey_editor_application::coordinate::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum ClashMarker {

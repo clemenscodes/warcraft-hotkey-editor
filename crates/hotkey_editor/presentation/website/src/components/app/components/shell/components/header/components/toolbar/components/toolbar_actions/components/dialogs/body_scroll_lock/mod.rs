@@ -13,8 +13,11 @@ fn update_open_dialog_count(change: i32) {
         open_dialog_count.get()
     });
     let lock_state = next_count > 0;
-    let overflow = lock_state.then_some("hidden").unwrap_or_default();
-    let overscroll_behavior = lock_state.then_some("contain").unwrap_or_default();
+    let (overflow, overscroll_behavior) = if lock_state {
+        ("hidden", "contain")
+    } else {
+        ("", "")
+    };
     let style = resolve_root_element().style();
     report_rejection(style.set_property("overflow", overflow));
     report_rejection(style.set_property("overscroll-behavior", overscroll_behavior));

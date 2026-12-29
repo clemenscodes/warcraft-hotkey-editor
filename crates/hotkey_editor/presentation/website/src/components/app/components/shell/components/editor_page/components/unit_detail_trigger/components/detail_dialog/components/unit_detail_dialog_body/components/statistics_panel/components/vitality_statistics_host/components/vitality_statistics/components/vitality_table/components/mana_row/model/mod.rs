@@ -1,9 +1,9 @@
 use super::view::ManaRowView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use warcraft_core_statistics::Mana;
-use warcraft_core_statistics::ManaRegeneration;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::statistics::Mana;
+use hotkey_editor_application::statistics::regeneration::ManaRegeneration;
 
 #[derive(Clone, PartialEq)]
 pub struct ManaRowModel {

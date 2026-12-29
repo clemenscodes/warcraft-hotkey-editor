@@ -1,0 +1,59 @@
+--- a/src/wasm_bindgen_test_runner.rs
++++ b/src/wasm_bindgen_test_runner.rs
+@@ -66,6 +66,13 @@
+     )]
+     format: Option<FormatSetting>,
+     #[arg(
++        long,
++        value_enum,
++        default_value = "pass",
++        help = "The outcome of a run without a test to run"
++    )]
++    no_tests: NoTestsOutcome,
++    #[arg(
+         index = 2,
+         value_name = "FILTER",
+         help = "The FILTER string is tested against the name of all tests, and only those tests \
+@@ -235,6 +242,12 @@
+     // `wasm-bindgen-test` runtime support isn't linked in, so just bail out
+     // early saying everything is ok.
+     if tests.tests.is_empty() {
++        if let NoTestsOutcome::Fail = cli.no_tests {
++            match &cli.filter {
++                Some(filter) => bail!("no test to run matches the filter `{filter}`"),
++                None => bail!("no tests to run"),
++            }
++        }
+         println!("no tests to run!");
+         return Ok(());
+     }
+@@ -562,7 +575,7 @@
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{Cli, Tests};
++    use super::{Cli, NoTestsOutcome, Tests};
+     use std::path::PathBuf;
+ 
+     fn cli() -> Cli {
+@@ -576,6 +589,7 @@
+             list: false,
+             nocapture: false,
+             format: None,
++            no_tests: NoTestsOutcome::Pass,
+             filter: None,
+         }
+     }
+@@ -602,3 +616,12 @@
+     /// Display one character per test
+     Terse,
+ }
++
++/// Possible values for the `--no-tests` option.
++#[derive(Debug, Clone, Copy, ValueEnum)]
++enum NoTestsOutcome {
++    /// Succeed without a test
++    Pass,
++    /// Fail without a test
++    Fail,
++}

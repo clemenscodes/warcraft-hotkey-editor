@@ -1,11 +1,11 @@
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use warcraft_core_statistics::HitPointRegeneration;
-use warcraft_core_statistics::HitPoints;
-use warcraft_core_statistics::Mana;
-use warcraft_core_statistics::ManaRegeneration;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::statistics::HitPoints;
+use hotkey_editor_application::statistics::Mana;
+use hotkey_editor_application::statistics::regeneration::HitPointRegeneration;
+use hotkey_editor_application::statistics::regeneration::ManaRegeneration;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct VitalityStatisticsView {

@@ -9,9 +9,9 @@ use components::hero_selection_hotkeys_view::HeroSelectionHotkeysView;
 use components::inventory_hotkeys_view::InventoryHotkeysView;
 use components::list_view::ListView;
 use dioxus::prelude::{Element, component, rsx};
+use hotkey_editor_application::system_hotkey::SystemHotkeyCategory;
 use model::CategoryHotkeysModel;
 use tw_macro::assert_component;
-use warcraft_core_hotkey::SystemHotkeyCategory;
 
 #[component]
 pub fn CategoryHotkeys(props: CategoryHotkeysView) -> Element {

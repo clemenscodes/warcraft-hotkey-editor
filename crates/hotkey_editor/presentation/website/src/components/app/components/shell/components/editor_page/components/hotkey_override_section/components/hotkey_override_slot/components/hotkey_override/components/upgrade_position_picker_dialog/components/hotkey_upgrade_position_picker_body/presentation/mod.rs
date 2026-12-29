@@ -1,14 +1,14 @@
-use keybind_application::grid::GridBehavior;
-use keybind_core_hotkey::AbilityIdentity;
-use keybind_application::grid::TierSelection;
+use hotkey_editor_application::grid::GridBehavior;
+use hotkey_editor_application::hotkey::AbilityIdentity;
+use hotkey_editor_application::grid::TierSelection;
 use super::model::HotkeyUpgradePositionPickerBodyModel;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::GridEditorView;
 use crate::services::custom_keys::context::use_loaded_keys;
 use crate::services::drag_state::context::use_drag_state;
 use crate::services::grid_layout::context::use_grid_layout;
 use dioxus::prelude::{use_signal};
-use warcraft_core_identity::ObjectIdentity;
-use keybind_core_slot::SlotIdentity;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
 
 pub(super) struct HotkeyUpgradePositionPickerBodyPresentation {
     pub(super) glossary_text: String,

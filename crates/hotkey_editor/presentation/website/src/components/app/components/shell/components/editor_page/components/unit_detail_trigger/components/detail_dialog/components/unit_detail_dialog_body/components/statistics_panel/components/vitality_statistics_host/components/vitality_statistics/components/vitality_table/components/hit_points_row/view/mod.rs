@@ -1,9 +1,9 @@
 use dioxus::prelude::Props;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use warcraft_core_statistics::HitPointRegeneration;
-use warcraft_core_statistics::HitPoints;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::statistics::HitPoints;
+use hotkey_editor_application::statistics::regeneration::HitPointRegeneration;
 
 #[derive(Props, Clone, PartialEq)]
 pub struct HitPointsRowView {

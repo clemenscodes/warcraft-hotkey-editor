@@ -1,15 +1,15 @@
-use keybind_application::grid::tile::TileMark;
+use hotkey_editor_application::grid::tile::TileMark;
 use super::model::GridEditorTileModel;
 use crate::components::app::components::shell::components::editor_page::components::editor_workspace::components::race_theme::components::detail_view::components::detail_body::components::unit_detail_row::components::grid_editors::grid_editor::components::hotkey_badge::HotkeyBadgeState;
 use crate::components::app::components::shell::components::board_tile::GridTileState;
 use crate::components::app::components::shell::components::tile_face::TileFaceView;
 use dioxus::prelude::{EventHandler, KeyboardEvent, MouseEvent, PointerEvent};
-use warcraft_core_grid::Coordinate;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_application::grid::tile::Tile;
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use hotkey_editor_application::coordinate::Coordinate;
+use hotkey_editor_application::hotkey::HotkeyToken;
+use hotkey_editor_application::grid::tile::Tile;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct EditorTile {
@@ -45,7 +45,7 @@ impl From<&Tile> for EditorTile {
             state,
             ..
         } = face;
-        let focus_permission = tile.maybe_slot().is_some();
+        let focus_permission = tile.slot_identity.is_some();
         let drag_permission = tile.has_mark(TileMark::DragHandle);
         Self {
             coordinate,

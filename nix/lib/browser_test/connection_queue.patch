@@ -1,0 +1,51 @@
+--- a/src/util/task_pool.rs
++++ b/src/util/task_pool.rs
+@@ -69,7 +69,7 @@
+     pub fn spawn(&self, code: Box<dyn FnMut() + Send>) {
+         let mut queue = self.sharing.todo.lock().unwrap();
+ 
+-        if self.sharing.waiting_tasks.load(Ordering::Acquire) == 0 {
++        if self.sharing.waiting_tasks.load(Ordering::Acquire) <= queue.len() {
+             self.add_thread(Some(code));
+         } else {
+             queue.push_back(code);
+@@ -135,3 +135,39 @@
+         self.sharing.condvar.notify_all();
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::{TaskPool, MIN_THREADS};
++    use std::sync::atomic::Ordering;
++    use std::sync::mpsc;
++    use std::thread;
++    use std::time::Duration;
++
++    #[test]
++    fn every_task_receives_a_thread_while_the_others_block() {
++        for _ in 0..10 {
++            let pool = TaskPool::new();
++            while pool.sharing.waiting_tasks.load(Ordering::Acquire) < MIN_THREADS {
++                thread::yield_now();
++            }
++            let (sender, receiver) = mpsc::channel();
++
++            for _ in 0..MIN_THREADS + 2 {
++                let sender = sender.clone();
++                pool.spawn(Box::new(move || {
++                    sender.send(()).unwrap();
++                    loop {
++                        thread::park();
++                    }
++                }));
++            }
++
++            for _ in 0..MIN_THREADS + 2 {
++                receiver
++                    .recv_timeout(Duration::from_secs(5))
++                    .expect("a thread runs every task");
++            }
++        }
++    }
++}

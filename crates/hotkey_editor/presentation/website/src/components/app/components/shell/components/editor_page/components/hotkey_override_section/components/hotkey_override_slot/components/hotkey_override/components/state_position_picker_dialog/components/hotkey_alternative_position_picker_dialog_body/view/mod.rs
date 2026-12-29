@@ -1,17 +1,17 @@
 use super::HotkeyAlternativePositionPickerDialogBody;
 use browser_application::frame::Region;
 use dioxus::prelude::{Element, Props, rsx};
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::view::View;
-use keybind_core_slot::SlotIdentity;
-use std::rc::Rc;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::view::View;
+use hotkey_editor_application::identity::ObjectIdentity;
+use hotkey_editor_application::slot::SlotIdentity;
+use std::sync::Arc;
 
 #[derive(Props, Clone, PartialEq, Default)]
 pub struct HotkeyAlternativePositionPickerDialogBodyView {
     pub object_identity: ObjectIdentity,
-    pub picker_slots: Rc<[SlotIdentity]>,
+    pub picker_slots: Arc<[SlotIdentity]>,
 }
 
 impl Layer for HotkeyAlternativePositionPickerDialogBodyView {

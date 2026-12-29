@@ -4,9 +4,9 @@ use crate::components::app::components::shell::components::collisions_page::comp
 use crate::services::collision_selection::context::use_collision_selection;
 use crate::services::navigation::context::use_view_navigation;
 use dioxus::prelude::{EventHandler, MouseEvent, ReadableExt};
-use domain_driven_design_core::presentation::Presentation;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::layer::Layer;
+use domain_driven_design_application::presentation::Presentation;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::layer::Layer;
 
 pub(super) struct IslandSidebarPresentation {
     pub(super) cards: Vec<CollisionCardData>,

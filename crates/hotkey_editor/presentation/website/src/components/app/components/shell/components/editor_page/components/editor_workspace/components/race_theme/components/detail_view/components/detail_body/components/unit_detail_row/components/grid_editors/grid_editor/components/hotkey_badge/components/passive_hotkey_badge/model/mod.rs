@@ -1,8 +1,8 @@
 use super::view::PassiveHotkeyBadgeView;
-use domain_driven_design_core::layer::Layer;
-use domain_driven_design_core::layer::PresentationLayer;
-use domain_driven_design_core::model::Model;
-use keybind_core_hotkey::HotkeyToken;
+use domain_driven_design_application::layer::Layer;
+use domain_driven_design_application::layer::PresentationLayer;
+use domain_driven_design_application::model::Model;
+use hotkey_editor_application::hotkey::HotkeyToken;
 
 #[derive(Clone, PartialEq)]
 pub struct PassiveHotkeyBadgeModel {

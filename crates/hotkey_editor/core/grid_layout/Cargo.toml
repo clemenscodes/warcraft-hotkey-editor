@@ -1,0 +1,16 @@
+[package]
+name = "hotkey_editor_core_grid_layout"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The layout of the grid of an editor, a letter for each of its cells."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true
